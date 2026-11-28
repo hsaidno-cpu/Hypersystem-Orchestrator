@@ -136,3 +136,8 @@ The source PR and CI do not provision GitHub/Supabase secrets, create a Plugin C
 - Migration `20261128210000_pre_rpeds_package_runtime_acceptance_v2.sql` conservatively reclassifies legacy `VERIFIED` receipts lacking deployment/runtime proof to `PACKAGE_ACCEPTED`, marks their test results as `PACKAGE_CI`, and clears host current-release/adoption fields where they were derived from those receipts. It is a PR artifact only; it has not been applied to Supabase.
 - The exact release target selector is now exercised by positive and negative tests: an explicitly targeted host is selected, a non-target host is excluded, and invalid/missing targets fail closed. The same selector is used in release receipt creation, attestation and scheduled reconciliation; adoption validates the individual host ID against the release target set.
 - Existing OIDC publisher and reconciler identities remain separate. The scheduled reconciler cannot publish a release or impersonate a host.
+
+
+### Scheduled reconciliation activation gate
+
+The 15-minute GitHub schedule is fail-closed behind the non-secret repository variable `PRE_FEDERATION_RECONCILIATION_ENABLED=true`. Leave it unset/false until the package/runtime migration has been applied, the Edge Function deployed and its version/hash read back. The first post-deploy acceptance should be a controlled manual `workflow_dispatch`; enable the recurring schedule only after Supabase receipts are verified. This prevents the merged workflow from invoking production Edge v7 during the deployment gap.
