@@ -605,12 +605,12 @@ Deno.serve(async (req: Request) => {
     if (state === "PACKAGE_ACCEPTED" || state === "VERIFIED") {
       if (hostAuth.policy_profile_status !== "VERIFIED") return reply({ error: "host_policy_profile_not_verified" }, 409);
       if (!["DIRECT_COMPATIBLE", "ADAPTED_COMPATIBLE"].includes(String(body.adapter_disposition))) {
-        return reply({ error: "verified_requires_compatible_afsa_disposition" }, 409);
+        return reply({ error: "acceptance_requires_compatible_afsa_disposition" }, 409);
       }
       if (!Array.isArray(body.policy_refs) || body.policy_refs.length === 0 ||
           typeof body.adapter_version !== "string" || !body.adapter_version ||
           typeof body.rollback_ref !== "string" || !body.rollback_ref) {
-        return reply({ error: "verified_requires_policy_adapter_and_rollback_evidence" }, 409);
+        return reply({ error: "acceptance_requires_policy_adapter_and_rollback_evidence" }, 409);
       }
       if (body.adapter_disposition === "ADAPTED_COMPATIBLE" &&
           (!Array.isArray(body.approval_refs) || body.approval_refs.length === 0)) {
@@ -624,7 +624,7 @@ Deno.serve(async (req: Request) => {
       }
       if (!Array.isArray(body.test_results) || body.test_results.length === 0 ||
           body.test_results.some((t: any) => t?.status !== "PASS")) {
-        return reply({ error: "verified_requires_all_tests_pass" }, 409);
+        return reply({ error: "acceptance_requires_all_tests_pass" }, 409);
       }
       if (state === "PACKAGE_ACCEPTED" && !hasPackageAcceptanceEvidence(body)) {
         return reply({ error: "package_accepted_requires_package_ci_evidence_only" }, 409);
