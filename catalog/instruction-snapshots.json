@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "capture_date": "2026-11-27",
-  "total_skill_records": 291,
+  "capture_date": "2026-11-28",
+  "total_skill_records": 331,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1674,6 +1674,18 @@
       "source_repository_id": "vibe-coding-mentor",
       "source_commit": "84214752bb298002b96f9ff1c60e16b7a09e99d7",
       "source_version": "0.1.0"
+    },
+    {
+      "plugin_key": "hsar",
+      "instruction_path": "plugin-instructions/hsar/PRIVATE-PACKAGE-REFERENCE.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 40,
+      "skills": [],
+      "plugin_creator_id": "plugins_6b07184f648081918f51a8495b59deac",
+      "plugin_creator_release_id": "pluginrel_6b0ad826766c8191aba0f770cade7f68",
+      "package_version": "0.6.1",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Forty skill definitions are counted from the exact Plugin Creator release, but individual instruction bodies and private skill metadata are not mirrored in this public HSO repository. Use authorized Plugin Creator access for source inspection."
     }
   ]
 }
