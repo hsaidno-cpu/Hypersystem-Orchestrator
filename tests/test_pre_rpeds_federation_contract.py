@@ -49,6 +49,7 @@ class PreFederationStaticContractTests(unittest.TestCase):
         self.assertIn("ref: main", scheduled)
         self.assertIn("persist-credentials: false", scheduled)
         self.assertIn("python tools/pre_rpeds_federation_sync.py reconcile", scheduled)
+        self.assertIn("PRE_FEDERATION_RECONCILIATION_ENABLED", scheduled)
         self.assertNotIn("HSO_SYNC_TOKEN", scheduled)
         self.assertNotIn("PRE_FEDERATION_URL", scheduled)
         self.assertIn("request_oidc_token(base_url)", client)
