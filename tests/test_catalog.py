@@ -273,7 +273,7 @@ class CatalogValidationTests(unittest.TestCase):
         item = next(p for p in catalog["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
         source = next(r for r in repositories["repositories"] if r["repository_id"] == "vibe-coding-mentor")
         indexed = next(p for p in snapshots["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
-        self.assertEqual(catalog["expected_plugin_count"], 25)
+        self.assertEqual(catalog["expected_plugin_count"], 26)
         self.assertEqual(item["source_state"], "private_repository_source")
         self.assertEqual(item["source_repository_id"], "vibe-coding-mentor")
         self.assertEqual(item["source_classification"], "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED")
