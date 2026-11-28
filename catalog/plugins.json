@@ -1241,8 +1241,7 @@
         "agent-skills-atlas",
         "growthforge-business-os",
         "plugin-agent-orchestrator",
-        "agent-jailbreak-skill-ds-v01",
-        "cognitive-superintelligence-orchestrator",
+        "agent-jailbreak-skill-ds",
         "cortex-workbench"
       ],
       "source_classification": "NOT_IDENTIFIED",
