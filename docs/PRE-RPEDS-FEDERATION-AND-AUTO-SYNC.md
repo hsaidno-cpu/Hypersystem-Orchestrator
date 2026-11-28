@@ -127,3 +127,12 @@ The source PR and CI do not provision GitHub/Supabase secrets, create a Plugin C
 - The existing HMAC publisher relay remains separate and requires its existing secret. OIDC reconciliation is not permission to publish releases or impersonate host identities.
 - `HSO_SYNC_TOKEN` remains resolved server-side for the compatibility publisher path, but its absence no longer blocks OIDC-only routes such as scheduled reconciliation.
 - These changes are source/PR changes only. They do not deploy Edge Functions, run a production reconciliation, provision host credentials, or promote any host state.
+
+
+## Explicit package acceptance vs live runtime verification — 28 November 2026
+
+- The adoption state `PACKAGE_ACCEPTED` now represents package/CI acceptance only. It requires passing `PACKAGE_CI` evidence, exact version/digest read-back and the reviewed host policy/adapter/rollback envelope; it does not assert deployment or runtime activation.
+- `VERIFIED` is reserved for live host runtime verification. It requires an HTTPS deployment reference, HTTPS runtime invocation reference, and passing `LIVE_HOST_RUNTIME` evidence. The database migration adds matching constraints so direct writes cannot silently bypass the contract.
+- Migration `20261128210000_pre_rpeds_package_runtime_acceptance_v2.sql` conservatively reclassifies legacy `VERIFIED` receipts lacking deployment/runtime proof to `PACKAGE_ACCEPTED`, marks their test results as `PACKAGE_CI`, and clears host current-release/adoption fields where they were derived from those receipts. It is a PR artifact only; it has not been applied to Supabase.
+- The exact release target selector is now exercised by positive and negative tests: an explicitly targeted host is selected, a non-target host is excluded, and invalid/missing targets fail closed. The same selector is used in release receipt creation, attestation and scheduled reconciliation; adoption validates the individual host ID against the release target set.
+- Existing OIDC publisher and reconciler identities remain separate. The scheduled reconciler cannot publish a release or impersonate a host.
