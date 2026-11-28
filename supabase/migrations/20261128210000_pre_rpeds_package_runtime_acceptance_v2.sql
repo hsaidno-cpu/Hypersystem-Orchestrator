@@ -9,59 +9,62 @@ alter table public.pre_host_adoption_receipts
 alter table public.pre_host_adoption_receipts
   drop constraint if exists pre_host_adoption_receipts_adoption_state_check;
 
-update public.pre_host_adoption_receipts
-set adoption_state = case
-      when jsonb_typeof(test_results) = 'array'
-       and jsonb_array_length(test_results) > 0
-       and not exists (
-         select 1
-         from jsonb_array_elements(test_results) as items(item)
-         where item->>'status' is distinct from 'PASS'
-       )
-      then 'PACKAGE_ACCEPTED'
-      else 'HELD'
-    end,
+with legacy_receipts as (
+  select
+    id,
+    case
+      when jsonb_typeof(test_results) = 'array' then
+        jsonb_array_length(test_results) > 0
+        and not exists (
+          select 1
+          from jsonb_array_elements(test_results) as items(item)
+          where item->>'status' is distinct from 'PASS'
+        )
+      else false
+    end as package_ci_passed
+  from public.pre_host_adoption_receipts
+  where adoption_state = 'VERIFIED'
+    and (
+      deployment_ref is null
+      or runtime_invocation_ref is null
+      or not (test_results @> '[{"scope":"LIVE_HOST_RUNTIME","status":"PASS"}]'::jsonb)
+    )
+)
+update public.pre_host_adoption_receipts as receipt
+set adoption_state = case when legacy.package_ci_passed then 'PACKAGE_ACCEPTED' else 'HELD' end,
     verification_scope = 'PACKAGE_CI',
-    test_results = (
-      select coalesce(
-        jsonb_agg(
-          case
-            when jsonb_typeof(item) = 'object' then item || jsonb_build_object('scope', 'PACKAGE_CI')
-            else item
-          end
-        ),
-        '[]'::jsonb
+    test_results = case
+      when jsonb_typeof(receipt.test_results) = 'array' then (
+        select coalesce(
+          jsonb_agg(
+            case
+              when jsonb_typeof(item) = 'object' then item || jsonb_build_object('scope', 'PACKAGE_CI')
+              else item
+            end
+          ),
+          '[]'::jsonb
+        )
+        from jsonb_array_elements(receipt.test_results) as tests(item)
       )
-      from jsonb_array_elements(coalesce(test_results, '[]'::jsonb)) as tests(item)
-    ),
+      else '[]'::jsonb
+    end,
     reason = concat_ws(
       ' ',
-      nullif(reason, ''),
-      'Reclassified from legacy VERIFIED because deployment and live runtime invocation evidence are absent; retained as package/CI acceptance only.'
+      nullif(receipt.reason, ''),
+      case when legacy.package_ci_passed
+        then 'Reclassified from legacy VERIFIED to PACKAGE_ACCEPTED because deployment and live runtime invocation evidence are absent.'
+        else 'Reclassified from legacy VERIFIED to HELD because deployment/runtime evidence is absent and package CI evidence is incomplete or failing.'
+      end
     ),
-    receipt_payload = coalesce(receipt_payload, '{}'::jsonb) || jsonb_build_object(
+    receipt_payload = coalesce(receipt.receipt_payload, '{}'::jsonb) || jsonb_build_object(
       'acceptance_scope', 'PACKAGE_CI',
-      'adoption_state', case
-        when jsonb_typeof(test_results) = 'array'
-         and jsonb_array_length(test_results) > 0
-         and not exists (
-           select 1
-           from jsonb_array_elements(test_results) as items(item)
-           where item->>'status' is distinct from 'PASS'
-         )
-        then 'PACKAGE_ACCEPTED'
-        else 'HELD'
-      end,
+      'adoption_state', case when legacy.package_ci_passed then 'PACKAGE_ACCEPTED' else 'HELD' end,
       'verification_scope', 'PACKAGE_CI',
       'legacy_state_reclassified_from', 'VERIFIED',
       'runtime_verification_claim', false
     )
-where adoption_state = 'VERIFIED'
-  and (
-    deployment_ref is null
-    or runtime_invocation_ref is null
-    or not (test_results @> '[{"scope":"LIVE_HOST_RUNTIME","status":"PASS"}]'::jsonb)
-  );
+from legacy_receipts as legacy
+where receipt.id = legacy.id;
 
 update public.pre_host_subscriptions as host
 set sync_state = (
