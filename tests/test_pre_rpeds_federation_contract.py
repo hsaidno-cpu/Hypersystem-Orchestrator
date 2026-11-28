@@ -1,0 +1,60 @@
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PreFederationStaticContractTests(unittest.TestCase):
+    def test_target_selector_is_used_in_every_multi_host_flow(self):
+        edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
+        self.assertGreaterEqual(edge.count("selectReleaseTargetHosts("), 3)
+        self.assertIn("isReleaseTarget(releaseTargets, hostId)", edge)
+        self.assertIn("release_target_host_ids_missing_or_invalid", edge)
+        self.assertIn("release_target_host_not_registered_or_disabled", edge)
+
+    def test_package_acceptance_and_runtime_verification_are_separate(self):
+        edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
+        contract = (ROOT / "supabase/functions/pre-core-federation/contract.ts").read_text()
+        self.assertIn('"PACKAGE_ACCEPTED"', edge)
+        self.assertIn('hasPackageAcceptanceEvidence(body)', edge)
+        self.assertIn('hasLiveRuntimeEvidence(body)', edge)
+        self.assertIn('verification_scope: state === "VERIFIED" ? "LIVE_HOST_RUNTIME" : "PACKAGE_CI"', edge)
+        self.assertIn('test.scope === "PACKAGE_CI"', contract)
+        self.assertIn('test.scope === "LIVE_HOST_RUNTIME"', contract)
+
+    def test_database_migration_enforces_state_evidence_contract(self):
+        migration_path = ROOT / "supabase/migrations/20261128210000_pre_rpeds_package_runtime_acceptance_v2.sql"
+        migration = migration_path.read_text()
+        self.assertIn("'PACKAGE_ACCEPTED'", migration)
+        self.assertIn("runtime_invocation_ref", migration)
+        self.assertIn("verification_scope = 'LIVE_HOST_RUNTIME'", migration)
+        self.assertIn("deployment_ref ~ '^https://", migration)
+        self.assertIn("runtime_invocation_ref ~ '^https://", migration)
+        self.assertIn("'LIVE_HOST_RUNTIME','status':'PASS'", migration)
+        self.assertIn("'legacy_state_reclassified_from', 'VERIFIED'", migration)
+
+    def test_legacy_receipts_are_downgraded_not_promoted(self):
+        migration = (ROOT / "supabase/migrations/20261128210000_pre_rpeds_package_runtime_acceptance_v2.sql").read_text()
+        self.assertIn("where adoption_state = 'VERIFIED'", migration)
+        self.assertIn("then 'PACKAGE_ACCEPTED'\n      else 'HELD'", migration)
+        self.assertIn("current_kernel_version = null", migration)
+        self.assertIn("last_adopted_at = null", migration)
+
+    def test_hso_reconciler_uses_short_lived_oidc_not_shared_secret(self):
+        workflow = (ROOT / ".github/workflows/pre-rpeds-federation.yml").read_text()
+        scheduled = workflow.split("  scheduled-reconciliation:", 1)[1]
+        client = (ROOT / "tools/pre_rpeds_federation_sync.py").read_text()
+        edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
+        self.assertIn("id-token: write", scheduled)
+        self.assertIn("ref: main", scheduled)
+        self.assertIn("persist-credentials: false", scheduled)
+        self.assertIn("python tools/pre_rpeds_federation_sync.py reconcile", scheduled)
+        self.assertNotIn("HSO_SYNC_TOKEN", scheduled)
+        self.assertNotIn("PRE_FEDERATION_URL", scheduled)
+        self.assertIn("request_oidc_token(base_url)", client)
+        self.assertIn("post_oidc(endpoint, oidc_token, payload)", client)
+        self.assertIn('"schedule", "workflow_dispatch"', edge)
+
+
+if __name__ == "__main__":
+    unittest.main()
