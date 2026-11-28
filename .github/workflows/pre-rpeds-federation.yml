@@ -43,7 +43,7 @@ jobs:
         run: python tools/pre_rpeds_federation_sync.py publish --event-file "$GITHUB_EVENT_PATH"
 
   scheduled-reconciliation:
-    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.release_event_json == '') }}
+    if: ${{ (github.event_name == 'schedule' && vars.PRE_FEDERATION_RECONCILIATION_ENABLED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.release_event_json == '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
