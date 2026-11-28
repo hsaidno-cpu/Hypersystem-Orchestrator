@@ -10,7 +10,17 @@ alter table public.pre_host_adoption_receipts
   drop constraint if exists pre_host_adoption_receipts_adoption_state_check;
 
 update public.pre_host_adoption_receipts
-set adoption_state = 'PACKAGE_ACCEPTED',
+set adoption_state = case
+      when jsonb_typeof(test_results) = 'array'
+       and jsonb_array_length(test_results) > 0
+       and not exists (
+         select 1
+         from jsonb_array_elements(test_results) as items(item)
+         where item->>'status' is distinct from 'PASS'
+       )
+      then 'PACKAGE_ACCEPTED'
+      else 'HELD'
+    end,
     verification_scope = 'PACKAGE_CI',
     test_results = (
       select coalesce(
@@ -31,6 +41,18 @@ set adoption_state = 'PACKAGE_ACCEPTED',
     ),
     receipt_payload = coalesce(receipt_payload, '{}'::jsonb) || jsonb_build_object(
       'acceptance_scope', 'PACKAGE_CI',
+      'adoption_state', case
+        when jsonb_typeof(test_results) = 'array'
+         and jsonb_array_length(test_results) > 0
+         and not exists (
+           select 1
+           from jsonb_array_elements(test_results) as items(item)
+           where item->>'status' is distinct from 'PASS'
+         )
+        then 'PACKAGE_ACCEPTED'
+        else 'HELD'
+      end,
+      'verification_scope', 'PACKAGE_CI',
       'legacy_state_reclassified_from', 'VERIFIED',
       'runtime_verification_claim', false
     )
@@ -42,7 +64,17 @@ where adoption_state = 'VERIFIED'
   );
 
 update public.pre_host_subscriptions as host
-set sync_state = 'PACKAGE_ACCEPTED',
+set sync_state = (
+      select receipt.adoption_state
+      from public.pre_host_adoption_receipts as receipt
+      join public.pre_kernel_releases as release on release.event_id = receipt.event_id
+      where receipt.host_id = host.host_id
+        and receipt.receipt_payload->>'legacy_state_reclassified_from' = 'VERIFIED'
+        and receipt.verification_scope = 'PACKAGE_CI'
+        and release.release_id = host.current_release_id
+      order by receipt.observed_at desc
+      limit 1
+    ),
     current_kernel_version = null,
     current_release_id = null,
     last_adopted_at = null,
@@ -54,7 +86,7 @@ where host.sync_state = 'VERIFIED'
     join public.pre_kernel_releases as release
       on release.event_id = receipt.event_id
     where receipt.host_id = host.host_id
-      and receipt.adoption_state = 'PACKAGE_ACCEPTED'
+      and receipt.receipt_payload->>'legacy_state_reclassified_from' = 'VERIFIED'
       and release.release_id = host.current_release_id
       and receipt.verification_scope = 'PACKAGE_CI'
   );
