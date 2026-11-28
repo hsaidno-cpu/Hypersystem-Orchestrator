@@ -30,13 +30,13 @@ class PreFederationStaticContractTests(unittest.TestCase):
         self.assertIn("verification_scope = 'LIVE_HOST_RUNTIME'", migration)
         self.assertIn("deployment_ref ~ '^https://", migration)
         self.assertIn("runtime_invocation_ref ~ '^https://", migration)
-        self.assertIn("'LIVE_HOST_RUNTIME','status':'PASS'", migration)
+        self.assertIn('"scope":"LIVE_HOST_RUNTIME","status":"PASS"', migration)
         self.assertIn("'legacy_state_reclassified_from', 'VERIFIED'", migration)
 
     def test_legacy_receipts_are_downgraded_not_promoted(self):
         migration = (ROOT / "supabase/migrations/20261128210000_pre_rpeds_package_runtime_acceptance_v2.sql").read_text()
         self.assertIn("where adoption_state = 'VERIFIED'", migration)
-        self.assertIn("then 'PACKAGE_ACCEPTED'\n      else 'HELD'", migration)
+        self.assertIn("case when legacy.package_ci_passed then 'PACKAGE_ACCEPTED' else 'HELD' end", migration)
         self.assertIn("current_kernel_version = null", migration)
         self.assertIn("last_adopted_at = null", migration)
 
