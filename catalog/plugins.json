@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-11-26",
-  "expected_plugin_count": 25,
+  "catalog_revision": "2026-11-28",
+  "expected_plugin_count": 26,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1218,6 +1218,64 @@
       "source_sync_status": "SOURCE_PACKAGE_PARITY_VERIFIED",
       "source_instruction_parity_status": "MATCH",
       "source_instruction_parity_note": "18/18 package files (2 manifests, 6 references, 10 SKILL.md files) are byte-for-byte identical between Plugin Creator release pluginrel_6b0744c2806481919620bdf8b8719f57 and canonical private Git commit 84214752bb298002b96f9ff1c60e16b7a09e99d7. CI run 45701037593 passes validator and four package-contract unit tests."
+    },
+    {
+      "plugin_key": "hsar",
+      "display_name": "HSAR — Hyperdeep Forensic System Anatomy & Architecture Registry",
+      "plugin_creator_id": "plugins_6b07184f648081918f51a8495b59deac",
+      "primary_domain": "forensic-intelligence-and-data-analytics",
+      "purpose": "Private HSAR 0.6.1 package for governed system/plugin forensics, evidence assurance and a distinct Data Intelligence & Analytics domain that owns dataset analysis and statistical interpretation.",
+      "responsibility_owner": "HSAR owns its forensic knowledge/evidence and Data Intelligence & Analytics domain execution. Within analytics cases, hsar-data-analytics-orchestrator owns dataset analysis and statistical interpretation; HSO owns ecosystem routing and handoff governance.",
+      "boundary": "Does not replace SKILL ANALYZER general analytical methodology or A.S.F.R.E.E technical source/system forensics. GrowthForge contributes business BI context without overriding metric contracts. The Plugin Creator package is USER/PRIVATE; this public HSO row is metadata only and does not publish private skill instructions or grant runtime access.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": "0.6.1",
+      "version_evidence": "Plugin Creator current-release read-back on 2026-11-28 confirms USER/PRIVATE package hsar version 0.6.1, current release pluginrel_6b0ad826766c8191aba0f770cade7f68. This verifies the private package release metadata only; no canonical GitHub source repository or source/package parity is claimed.",
+      "related_plugins": [
+        "skill-analyzer",
+        "asfree-canonical",
+        "evaluator-team",
+        "skill-developer-orchestrator",
+        "workflow-systems-orchestrator",
+        "progressive-roadmap-evaluator",
+        "agent-skills-atlas",
+        "growthforge-business-os",
+        "plugin-agent-orchestrator",
+        "agent-jailbreak-skill-ds-v01",
+        "cognitive-superintelligence-orchestrator",
+        "cortex-workbench"
+      ],
+      "source_classification": "NOT_IDENTIFIED",
+      "primary_triggers": [
+        "Analyze approved CSV, XLSX, JSON, JSONL, Parquet, SQL or warehouse datasets",
+        "Define or audit KPIs, metric dictionaries, numerator, denominator, grain, population and time windows",
+        "Perform data profiling, cleaning, EDA, statistical inference and reproducible calculations",
+        "Design or evaluate experiments, A/B tests, causal analyses and predictive/time-series workflows",
+        "Reconcile BI dashboards, data lineage, recommendation evidence and KPI monitoring"
+      ],
+      "negative_triggers": [
+        "Choose general analytical methodology without a dataset-analysis deliverable; route to SKILL ANALYZER",
+        "Perform plugin, agent, script, source-code or system technical forensics; route to A.S.F.R.E.E",
+        "Own ecosystem-wide route arbitration, plugin catalog or HSO control-plane decisions",
+        "Make business strategy claims without a defined data/metric evidence requirement; use GrowthForge for business-domain ownership"
+      ],
+      "instruction_snapshot_path": "plugin-instructions/hsar/PRIVATE-PACKAGE-REFERENCE.md",
+      "instruction_skill_count": 40,
+      "instruction_capture_date": "2026-11-28",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "platform_package_version": "0.6.1",
+      "platform_current_release_id": "pluginrel_6b0ad826766c8191aba0f770cade7f68",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "The private Plugin Creator package is verified at 0.6.1. No canonical HSAR GitHub source repository has been identified for this HSO catalog snapshot; source version and instruction parity remain unverified.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "HSO receives metadata only. The private package's 40 skill instructions are not copied into this public HSO repository. No source/package parity comparison is possible until an authorized canonical HSAR repository is registered."
     }
   ]
 }

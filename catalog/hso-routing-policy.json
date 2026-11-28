@@ -94,6 +94,16 @@
         "plugin.skill.invoke"
       ],
       "decision_rationale": "Vibe Coding Mentor owns non-IT product discovery, PRD/MVP specification and PRD-to-builder prompt compilation. This is a declarative route only. The generic plugin.skill.invoke capability remains NOT_CONFIGURED; HSO must return BLOCKED_CAPABILITY until a dedicated VCM private-source host adapter, endpoint, authentication/authorization contract and verified invocation receipt exist."
+    },
+    "plugin.data_analytics": {
+      "rule_id": "ROUTE-DATA-ANALYTICS-001",
+      "primary_owner": "hsar",
+      "supporting_specialists": [],
+      "action_id": "plugin.skill.invoke.remote-mcp.hsar-data-analytics",
+      "required_capabilities": [
+        "plugin.skill.invoke.remote-mcp.hsar-data-analytics"
+      ],
+      "decision_rationale": "HSAR Data Intelligence & Analytics is the single primary owner for dataset/KPI/statistical/experiment/forecast/BI analysis. Supporting plugins are conditional and require a distinct artifact or control. This is a declarative route only: the exact authenticated HSAR host adapter is not registered in hso-runtime-capabilities.json, so execution must return BLOCKED_CAPABILITY until host provisioning, authorization and a host-native invocation receipt are verified."
     }
   }
 }
