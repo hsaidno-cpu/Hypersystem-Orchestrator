@@ -186,7 +186,7 @@ class HsarHbbContractTests(unittest.TestCase):
         self.assertEqual(suite["runtime_status"], "NOT_RUN")
         readme = (PACKAGE / "README.md").read_text(encoding="utf-8")
         self.assertIn("not an HSAR source release", readme)
-        self.assertIn("not a runtime implementation", readme)
+        self.assertIn("or runtime implementation", readme)
 
     def test_portable_skill_contains_all_eight_responsibility_contracts(self):
         skill = (PACKAGE / "SKILL.md").read_text(encoding="utf-8")
