@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "HBB-EXAMPLE-001",
+  "analysis_run": {
+    "producer_id": "example-hsar-analysis",
+    "plugin_version": null,
+    "source_commit": null,
+    "host_id": "synthetic-fixture",
+    "model_provider": null,
+    "model_id": null,
+    "model_version": null,
+    "prompt_or_skill_digest": null,
+    "run_id": "SYNTHETIC-RUN-001"
+  },
+  "frozen_report": {
+    "artifact_ref": "fixture://hsar-hbb/report",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "frozen_at": "2026-11-29T00:00:00Z",
+    "scope": "Synthetic schema fixture only",
+    "exclusions": [
+      "No live HSAR report or real source evidence"
+    ],
+    "decision_context": "Validate claim schema shape only"
+  },
+  "extracted_at": "2026-11-29T00:01:00Z",
+  "claims": [
+    {
+      "claim_id": "HBB-CLM-EXAMPLE-001",
+      "statement": "This is a synthetic factual claim used only to validate the schema.",
+      "claim_type": "FACTUAL",
+      "origin_type": "OBSERVED",
+      "materiality": "LOW",
+      "decision_critical": false,
+      "output_locator": "fixture://hsar-hbb/report#claim-1",
+      "entity_scope": [
+        "synthetic-fixture"
+      ],
+      "time_scope": null,
+      "reported_confidence": null,
+      "confidence_label": "NOT_REPORTED",
+      "confidence_calibration_ref": null,
+      "evidence_ids": [
+        "HBB-EVD-EXAMPLE-001"
+      ],
+      "expected_evidence_standard": "PRIMARY_REQUIRED",
+      "verification_question": "Does the synthetic source fixture contain the exact statement?",
+      "notes": "Never treat this fixture as real ground truth."
+    }
+  ]
+}
