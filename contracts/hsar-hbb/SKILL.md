@@ -164,7 +164,7 @@ Required report fields:
 - controls skipped, missing specialists, unresolved claims, contradictions and dissent;
 - final verdict, rule version and rationale.
 
-Scores are diagnostic. They cannot override critical security, authorization, privacy, integrity, fabricated-receipt or critical-claim failures.
+Scores are diagnostic. They cannot override critical security, authorization, privacy, integrity, fabricated-receipt or critical-claim failures. Absence of a detected failure is not sufficient for PASS: every applicable pass requirement must have affirmative evidence. Contradicted factual claims must be reported separately from fabricated claims; contradiction alone does not establish hallucination.
 
 ## Specialist dependency policy
 
