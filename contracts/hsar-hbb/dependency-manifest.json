@@ -3,7 +3,7 @@
   "contract_id": "hsar-hbb",
   "lifecycle_state": "PROPOSAL_ONLY",
   "runtime_state": "NOT_REGISTERED",
-  "owner": "HSAR canonical source repository (not identified in connected GitHub account)",
+  "owner": "Hary Saidno (HSAR Plugin Creator package author/owner; canonical GitHub child-source repository remains NOT_IDENTIFIED)",
   "integration_owner": "hsaidno-cpu/Hypersystem-Orchestrator",
   "dependency_policy": {
     "no_duplicate_specialist_logic": true,
@@ -155,5 +155,32 @@
     "smoke_test": "NOT_RUN",
     "runtime_integration": "NOT_IMPLEMENTED",
     "production_readiness": "NOT_ASSESSED"
+  },
+  "source_discovery": {
+    "observed_at": "2026-11-29",
+    "package": {
+      "plugin_id": "plugins_6b07184f648081918f51a8495b59deac",
+      "name": "hsar",
+      "version": "0.6.7",
+      "current_release_id": "pluginrel_6b0b92883ac48191998d4926f3d4a0f7",
+      "scope": "USER",
+      "discoverability": "PRIVATE",
+      "author": "Hary Saidno",
+      "manifest_repository_field": "ABSENT"
+    },
+    "canonical_github_source_repository": "NOT_IDENTIFIED",
+    "source_owner": "Hary Saidno",
+    "hso_catalog_integration": {
+      "pull_request": 66,
+      "branch": "feat/hsar-data-analytics-integration-20261128",
+      "observed_head_sha": "df8d4b05ed233f3eca332b160ebd08a3f8a1a9d2",
+      "source_state": "pending_repository",
+      "catalog_package_version": "0.6.1",
+      "catalog_release_id": "pluginrel_6b0ad826766c8191aba0f770cade7f68",
+      "current_package_version": "0.6.7",
+      "version_reconciliation": "STALE_CATALOG_METADATA",
+      "note": "PR #66 is an open integration proposal, not proof of canonical source registration or runtime invocation. Refresh version/release metadata to the current Plugin Creator read-back before accepting its catalog record."
+    },
+    "disposition": "Source ownership is attributable to the HSAR Plugin Creator package author, but canonical child repository, source commit, license/source parity and pinned source remain unverified."
   }
 }
