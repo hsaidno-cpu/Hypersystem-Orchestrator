@@ -5,7 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "contracts" / "hsar-hbb"
@@ -16,13 +16,20 @@ class HsarHbbManifestAndSuiteSchemaTests(unittest.TestCase):
         schema = json.loads((PACKAGE / "dependency-manifest.schema.json").read_text(encoding="utf-8"))
         manifest = json.loads((PACKAGE / "dependency-manifest.json").read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-        Draft202012Validator(schema).validate(manifest)
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(manifest)
 
     def test_acceptance_suite_schema_and_suite(self):
         schema = json.loads((PACKAGE / "acceptance-suite.schema.json").read_text(encoding="utf-8"))
         suite = json.loads((PACKAGE / "acceptance-suite.json").read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-        Draft202012Validator(schema).validate(suite)
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(suite)
+
+    def test_dependency_source_discovery_rejects_invalid_observation_date(self):
+        schema = json.loads((PACKAGE / "dependency-manifest.schema.json").read_text(encoding="utf-8"))
+        manifest = json.loads((PACKAGE / "dependency-manifest.json").read_text(encoding="utf-8"))
+        manifest["source_discovery"]["observed_at"] = "not-a-date"
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        self.assertTrue(list(validator.iter_errors(manifest)))
 
     def test_all_contract_json_files_parse(self):
         files = [
