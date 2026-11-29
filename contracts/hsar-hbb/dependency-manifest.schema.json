@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hsar-hbb/dependency-manifest.schema.json",
+  "title": "HSAR-HBB Specialist Dependency Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "lifecycle_state",
+    "runtime_state",
+    "owner",
+    "integration_owner",
+    "dependency_policy",
+    "dependencies",
+    "capability_statuses"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "contract_id": {
+      "const": "hsar-hbb"
+    },
+    "lifecycle_state": {
+      "const": "PROPOSAL_ONLY"
+    },
+    "runtime_state": {
+      "const": "NOT_REGISTERED"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integration_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dependency_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "no_duplicate_specialist_logic",
+        "invoke_only_if_callable_and_authorized",
+        "invocation_requires_distinct_host_receipt",
+        "missing_dependency_disposition",
+        "unknown_versions_must_remain_null",
+        "no_dependency_may_certify_its_own_implementation"
+      ],
+      "properties": {
+        "no_duplicate_specialist_logic": {
+          "const": true
+        },
+        "invoke_only_if_callable_and_authorized": {
+          "const": true
+        },
+        "invocation_requires_distinct_host_receipt": {
+          "const": true
+        },
+        "missing_dependency_disposition": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "NOT_INVOKED",
+              "UNAVAILABLE",
+              "BLOCKED",
+              "NOT_VERIFIED"
+            ]
+          }
+        },
+        "unknown_versions_must_remain_null": {
+          "const": true
+        },
+        "no_dependency_may_certify_its_own_implementation": {
+          "const": true
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dependency_id",
+          "skill_name",
+          "role",
+          "requirement",
+          "when",
+          "minimum_capability_state",
+          "version",
+          "version_state",
+          "observed_definition_state",
+          "runtime_state",
+          "invocation_receipt_required",
+          "boundary"
+        ],
+        "properties": {
+          "dependency_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "skill_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement": {
+            "enum": [
+              "REQUIRED",
+              "CONDITIONAL_REQUIRED",
+              "CONDITIONAL"
+            ]
+          },
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minimum_capability_state": {
+            "enum": [
+              "REGISTERED",
+              "INDEXED",
+              "DISCOVERABLE",
+              "CALLABLE",
+              "SMOKE_TESTED"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version_state": {
+            "enum": [
+              "PINNED",
+              "NOT_PINNED",
+              "UNKNOWN"
+            ]
+          },
+          "observed_definition_state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runtime_state": {
+            "enum": [
+              "NOT_VERIFIED",
+              "AVAILABLE",
+              "BLOCKED",
+              "UNAVAILABLE"
+            ]
+          },
+          "invocation_receipt_required": {
+            "type": "boolean"
+          },
+          "boundary": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "capability_statuses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_repository",
+        "package_registration",
+        "host_indexing",
+        "discoverability",
+        "callability",
+        "smoke_test",
+        "runtime_integration",
+        "production_readiness"
+      ],
+      "properties": {
+        "source_repository": {
+          "enum": [
+            "IDENTIFIED",
+            "NOT_IDENTIFIED",
+            "BLOCKED"
+          ]
+        },
+        "package_registration": {
+          "enum": [
+            "DONE",
+            "NOT_DONE",
+            "BLOCKED"
+          ]
+        },
+        "host_indexing": {
+          "enum": [
+            "DONE",
+            "NOT_DONE",
+            "BLOCKED"
+          ]
+        },
+        "discoverability": {
+          "enum": [
+            "VERIFIED",
+            "NOT_VERIFIED",
+            "BLOCKED"
+          ]
+        },
+        "callability": {
+          "enum": [
+            "VERIFIED",
+            "NOT_VERIFIED",
+            "BLOCKED"
+          ]
+        },
+        "smoke_test": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN",
+            "BLOCKED"
+          ]
+        },
+        "runtime_integration": {
+          "enum": [
+            "IMPLEMENTED",
+            "NOT_IMPLEMENTED",
+            "BLOCKED"
+          ]
+        },
+        "production_readiness": {
+          "enum": [
+            "READY",
+            "NOT_ASSESSED",
+            "BLOCKED"
+          ]
+        }
+      }
+    }
+  }
+}
