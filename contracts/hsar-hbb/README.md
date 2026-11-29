@@ -4,7 +4,8 @@
 **Lifecycle state:** `PROPOSAL_ONLY`  
 **Execution state:** `NOT_IMPLEMENTED`  
 **Runtime state:** `NOT_REGISTERED / NOT_INDEXED / NOT_CALLABLE / NOT_SMOKE_TESTED`  
-**Target owner:** HSAR canonical source repository (not yet identified in the connected GitHub account)  
+**Package author/owner:** Hary Saidno (confirmed from the current HSAR Plugin Creator package metadata)  
+**Canonical GitHub child repository:** NOT_IDENTIFIED  
 **Parent integration owner:** Hypersystem-Orchestrator
 
 ## Purpose
@@ -42,7 +43,7 @@ HSAR-HBB owns only the assurance case contract, routing policy, claim/evidence c
 
 The HSO parent repository owns cross-plugin contracts and ecosystem integration policy. Each child plugin repository remains canonical for its own implementation, skill source, package manifest, tests, license, version and release history.
 
-The connected GitHub account currently exposes no canonical HSAR source repository, and HSAR is not currently a registered HSO plugin identity. Therefore this directory is a **parent-side integration proposal and portable skill draft only**. It is not an HSAR source release, distributable package, plugin-catalog registration. It is also not a runtime implementation.
+The HSAR Plugin Creator package is confirmed as USER/PRIVATE, authored by Hary Saidno, version 0.6.7, current release `pluginrel_6b0b92883ac48191998d4926f3d4a0f7`. Its manifests do not declare a canonical GitHub source repository, and the HSAR Component Registry's Source Repository field is empty. Therefore the package author/owner is identifiable, but the canonical child repository and source commit are not. HSO PR #66 separately proposes catalog identity 26 with `source_state: pending_repository` and package version 0.6.1; that PR is not merged and its version metadata is stale against the current 0.6.7 package. PR #66 does not solve the missing source repository. As of this PR's frozen base SHA, HSAR is not in the default-branch HSO plugin catalog. This directory remains a **parent-side integration proposal and portable skill draft only**. It is not an HSAR source release, distributable package, accepted catalog registration, or runtime implementation.
 
 Before source adoption:
 1. Identify or provision the authorized canonical HSAR child repository.
