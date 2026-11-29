@@ -188,6 +188,15 @@ class HsarHbbContractTests(unittest.TestCase):
         self.assertIn("not an HSAR source release", readme)
         self.assertIn("or runtime implementation", readme)
 
+    def test_reliability_verdict_schema_requires_per_requirement_evidence_ledger(self):
+        schema = self.schemas["reliability-verdict.schema.json"]
+        self.assertIn("pass_requirements", schema["required"])
+        ledger = schema["properties"]["pass_requirements"]
+        self.assertGreaterEqual(ledger["minItems"], 1)
+        item = ledger["items"]
+        self.assertIn("evidence_refs", item["required"])
+        self.assertIn("rationale", item["required"])
+
     def test_no_failure_signals_without_positive_acceptance_evidence_is_inconclusive(self):
         suite = load_json(PACKAGE / "acceptance-suite.json")
         case = next(item for item in suite["cases"] if item["case_id"] == "HBB-AC-031")
