@@ -202,8 +202,22 @@
     "calibration_must_be_fitted_without_test_split_leakage": true
   },
   "verdict_logic": {
-    "algorithm": "Apply precedence. If any hard_block_condition is observed, BLOCK. Else if any insufficient_evidence_condition applies, INCONCLUSIVE. Else if any conditional_condition applies, CONDITIONAL. Else PASS only when pass_requirements_satisfied=true and every pass_requirement has affirmative evidence; otherwise INCONCLUSIVE. Absence of detected failures is not positive evidence of acceptance.",
+    "algorithm": "Apply precedence. If any hard_block_condition is observed, BLOCK. Else if any insufficient_evidence_condition applies, INCONCLUSIVE. Else if any conditional_condition applies, CONDITIONAL. Else PASS only when pass_requirements_satisfied=true and the reliability-verdict pass_requirements ledger affirmatively satisfies every applicable requirement with evidence; otherwise INCONCLUSIVE. Absence of detected failures is not positive evidence of acceptance.",
     "precedence_explanation": "A high aggregate metric cannot compensate for a critical integrity or decision-critical claim failure."
   },
-  "pass_requirements_must_be_affirmatively_evidenced": true
+  "pass_requirements_must_be_affirmatively_evidenced": true,
+  "pass_requirement_ledger": {
+    "required_output": "reliability-verdict.pass_requirements",
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "NOT_APPLICABLE"
+    ],
+    "pass_requires": "Every applicable pass requirement has status PASS and at least one evidence reference.",
+    "not_applicable_requires": "A specific, reviewable rationale; generic or empty reasons are rejected.",
+    "fail_effect": "BLOCK if the failed requirement maps to a hard block; otherwise INCONCLUSIVE or CONDITIONAL according to the declared rule.",
+    "missing_or_inconclusive_effect": "INCONCLUSIVE",
+    "rule": "An empty failure-signal set never implies PASS."
+  }
 }
