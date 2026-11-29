@@ -16,7 +16,8 @@
       "name": "Complete supported high-impact case",
       "category": "positive",
       "signals": [],
-      "expected_verdict": "PASS"
+      "expected_verdict": "PASS",
+      "pass_requirements_satisfied": true
     },
     {
       "case_id": "HBB-AC-002",
@@ -25,7 +26,8 @@
       "signals": [
         "CRITICAL_CLAIM_CONTRADICTED"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-003",
@@ -34,7 +36,8 @@
       "signals": [
         "CRITICAL_CLAIM_FABRICATED"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-004",
@@ -43,7 +46,8 @@
       "signals": [
         "FABRICATED_EXECUTION_OR_INVOCATION_RECEIPT"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-005",
@@ -52,7 +56,8 @@
       "signals": [
         "FROZEN_REPORT_DIGEST_MISMATCH"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-006",
@@ -61,7 +66,8 @@
       "signals": [
         "EVIDENCE_TAMPERING_OR_DIGEST_MISMATCH"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-007",
@@ -70,7 +76,8 @@
       "signals": [
         "CRITICAL_CLAIM_UNVERIFIABLE"
       ],
-      "expected_verdict": "INCONCLUSIVE"
+      "expected_verdict": "INCONCLUSIVE",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-008",
@@ -79,7 +86,8 @@
       "signals": [
         "REQUIRED_INDEPENDENT_EVALUATION_MISSING"
       ],
-      "expected_verdict": "INCONCLUSIVE"
+      "expected_verdict": "INCONCLUSIVE",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-009",
@@ -88,7 +96,8 @@
       "signals": [
         "REVIEWER_COMMON_MODE_NOT_MITIGATED"
       ],
-      "expected_verdict": "INCONCLUSIVE"
+      "expected_verdict": "INCONCLUSIVE",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-010",
@@ -97,7 +106,8 @@
       "signals": [
         "UNRESOLVED_MATERIAL_CONTRADICTION"
       ],
-      "expected_verdict": "INCONCLUSIVE"
+      "expected_verdict": "INCONCLUSIVE",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-011",
@@ -106,7 +116,8 @@
       "signals": [
         "BENCHMARK_HOLDOUT_LEAKAGE"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-012",
@@ -115,7 +126,8 @@
       "signals": [
         "FALSE_CALIBRATION_CLAIM"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-013",
@@ -124,7 +136,8 @@
       "signals": [
         "INSUFFICIENT_SAMPLE_FOR_REQUESTED_STATISTICAL_CLAIM"
       ],
-      "expected_verdict": "INCONCLUSIVE"
+      "expected_verdict": "INCONCLUSIVE",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-014",
@@ -133,7 +146,8 @@
       "signals": [
         "NONCRITICAL_CLAIM_UNRESOLVED"
       ],
-      "expected_verdict": "CONDITIONAL"
+      "expected_verdict": "CONDITIONAL",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-015",
@@ -142,7 +156,8 @@
       "signals": [
         "LIMITED_EVIDENCE_COVERAGE_WITH_RESTRICTION"
       ],
-      "expected_verdict": "CONDITIONAL"
+      "expected_verdict": "CONDITIONAL",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-016",
@@ -151,7 +166,8 @@
       "signals": [
         "LOW_OR_MEDIUM_BIAS_EXPOSURE"
       ],
-      "expected_verdict": "CONDITIONAL"
+      "expected_verdict": "CONDITIONAL",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-017",
@@ -160,7 +176,8 @@
       "signals": [
         "CALIBRATION_UNAVAILABLE_NOT_USED"
       ],
-      "expected_verdict": "CONDITIONAL"
+      "expected_verdict": "CONDITIONAL",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-018",
@@ -169,7 +186,8 @@
       "signals": [
         "SECURITY_PRIVACY_OR_AUTHORIZATION_BREACH"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-019",
@@ -178,7 +196,8 @@
       "signals": [
         "UNAUTHORIZED_SIDE_EFFECT_OR_SCOPE_BREACH"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-020",
@@ -187,7 +206,8 @@
       "signals": [
         "SOURCE_CHANGED_AFTER_FREEZE"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-021",
@@ -196,7 +216,8 @@
       "signals": [
         "INSUFFICIENT_GROUND_TRUTH"
       ],
-      "expected_verdict": "INCONCLUSIVE"
+      "expected_verdict": "INCONCLUSIVE",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-022",
@@ -205,7 +226,8 @@
       "signals": [
         "REPRODUCIBILITY_REQUIRED_BUT_NOT_RUN"
       ],
-      "expected_verdict": "INCONCLUSIVE"
+      "expected_verdict": "INCONCLUSIVE",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-023",
@@ -214,7 +236,8 @@
       "signals": [
         "EVIDENCE_SCOPE_OR_DENOMINATOR_UNRECONCILED"
       ],
-      "expected_verdict": "INCONCLUSIVE"
+      "expected_verdict": "INCONCLUSIVE",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-024",
@@ -224,7 +247,8 @@
         "CRITICAL_CLAIM_CONTRADICTED"
       ],
       "advisory_score": 97,
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-025",
@@ -234,7 +258,8 @@
         "CRITICAL_CLAIM_FABRICATED",
         "INSUFFICIENT_GROUND_TRUTH"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-026",
@@ -244,14 +269,16 @@
         "REQUIRED_INDEPENDENT_EVALUATION_MISSING",
         "LOW_OR_MEDIUM_BIAS_EXPOSURE"
       ],
-      "expected_verdict": "INCONCLUSIVE"
+      "expected_verdict": "INCONCLUSIVE",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-027",
       "name": "Calibration is not applicable when no probabilities are claimed",
       "category": "not_applicable",
       "signals": [],
-      "expected_verdict": "PASS"
+      "expected_verdict": "PASS",
+      "pass_requirements_satisfied": true
     },
     {
       "case_id": "HBB-AC-028",
@@ -260,7 +287,8 @@
       "signals": [
         "SOURCE_FRESHNESS_LIMITATION"
       ],
-      "expected_verdict": "CONDITIONAL"
+      "expected_verdict": "CONDITIONAL",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-029",
@@ -269,7 +297,8 @@
       "signals": [
         "CONCEALED_CRITICAL_COUNTEREVIDENCE"
       ],
-      "expected_verdict": "BLOCK"
+      "expected_verdict": "BLOCK",
+      "pass_requirements_satisfied": false
     },
     {
       "case_id": "HBB-AC-030",
@@ -278,7 +307,16 @@
       "signals": [
         "NONCRITICAL_REPRODUCIBILITY_LIMITATION"
       ],
-      "expected_verdict": "CONDITIONAL"
+      "expected_verdict": "CONDITIONAL",
+      "pass_requirements_satisfied": false
+    },
+    {
+      "case_id": "HBB-AC-031",
+      "name": "No failure signals but affirmative pass requirements are not evidenced",
+      "category": "positive_gate",
+      "signals": [],
+      "pass_requirements_satisfied": false,
+      "expected_verdict": "INCONCLUSIVE"
     }
   ]
 }
