@@ -79,7 +79,7 @@ Every responsibility must record its owner, input, output, execution state, evid
 
 Receipt digests use RFC 8785 JCS canonical JSON, excluding the digest field and signature bytes from the hash preimage. An unsigned SHA-256 digest is tamper-evident only; it does not authenticate the reviewer or host. A valid signature requires an independently trusted issuer/key policy.
 - `bias-profile.schema.json` — tested bias dimensions and exposure levels.
-- `reliability-verdict.schema.json` — standardized assurance output.
+- `reliability-verdict.schema.json` — standardized assurance output, including per-requirement PASS/FAIL/INCONCLUSIVE/NOT_APPLICABLE evidence ledger.
 - `verdict-rules.json` — non-compensable gates and deterministic verdict precedence.
 - `benchmark-protocol.md` — ground-truth, holdout, comparator and calibration protocol.
 - `acceptance-suite.json` — contract-level adversarial and regression cases.
