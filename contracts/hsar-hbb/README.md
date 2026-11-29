@@ -96,7 +96,7 @@ Precedence is `BLOCK > INCONCLUSIVE > CONDITIONAL > PASS`. Numeric scores never 
 
 ## Metrics and interpretation
 
-Factual Accuracy, Hallucination Rate, Evidence Integrity and Evaluator Independence are reported with numerator, denominator, coverage and status. Bias Exposure is a dimension-level profile with an optional maximum observed severity, not an unvalidated probability or average. Confidence Calibration is `UNCALIBRATED` unless it is measured against a relevant, independently adjudicated holdout outcome set.
+Factual Accuracy, Hallucination Rate, Contradiction Rate, Evidence Integrity and Evaluator Independence are reported with numerator, denominator, coverage and status. Contradicted claims are not automatically counted as fabricated claims. Bias Exposure is a dimension-level profile with an optional maximum observed severity, not an unvalidated probability or average. Confidence Calibration is `UNCALIBRATED` unless it is measured against a relevant, independently adjudicated holdout outcome set.
 
 An unverified claim is not automatically false. A contradicted claim is not automatically a hallucination. Hallucination is reserved for evidence-backed findings of fabrication, invented sources/receipts or claims confirmed as fabricated under the frozen protocol.
 
