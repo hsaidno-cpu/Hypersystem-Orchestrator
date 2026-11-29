@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hsar-hbb/verification-receipt.schema.json",
+  "title": "HSAR-HBB Claim Verification Receipt",
+  "description": "Auditable result for one claim. A receipt records what happened; schema validity does not prove the reviewer or result is authentic.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "case_id",
+    "claim_id",
+    "result",
+    "evidence_ids",
+    "verification_methods",
+    "reviewer",
+    "independence_check",
+    "created_at",
+    "receipt_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^HBB-CLM-[A-Z0-9-]{1,64}$"
+    },
+    "result": {
+      "enum": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "FABRICATED",
+        "UNSUPPORTED_AFTER_EXHAUSTIVE_CHECK",
+        "UNVERIFIABLE",
+        "AMBIGUOUS",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "verification_methods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scope_exhausted": {
+      "type": "boolean"
+    },
+    "reasoning_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_identity",
+        "role",
+        "reviewer_type",
+        "execution_identity",
+        "session_id",
+        "conflict_of_interest_declared"
+      ],
+      "properties": {
+        "canonical_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer_type": {
+          "enum": [
+            "HUMAN",
+            "MODEL_AGENT",
+            "TOOL",
+            "AUTOMATED_TEST"
+          ]
+        },
+        "execution_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_family": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conflict_of_interest_declared": {
+          "type": "boolean"
+        },
+        "conflict_details": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "independence_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "independent_group_id",
+        "blind_first_pass",
+        "saw_proposed_conclusion",
+        "saw_other_reviews_before_seal",
+        "evidence_packet_sha256",
+        "rubric_sha256",
+        "independence_status"
+      ],
+      "properties": {
+        "independent_group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blind_first_pass": {
+          "type": "boolean"
+        },
+        "saw_proposed_conclusion": {
+          "type": "boolean"
+        },
+        "saw_other_reviews_before_seal": {
+          "type": "boolean"
+        },
+        "evidence_packet_sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "rubric_sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "independence_status": {
+          "enum": [
+            "PASS",
+            "PARTIAL",
+            "FAIL",
+            "NOT_ASSESSED"
+          ]
+        }
+      }
+    },
+    "adjudication": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "adjudicated",
+        "adjudicator_identity",
+        "rationale"
+      ],
+      "properties": {
+        "adjudicated": {
+          "type": "boolean"
+        },
+        "adjudicator_identity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dissent_preserved": {
+          "type": "boolean"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "host_invocation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artifact_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "receipt_sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    }
+  }
+}
