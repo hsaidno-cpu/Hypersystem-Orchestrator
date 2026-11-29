@@ -42,5 +42,15 @@
   "created_at": "2026-11-29T00:02:00Z",
   "host_invocation_id": null,
   "artifact_ref": "fixture://hsar-hbb/receipt",
-  "receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  "receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "receipt_integrity": {
+    "hash_algorithm": "SHA-256",
+    "canonicalization": "RFC8785_JCS",
+    "digest_scope": "All receipt fields except /receipt_sha256 and /receipt_integrity/signature",
+    "signature_status": "NOT_PRESENT",
+    "signature_algorithm": "NONE",
+    "signer_id": null,
+    "key_id": null,
+    "signature": null
+  }
 }
