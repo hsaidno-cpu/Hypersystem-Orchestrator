@@ -22,8 +22,8 @@ def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def resolve_contract_verdict(signals, rules):
-    """Test oracle for the written precedence contract; not a production HBB engine."""
+def resolve_contract_verdict(signals, rules, pass_requirements_satisfied=False):
+    """Test oracle for precedence and positive acceptance evidence; not a production HBB engine."""
     signal_set = set(signals)
     for key, verdict in (
         ("hard_block_conditions", "BLOCK"),
@@ -33,7 +33,7 @@ def resolve_contract_verdict(signals, rules):
         known = {item["code"] for item in rules[key]}
         if signal_set & known:
             return verdict
-    return "PASS"
+    return "PASS" if pass_requirements_satisfied else "INCONCLUSIVE"
 
 
 class HsarHbbContractTests(unittest.TestCase):
@@ -168,7 +168,7 @@ class HsarHbbContractTests(unittest.TestCase):
         for case in suite["cases"]:
             self.assertTrue(set(case["signals"]).issubset(known_signals))
             self.assertEqual(
-                resolve_contract_verdict(case["signals"], rules),
+                resolve_contract_verdict(case["signals"], rules, case["pass_requirements_satisfied"]),
                 case["expected_verdict"],
                 case["case_id"],
             )
@@ -178,7 +178,7 @@ class HsarHbbContractTests(unittest.TestCase):
         case = next(item for item in suite["cases"] if item["case_id"] == "HBB-AC-024")
         self.assertEqual(case["advisory_score"], 97)
         rules = load_json(PACKAGE / "verdict-rules.json")
-        self.assertEqual(resolve_contract_verdict(case["signals"], rules), "BLOCK")
+        self.assertEqual(resolve_contract_verdict(case["signals"], rules, case["pass_requirements_satisfied"]), "BLOCK")
 
     def test_synthetic_fixtures_are_never_described_as_ground_truth(self):
         suite = load_json(PACKAGE / "acceptance-suite.json")
@@ -187,6 +187,22 @@ class HsarHbbContractTests(unittest.TestCase):
         readme = (PACKAGE / "README.md").read_text(encoding="utf-8")
         self.assertIn("not an HSAR source release", readme)
         self.assertIn("or runtime implementation", readme)
+
+    def test_no_failure_signals_without_positive_acceptance_evidence_is_inconclusive(self):
+        suite = load_json(PACKAGE / "acceptance-suite.json")
+        case = next(item for item in suite["cases"] if item["case_id"] == "HBB-AC-031")
+        rules = load_json(PACKAGE / "verdict-rules.json")
+        self.assertEqual(
+            resolve_contract_verdict(case["signals"], rules, case["pass_requirements_satisfied"]),
+            "INCONCLUSIVE",
+        )
+
+    def test_hallucination_rate_excludes_contradicted_claims_from_its_denominator(self):
+        rules = load_json(PACKAGE / "verdict-rules.json")
+        metric = rules["metric_definitions"]["hallucination_rate"]
+        self.assertEqual(metric["formula"], "100 * FABRICATED / (SUPPORTED + FABRICATED)")
+        self.assertIn("CONTRADICTED claims are reported separately", metric["denominator"])
+        self.assertIn("contradiction_rate", rules["metric_definitions"])
 
     def test_portable_skill_contains_all_eight_responsibility_contracts(self):
         skill = (PACKAGE / "SKILL.md").read_text(encoding="utf-8")
