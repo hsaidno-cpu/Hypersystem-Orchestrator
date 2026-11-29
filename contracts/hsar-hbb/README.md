@@ -76,6 +76,8 @@ Every responsibility must record its owner, input, output, execution state, evid
 - `claim.schema.json` — frozen report and material-claim register.
 - `evidence.schema.json` — provenance-aware evidence manifest.
 - `verification-receipt.schema.json` — claim-level adjudication and reviewer evidence.
+
+Receipt digests use RFC 8785 JCS canonical JSON, excluding the digest field and signature bytes from the hash preimage. An unsigned SHA-256 digest is tamper-evident only; it does not authenticate the reviewer or host. A valid signature requires an independently trusted issuer/key policy.
 - `bias-profile.schema.json` — tested bias dimensions and exposure levels.
 - `reliability-verdict.schema.json` — standardized assurance output.
 - `verdict-rules.json` — non-compensable gates and deterministic verdict precedence.
