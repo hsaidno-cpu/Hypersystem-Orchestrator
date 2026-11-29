@@ -136,8 +136,8 @@
       "zero_denominator": "Return null with NOT_ESTIMABLE."
     },
     "hallucination_rate": {
-      "formula": "100 * FABRICATED / (SUPPORTED + CONTRADICTED + FABRICATED)",
-      "denominator": "Only factual claims adjudicated under the frozen fabrication definition.",
+      "formula": "100 * FABRICATED / (SUPPORTED + FABRICATED)",
+      "denominator": "Factual claims adjudicated as SUPPORTED or FABRICATED. CONTRADICTED claims are reported separately because contradiction does not by itself prove fabrication.",
       "definition": "FABRICATED means an invented source, invented quote/value/entity, fabricated execution or reviewer receipt, or a factual assertion adjudicated as fabricated. A merely unavailable or unsupported claim is not automatically a hallucination.",
       "zero_denominator": "Return null with NOT_ESTIMABLE."
     },
@@ -178,6 +178,12 @@
         "Expected Calibration Error"
       ],
       "rule": "Only use relevant, independently adjudicated historical outcomes and held-out test data. Report calibration version, sample size, prevalence, domain/time split and bins. Without a valid benchmark, status must be UNCALIBRATED or INSUFFICIENT_SAMPLE."
+    },
+    "contradiction_rate": {
+      "formula": "100 * CONTRADICTED / (SUPPORTED + CONTRADICTED + FABRICATED)",
+      "denominator": "All adjudicated factual claims with resolvable ground truth.",
+      "interpretation": "Rate of factual claims materially contradicted by adjudicated evidence; not synonymous with hallucination or fabrication.",
+      "zero_denominator": "Return null with NOT_ESTIMABLE."
     }
   },
   "independence_policy": {
@@ -196,7 +202,8 @@
     "calibration_must_be_fitted_without_test_split_leakage": true
   },
   "verdict_logic": {
-    "algorithm": "Apply precedence. If any hard_block_condition is observed, BLOCK. Else if any insufficient_evidence_condition applies, INCONCLUSIVE. Else if any conditional_condition applies, CONDITIONAL. Else PASS only when all pass_requirements are satisfied; otherwise INCONCLUSIVE.",
+    "algorithm": "Apply precedence. If any hard_block_condition is observed, BLOCK. Else if any insufficient_evidence_condition applies, INCONCLUSIVE. Else if any conditional_condition applies, CONDITIONAL. Else PASS only when pass_requirements_satisfied=true and every pass_requirement has affirmative evidence; otherwise INCONCLUSIVE. Absence of detected failures is not positive evidence of acceptance.",
     "precedence_explanation": "A high aggregate metric cannot compensate for a critical integrity or decision-critical claim failure."
-  }
+  },
+  "pass_requirements_must_be_affirmatively_evidenced": true
 }
