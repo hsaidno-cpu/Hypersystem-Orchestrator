@@ -108,6 +108,34 @@ class HsarHbbContractTests(unittest.TestCase):
             self.assertEqual(dependency["version_state"], "NOT_PINNED")
             self.assertEqual(dependency["runtime_state"], "NOT_VERIFIED")
 
+    def test_source_owner_is_identified_but_canonical_repository_is_not(self):
+        manifest = load_json(PACKAGE / "dependency-manifest.json")
+        discovery = manifest["source_discovery"]
+        self.assertEqual(discovery["source_owner"], "Hary Saidno")
+        self.assertEqual(discovery["package"]["version"], "0.6.7")
+        self.assertEqual(discovery["package"]["scope"], "USER")
+        self.assertEqual(discovery["package"]["discoverability"], "PRIVATE")
+        self.assertEqual(discovery["canonical_github_source_repository"], "NOT_IDENTIFIED")
+
+    def test_hso_pr_66_version_drift_is_explicit(self):
+        manifest = load_json(PACKAGE / "dependency-manifest.json")
+        integration = manifest["source_discovery"]["hso_catalog_integration"]
+        self.assertEqual(integration["pull_request"], 66)
+        self.assertEqual(integration["source_state"], "pending_repository")
+        self.assertEqual(integration["catalog_package_version"], "0.6.1")
+        self.assertEqual(integration["current_package_version"], "0.6.7")
+        self.assertEqual(integration["version_reconciliation"], "STALE_CATALOG_METADATA")
+
+    def test_receipt_hash_canonicalization_is_explicit_and_unsigned_is_not_authentic(self):
+        payload = load_json(PACKAGE / "examples" / "verification-receipt.example.json")
+        integrity = payload["receipt_integrity"]
+        self.assertEqual(integrity["canonicalization"], "RFC8785_JCS")
+        self.assertEqual(integrity["hash_algorithm"], "SHA-256")
+        self.assertEqual(integrity["signature_algorithm"], "NONE")
+        self.assertEqual(integrity["signature_status"], "NOT_PRESENT")
+        self.assertIn("/receipt_sha256", integrity["digest_scope"])
+        self.assertIn("/receipt_integrity/signature", integrity["digest_scope"])
+
     def test_dependency_manifest_does_not_call_hbb_as_its_own_specialist(self):
         manifest = load_json(PACKAGE / "dependency-manifest.json")
         names = [item["skill_name"] for item in manifest["dependencies"]]
