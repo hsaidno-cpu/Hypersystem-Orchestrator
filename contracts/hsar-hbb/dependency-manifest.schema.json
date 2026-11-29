@@ -13,7 +13,8 @@
     "integration_owner",
     "dependency_policy",
     "dependencies",
-    "capability_statuses"
+    "capability_statuses",
+    "source_discovery"
   ],
   "properties": {
     "schema_version": {
@@ -235,6 +236,139 @@
             "NOT_ASSESSED",
             "BLOCKED"
           ]
+        }
+      }
+    },
+    "source_discovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observed_at",
+        "package",
+        "canonical_github_source_repository",
+        "source_owner",
+        "hso_catalog_integration",
+        "disposition"
+      ],
+      "properties": {
+        "observed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "package": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "plugin_id",
+            "name",
+            "version",
+            "current_release_id",
+            "scope",
+            "discoverability",
+            "author",
+            "manifest_repository_field"
+          ],
+          "properties": {
+            "plugin_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "const": "hsar"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "current_release_id": {
+              "type": "string",
+              "pattern": "^pluginrel_[A-Za-z0-9]+$"
+            },
+            "scope": {
+              "const": "USER"
+            },
+            "discoverability": {
+              "const": "PRIVATE"
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1
+            },
+            "manifest_repository_field": {
+              "enum": [
+                "ABSENT",
+                "PRESENT"
+              ]
+            }
+          }
+        },
+        "canonical_github_source_repository": {
+          "enum": [
+            "NOT_IDENTIFIED",
+            "IDENTIFIED"
+          ]
+        },
+        "source_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hso_catalog_integration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pull_request",
+            "branch",
+            "observed_head_sha",
+            "source_state",
+            "catalog_package_version",
+            "catalog_release_id",
+            "current_package_version",
+            "version_reconciliation",
+            "note"
+          ],
+          "properties": {
+            "pull_request": {
+              "const": 66
+            },
+            "branch": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observed_head_sha": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "source_state": {
+              "const": "pending_repository"
+            },
+            "catalog_package_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "catalog_release_id": {
+              "type": "string",
+              "pattern": "^pluginrel_[A-Za-z0-9]+$"
+            },
+            "current_package_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version_reconciliation": {
+              "enum": [
+                "MATCH",
+                "STALE_CATALOG_METADATA",
+                "NOT_ASSESSED"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "disposition": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }
