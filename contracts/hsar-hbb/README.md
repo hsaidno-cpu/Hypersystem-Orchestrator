@@ -42,7 +42,7 @@ HSAR-HBB owns only the assurance case contract, routing policy, claim/evidence c
 
 The HSO parent repository owns cross-plugin contracts and ecosystem integration policy. Each child plugin repository remains canonical for its own implementation, skill source, package manifest, tests, license, version and release history.
 
-The connected GitHub account currently exposes no canonical HSAR source repository, and HSAR is not currently a registered HSO plugin identity. Therefore this directory is a **parent-side integration proposal and portable skill draft only**. It is not an HSAR source release, distributable package, plugin-catalog registration or runtime implementation.
+The connected GitHub account currently exposes no canonical HSAR source repository, and HSAR is not currently a registered HSO plugin identity. Therefore this directory is a **parent-side integration proposal and portable skill draft only**. It is not an HSAR source release, distributable package, plugin-catalog registration. It is also not a runtime implementation.
 
 Before source adoption:
 1. Identify or provision the authorized canonical HSAR child repository.
