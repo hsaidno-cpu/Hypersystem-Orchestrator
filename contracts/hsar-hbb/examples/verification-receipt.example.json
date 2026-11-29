@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1.0",
+  "receipt_id": "SYNTHETIC-RECEIPT-001",
+  "case_id": "HBB-EXAMPLE-001",
+  "claim_id": "HBB-CLM-EXAMPLE-001",
+  "result": "UNVERIFIABLE",
+  "evidence_ids": [
+    "HBB-EVD-EXAMPLE-001"
+  ],
+  "verification_methods": [
+    "schema_fixture_validation"
+  ],
+  "scope_exhausted": false,
+  "reasoning_summary": "Synthetic fixture only; intentionally not an adjudication of a real factual claim.",
+  "reviewer": {
+    "canonical_identity": "contract-test",
+    "role": "schema validator",
+    "reviewer_type": "AUTOMATED_TEST",
+    "execution_identity": "local-contract-test",
+    "session_id": "synthetic-session",
+    "model_provider": null,
+    "model_family": null,
+    "model_version": null,
+    "conflict_of_interest_declared": true,
+    "conflict_details": "Automated schema fixture is not an independent evaluator."
+  },
+  "independence_check": {
+    "independent_group_id": "SYNTHETIC-NOT-INDEPENDENT",
+    "blind_first_pass": false,
+    "saw_proposed_conclusion": true,
+    "saw_other_reviews_before_seal": true,
+    "evidence_packet_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "rubric_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "independence_status": "NOT_ASSESSED"
+  },
+  "adjudication": {
+    "adjudicated": false,
+    "adjudicator_identity": null,
+    "rationale": "Fixture validates structure only.",
+    "dissent_preserved": true
+  },
+  "created_at": "2026-11-29T00:02:00Z",
+  "host_invocation_id": null,
+  "artifact_ref": "fixture://hsar-hbb/receipt",
+  "receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}
