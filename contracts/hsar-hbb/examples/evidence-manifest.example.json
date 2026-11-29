@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "HBB-EXAMPLE-001",
+  "captured_at": "2026-11-29T00:01:00Z",
+  "scope": "Synthetic schema fixture only",
+  "exclusions": [
+    "Not a real external evidence capture"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "HBB-EVD-EXAMPLE-001",
+      "source_locator": "fixture://hsar-hbb/source/1",
+      "title": "Synthetic HBB fixture source",
+      "source_type": "USER_SUPPLIED_FILE",
+      "source_authority": "USER_SUPPLIED",
+      "source_owner": "synthetic-fixture",
+      "source_family_id": "SYNTHETIC-FAMILY-001",
+      "source_revision": "fixture-v1",
+      "captured_at": "2026-11-29T00:00:00Z",
+      "valid_from": null,
+      "valid_until": null,
+      "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "provenance_status": "USER_SUPPLIED_UNVERIFIED",
+      "integrity_status": "NOT_CHECKED",
+      "signature_status": "NOT_PRESENT",
+      "collector_identity": "contract-test",
+      "retrieval_method": "static fixture",
+      "claim_links": [
+        {
+          "claim_id": "HBB-CLM-EXAMPLE-001",
+          "stance": "CONTEXT",
+          "locator_within_source": "fixture"
+        }
+      ],
+      "limitations": [
+        "Synthetic test data; no claim about HSAR accuracy."
+      ],
+      "sensitivity": "PUBLIC"
+    }
+  ]
+}
