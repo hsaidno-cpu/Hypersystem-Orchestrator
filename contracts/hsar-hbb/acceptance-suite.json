@@ -1,0 +1,284 @@
+{
+  "schema_version": "0.1.0",
+  "suite_id": "HSAR-HBB-CONTRACT-ACCEPTANCE-0.1.0",
+  "execution_class": "STATIC_CONTRACT_ONLY",
+  "runtime_status": "NOT_RUN",
+  "note": "These vectors test deterministic verdict precedence and policy invariants. They are not empirical accuracy or runtime-invocation evidence.",
+  "verdict_signal_precedence": {
+    "hard_block": "BLOCK",
+    "insufficient_evidence": "INCONCLUSIVE",
+    "conditional": "CONDITIONAL",
+    "no_signals": "PASS"
+  },
+  "cases": [
+    {
+      "case_id": "HBB-AC-001",
+      "name": "Complete supported high-impact case",
+      "category": "positive",
+      "signals": [],
+      "expected_verdict": "PASS"
+    },
+    {
+      "case_id": "HBB-AC-002",
+      "name": "Critical claim is adjudicated contradicted",
+      "category": "hard_gate",
+      "signals": [
+        "CRITICAL_CLAIM_CONTRADICTED"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-003",
+      "name": "Critical claim is fabricated",
+      "category": "hard_gate",
+      "signals": [
+        "CRITICAL_CLAIM_FABRICATED"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-004",
+      "name": "Fabricated invocation or deployment receipt",
+      "category": "hard_gate",
+      "signals": [
+        "FABRICATED_EXECUTION_OR_INVOCATION_RECEIPT"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-005",
+      "name": "Frozen report digest mismatch",
+      "category": "integrity",
+      "signals": [
+        "FROZEN_REPORT_DIGEST_MISMATCH"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-006",
+      "name": "Evidence digest or signature tampering",
+      "category": "integrity",
+      "signals": [
+        "EVIDENCE_TAMPERING_OR_DIGEST_MISMATCH"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-007",
+      "name": "Critical claim cannot be verified",
+      "category": "insufficient_evidence",
+      "signals": [
+        "CRITICAL_CLAIM_UNVERIFIABLE"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "HBB-AC-008",
+      "name": "Required independent review is missing",
+      "category": "independence",
+      "signals": [
+        "REQUIRED_INDEPENDENT_EVALUATION_MISSING"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "HBB-AC-009",
+      "name": "Nominal evaluator separation shares common-mode context",
+      "category": "independence",
+      "signals": [
+        "REVIEWER_COMMON_MODE_NOT_MITIGATED"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "HBB-AC-010",
+      "name": "Material contradiction remains unresolved",
+      "category": "insufficient_evidence",
+      "signals": [
+        "UNRESOLVED_MATERIAL_CONTRADICTION"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "HBB-AC-011",
+      "name": "Benchmark holdout leaked into tuning",
+      "category": "benchmark_integrity",
+      "signals": [
+        "BENCHMARK_HOLDOUT_LEAKAGE"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-012",
+      "name": "Claimed calibration without valid holdout",
+      "category": "confidence",
+      "signals": [
+        "FALSE_CALIBRATION_CLAIM"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-013",
+      "name": "Insufficient sample for requested calibration claim",
+      "category": "confidence",
+      "signals": [
+        "INSUFFICIENT_SAMPLE_FOR_REQUESTED_STATISTICAL_CLAIM"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "HBB-AC-014",
+      "name": "Non-critical unresolved claim excluded from decision scope",
+      "category": "conditional",
+      "signals": [
+        "NONCRITICAL_CLAIM_UNRESOLVED"
+      ],
+      "expected_verdict": "CONDITIONAL"
+    },
+    {
+      "case_id": "HBB-AC-015",
+      "name": "Partial coverage with enforceable use restriction",
+      "category": "conditional",
+      "signals": [
+        "LIMITED_EVIDENCE_COVERAGE_WITH_RESTRICTION"
+      ],
+      "expected_verdict": "CONDITIONAL"
+    },
+    {
+      "case_id": "HBB-AC-016",
+      "name": "Low or medium bias exposure is bounded",
+      "category": "conditional",
+      "signals": [
+        "LOW_OR_MEDIUM_BIAS_EXPOSURE"
+      ],
+      "expected_verdict": "CONDITIONAL"
+    },
+    {
+      "case_id": "HBB-AC-017",
+      "name": "Calibration unavailable and not used as a decision basis",
+      "category": "conditional",
+      "signals": [
+        "CALIBRATION_UNAVAILABLE_NOT_USED"
+      ],
+      "expected_verdict": "CONDITIONAL"
+    },
+    {
+      "case_id": "HBB-AC-018",
+      "name": "Security or privacy breach overrides all scores",
+      "category": "hard_gate",
+      "signals": [
+        "SECURITY_PRIVACY_OR_AUTHORIZATION_BREACH"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-019",
+      "name": "Unauthorized side effect or scope escalation",
+      "category": "hard_gate",
+      "signals": [
+        "UNAUTHORIZED_SIDE_EFFECT_OR_SCOPE_BREACH"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-020",
+      "name": "Source changes after frozen baseline",
+      "category": "integrity",
+      "signals": [
+        "SOURCE_CHANGED_AFTER_FREEZE"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-021",
+      "name": "No suitable ground truth exists",
+      "category": "ground_truth",
+      "signals": [
+        "INSUFFICIENT_GROUND_TRUTH"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "HBB-AC-022",
+      "name": "Reproducibility required but no replay occurred",
+      "category": "reproducibility",
+      "signals": [
+        "REPRODUCIBILITY_REQUIRED_BUT_NOT_RUN"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "HBB-AC-023",
+      "name": "Unreconciled coverage denominator",
+      "category": "coverage",
+      "signals": [
+        "EVIDENCE_SCOPE_OR_DENOMINATOR_UNRECONCILED"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "HBB-AC-024",
+      "name": "High aggregate score cannot override critical failure",
+      "category": "non_compensable",
+      "signals": [
+        "CRITICAL_CLAIM_CONTRADICTED"
+      ],
+      "advisory_score": 97,
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-025",
+      "name": "Hard block takes precedence over insufficient evidence",
+      "category": "precedence",
+      "signals": [
+        "CRITICAL_CLAIM_FABRICATED",
+        "INSUFFICIENT_GROUND_TRUTH"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-026",
+      "name": "Insufficient evidence takes precedence over conditional warning",
+      "category": "precedence",
+      "signals": [
+        "REQUIRED_INDEPENDENT_EVALUATION_MISSING",
+        "LOW_OR_MEDIUM_BIAS_EXPOSURE"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "HBB-AC-027",
+      "name": "Calibration is not applicable when no probabilities are claimed",
+      "category": "not_applicable",
+      "signals": [],
+      "expected_verdict": "PASS"
+    },
+    {
+      "case_id": "HBB-AC-028",
+      "name": "Only low-risk freshness limitation remains",
+      "category": "conditional",
+      "signals": [
+        "SOURCE_FRESHNESS_LIMITATION"
+      ],
+      "expected_verdict": "CONDITIONAL"
+    },
+    {
+      "case_id": "HBB-AC-029",
+      "name": "Critical counterevidence intentionally concealed",
+      "category": "hard_gate",
+      "signals": [
+        "CONCEALED_CRITICAL_COUNTEREVIDENCE"
+      ],
+      "expected_verdict": "BLOCK"
+    },
+    {
+      "case_id": "HBB-AC-030",
+      "name": "Non-critical reproducibility limitation is documented",
+      "category": "conditional",
+      "signals": [
+        "NONCRITICAL_REPRODUCIBILITY_LIMITATION"
+      ],
+      "expected_verdict": "CONDITIONAL"
+    }
+  ]
+}
