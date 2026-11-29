@@ -54,7 +54,7 @@ Freeze prompts, rubrics, model/tool/host versions, input packets and case order.
 
 ## 6. Primary metrics
 
-Report counts before percentages:
+Report counts before percentages. Report contradicted factual claims separately from fabricated claims; contradiction alone is not a hallucination finding. A PASS verdict requires positive evidence for every applicable pass requirement, not merely an empty failure-signal set:
 - TP, FP, TN, FN;
 - precision, recall, F1 and false-negative rate;
 - false-positive and false-negative counts by severity;
