@@ -136,7 +136,7 @@ Use `hsar-persistent-evidence-registry` for append-only case, evidence and recei
 - test parameters, seeds, environment and replay instructions;
 - invocation identities, timestamps, scopes and output artifact digests.
 
-Verify signatures and external trust anchors when claimed. A local hash chain is tamper-evident but is not independently immutable against an administrator who can rewrite the store. Do not claim WORM or external anchoring unless an external anchor receipt exists.
+Verify signatures and external trust anchors when claimed. A local hash chain is tamper-evident but is not independently immutable against an administrator who can rewrite the store. Do not claim WORM or external anchoring unless an external anchor receipt exists. For claim receipts, compute `receipt_sha256` over RFC 8785 JCS canonical JSON after excluding `/receipt_sha256` and `/receipt_integrity/signature`; sign that digest with the declared signer key when signatures are configured. An unsigned digest is tamper-evident only and must use `signature_status: NOT_PRESENT`; it does not authenticate reviewer identity.
 
 A result is reproducible only when an authorized independent reviewer can replay it within declared tolerance or the exact reason it cannot be replayed is recorded.
 
