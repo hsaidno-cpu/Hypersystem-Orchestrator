@@ -55,7 +55,8 @@
         "bias_exposure",
         "evidence_integrity",
         "evaluator_independence",
-        "confidence_calibration"
+        "confidence_calibration",
+        "contradiction_rate"
       ],
       "properties": {
         "factual_accuracy": {
@@ -218,6 +219,9 @@
               "type": "string"
             }
           }
+        },
+        "contradiction_rate": {
+          "$ref": "#/$defs/rate_metric"
         }
       }
     },
