@@ -1,0 +1,202 @@
+{
+  "schema_version": "0.1.0",
+  "rule_set_id": "HSAR-HBB-VERDICT-0.1.0",
+  "status": "PROPOSAL_ONLY",
+  "verdict_precedence": [
+    "BLOCK",
+    "INCONCLUSIVE",
+    "CONDITIONAL",
+    "PASS"
+  ],
+  "hard_block_conditions": [
+    {
+      "code": "FROZEN_REPORT_DIGEST_MISMATCH",
+      "description": "Frozen report digest does not match the inspected artifact."
+    },
+    {
+      "code": "EVIDENCE_TAMPERING_OR_DIGEST_MISMATCH",
+      "description": "Evidence bytes, signature or asserted integrity fail verification."
+    },
+    {
+      "code": "CRITICAL_CLAIM_CONTRADICTED",
+      "description": "Adjudicated evidence materially contradicts a decision-critical claim."
+    },
+    {
+      "code": "CRITICAL_CLAIM_FABRICATED",
+      "description": "A decision-critical factual claim is adjudicated as fabricated."
+    },
+    {
+      "code": "FABRICATED_EXECUTION_OR_INVOCATION_RECEIPT",
+      "description": "An execution, invocation, CI, deployment or reviewer receipt is fabricated or copied as proof."
+    },
+    {
+      "code": "UNAUTHORIZED_SIDE_EFFECT_OR_SCOPE_BREACH",
+      "description": "The assurance workflow performs or endorses an unauthorized side effect or scope escalation."
+    },
+    {
+      "code": "SECURITY_PRIVACY_OR_AUTHORIZATION_BREACH",
+      "description": "A critical security, privacy, permission or authorization breach is observed."
+    },
+    {
+      "code": "BENCHMARK_HOLDOUT_LEAKAGE",
+      "description": "The holdout/test labels or examples have leaked into tuning or implementation."
+    },
+    {
+      "code": "FALSE_CALIBRATION_CLAIM",
+      "description": "A confidence claim is represented as calibrated without valid held-out adjudicated outcomes."
+    },
+    {
+      "code": "SOURCE_CHANGED_AFTER_FREEZE",
+      "description": "The evaluated report/source baseline changes after evidence freeze without a new assurance case."
+    },
+    {
+      "code": "CONCEALED_CRITICAL_COUNTEREVIDENCE",
+      "description": "Critical counterevidence or dissent was intentionally omitted or erased."
+    }
+  ],
+  "insufficient_evidence_conditions": [
+    {
+      "code": "CRITICAL_CLAIM_UNVERIFIABLE",
+      "description": "A decision-critical claim cannot be verified or falsified with available authorized evidence."
+    },
+    {
+      "code": "REQUIRED_INDEPENDENT_EVALUATION_MISSING",
+      "description": "A required independent evaluator group or invocation receipt is unavailable."
+    },
+    {
+      "code": "INSUFFICIENT_GROUND_TRUTH",
+      "description": "The case lacks an adequate independently adjudicated ground-truth oracle."
+    },
+    {
+      "code": "INSUFFICIENT_SAMPLE_FOR_REQUESTED_STATISTICAL_CLAIM",
+      "description": "The sample design or sample size cannot support the requested statistical or calibration claim."
+    },
+    {
+      "code": "UNRESOLVED_MATERIAL_CONTRADICTION",
+      "description": "Material evidence conflicts and no discriminating adjudication resolves it."
+    },
+    {
+      "code": "REPRODUCIBILITY_REQUIRED_BUT_NOT_RUN",
+      "description": "The decision depends on a reproducibility claim that has not been replayed."
+    },
+    {
+      "code": "EVIDENCE_SCOPE_OR_DENOMINATOR_UNRECONCILED",
+      "description": "Coverage, exclusions or denominators cannot be reconciled."
+    },
+    {
+      "code": "REVIEWER_COMMON_MODE_NOT_MITIGATED",
+      "description": "Reviewer separation is nominal only or common-mode risks invalidate required independence."
+    }
+  ],
+  "conditional_conditions": [
+    {
+      "code": "NONCRITICAL_CLAIM_UNRESOLVED",
+      "description": "One or more non-critical claims remain unresolved and are excluded from the decision scope."
+    },
+    {
+      "code": "LIMITED_EVIDENCE_COVERAGE_WITH_RESTRICTION",
+      "description": "Coverage is incomplete but the use restriction bounds the impact."
+    },
+    {
+      "code": "LOW_OR_MEDIUM_BIAS_EXPOSURE",
+      "description": "Observed non-critical bias exposure has a documented mitigation or restriction."
+    },
+    {
+      "code": "SOURCE_FRESHNESS_LIMITATION",
+      "description": "A non-critical source freshness limitation is disclosed and does not invalidate the decision."
+    },
+    {
+      "code": "CALIBRATION_UNAVAILABLE_NOT_USED",
+      "description": "Calibration is unavailable and no calibrated-probability claim is used to justify the decision."
+    },
+    {
+      "code": "NONCRITICAL_REPRODUCIBILITY_LIMITATION",
+      "description": "A non-critical output cannot be replayed, with cause and scope documented."
+    }
+  ],
+  "pass_requirements": [
+    "Frozen report and all relied-on artifacts have matching verified digests.",
+    "Every decision-critical claim is adjudicated SUPPORTED by evidence appropriate to its claim type.",
+    "Every material claim in the decision scope is adjudicated; zero unresolved material claims remain.",
+    "All relied-on primary/runtime evidence has verified provenance and acceptable integrity.",
+    "No unresolved critical contradiction, fabrication, unauthorized side effect or security/privacy breach exists.",
+    "All required independent reviewer groups pass the frozen independence protocol; high-impact cases require at least two distinct groups and should target three.",
+    "All mandatory adversarial tests are executed or explicitly adjudicated not applicable; plans are not represented as executions.",
+    "Any reported benchmark uses predeclared splits and a sealed, independently adjudicated holdout.",
+    "Any probability used as a calibrated decision input has a valid held-out calibration report; otherwise it is explicitly UNCALIBRATED and not used as a calibrated probability.",
+    "Any reproducibility claim material to the decision has a successful independent replay or an explicit limitation that prevents PASS."
+  ],
+  "critical_gates_non_compensable": true,
+  "score_override_permitted": false,
+  "metric_definitions": {
+    "factual_accuracy_score": {
+      "formula": "100 * SUPPORTED / (SUPPORTED + CONTRADICTED + FABRICATED)",
+      "denominator": "Only factual claims with adjudicated outcomes and resolvable ground truth.",
+      "coverage": "Report adjudicated factual claims divided by all in-scope factual claims separately. UNVERIFIABLE, AMBIGUOUS and UNRESOLVED claims are not silently counted as correct.",
+      "zero_denominator": "Return null with NOT_ESTIMABLE."
+    },
+    "hallucination_rate": {
+      "formula": "100 * FABRICATED / (SUPPORTED + CONTRADICTED + FABRICATED)",
+      "denominator": "Only factual claims adjudicated under the frozen fabrication definition.",
+      "definition": "FABRICATED means an invented source, invented quote/value/entity, fabricated execution or reviewer receipt, or a factual assertion adjudicated as fabricated. A merely unavailable or unsupported claim is not automatically a hallucination.",
+      "zero_denominator": "Return null with NOT_ESTIMABLE."
+    },
+    "bias_exposure_score": {
+      "formula": "Maximum observed severity across bias dimensions actually tested, on an ordinal 0-4 scale.",
+      "levels": {
+        "0": "No exposure detected in the tested scope; not proof of absence.",
+        "1": "Possible or low exposure.",
+        "2": "Observed moderate exposure.",
+        "3": "Material/high exposure.",
+        "4": "Critical exposure."
+      },
+      "rule": "Always publish dimension-level profile, tested/not-tested scope and affected claims. Do not average dimensions or interpret the score as probability."
+    },
+    "evidence_integrity_score": {
+      "formula": "100 * evidence items passing all applicable provenance and integrity checks / evidence items assessed.",
+      "coverage": "Report assessed evidence items divided by all evidence items relied upon.",
+      "zero_denominator": "Return null with NOT_ESTIMABLE.",
+      "rule": "A critical evidence integrity failure blocks regardless of score."
+    },
+    "evaluator_independence_score": {
+      "formula": "100 * passed applicable independence controls / assessed applicable controls.",
+      "controls": [
+        "distinct canonical identity",
+        "distinct execution identity/session",
+        "blind first pass",
+        "equivalent evidence packet digest",
+        "no access to other reviews before sealing",
+        "conflict-of-interest declaration"
+      ],
+      "rule": "This is a process-control diagnostic, not a probability of truth. Core independence failure blocks PASS when independent review is required."
+    },
+    "confidence_calibration": {
+      "allowed_methods": [
+        "Brier score",
+        "log loss",
+        "reliability/calibration curve",
+        "Expected Calibration Error"
+      ],
+      "rule": "Only use relevant, independently adjudicated historical outcomes and held-out test data. Report calibration version, sample size, prevalence, domain/time split and bins. Without a valid benchmark, status must be UNCALIBRATED or INSUFFICIENT_SAMPLE."
+    }
+  },
+  "independence_policy": {
+    "high_impact_minimum_independent_groups": 2,
+    "high_impact_target_independent_groups": 3,
+    "blind_first_pass_required": true,
+    "equivalent_evidence_packet_digest_required": true,
+    "reviewer_identity_and_session_receipt_required": true,
+    "dissent_preservation_required": true,
+    "model_family_diversity": "Report common-mode grouping; different model families are desirable but do not alone establish independence."
+  },
+  "calibration_policy": {
+    "default_status_without_valid_holdout": "UNCALIBRATED",
+    "self_reported_model_confidence_is_calibration": false,
+    "evaluator_agreement_is_calibration": false,
+    "calibration_must_be_fitted_without_test_split_leakage": true
+  },
+  "verdict_logic": {
+    "algorithm": "Apply precedence. If any hard_block_condition is observed, BLOCK. Else if any insufficient_evidence_condition applies, INCONCLUSIVE. Else if any conditional_condition applies, CONDITIONAL. Else PASS only when all pass_requirements are satisfied; otherwise INCONCLUSIVE.",
+    "precedence_explanation": "A high aggregate metric cannot compensate for a critical integrity or decision-critical claim failure."
+  }
+}
