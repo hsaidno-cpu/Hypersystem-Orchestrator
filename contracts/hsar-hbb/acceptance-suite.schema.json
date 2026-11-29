@@ -66,7 +66,8 @@
           "name",
           "category",
           "signals",
-          "expected_verdict"
+          "expected_verdict",
+          "pass_requirements_satisfied"
         ],
         "properties": {
           "case_id": {
@@ -101,6 +102,9 @@
               "BLOCK",
               "INCONCLUSIVE"
             ]
+          },
+          "pass_requirements_satisfied": {
+            "type": "boolean"
           }
         }
       }
