@@ -161,6 +161,7 @@ Required report fields:
 - Confidence Calibration Report with explicit calibration status;
 - residual-risk register with owners, mitigations and use restrictions;
 - claim-level verification receipts and frozen manifest;
+- per-requirement PASS/FAIL/INCONCLUSIVE/NOT_APPLICABLE ledger with evidence references; every PASS requires affirmative evidence and every NOT_APPLICABLE requires a specific rationale;
 - controls skipped, missing specialists, unresolved claims, contradictions and dissent;
 - final verdict, rule version and rationale.
 
