@@ -24,7 +24,7 @@ export default function ArchitectureWorkspace({ initialGraph = sourceArchitectur
   const [nodes, setNodes] = useState<ArchitectureNode[]>(() => initialGraph.nodes);
   const [edges, setEdges] = useState<ArchitectureEdge[]>(() => initialGraph.edges);
   const [level, setLevel] = useState<ArchitectureLevel>(2);
-  const [selectedId, setSelectedId] = useState<string | null>("hso");
+  const [selectedId, setSelectedId] = useState<string | null>(() => initialGraph.nodes.find((node) => node.level === 0)?.id ?? null);
   const [connectFrom, setConnectFrom] = useState<string | null>(null);
   const [message, setMessage] = useState("Source snapshot. Semua status runtime tetap UNKNOWN; perubahan hanya lokal.");
   const graph = useMemo(
