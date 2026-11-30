@@ -38,6 +38,9 @@ class PreFederationStaticContractTests(unittest.TestCase):
         self.assertIn("trusted_run_attestation_matches", migration)
         self.assertIn("original_test_results jsonb not null", migration)
         self.assertIn("original_receipt_payload jsonb not null", migration)
+        self.assertIn("a.repository_id = 1464069866", migration)
+        self.assertIn("a.workflow_path = '.github/workflows/pre-rpeds-host-adopt.yml'", migration)
+        self.assertIn("a.head_sha = split_part(coalesce(r.commit_ref,''), '/commit/', 2)", migration)
 
 
     def test_legacy_receipts_are_downgraded_not_promoted(self):

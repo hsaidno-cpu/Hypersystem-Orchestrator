@@ -136,11 +136,14 @@ with legacy as (
         select 1
         from public.pre_host_ci_run_attestations a
         where a.repository_full_name = regexp_replace(rtrim(h.repository_url,'/'), '^https://github[.]com/','')
+          and a.repository_id = 1464069866
+          and a.workflow_path = '.github/workflows/pre-rpeds-host-adopt.yml'
           and a.run_url = (
             select tests.item->>'evidence_ref'
             from jsonb_array_elements(r.test_results) as tests(item)
             limit 1
           )
+          and a.head_sha = split_part(coalesce(r.commit_ref,''), '/commit/', 2)
           and a.run_status = 'completed'
           and a.conclusion = 'success'
       )
@@ -226,12 +229,15 @@ select
       )
     )
     from public.pre_host_ci_run_attestations a
-    where a.repository_full_name = regexp_replace(rtrim(classified.host_repository_url,'/'), '^https://github[.]com/','')
+    where a.repository_id = 1464069866
+      and a.repository_full_name = regexp_replace(rtrim(classified.host_repository_url,'/'), '^https://github[.]com/','')
+      and a.workflow_path = '.github/workflows/pre-rpeds-host-adopt.yml'
       and a.run_url = (
         select tests.item->>'evidence_ref'
         from jsonb_array_elements(classified.test_results) as tests(item)
         limit 1
       )
+      and a.head_sha = split_part(coalesce(classified.commit_ref,''), '/commit/', 2)
       and a.run_status = 'completed'
       and a.conclusion = 'success'
     )
@@ -388,7 +394,8 @@ begin
 
     select exists (
       select 1 from public.pre_host_ci_run_attestations a
-      where a.repository_full_name = evidence_repository
+      where a.repository_id::text = new.acceptance_evidence->>'repository_id'
+        and a.repository_full_name = evidence_repository
         and a.run_url = evidence_url
         and a.workflow_path = new.acceptance_evidence->>'workflow_path'
         and a.run_id::text = new.acceptance_evidence->>'run_id'
