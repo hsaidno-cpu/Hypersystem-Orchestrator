@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import ArchitectureScene from "@/app/architecture/architecture-scene";
 import type { ArchitectureEdge, ArchitectureGraph, ArchitectureNode } from "@/lib/architecture/model";
+import { sourceArchitectureGraph } from "@/lib/architecture/source-graph";
 
 type MetricSet = {
   count: number;
@@ -60,73 +61,48 @@ function metricSet(values: number[]): MetricSet {
 }
 
 export function build500NodeWorkload() {
-  const nodes: ArchitectureNode[] = [];
-  const edges: ArchitectureEdge[] = [];
-  const root: ArchitectureNode = {
-    id: "bench-platform",
-    label: "HSO Platform",
-    kind: "PLATFORM",
-    level: 0,
-    parent_id: null,
-    position: { x: 0, y: 0.7, z: 0 },
-    status: "UNKNOWN",
-    summary: "Synthetic benchmark root.",
-    source: { state: "NOT_LINKED", ref: null },
-    evidence_ref: null,
-  };
-  nodes.push(root);
+  const nodes: ArchitectureNode[] = sourceArchitectureGraph.nodes.map((node) => ({
+    ...node,
+    position: { ...node.position },
+    source: { ...node.source },
+    attributes: node.attributes ? { ...node.attributes } : undefined,
+  }));
+  const edges: ArchitectureEdge[] = sourceArchitectureGraph.edges.map((edge) => ({ ...edge }));
 
-  const domains = ["plugins", "services", "data", "governance"].map((name, index) => {
-    const node: ArchitectureNode = {
-      id: "bench-domain-" + name,
-      label: "Domain " + name,
-      kind: "DOMAIN",
-      level: 1,
-      parent_id: root.id,
-      position: { x: (index - 1.5) * 12, y: 1.2, z: 0 },
-      status: "UNKNOWN",
-      summary: "Synthetic benchmark domain.",
-      source: { state: "NOT_LINKED", ref: null },
-      evidence_ref: null,
-    };
-    nodes.push(node);
-    edges.push({
-      id: "bench-contains-root-" + index,
-      from: root.id,
-      to: node.id,
-      kind: "CONTAINS",
-      evidence_status: "UNKNOWN",
-      evidence_ref: null,
-    });
-    return node;
-  });
+  const domains = nodes.filter((node) => node.level === 1);
+  const sourceL2 = nodes.filter((node) => node.level === 2);
+  if (domains.length !== 4 || sourceL2.length !== 49 || nodes.length !== 69 || edges.length !== 93) {
+    throw new Error("Pinned source graph baseline changed; revise the benchmark composition explicitly.");
+  }
 
-  const kinds: ArchitectureNode["kind"][] = ["PLUGIN", "SERVICE", "DATA", "POLICY"];
-  for (let i = 0; i < 360; i += 1) {
-    const column = i % 30;
-    const row = Math.floor(i / 30);
-    const parent = domains[i % domains.length];
+  const syntheticL2: ArchitectureNode[] = [];
+  const kinds: ArchitectureNode["kind"][] = ["PLUGIN", "SERVICE", "DATA", "POLICY", "COMPONENT", "REPOSITORY"];
+  for (let i = 0; i < 311; i += 1) {
+    const domain = domains[i % domains.length];
+    const column = i % 13;
+    const row = Math.floor(i / 13);
     const node: ArchitectureNode = {
       id: "bench-object-" + String(i + 1).padStart(3, "0"),
       label: "Object " + String(i + 1).padStart(3, "0"),
       kind: kinds[i % kinds.length],
       level: 2,
-      parent_id: parent.id,
+      parent_id: domain.id,
       position: {
-        x: (column - 15) * 2.2,
-        y: 1.1 + (i % 3) * 0.18,
-        z: (row - 5.5) * 2.2,
+        x: domain.position.x + (column - 6) * 1.2,
+        y: 2.5 + (i % 3) * 0.12,
+        z: domain.position.z + (row - 6) * 1.2,
       },
       status: "UNKNOWN",
-      summary: "Synthetic L2 node used only for browser performance measurement.",
+      summary: "Deterministic synthetic extension node for the 500-node observatory benchmark.",
       source: { state: "NOT_LINKED", ref: null },
       evidence_ref: null,
-      attributes: { benchmark: true, workload_index: i },
+      attributes: { benchmark: true, synthetic: true, workload_index: i },
     };
+    syntheticL2.push(node);
     nodes.push(node);
     edges.push({
       id: "bench-contains-object-" + i,
-      from: parent.id,
+      from: domain.id,
       to: node.id,
       kind: "CONTAINS",
       evidence_status: "UNKNOWN",
@@ -134,8 +110,9 @@ export function build500NodeWorkload() {
     });
   }
 
-  for (let i = 0; i < 135; i += 1) {
-    const parent = nodes[5 + (i * 2) % 360];
+  const l2Pool = [...sourceL2, ...syntheticL2];
+  for (let i = 0; i < 120; i += 1) {
+    const parent = l2Pool[(i * 3) % l2Pool.length];
     const node: ArchitectureNode = {
       id: "bench-contract-" + String(i + 1).padStart(3, "0"),
       label: "Contract " + String(i + 1).padStart(3, "0"),
@@ -144,13 +121,14 @@ export function build500NodeWorkload() {
       parent_id: parent.id,
       position: {
         x: parent.position.x + ((i % 3) - 1) * 0.7,
-        y: 2.2,
+        y: 3.6,
         z: parent.position.z + 0.8,
       },
       status: "UNKNOWN",
-      summary: "Synthetic L3 contract node used only for browser performance measurement.",
+      summary: "Deterministic synthetic contract extension for the 500-node observatory benchmark.",
       source: { state: "NOT_LINKED", ref: null },
       evidence_ref: null,
+      attributes: { benchmark: true, synthetic: true, workload_index: i },
     };
     nodes.push(node);
     edges.push({
@@ -163,7 +141,7 @@ export function build500NodeWorkload() {
     });
   }
 
-  for (let i = 0; i < 351; i += 1) {
+  for (let i = 0; i < 326; i += 1) {
     const from = nodes[5 + (i * 11) % 495];
     let to = nodes[5 + (i * 17 + 23) % 495];
     if (from.id === to.id) to = nodes[5 + ((i + 1) * 17 + 23) % 495];
@@ -177,15 +155,20 @@ export function build500NodeWorkload() {
     });
   }
 
+  if (nodes.length !== 500 || edges.length !== 850) {
+    throw new Error("Benchmark composition invariant failed: expected exactly 500 nodes and 850 edges.");
+  }
+
   const graph: ArchitectureGraph = {
+    ...sourceArchitectureGraph,
     schema_version: "1.0.0",
     graph_id: "hso-360-benchmark-500",
     snapshot: {
       mode: "DEMO_FIXTURE",
       authoritative: false,
       captured_at: null,
-      source_commit: null,
-      note: "Deterministic synthetic 500-node / 850-edge browser benchmark fixture; not production data.",
+      source_commit: sourceArchitectureGraph.snapshot.source_commit,
+      note: "69 source-backed HSO nodes / 93 edges plus 431 deterministic synthetic extension nodes / 757 edges. Benchmark-only; never authoritative runtime data.",
     },
     nodes,
     edges,
@@ -275,7 +258,7 @@ export default function ArchitectureBenchmark() {
     <main style={{ minHeight: "100vh", padding: 16, color: "#e5edf8", background: "#07101c" }}>
       <h1 style={{ margin: "0 0 8px", fontSize: 22 }}>HSO 360° · 500-node benchmark</h1>
       <p style={{ margin: "0 0 12px", color: "#9eb0c7", fontSize: 12 }}>
-        Synthetic topology: 1 platform · 4 domains · 360 L2 objects · 135 L3 contracts · 850 edges.
+        Synthetic topology: 69 source-backed HSO identities · 431 deterministic synthetic extension nodes · 500 nodes · 850 edges.
         Drag the scene to collect demand-render frame intervals.
       </p>
       <div style={{ height: "min(76vh, 760px)", minHeight: 560, border: "1px solid #293a53", borderRadius: 12, overflow: "hidden" }}>
