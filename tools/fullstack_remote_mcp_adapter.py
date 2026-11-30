@@ -292,20 +292,32 @@ def _discover_tool(config: dict[str, str], token: str) -> tuple[str | None, str,
     if not isinstance(tool, dict) or tool.get("name") != TOOL_NAME:
         raise FullstackMCPError("host did not advertise the exact Fullstack invocation tool")
     schema = tool.get("inputSchema")
-    properties = schema.get("properties") if isinstance(schema, dict) else None
-    required_properties = {
+    if not isinstance(schema, dict) or not isinstance(schema.get("oneOf"), list) or len(schema["oneOf"]) != 2:
+        raise FullstackMCPError("host MCP tool must advertise exactly two closed request variants")
+    expected_index = {
         "operation", "plugin_id", "release_id", "plugin_version",
-        "source_commit", "source_scope_digest_sha256", "skill_id", "skill_sha256",
-        "task_id", "task_type", "task", "target_scope", "authority",
-        "request_digest_sha256", "idempotency_key", "target_ref",
-        "approval_action_id", "approval_nonce_sha256",
+        "source_commit", "source_scope_digest_sha256",
     }
-    if (not isinstance(properties, dict)
-            or set(properties) != required_properties
-            or schema.get("additionalProperties") is not False):
-        raise FullstackMCPError("host MCP tool schema does not match the exact allow-listed input contract")
-    if properties.get("operation", {}).get("enum") != ["INDEX_STATUS", "INVOKE"]:
-        raise FullstackMCPError("host tool operation enum differs from the approved two-operation contract")
+    expected_invoke = {
+        "operation", "plugin_id", "release_id", "plugin_version", "source_commit",
+        "source_scope_digest_sha256", "skill_id", "skill_sha256", "task_id", "task_type",
+        "task", "target_scope", "authority", "request_digest_sha256", "idempotency_key",
+        "target_ref", "approval_action_id", "approval_nonce_sha256",
+    }
+    observed = {}
+    for variant in schema["oneOf"]:
+        if not isinstance(variant, dict) or variant.get("type") != "object" or variant.get("additionalProperties") is not False:
+            raise FullstackMCPError("each host MCP request variant must be a closed object schema")
+        props = variant.get("properties")
+        required = variant.get("required")
+        if not isinstance(props, dict) or not isinstance(required, list) or set(required) != set(props):
+            raise FullstackMCPError("host MCP request variant must require every allow-listed property")
+        operation = props.get("operation", {}).get("const")
+        if operation not in {"INDEX_STATUS", "INVOKE"}:
+            raise FullstackMCPError("host MCP request variant has an unknown operation")
+        observed[operation] = set(props)
+    if observed != {"INDEX_STATUS": expected_index, "INVOKE": expected_invoke}:
+        raise FullstackMCPError("host MCP tool schema differs from the exact index/invocation contract")
     return session_id, protocol, tools
 
 
