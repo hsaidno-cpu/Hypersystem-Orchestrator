@@ -1391,7 +1391,7 @@
       "summary": "Authenticated Next.js operational read model. Its credentials and live synchronization remain separate acceptance gates.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/README.md#ad2fae9a52ada358f633dcf28709a480b2af1eb4"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/README.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1414,7 +1414,7 @@
       "summary": "Normalized operational snapshots and event inbox; never overrides authoritative source systems.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md#ad2fae9a52ada358f633dcf28709a480b2af1eb4"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1437,7 +1437,7 @@
       "summary": "Local architecture composition workspace on the draft feature branch.",
       "source": {
         "state": "LOCAL_DRAFT",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/src/app/architecture/architecture-workspace.tsx#527d710a9081028698798e8bf5c8625e4ca74eb9"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-workspace.tsx"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1460,7 +1460,7 @@
       "summary": "Instanced semantic blocks, demand rendering, capped DPR and progressive LOD.",
       "source": {
         "state": "LOCAL_DRAFT",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/src/app/architecture/architecture-scene.tsx#527d710a9081028698798e8bf5c8625e4ca74eb9"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-scene.tsx"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1483,7 +1483,7 @@
       "summary": "Versioned graph shape with source and evidence invariants.",
       "source": {
         "state": "LOCAL_DRAFT",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/contracts/architecture-graph.schema.json#527d710a9081028698798e8bf5c8625e4ca74eb9"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/contracts/architecture-graph.schema.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1506,7 +1506,7 @@
       "summary": "Fail-closed structural and evidence validation for architecture snapshots.",
       "source": {
         "state": "LOCAL_DRAFT",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/tools/validate_architecture_graph.py#527d710a9081028698798e8bf5c8625e4ca74eb9"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/tools/validate_architecture_graph.py"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1529,7 +1529,7 @@
       "summary": "Local-only block creation, hierarchy, snap movement, draft relationships and JSON export.",
       "source": {
         "state": "LOCAL_DRAFT",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/src/app/architecture/architecture-workspace.tsx#527d710a9081028698798e8bf5c8625e4ca74eb9"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-workspace.tsx"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2458,7 +2458,7 @@
       "to": "mission-control-app",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/README.md#ad2fae9a52ada358f633dcf28709a480b2af1eb4"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/README.md"
     },
     {
       "id": "contains-supabase-read-model",
@@ -2466,7 +2466,7 @@
       "to": "supabase-read-model",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md#ad2fae9a52ada358f633dcf28709a480b2af1eb4"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
     },
     {
       "id": "contains-observatory-workspace",
@@ -2474,7 +2474,7 @@
       "to": "observatory-workspace",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/src/app/architecture/architecture-workspace.tsx#527d710a9081028698798e8bf5c8625e4ca74eb9"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-workspace.tsx"
     },
     {
       "id": "contains-rendering-core",
@@ -2482,7 +2482,7 @@
       "to": "rendering-core",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/src/app/architecture/architecture-scene.tsx#527d710a9081028698798e8bf5c8625e4ca74eb9"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-scene.tsx"
     },
     {
       "id": "contains-architecture-graph-contract",
@@ -2490,7 +2490,7 @@
       "to": "architecture-graph-contract",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/contracts/architecture-graph.schema.json#527d710a9081028698798e8bf5c8625e4ca74eb9"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/contracts/architecture-graph.schema.json"
     },
     {
       "id": "contains-architecture-graph-validator",
@@ -2498,7 +2498,7 @@
       "to": "architecture-graph-validator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/tools/validate_architecture_graph.py#527d710a9081028698798e8bf5c8625e4ca74eb9"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/tools/validate_architecture_graph.py"
     },
     {
       "id": "contains-lego-interaction-model",
@@ -2506,7 +2506,7 @@
       "to": "lego-interaction-model",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/src/app/architecture/architecture-workspace.tsx#527d710a9081028698798e8bf5c8625e4ca74eb9"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-workspace.tsx"
     },
     {
       "id": "handoff-source-INT-ANALYZER-ASFREE-001",
