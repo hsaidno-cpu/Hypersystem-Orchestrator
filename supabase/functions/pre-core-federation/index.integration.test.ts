@@ -47,7 +47,7 @@ async function verifierToken(aud:string){
 Deno.test("Deno.serve HTTP routes: artifact/latest/adoption/reconcile and OIDC-only attest",async()=>{
  const artifact=new TextEncoder().encode("fixture-artifact");
  const digest=toHex(new Uint8Array(await crypto.subtle.digest("SHA-256",artifact)));
- const hostSecret="fixture-host-secret",syncSecret="fixture-sync-secret";
+ const hostSecret="fixture-host-secret",syncSecret="fixture-sync-secret",verifierSecret="fixture-verifier-secret";
  const release={event_id:"event-test-01",release_id:"release-test-01",release_version:"1.0.0",
  artifact_sha256:digest,processing_state:"RELEASED",artifact_digest_verified:true,issuer_signature_verified:true,
  contract_validated:true,release_channel:"stable",capability_classes:["SHARED_DNA"],
@@ -61,7 +61,7 @@ Deno.test("Deno.serve HTTP routes: artifact/latest/adoption/reconcile and OIDC-o
  const keys=["SUPABASE_URL","SUPABASE_SERVICE_ROLE_KEY","HSO_SYNC_TOKEN","HSAR_TEST_TOKEN","PRE_RELEASE_VERIFIER_TOKEN"];
  const prior=Object.fromEntries(keys.map(k=>[k,Deno.env.get(k)]));
  Deno.env.set("SUPABASE_URL","https://supabase.integration.test");Deno.env.set("SUPABASE_SERVICE_ROLE_KEY","test-service-role");
- Deno.env.set("HSO_SYNC_TOKEN",syncSecret);Deno.env.set("HSAR_TEST_TOKEN",hostSecret);Deno.env.delete("PRE_RELEASE_VERIFIER_TOKEN");
+ Deno.env.set("HSO_SYNC_TOKEN",syncSecret);Deno.env.set("HSAR_TEST_TOKEN",hostSecret);Deno.env.set("PRE_RELEASE_VERIFIER_TOKEN",verifierSecret);
  const server=Deno.serve({hostname:"127.0.0.1",port:0},createFederationHandler(clientFactory(state)));
  const base=`http://127.0.0.1:${server.addr.port}/functions/v1/pre-core-federation`,realFetch=globalThis.fetch;
  try{

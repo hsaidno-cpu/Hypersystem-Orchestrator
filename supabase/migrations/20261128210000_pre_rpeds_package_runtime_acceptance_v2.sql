@@ -156,6 +156,10 @@ with legacy as (
             limit 1
           )
           and a.head_sha = split_part(coalesce(r.commit_ref,''), '/commit/', 2)
+          and a.head_repository_id = 1464069866
+          and a.head_branch = 'main'
+          and a.event_name = 'workflow_dispatch'
+          and a.required_job_results @> '[{"name":"accept-release","status":"completed","conclusion":"success"}]'::jsonb
           and a.run_status = 'completed'
           and a.conclusion = 'success'
       )
