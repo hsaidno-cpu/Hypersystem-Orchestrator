@@ -14,7 +14,7 @@ type MetricSet = {
 };
 
 type BenchmarkReport = {
-  workload: { nodes: number; edges: number; levels: Record<string, number> };
+  workload: { nodes: number; edges: number; levels: Record<string, number>; sourceBackedNodes: number; sourceBackedEdges: number; syntheticExtensionNodes: number; syntheticExtensionEdges: number };
   graphics: {
     webgl: boolean;
     renderer: string | null;
@@ -215,6 +215,10 @@ export default function ArchitectureBenchmark() {
       workload: {
         nodes: workload.nodes.length,
         edges: workload.edges.length,
+        sourceBackedNodes: 69,
+        sourceBackedEdges: 93,
+        syntheticExtensionNodes: 431,
+        syntheticExtensionEdges: 757,
         levels: {
           L0: workload.nodes.filter((node) => node.level === 0).length,
           L1: workload.nodes.filter((node) => node.level === 1).length,
