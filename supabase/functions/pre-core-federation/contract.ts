@@ -66,16 +66,59 @@ export function hasPackageAcceptanceEvidence(value: unknown): boolean {
   );
 }
 
+export function validateGitHubActionsProvenance(
+  evidence: unknown, policy: unknown, run: unknown, jobs: unknown, testResults: unknown,
+): Record<string, unknown> | null {
+  if (!isRecord(evidence) || !isRecord(policy) || !isRecord(run) ||
+      !Array.isArray(jobs) || !Array.isArray(testResults) || policy.enabled !== true) return null;
+  const repositoryId=Number(policy.repository_id), repository=String(policy.repository_full_name??"");
+  const workflowPath=String(policy.workflow_path??""), branch=String(policy.branch??"");
+  const allowedEvents=Array.isArray(policy.allowed_events)?policy.allowed_events.filter((v):v is string=>typeof v==="string"):[];
+  const requiredJobs=Array.isArray(policy.required_job_names)?policy.required_job_names.filter((v):v is string=>typeof v==="string"):[];
+  const runId=String(evidence.run_id??""), headSha=String(evidence.head_sha??"").toLowerCase();
+  const runUrl=String(evidence.run_url??""), expectedUrl=`https://github.com/${repository}/actions/runs/${runId}`;
+  if(!Number.isSafeInteger(repositoryId)||repositoryId<=0||!/^[^/]+\/[^/]+$/.test(repository)||
+     !/^\.github\/workflows\/[A-Za-z0-9_.-]+\.ya?ml$/.test(workflowPath)||
+     !/^[A-Za-z0-9._/-]+$/.test(branch)||!allowedEvents.length||!requiredJobs.length||
+     new Set(requiredJobs).size!==requiredJobs.length||!/^[0-9]+$/.test(runId)||
+     !/^[a-f0-9]{40}$/.test(headSha)||runUrl!==expectedUrl||
+     evidence.repository_full_name!==repository||evidence.workflow_path!==workflowPath) return null;
+  const repo=isRecord(run.repository)?run.repository:{}, headRepo=isRecord(run.head_repository)?run.head_repository:{};
+  if(Number(repo.id)!==repositoryId||Number(headRepo.id)!==repositoryId||
+     repo.full_name!==repository||headRepo.full_name!==repository||run.path!==workflowPath||
+     run.head_branch!==branch||!allowedEvents.includes(String(run.event??""))||
+     String(run.id??"")!==runId||run.html_url!==runUrl||
+     String(run.head_sha??"").toLowerCase()!==headSha||
+     run.status!=="completed"||run.conclusion!=="success") return null;
+  if(!testResults.length||testResults.some(t=>!isRecord(t)||t.scope!=="PACKAGE_CI"||
+     t.status!=="PASS"||t.evidence_ref!==runUrl)) return null;
+  const normalizedJobs:Record<string,unknown>[]=[];
+  for(const name of requiredJobs){
+    const match=jobs.find(j=>isRecord(j)&&j.name===name&&j.status==="completed"&&j.conclusion==="success");
+    if(!match||!isRecord(match)) return null;
+    normalizedJobs.push({name,job_id:match.id??null,status:"completed",conclusion:"success"});
+  }
+  return {
+    repository_id:repositoryId,repository_full_name:repository,head_repository_id:repositoryId,
+    workflow_path:workflowPath,branch,head_branch:String(run.head_branch),event_name:String(run.event),
+    run_id:Number(runId),run_url:runUrl,head_sha:headSha,run_status:"completed",conclusion:"success",
+    required_job_results:normalizedJobs,verification_source:"GITHUB_ACTIONS_RUN_AND_JOBS_API",
+    verified_at:new Date().toISOString(),
+  };
+}
+
 export function hasLiveRuntimeEvidence(value: unknown): boolean {
   if (!isRecord(value)) return false;
+  const proof = isRecord(value.acceptance_evidence) ? value.acceptance_evidence : null;
+  if (!proof || proof.runtime_attestation_verified !== true ||
+      typeof proof.runtime_attestation_id !== "string" ||
+      !/^[a-f0-9]{64}$/.test(String(proof.runtime_attestation_payload_sha256 ?? ""))) return false;
   if (!isHttpsEvidenceRef(value.deployment_ref) || !isHttpsEvidenceRef(value.runtime_invocation_ref)) return false;
   if (!Array.isArray(value.test_results) || value.test_results.length === 0) return false;
   if (value.test_results.some((test) => !isRecord(test) || test.status !== "PASS")) return false;
   return value.test_results.some((test) =>
-    isRecord(test) &&
-    test.scope === "LIVE_HOST_RUNTIME" &&
-    test.status === "PASS" &&
-    isHttpsEvidenceRef(test.evidence_ref)
+    isRecord(test) && test.scope === "LIVE_HOST_RUNTIME" && test.status === "PASS" &&
+    test.evidence_ref === value.runtime_invocation_ref && isHttpsEvidenceRef(test.evidence_ref)
   );
 }
 

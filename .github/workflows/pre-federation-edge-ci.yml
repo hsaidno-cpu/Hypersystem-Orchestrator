@@ -30,9 +30,9 @@ jobs:
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed
         with:
           deno-version: v2.x
-      - name: Type-check federation Edge Function
-        run: deno check supabase/functions/pre-core-federation/index.ts supabase/functions/pre-core-federation/contract.ts
-      - name: Run federation contract and Python client tests
-        run: |
-          deno test supabase/functions/pre-core-federation/contract.test.ts
-          python -m unittest discover -s tests -p "test_pre_rpeds_*.py"
+      - name: Type-check federation Edge Function and runtime verifier
+        run: deno check supabase/functions/pre-core-federation/index.ts supabase/functions/pre-core-federation/contract.ts supabase/functions/pre-core-federation/runtime-attestation.ts
+      - name: Run Deno contract, cryptographic and HTTP integration tests
+        run: deno test --allow-net --allow-env supabase/functions/pre-core-federation/contract.test.ts supabase/functions/pre-core-federation/runtime-attestation.test.ts supabase/functions/pre-core-federation/index.integration.test.ts
+      - name: Run federation Python client tests
+        run: python -m unittest discover -s tests -p "test_pre_rpeds_*.py"

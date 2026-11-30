@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.57.0";
-import { hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, hostReleaseAccessStatus, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases } from "./contract.ts";
+import { hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, hostReleaseAccessStatus, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases, validateGitHubActionsProvenance } from "./contract.ts";
+import { verifyRuntimeAttestation } from "./runtime-attestation.ts";
 
 const corsHeaders = {
   "access-control-allow-origin": "*",
@@ -152,56 +153,60 @@ async function authorizedHost(supabase: any, req: Request, hostId: string): Prom
 }
 
 async function verifyGitHubPackageEvidence(
-  evidence: unknown,
-  hostRepositoryUrl: unknown,
-  testResults: unknown,
-): Promise<Record<string, unknown> | null> {
-  if (!isObject(evidence) || typeof hostRepositoryUrl !== "string") return null;
-  try {
-    const hostUrl = new URL(hostRepositoryUrl);
-    if (hostUrl.protocol !== "https:" || hostUrl.hostname !== "github.com") return null;
-    const hostRepository = hostUrl.pathname.replace(/^\//, "").replace(/\/$/, "");
-    const repository = String(evidence.repository_full_name ?? "");
-    const workflowPath = String(evidence.workflow_path ?? "");
-    const runId = String(evidence.run_id ?? "");
-    const headSha = String(evidence.head_sha ?? "").toLowerCase();
-    const runUrl = String(evidence.run_url ?? "");
-    if (repository !== hostRepository ||
-        !/^[0-9]+$/.test(runId) ||
-        !/^[a-f0-9]{40}$/.test(headSha) ||
-        !/^\.github\/workflows\/[A-Za-z0-9_.-]+\.ya?ml$/.test(workflowPath) ||
-        runUrl !== `https://github.com/${repository}/actions/runs/${runId}`) return null;
-    if (!Array.isArray(testResults) || testResults.length === 0 ||
-        testResults.some((test) => !isObject(test) || test.status !== "PASS" ||
-          test.scope !== "PACKAGE_CI" || test.evidence_ref !== runUrl)) return null;
+  supabase:any,hostId:string,evidence:unknown,hostRepositoryUrl:unknown,testResults:unknown,
+):Promise<Record<string,unknown>|null>{
+  if(!isObject(evidence)||typeof hostRepositoryUrl!=="string")return null;
+  try{
+    const hostUrl=new URL(hostRepositoryUrl);
+    if(hostUrl.protocol!=="https:"||hostUrl.hostname!=="github.com"||hostUrl.search||hostUrl.hash)return null;
+    const hostRepository=hostUrl.pathname.replace(/^\//,"").replace(/\/$/,"");
+    const {data:policy,error:policyError}=await supabase.from("pre_host_ci_workflow_policies").select("*")
+      .eq("host_id",hostId).eq("enabled",true).maybeSingle();
+    if(policyError||!policy||policy.repository_full_name!==hostRepository)return null;
+    const repository=String(evidence.repository_full_name??""),runId=String(evidence.run_id??"");
+    const headSha=String(evidence.head_sha??"").toLowerCase(),runUrl=String(evidence.run_url??"");
+    if(repository!==policy.repository_full_name||!/^[0-9]+$/.test(runId)||
+      !/^[a-f0-9]{40}$/.test(headSha)||runUrl!==`https://github.com/${repository}/actions/runs/${runId}`)return null;
+    const headers={accept:"application/vnd.github+json","user-agent":"HSO-pre-core-federation","x-github-api-version":"2022-11-28"};
+    const runResponse=await fetch(`https://api.github.com/repos/${repository}/actions/runs/${runId}`,{headers,signal:AbortSignal.timeout(10000)});
+    if(!runResponse.ok)return null;
+    const run=await runResponse.json();
+    const jobsResponse=await fetch(`https://api.github.com/repos/${repository}/actions/runs/${runId}/jobs?per_page=100&filter=latest`,{headers,signal:AbortSignal.timeout(10000)});
+    if(!jobsResponse.ok)return null;
+    const jobsPayload=await jobsResponse.json();
+    if(!isObject(jobsPayload)||!Array.isArray(jobsPayload.jobs))return null;
+    return validateGitHubActionsProvenance(evidence,policy,run,jobsPayload.jobs,testResults);
+  }catch{return null;}
+}
 
-    const response = await fetch(
-      `https://api.github.com/repos/${repository}/actions/runs/${runId}`,
-      { headers: { accept: "application/vnd.github+json", "user-agent": "HSO-pre-core-federation" }, signal: AbortSignal.timeout(10000) },
-    );
-    if (!response.ok) return null;
-    const run = await response.json();
-    const repositoryId = Number(run?.repository?.id);
-    if (!Number.isSafeInteger(repositoryId) || repositoryId <= 0 ||
-        run?.repository?.full_name !== repository || run?.path !== workflowPath ||
-        String(run?.id ?? "") !== runId || run?.html_url !== runUrl ||
-        run?.head_sha !== headSha || run?.status !== "completed" ||
-        run?.conclusion !== "success") return null;
-    return {
-      repository_id: repositoryId,
-      repository_full_name: repository,
-      workflow_path: workflowPath,
-      run_id: Number(runId),
-      run_url: runUrl,
-      head_sha: headSha,
-      run_status: "completed",
-      conclusion: "success",
-      verification_source: "GITHUB_ACTIONS_RUN_API",
-      verified_at: new Date().toISOString(),
-    };
-  } catch {
-    return null;
-  }
+async function verifyHostRuntimeAttestation(
+  supabase:any,envelope:unknown,expected:{hostId:string;eventId:string;releaseId:string;artifactSha256:string},
+):Promise<{attestation:Record<string,unknown>;proof:Record<string,unknown>}|null>{
+  if(!isObject(envelope)||typeof envelope.key_id!=="string"||!envelope.key_id)return null;
+  const {data:key,error}=await supabase.from("pre_host_runtime_signing_keys").select(
+    "host_id,key_id,runtime_identity,public_jwk,status,valid_from,valid_until",
+  ).eq("host_id",expected.hostId).eq("key_id",envelope.key_id).eq("status","ACTIVE").maybeSingle();
+  if(error||!key||!isObject(key.public_jwk)||typeof key.runtime_identity!=="string")return null;
+  const now=Date.now(),from=Date.parse(String(key.valid_from??""));
+  const until=key.valid_until==null?Number.POSITIVE_INFINITY:Date.parse(String(key.valid_until));
+  if(!Number.isFinite(from)||from>now||(!Number.isFinite(until)&&until!==Number.POSITIVE_INFINITY)||until<=now)return null;
+  const verified=await verifyRuntimeAttestation(envelope,key.public_jwk as JsonWebKey,{
+    hostId:expected.hostId,eventId:expected.eventId,releaseId:expected.releaseId,
+    artifactSha256:expected.artifactSha256,runtimeIdentity:key.runtime_identity,
+  },now);
+  if(!verified)return null;
+  return {
+    attestation:{
+      attestation_id:verified.attestationId,host_id:expected.hostId,event_id:expected.eventId,
+      release_id:expected.releaseId,artifact_sha256:expected.artifactSha256,key_id:verified.keyId,
+      nonce:verified.nonce,runtime_identity:key.runtime_identity,deployment_ref:verified.deploymentRef,
+      runtime_invocation_ref:verified.runtimeInvocationRef,invocation_id:verified.invocationId,
+      issued_at:verified.issuedAt,payload_sha256:verified.payloadSha256,signature:verified.signature,
+    },
+    proof:{runtime_attestation_verified:true,runtime_attestation_id:verified.attestationId,
+      runtime_attestation_payload_sha256:verified.payloadSha256,runtime_key_id:verified.keyId,
+      runtime_identity:key.runtime_identity,verified_at:new Date(now).toISOString()},
+  };
 }
 
 function validSha256(value: unknown): value is string {
@@ -245,7 +250,8 @@ async function parseJson(req: Request) {
   }
 }
 
-Deno.serve(async (req: Request) => {
+export function createFederationHandler(clientFactory:(...args:any[])=>any=createClient){
+  return async(req:Request)=>{
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const url = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -256,7 +262,7 @@ Deno.serve(async (req: Request) => {
     ] }, 503);
   }
 
-  const supabase = createClient(url, serviceKey, { auth: { persistSession: false } });
+  const supabase = clientFactory(url, serviceKey, { auth: { persistSession: false } });
   // OIDC-authenticated routes remain available without a long-lived HSO_SYNC_TOKEN.
   // HMAC stays as a guarded compatibility path for publisher traffic.
   const syncToken = (await resolveSecret(supabase, "HSO_SYNC_TOKEN")) ?? "";
@@ -453,11 +459,11 @@ Deno.serve(async (req: Request) => {
 
   if (req.method === "POST" && path === "attest") {
     const raw = await req.text();
-    const verifierToken = await resolveSecret(supabase, "PRE_RELEASE_VERIFIER_TOKEN");
-    if (!verifierToken) return reply({ error: "release_verifier_not_configured" }, 503);
     const oidcVerifier = await verifyGitHubOidc(req, "verifier");
-    if (!oidcVerifier && !(await verifyHsoSignature(req, raw, verifierToken))) {
-      return reply({ error: "invalid_verifier_signature" }, 401);
+    if (!oidcVerifier) {
+      const verifierToken = await resolveSecret(supabase, "PRE_RELEASE_VERIFIER_TOKEN");
+      if (!verifierToken) return reply({ error: "release_verifier_not_configured" }, 503);
+      if (!(await verifyHsoSignature(req, raw, verifierToken))) return reply({ error: "invalid_verifier_signature" }, 401);
     }
 
     let body: unknown;
@@ -696,6 +702,21 @@ Deno.serve(async (req: Request) => {
       if (body.readback_version !== release.release_version || body.readback_digest !== release.artifact_sha256) {
         return reply({ error: "readback_does_not_match_release" }, 409);
       }
+      if (state === "VERIFIED") {
+        const verifiedRuntime = await verifyHostRuntimeAttestation(supabase, body.runtime_attestation, {
+          hostId, eventId, releaseId: String(release.release_id), artifactSha256: String(release.artifact_sha256),
+        });
+        if (!verifiedRuntime) return reply({ error: "signed_host_runtime_attestation_invalid_or_untrusted" }, 409);
+        const { error: persistError } = await supabase.from("pre_host_runtime_attestations").insert(verifiedRuntime.attestation);
+        if (persistError) return reply({
+          error: persistError.code === "23505" ? "runtime_attestation_replay_rejected" : "runtime_attestation_persistence_failed",
+        }, persistError.code === "23505" ? 409 : 500);
+        const signedPayload = (body.runtime_attestation as Record<string, any>).payload as Record<string, any>;
+        body.test_results = signedPayload.tests;
+        body.deployment_ref = signedPayload.deployment_ref;
+        body.runtime_invocation_ref = signedPayload.runtime_invocation_ref;
+        body.acceptance_evidence = verifiedRuntime.proof;
+      }
       if (!Array.isArray(body.test_results) || body.test_results.length === 0 ||
           body.test_results.some((t: any) => t?.status !== "PASS")) {
         return reply({ error: "acceptance_requires_all_tests_pass" }, 409);
@@ -705,7 +726,7 @@ Deno.serve(async (req: Request) => {
       }
       if (state === "PACKAGE_ACCEPTED") {
         const attestation = await verifyGitHubPackageEvidence(
-          body.acceptance_evidence, hostAuth.repository_url, body.test_results,
+          supabase, hostId, body.acceptance_evidence, hostAuth.repository_url, body.test_results,
         );
         if (!attestation) return reply({ error: "package_ci_run_origin_or_success_not_verified" }, 409);
         const { error: attestationError } = await supabase.from("pre_host_ci_run_attestations").insert(attestation);
@@ -744,7 +765,7 @@ Deno.serve(async (req: Request) => {
       verification_scope: state === "VERIFIED" ? "LIVE_HOST_RUNTIME" : state === "PACKAGE_ACCEPTED" ? "PACKAGE_CI" : "HELD",
       acceptance_evidence: state === "PACKAGE_ACCEPTED"
         ? { ...(isObject(body.acceptance_evidence) ? body.acceptance_evidence : {}), normalized_test_results: body.test_results }
-        : {},
+        : state === "VERIFIED" && isObject(body.acceptance_evidence) ? body.acceptance_evidence : {},
       readback_version: body.readback_version ?? null,
       readback_digest: body.readback_digest ?? null,
       rollback_ref: body.rollback_ref ?? null,
@@ -852,4 +873,9 @@ Deno.serve(async (req: Request) => {
   }
 
   return reply({ error: "not_found" }, 404);
-});
+  };
+}
+
+if(import.meta.main){
+  Deno.serve(createFederationHandler());
+}

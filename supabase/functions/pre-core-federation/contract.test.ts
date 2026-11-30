@@ -1,4 +1,4 @@
-import { canHostAccessRelease, hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, hostReleaseAccessStatus, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases } from "./contract.ts";
+import { canHostAccessRelease, hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, hostReleaseAccessStatus, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases, validateGitHubActionsProvenance } from "./contract.ts";
 Deno.test("target host list must be non-empty, string-only and unique", () => {
   if (parseTargetHostIds(["asfree-rpeds", "pre-standalone"])?.length !== 2) throw new Error("valid target host list rejected");
   for (const invalid of [null, [], [" "], ["hso", 4], ["hso", "hso"]]) {
@@ -53,7 +53,8 @@ Deno.test("live runtime verification requires deployment and invocation evidence
   const envelope = {
     deployment_ref: "https://deploy.example.com/releases/abc",
     runtime_invocation_ref: "https://logs.example.com/invocations/123",
-    test_results: [{ scope: "LIVE_HOST_RUNTIME", status: "PASS", evidence_ref: "https://logs.example.com/tests/runtime-123" }],
+    acceptance_evidence: { runtime_attestation_verified: true, runtime_attestation_id: "runtime-proof-12345678", runtime_attestation_payload_sha256: "a".repeat(64) },
+    test_results: [{ scope: "LIVE_HOST_RUNTIME", status: "PASS", evidence_ref: "https://logs.example.com/invocations/123" }],
   };
   if (!hasLiveRuntimeEvidence(envelope)) throw new Error("complete runtime evidence rejected");
 });
@@ -144,4 +145,31 @@ Deno.test("package acceptance requires structured GitHub run provenance", () => 
   if (hasPackageAcceptanceEvidence(badOrigin)) throw new Error("non-GitHub run origin accepted");
   const badScope = { ...valid, test_results: [{ scope: "LIVE_HOST_RUNTIME", status: "PASS", evidence_ref: runUrl }] };
   if (hasPackageAcceptanceEvidence(badScope)) throw new Error("runtime scope accepted as package CI");
+});
+
+
+Deno.test("runtime evidence without server-verified attestation is rejected", () => {
+  const forged = {deployment_ref:"https://deploy.example/deploy/1",runtime_invocation_ref:"https://runtime.example/invoke/1",
+    test_results:[{scope:"LIVE_HOST_RUNTIME",status:"PASS",evidence_ref:"https://runtime.example/invoke/1"}]};
+  if(hasLiveRuntimeEvidence(forged)) throw new Error("unsigned runtime evidence accepted");
+});
+
+Deno.test("GitHub provenance binds repository, workflow, branch, event, SHA and required jobs", () => {
+  const url="https://github.com/hsaidno-cpu/A.S.F.R.E.E/actions/runs/46037511347";
+  const evidence={repository_full_name:"hsaidno-cpu/A.S.F.R.E.E",workflow_path:".github/workflows/pre-rpeds-host-adopt.yml",
+    run_id:46037511347,run_url:url,head_sha:"e71d367a0ba837ae5eeaed0323d58ca70c4bcdb0"};
+  const policy={enabled:true,repository_id:1464069866,repository_full_name:"hsaidno-cpu/A.S.F.R.E.E",
+    workflow_path:evidence.workflow_path,branch:"main",allowed_events:["workflow_dispatch"],required_job_names:["accept-release"]};
+  const run={id:46037511347,html_url:url,path:evidence.workflow_path,head_sha:evidence.head_sha,head_branch:"main",
+    event:"workflow_dispatch",status:"completed",conclusion:"success",
+    repository:{id:1464069866,full_name:"hsaidno-cpu/A.S.F.R.E.E"},
+    head_repository:{id:1464069866,full_name:"hsaidno-cpu/A.S.F.R.E.E"}};
+  const jobs=[{id:140636559766,name:"accept-release",status:"completed",conclusion:"success"}];
+  const pkgTests=[{scope:"PACKAGE_CI",status:"PASS",evidence_ref:url}];
+  if(!validateGitHubActionsProvenance(evidence,policy,run,jobs,pkgTests)) throw new Error("valid provenance rejected");
+  for(const bad of [{...run,head_branch:"feature/x"},{...run,event:"pull_request"},
+    {...run,head_repository:{id:55,full_name:"fork/repo"}},{...run,head_sha:"b".repeat(40)}]){
+    if(validateGitHubActionsProvenance(evidence,policy,bad,jobs,pkgTests)) throw new Error("mismatched run accepted");
+  }
+  if(validateGitHubActionsProvenance(evidence,policy,run,[],pkgTests)) throw new Error("missing required job accepted");
 });
