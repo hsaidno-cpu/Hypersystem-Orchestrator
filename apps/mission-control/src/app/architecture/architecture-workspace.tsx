@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ARCHITECTURE_LEVELS, GRID_SIZE, getVisibleGraph, snapCoordinate } from "@/lib/architecture/model";
-import type { ArchitectureEdge, ArchitectureLevel, ArchitectureNode, ArchitectureNodeKind } from "@/lib/architecture/model";
+import type { ArchitectureEdge, ArchitectureGraph, ArchitectureLevel, ArchitectureNode, ArchitectureNodeKind } from "@/lib/architecture/model";
 import { sourceArchitectureGraph } from "@/lib/architecture/source-graph";
 
 const Scene = dynamic(() => import("./architecture-scene"), {
@@ -20,16 +20,16 @@ const PALETTE: { kind: ArchitectureNodeKind; label: string }[] = [
 const STATUSES: ArchitectureNode["status"][] = ["VERIFIED", "IN_PROGRESS", "DEGRADED", "BLOCKED", "UNKNOWN"];
 const statusClass = (status: ArchitectureNode["status"]) => "arch-status arch-status-" + status.toLowerCase();
 
-export default function ArchitectureWorkspace() {
-  const [nodes, setNodes] = useState<ArchitectureNode[]>(sourceArchitectureGraph.nodes);
-  const [edges, setEdges] = useState<ArchitectureEdge[]>(sourceArchitectureGraph.edges);
+export default function ArchitectureWorkspace({ initialGraph = sourceArchitectureGraph }: { initialGraph?: ArchitectureGraph } = {}) {
+  const [nodes, setNodes] = useState<ArchitectureNode[]>(() => initialGraph.nodes);
+  const [edges, setEdges] = useState<ArchitectureEdge[]>(() => initialGraph.edges);
   const [level, setLevel] = useState<ArchitectureLevel>(2);
   const [selectedId, setSelectedId] = useState<string | null>("hso");
   const [connectFrom, setConnectFrom] = useState<string | null>(null);
   const [message, setMessage] = useState("Source snapshot. Semua status runtime tetap UNKNOWN; perubahan hanya lokal.");
   const graph = useMemo(
-    () => ({ ...sourceArchitectureGraph, nodes, edges }),
-    [nodes, edges],
+    () => ({ ...initialGraph, nodes, edges }),
+    [initialGraph, nodes, edges],
   );
   const visible = useMemo(() => getVisibleGraph(graph, level), [graph, level]);
   const selected = nodes.find((node) => node.id === selectedId) ?? null;
@@ -152,12 +152,12 @@ export default function ArchitectureWorkspace() {
   }
 
   function reset() {
-    setNodes(sourceArchitectureGraph.nodes);
-    setEdges(sourceArchitectureGraph.edges);
+    setNodes(initialGraph.nodes);
+    setEdges(initialGraph.edges);
     setLevel(2);
     setSelectedId("hso");
     setConnectFrom(null);
-    setMessage("Snapshot registry dipulihkan. Backend dan source of truth tidak berubah.");
+    setMessage("Snapshot awal dipulihkan. Backend dan source of truth tidak berubah.");
   }
 
   function exportJSON() {
