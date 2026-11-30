@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("2D object stack and inspector remain usable when WebGL is unavailable", async ({ page }) => {
-  await page.goto("/tests/browser/index.html");
+  await page.goto("/");
 
   const webglContext = await page.evaluate(() => {
     const canvas = document.createElement("canvas");
