@@ -131,7 +131,7 @@ test("500-node / 850-edge render benchmark: runner baseline and low-end emulatio
       results.push(performance.now() - started);
     }
     return results;
-  }, ["Object 001", "Object 041", "Object 081", "Object 121", "Object 161", "Object 201", "Object 241", "Object 281", "Object 321", "Contract 001"]);
+  }, ["Object 001", "Object 041", "Object 081", "Object 121", "Object 161", "Object 201", "Object 241", "Object 281", "Object 301", "Contract 001"]);
 
   const output = {
     schemaVersion: "1.0.0",
