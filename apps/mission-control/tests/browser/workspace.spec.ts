@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
 test("WebGL workspace supports LOD, inspection, snap editing, local links and export", async ({ page }, testInfo) => {
-  await page.goto("/tests/browser/index.html");
+  await page.goto("/");
 
   await expect(page.getByRole("heading", { name: "Lightweight 3D Rendering Core" })).toBeVisible();
   await expect(page.getByText("54/69 objek")).toBeVisible();
