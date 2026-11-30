@@ -295,10 +295,15 @@ def _discover_tool(config: dict[str, str], token: str) -> tuple[str | None, str,
     properties = schema.get("properties") if isinstance(schema, dict) else None
     required_properties = {
         "operation", "plugin_id", "release_id", "plugin_version",
-        "source_commit", "source_scope_digest_sha256",
+        "source_commit", "source_scope_digest_sha256", "skill_id", "skill_sha256",
+        "task_id", "task_type", "task", "target_scope", "authority",
+        "request_digest_sha256", "idempotency_key", "target_ref",
+        "approval_action_id", "approval_nonce_sha256",
     }
-    if not isinstance(properties, dict) or not required_properties.issubset(properties):
-        raise FullstackMCPError("host MCP tool schema does not expose the required identity contract")
+    if (not isinstance(properties, dict)
+            or set(properties) != required_properties
+            or schema.get("additionalProperties") is not False):
+        raise FullstackMCPError("host MCP tool schema does not match the exact allow-listed input contract")
     if properties.get("operation", {}).get("enum") != ["INDEX_STATUS", "INVOKE"]:
         raise FullstackMCPError("host tool operation enum differs from the approved two-operation contract")
     return session_id, protocol, tools
@@ -587,6 +592,10 @@ def _validate_approval(
         "request_digest_sha256": args["request_digest_sha256"],
         "target_path": target_path,
         "authority": args["authority"],
+        "idempotency_key": args["idempotency_key"],
+        "target_ref": args["target_ref"],
+        "approval_action_id": args["approval_action_id"],
+        "approval_nonce_sha256": args["approval_nonce_sha256"],
     }
     for key, value in expected.items():
         if receipt.get(key) != value:
@@ -608,7 +617,7 @@ def _validate_approval(
     return receipt
 
 
-def _write_exact_target(workspace: Path, target_path: str, artifact: bytes) -> dict[str, Any]:
+def _safe_target_path(workspace: Path, target_path: str) -> tuple[Path, Path]:
     part = Path(target_path)
     if not target_path or part.is_absolute() or any(piece in {"", ".", ".."} for piece in part.parts):
         raise FullstackMCPError("artifact target must be a safe relative path")
@@ -623,6 +632,13 @@ def _write_exact_target(workspace: Path, target_path: str, artifact: bytes) -> d
         target.relative_to(root)
     except ValueError as exc:
         raise FullstackMCPError("artifact target escapes the HSO workspace") from exc
+    if target.exists():
+        raise FullstackMCPError("create-only evidence target already exists; refusing dispatch/overwrite")
+    return root, target
+
+
+def _write_exact_target(workspace: Path, target_path: str, artifact: bytes) -> dict[str, Any]:
+    root, target = _safe_target_path(workspace, target_path)
     if len(artifact) > MAX_ARTIFACT_BYTES:
         raise FullstackMCPError("invocation artifact exceeds the output size limit")
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -649,6 +665,23 @@ def invoke_fullstack_engineering_skill(
         raise FullstackMCPError("durable HSO nonce_ledger_path is required")
     nonce_ledger_path = Path(nonce_db)
     args, request_digest = _validate_task(payload)
+    # Reject an invalid or pre-existing evidence target before any remote dispatch.
+    _safe_target_path(workspace, target_path)
+    idempotency_key = context.get("idempotency_key")
+    if not isinstance(idempotency_key, str) or not 8 <= len(idempotency_key) <= 200:
+        raise FullstackMCPError("HSO idempotency key is missing or invalid")
+    approval_receipt = context.get("approval_receipt")
+    if not isinstance(approval_receipt, dict):
+        raise FullstackMCPError("GOV-01 approval receipt is missing")
+    approval_nonce = approval_receipt.get("nonce")
+    if not isinstance(approval_nonce, str) or len(approval_nonce) < 24:
+        raise FullstackMCPError("GOV-01 approval nonce is missing or too short")
+    args.update({
+        "idempotency_key": idempotency_key,
+        "target_ref": target_path,
+        "approval_action_id": ACTION_ID,
+        "approval_nonce_sha256": sha256_bytes(approval_nonce.encode("utf-8")),
+    })
     approval = _validate_approval(context, args=args, target_path=target_path,
                                   config=config, nonce_ledger_path=nonce_ledger_path)
     token = _obtain_token(config)
@@ -669,8 +702,11 @@ def invoke_fullstack_engineering_skill(
         raise FullstackMCPError("host invocation result source identity differs from the canonical source pin")
     if response.get("skill_id") != args["skill_id"] or response.get("skill_sha256") != args["skill_sha256"]:
         raise FullstackMCPError("host invoked a different skill or skill digest")
-    if response.get("task_id") != args["task_id"] or response.get("request_digest_sha256") != request_digest:
-        raise FullstackMCPError("host invocation response is not bound to this exact task request")
+    if (response.get("task_id") != args["task_id"]
+            or response.get("request_digest_sha256") != request_digest
+            or response.get("idempotency_key") != args["idempotency_key"]
+            or response.get("target_ref") != target_path):
+        raise FullstackMCPError("host invocation response is not bound to this exact task, idempotency key and target")
     output = response.get("output")
     if not isinstance(output, str) or not output.strip() or len(output) > MAX_OUTPUT_CHARS:
         raise FullstackOutcomeUnknown("host invocation output is empty or oversized; outcome needs reconciliation")
@@ -682,6 +718,8 @@ def invoke_fullstack_engineering_skill(
         expected={
             "skill_id": args["skill_id"], "skill_sha256": args["skill_sha256"],
             "task_id": args["task_id"], "request_digest_sha256": request_digest,
+            "idempotency_key": args["idempotency_key"], "target_ref": target_path,
+            "approval_action_id": ACTION_ID,
             "result_digest_sha256": sha256_json({key: value for key, value in response.items() if key != "host_receipt"}),
             "target_path": target_path,
             "approval_nonce_sha256": sha256_bytes(str(approval["nonce"]).encode("utf-8")),
@@ -696,7 +734,8 @@ def invoke_fullstack_engineering_skill(
         "plugin": _base_identity() | {"plugin_key": PLUGIN_KEY, "source_repository": SOURCE_REPOSITORY},
         "skill": {"skill_id": args["skill_id"], "skill_sha256": args["skill_sha256"]},
         "request": {"task_id": args["task_id"], "task_type": args["task_type"],
-                    "request_digest_sha256": request_digest, "target_scope": args["target_scope"]},
+                    "request_digest_sha256": request_digest, "target_scope": args["target_scope"],
+                    "idempotency_key": args["idempotency_key"], "target_ref": target_path},
         "host_output": output,
         "host_output_sha256": output_digest,
         "host_receipt": receipt,
