@@ -679,6 +679,8 @@ def invoke_fullstack_engineering_skill(
     args, request_digest = _validate_task(payload)
     # Reject an invalid or pre-existing evidence target before any remote dispatch.
     _safe_target_path(workspace, target_path)
+    if context.get("approval_verified") is not True:
+        raise FullstackMCPError("HSO runtime has not authenticated the GOV-01 approval receipt")
     idempotency_key = context.get("idempotency_key")
     if not isinstance(idempotency_key, str) or not 8 <= len(idempotency_key) <= 200:
         raise FullstackMCPError("HSO idempotency key is missing or invalid")
