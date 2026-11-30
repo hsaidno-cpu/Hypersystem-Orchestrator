@@ -220,3 +220,16 @@ It consumes PVEE's approved Fact Lock and campaign brief. It may run a consisten
 It owns engineering-method intake, affected-code/context mapping, minimal-change option selection, read-only repository audit, contextual diff review, risk-based regression planning, security/reliability checks and evidence-based technical-debt/efficiency reporting.
 
 It does not own source writes, commits, pull requests, merges or releases. SDO owns the engineering lifecycle. It does not replace SKILL ANALYZER for general methodology, A.S.F.R.E.E for forensic plugin anatomy, Evaluator Team for independent judgement, AI Workflow Systems Orchestrator for reusable process architecture, or HSO for ecosystem-level arbitration. No dispatcher, installer, autonomous test runner or production runtime is included.
+
+
+## Multifunctional Fullstack Developer Orchestrator — software, IT and AI engineering domain superhead
+
+Coordinates a senior-level engineering team across fullstack product work, architecture, APIs, data infrastructure, distributed integration, cloud/platform operations, authorized IT/network systems, SRE, defensive application security, QA, modernization, developer tooling and AI/ML/LLM/MLOps.
+
+The private USER/PRIVATE v0.1.0 package has one master orchestrator plus eighteen focus-specific specialists. HSO records it as `pending_repository / NOT_IDENTIFIED`; the public HSO parent stores a metadata pointer only.
+
+**Ownership boundaries:** HSO retains ecosystem routing; HSAR retains system anatomy/evidence; SKILL ANALYZER retains general methodology; A.S.F.R.E.E retains plugin forensics; SDO retains skill/plugin source lifecycle; Evaluator Team retains independent assessment; HSAR Data Analytics retains dataset/KPI/statistical/BI conclusions; AI Workflow Systems Orchestrator retains generic workflow/SOP architecture.
+
+The eighteen specialists cover Requirements/Product; System Architecture; Frontend; Backend/API; Database/Data; Integration/Distributed Systems; Cloud/DevOps/Platform; IT/Network; SRE/Performance; Application Security; QA Automation; Modernization/Code Quality; Developer Tooling; AI/ML; LLM/Generative AI; Data/MLOps Evaluation; Release/Incident; and Technical Documentation/Governance.
+
+The HSO route is declarative only. The authenticated host adapter and exact action capability are not registered; dispatch must remain `BLOCKED_CAPABILITY` until host indexing, permissions, exact-version invocation and a host-native receipt are verified.

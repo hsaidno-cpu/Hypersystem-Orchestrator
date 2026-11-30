@@ -18,7 +18,7 @@ This is a hybrid multi-repository architecture. It is not a monorepo, does not s
 
 ## What is included now
 
-The registry contains **25 plugin identities** supplied for this ecosystem.
+The registry contains **27 plugin identities** supplied for this ecosystem.
 
 Five verified official plugin source repositories are pinned as Git submodules:
 
@@ -32,7 +32,7 @@ Five verified official plugin source repositories are pinned as Git submodules:
 
 The other plugin identities remain recorded with explicit source states. Instruction snapshots and candidate repositories are not treated as canonical distributable source packages.
 
-## The 25 registered plugins
+## The 27 registered plugins
 
 1. Video Explainer Promkes V4.1.12
 2. Skill Developer Orchestrator
@@ -59,6 +59,8 @@ The other plugin identities remain recorded with explicit source states. Instruc
 23. Ponytail Engineering System
 24. Executive Workday Orchestrator
 25. Vibe Coding Mentor
+26. HSAR — HSO System Anatomy & Architecture Registry
+27. Multifunctional Fullstack Developer Orchestrator
 
 The machine-readable identities and statuses are in [catalog/plugins.json](catalog/plugins.json).
 
@@ -111,7 +113,7 @@ The resolver is plan-only. It does not download, install, enable, authorize or e
 
 ## Plugin instruction registry
 
-The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The machine-readable index records **289 skill metadata entries** across 25 plugin identities. Private Plugin Creator packages remain private; this public repository stores only package pointers and concise skill metadata for those packages, not their full instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
+The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The machine-readable index records **350 skill metadata entries** across 27 plugin identities. Private Plugin Creator packages remain private; this public repository stores only package pointers and concise skill metadata for those packages, not their full instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
 
 ## Distinct plugin positioning
 
@@ -132,7 +134,7 @@ Plugin Creator package versions, canonical Git source versions and embedded skil
 
 ## Source inventory
 
-Five official source repositories are pinned, two candidate/incomplete sources are tracked, fourteen plugin identities remain NOT_IDENTIFIED and one identity is a legacy redirect. See [SOURCE-REPOSITORY-STATUS.md](docs/SOURCE-REPOSITORY-STATUS.md). An instruction snapshot is not a canonical source repository.
+Five official source repositories are pinned, two candidate/incomplete source repositories are tracked, seventeen plugin identities remain pending an accepted canonical Git source, two private source repositories are separately verified, and one identity is a legacy redirect. The new Fullstack Developer Orchestrator remains pending its own canonical repository; HSO stores a private-package pointer only. See [SOURCE-REPOSITORY-STATUS.md](docs/SOURCE-REPOSITORY-STATUS.md). An instruction snapshot is not a canonical source repository.
 
 ## Skill migration audit
 
