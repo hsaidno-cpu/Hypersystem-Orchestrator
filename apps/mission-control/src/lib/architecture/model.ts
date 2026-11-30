@@ -40,6 +40,8 @@ export interface ArchitecturePosition {
   z: number;
 }
 
+export type ArchitectureAttribute = string | number | boolean | null;
+
 export interface ArchitectureNode {
   id: string;
   label: string;
@@ -54,6 +56,7 @@ export interface ArchitectureNode {
     ref: string | null;
   };
   evidence_ref: string | null;
+  attributes?: Record<string, ArchitectureAttribute>;
 }
 
 export interface ArchitectureEdge {
@@ -108,14 +111,17 @@ export function validateArchitectureGraph(graph: ArchitectureGraph): string[] {
   }
 
   for (const node of graph.nodes) {
-    if (nodeIds.has(node.id)) errors.push(`Duplicate node id: ${node.id}`);
+    if (nodeIds.has(node.id)) errors.push("Duplicate node id: " + node.id);
     nodeIds.add(node.id);
     nodeById.set(node.id, node);
     if (node.status === "VERIFIED" && !node.evidence_ref) {
-      errors.push(`VERIFIED node ${node.id} requires evidence_ref.`);
+      errors.push("VERIFIED node " + node.id + " requires evidence_ref.");
+    }
+    if (graph.snapshot.mode === "SOURCE_SNAPSHOT" && node.status !== "UNKNOWN") {
+      errors.push("SOURCE_SNAPSHOT node " + node.id + " must remain UNKNOWN.");
     }
     if (![node.position.x, node.position.y, node.position.z].every(Number.isFinite)) {
-      errors.push(`Node ${node.id} has a non-finite position.`);
+      errors.push("Node " + node.id + " has a non-finite position.");
     }
   }
 
@@ -123,27 +129,26 @@ export function validateArchitectureGraph(graph: ArchitectureGraph): string[] {
     if (!node.parent_id) continue;
     const parent = nodeById.get(node.parent_id);
     if (!parent) {
-      errors.push(`Node ${node.id} references missing parent ${node.parent_id}.`);
+      errors.push("Node " + node.id + " references missing parent " + node.parent_id + ".");
       continue;
     }
     if (parent.level >= node.level) {
-      errors.push(`Parent ${parent.id} must be at a shallower level than ${node.id}.`);
+      errors.push("Parent " + parent.id + " must be at a shallower level than " + node.id + ".");
     }
   }
 
   for (const edge of graph.edges) {
-    if (edgeIds.has(edge.id)) errors.push(`Duplicate edge id: ${edge.id}`);
+    if (edgeIds.has(edge.id)) errors.push("Duplicate edge id: " + edge.id);
     edgeIds.add(edge.id);
-    if (!nodeById.has(edge.from)) errors.push(`Edge ${edge.id} has missing source ${edge.from}.`);
-    if (!nodeById.has(edge.to)) errors.push(`Edge ${edge.id} has missing target ${edge.to}.`);
-    if (edge.from === edge.to) errors.push(`Edge ${edge.id} cannot point to itself.`);
+    if (!nodeById.has(edge.from)) errors.push("Edge " + edge.id + " has missing source " + edge.from + ".");
+    if (!nodeById.has(edge.to)) errors.push("Edge " + edge.id + " has missing target " + edge.to + ".");
+    if (edge.from === edge.to) errors.push("Edge " + edge.id + " cannot point to itself.");
     if (edge.evidence_status === "VERIFIED" && !edge.evidence_ref) {
-      errors.push(`VERIFIED edge ${edge.id} requires evidence_ref.`);
+      errors.push("VERIFIED edge " + edge.id + " requires evidence_ref.");
     }
   }
 
   return errors;
 }
 
-// Keep the JSON fixture as the single portable example consumed by the UI.
 export const architectureExample = (exampleGraph as unknown) as ArchitectureGraph;

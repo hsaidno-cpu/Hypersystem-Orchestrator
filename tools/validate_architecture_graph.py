@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +19,7 @@ ALLOWED_NODE_KINDS = {
 }
 ALLOWED_EDGE_KINDS = {"CONTAINS", "DEPENDS_ON", "USES", "ROUTES_TO", "RELATED_TO"}
 ALLOWED_SOURCE_STATES = {"REFERENCE_ONLY", "NOT_LINKED", "LOCAL_DRAFT", "VERIFIED_SOURCE"}
-
+ALLOWED_SNAPSHOT_MODES = {"DEMO_FIXTURE", "SOURCE_SNAPSHOT", "LIVE_READ_MODEL"}
 
 def validate_graph_document(graph: dict[str, Any]) -> list[str]:
     errors: list[str] = []
@@ -32,10 +33,14 @@ def validate_graph_document(graph: dict[str, Any]) -> list[str]:
         errors.append("snapshot must be an object")
         snapshot = {}
     mode = snapshot.get("mode")
-    if mode not in {"DEMO_FIXTURE", "SOURCE_SNAPSHOT", "LIVE_READ_MODEL"}:
+    if mode not in ALLOWED_SNAPSHOT_MODES:
         errors.append("snapshot.mode is invalid")
     if mode == "DEMO_FIXTURE" and snapshot.get("authoritative") is not False:
         errors.append("DEMO_FIXTURE must be non-authoritative")
+    if mode == "SOURCE_SNAPSHOT":
+        source_commit = snapshot.get("source_commit")
+        if not isinstance(source_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", source_commit):
+            errors.append("SOURCE_SNAPSHOT requires a full source_commit SHA")
 
     nodes = graph.get("nodes")
     edges = graph.get("edges")
@@ -65,10 +70,10 @@ def validate_graph_document(graph: dict[str, Any]) -> list[str]:
             errors.append(f"node {node_id} has invalid level")
         if node.get("status") not in ALLOWED_STATUS:
             errors.append(f"node {node_id} has invalid status")
+        if mode in {"DEMO_FIXTURE", "SOURCE_SNAPSHOT"} and node.get("status") != "UNKNOWN":
+            errors.append(f"{mode} node {node_id} must remain UNKNOWN")
         if node.get("status") == "VERIFIED" and not node.get("evidence_ref"):
             errors.append(f"VERIFIED node {node_id} requires evidence_ref")
-        if mode == "DEMO_FIXTURE" and node.get("status") != "UNKNOWN":
-            errors.append(f"DEMO_FIXTURE node {node_id} must remain UNKNOWN")
 
         position = node.get("position")
         if not isinstance(position, dict) or not all(
@@ -83,6 +88,18 @@ def validate_graph_document(graph: dict[str, Any]) -> list[str]:
             errors.append(f"node {node_id} has invalid source state")
         elif source.get("state") == "VERIFIED_SOURCE" and not source.get("ref"):
             errors.append(f"VERIFIED_SOURCE node {node_id} requires source.ref")
+
+        attributes = node.get("attributes", {})
+        if not isinstance(attributes, dict):
+            errors.append(f"node {node_id} attributes must be an object")
+        else:
+            for key, value in attributes.items():
+                if not isinstance(key, str) or not key.strip():
+                    errors.append(f"node {node_id} has an invalid attribute key")
+                if value is not None and not isinstance(value, (str, int, float, bool)):
+                    errors.append(f"node {node_id} attribute {key} must be a scalar")
+                if isinstance(value, float) and not math.isfinite(value):
+                    errors.append(f"node {node_id} attribute {key} must be finite")
 
     for node_id, node in node_by_id.items():
         parent_id = node.get("parent_id")
@@ -122,12 +139,11 @@ def validate_graph_document(graph: dict[str, Any]) -> list[str]:
 
     return errors
 
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "graph", nargs="?",
-        default=str(ROOT / "apps/mission-control/src/lib/architecture/example-graph.json"),
+        default=str(ROOT / "apps/mission-control/src/lib/architecture/source-graph.json"),
     )
     args = parser.parse_args()
     path = Path(args.graph)
@@ -143,7 +159,6 @@ def main() -> int:
         return 1
     print(f"PASS: {path} ({len(graph.get('nodes', []))} nodes, {len(graph.get('edges', []))} edges)")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

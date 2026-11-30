@@ -1,98 +1,116 @@
-# HSO 360° Architecture Observatory: Lightweight 3D Rendering Core
+# HSO 360° Architecture Observatory: Lightweight Progressive Semantic 3D Core
 
-**Implementation slice:** authenticated local preview  
 **Route:** \`/architecture\`  
+**Source graph:** \`apps/mission-control/src/lib/architecture/source-graph.json\`  
 **Graph contract:** \`contracts/architecture-graph.schema.json\`
 
 ## Objective
 
-Represent HSO as an editable semantic LEGO system. The renderer is a spatial navigation layer, not a photorealistic CAD package. One graph contract should eventually power 3D, 2D dependency maps, tables, inspectors and architecture time-travel.
+Represent the HSO ecosystem as a semantic digital-brick workspace. The 3D scene is a navigation and composition surface, not a photorealistic CAD engine. One graph contract powers the spatial scene, object stack, inspector and portable JSON draft.
 
-## Current boundary
+## Source-backed graph
 
-This branch adds a graph contract and demo fixture, server-side Supabase Auth plus active-member gate, lazy-loaded 3D renderer, progressive level projection, object inspector, block palette, local connections, snap-grid movement, guarded local deletion and JSON export.
+The renderer consumes a deterministic, read-only projection generated from:
 
-The current graph is a non-authoritative fixture with 16 nodes and 15 relationships. It is not connected to Supabase, GitHub catalog, Notion or live plugin runtime. All statuses remain UNKNOWN. The HSMART node is a related-platform reference only; no HSMART-to-HSO integration contract is asserted. Browser edits are local and are never sent to a backend.
+- \`catalog/plugins.json\` — plugin identities, domains, responsibility boundaries and source pointers.
+- \`catalog/repositories.json\` — repository identities, roles, pins and submodule paths.
+- \`catalog/compatibility-matrix.json\` — declared cross-plugin handoffs.
+- \`catalog/distribution-registry.json\` — package status, version metadata and dependency-assessment state.
+
+The generated snapshot currently includes 26 plugin identities, 10 external repository records, 6 governance/catalog objects, 7 Mission Control/Observatory components and 15 integration connector blocks. The HSO parent repository itself is the root platform node.
+
+This is a **source snapshot**, not a live database or runtime graph. All node runtime statuses remain \`UNKNOWN\`. A repository pin is evidence of a recorded source reference, not proof that the remote source is current, package bytes match, a host has installed the plugin, or a call can execute. Registry integration edges represent declared mappings and handoffs only.
+
+Run the generator and check for deterministic drift:
+
+~~~bash
+python tools/build_architecture_snapshot.py
+python tools/build_architecture_snapshot.py --check
+python tools/validate_architecture_graph.py
+python -m unittest discover -s tests -p 'test_architecture*.py' -v
+~~~
+
+When the catalog changes, regenerate the snapshot with the exact commit that contains the catalog state and review the resulting JSON diff. Never relabel a source snapshot as live telemetry.
 
 ## Progressive semantic LOD
 
-| Level | Representation | Default behavior |
+| Level | Representation | Behavior |
 |---|---|---|
-| L0 | Platform / ecosystem | Show main platform identities |
-| L1 | Domain / subsystem | Reveal a subsystem on deeper inspection |
-| L2 | Repository / service / data / contract | Reveal component-level structure |
-| L3 | Skill / script / endpoint / internal object | Finest detail; load only on demand |
+| L0 | HSO platform root | Ecosystem identity and overall navigation |
+| L1 | Major architecture containers | Plugin portfolio, source repositories, catalog/governance, Mission Control/Observatory |
+| L2 | Plugin, repository, registry and service blocks | Primary working view |
+| L3 | Integration/contract connector blocks | Detailed handoff topology |
 
-The selected LOD is a detail ceiling. Nodes deeper than the ceiling and edges whose endpoints are hidden are excluded from the renderer.
+The selected level is a detail ceiling. Nodes deeper than the ceiling and edges with hidden endpoints are removed before rendering. The initial L2 view gives an inspectable ecosystem without forcing every connector detail into the first frame.
 
-## Rendering budget
+## Lightweight rendering budget
 
-- Instanced LEGO body and stud meshes; no per-node geometry or material allocation.
+- Instanced LEGO body and stud meshes; no individual geometry/material per block.
 - \`frameloop="demand"\`: no intentional continuous idle animation loop.
-- Device pixel ratio capped at 1.5; antialias disabled; low-power WebGL preference.
-- No real-time shadows, physics engine, GLTF assets, post-processing or 3D text labels in the initial slice.
-- Metadata and labels stay in DOM panels, not in 3D geometry.
-- Renderer is dynamically imported only on \`/architecture\`; the existing Mission Control landing page does not load the 3D scene.
-- Instanced mesh frustum culling remains enabled and bounds are recomputed after transforms update.
+- Device pixel ratio capped at 1.5, antialias disabled and low-power WebGL preference.
+- One batched line geometry for visible relationships.
+- No real-time shadows, physics, GLTF assets, post-processing or 3D text labels in this slice.
+- Metadata and long labels remain in DOM panels.
+- Renderer is dynamically imported only on \`/architecture\`; Mission Control landing remains independent.
+- Semantic type colors distinguish UNKNOWN blocks; status colors are reserved for evidence-backed states.
+- Scene remains spatially navigable through the object stack and inspector when WebGL is unavailable.
 
-The current example is small. Large-graph throughput is not claimed until a representative benchmark is run on target devices.
+The current registry projection is a small baseline. Large-graph performance is not claimed until representative benchmarks are run.
 
-## LEGO interaction rules
+## Digital-brick interaction model
 
-- Palette adds Plugin, Service, Data or Contract blocks under the selected parent.
-- New blocks are \`LOCAL_DRAFT\` and \`UNKNOWN\`.
-- Connect mode creates \`RELATED_TO\`, not a production dependency or approved contract.
-- Move controls use discrete grid increments.
-- Only a local draft leaf can be deleted. Reference/catalog blocks are locked.
-- JSON export produces a review file; it does not update source of truth.
+- Select blocks through the scene or object stack.
+- Add Plugin, Service, Data or Contract child blocks to a selected L0–L2 container.
+- New blocks are \`LOCAL_DRAFT\` and \`UNKNOWN\`; they are not silently registered.
+- Connect mode creates \`RELATED_TO\`, not an approved dependency.
+- Snap movement relocates the selected block and its descendant hierarchy together.
+- Only local draft leaf blocks can be deleted. Source-backed blocks are locked.
+- JSON export creates a portable local draft; it does not update GitHub, Supabase or Notion.
+- Reset restores the generated source snapshot.
 
-## Evidence invariants
+## Provenance and evidence invariants
 
-- A \`DEMO_FIXTURE\` cannot be authoritative.
-- Every fixture node must remain \`UNKNOWN\`.
-- \`VERIFIED\` nodes and edges require a non-empty evidence reference.
-- Edge endpoints must resolve; self-links and duplicate identities are rejected.
-- Every parent must exist and have a shallower level than its child.
-- Repository URLs, names and reference paths do not prove availability, health, authorization or execution.
+- A \`DEMO_FIXTURE\` or \`SOURCE_SNAPSHOT\` cannot be authoritative.
+- Every source-snapshot node remains \`UNKNOWN\` for runtime status.
+- A \`VERIFIED_SOURCE\` reference must have a non-empty source locator.
+- A \`VERIFIED\` edge must have an evidence reference to its registry record.
+- Parent identities must exist and be at a shallower semantic level.
+- Duplicate node/edge IDs, dangling edges, self-links and non-finite positions are rejected.
+- Dependency metadata marked \`not_assessed\` remains unknown; an empty current array is not rendered as proof that no dependency exists.
+- Optional handoffs and routing relationships are not promoted into hard dependencies.
 
 ## Security and governance
 
-The route checks authenticated Supabase user and active \`public.hso_members\` membership server-side. The visualization has no database write path, GitHub mutation, credentials, deployment action or approval endpoint. A future write-capable workspace must separate draft proposals from canonical data and bind every consequential action to GOV-01 approval over exact repository, SHA, scope digest, CI evidence, expiry and nonce.
+The route requires Supabase Auth and an active \`public.hso_members\` membership, checked server-side. The visualization has no backend write path, credential access, GitHub mutation, source-registry writer, approval endpoint or execution action.
 
-## Validation
-
-\`\`\`bash
-python tools/validate_architecture_graph.py
-python -m unittest discover -s tests -p 'test_architecture_graph.py' -v
-\`\`\`
-
-Mission Control CI also runs TypeScript checking and Next.js build. Manual browser checks are still required for WebGL available/unavailable, responsive layout, scene selection and route authorization.
+A future persistence/remediation workflow must separate proposals from canonical records and bind every consequential action to GOV-01 approval over exact repository/target, operation, base/head SHA, scope digest, CI evidence, expiry and nonce. A graph selection is never authorization to change the selected system.
 
 ## Acceptance state
 
-| Gate | Current state |
+| Gate | State |
 |---|---|
-| Graph contract and negative tests | Implemented; CI execution pending |
-| Auth and active membership gate | Implemented in route; runtime verification pending |
-| L0–L3 projection | Implemented; browser verification pending |
+| Source-backed catalog projection | Implemented in generator and static snapshot |
+| Graph contract and negative tests | Implemented; latest CI required |
+| Auth and active-member route gate | Implemented; host/browser acceptance still required |
+| L0–L3 progressive projection | Implemented in client model |
 | Instancing and demand rendering | Implemented by design; device benchmark pending |
-| Local LEGO manipulation and JSON export | Implemented in local browser state |
-| Live source adapter / graph snapshot | Not implemented |
+| LEGO local composition and JSON export | Implemented in browser state |
+| Live Supabase/GitHub/Notion read adapter | Not implemented |
+| Live runtime health and invocation states | Not implemented |
 | Gap findings and contextual repair proposals | Not implemented |
-| Persistence / governed mutation / execution receipt | Not implemented |
+| Persisted draft/proposal API and governed execution | Not implemented |
 
-### Proposed performance targets, not measured results
+### Performance targets, not measured results
 
-Target 30+ FPS on a representative 500-node graph on a typical laptop and 55–60 FPS on desktop during camera interaction. Measure frame time, CPU/GPU use, memory, route chunk size, first interactive time and selection latency. Do not use average FPS alone as proof of quality.
+Proposed initial targets: 30+ FPS on a representative 500-node graph on a typical laptop and 55–60 FPS on desktop during camera interaction. Measure frame time, CPU/GPU use, memory, route chunk size, first interactive time and selection latency. Do not treat these targets as achieved until tested on named devices.
 
 ## Next stages
 
-1. Read-only source adapters for catalog, repositories and evidence.
-2. Provenance envelope: source authority, exact commit, digest, capture timestamp and freshness.
-3. 2D graph view for dense dependency exploration.
-4. Gap/finding overlays with analysis-only remediation proposals.
-5. Immutable graph snapshots for architecture time-travel.
-6. Local draft persistence and a server-side proposal API.
-7. GOV-01-bound execution only after exact-head and evidence validation.
+1. Add read-only adapters and provenance envelopes for live source refresh.
+2. Add a dense 2D dependency view for larger graphs.
+3. Add findings/gap overlays and analysis-only repair proposals.
+4. Add immutable snapshots for architecture time-travel.
+5. Add persisted drafts and proposal review, still separate from canonical write paths.
+6. Add GOV-01-bound execution only after exact-head and evidence checks.
 
 **No process without record. No progress without evidence. No change without history. No closure without audit.**

@@ -4,16 +4,34 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { useEffect, useMemo, useRef } from "react";
-import type { ArchitectureEdge, ArchitectureLevel, ArchitectureNode } from "@/lib/architecture/model";
+import type { ArchitectureEdge, ArchitectureLevel, ArchitectureNode, ArchitectureNodeKind } from "@/lib/architecture/model";
 
-const STATUS: Record<ArchitectureNode["status"], string> = {
+const STATUS_COLOR: Record<ArchitectureNode["status"], string> = {
   VERIFIED: "#40c99a",
   IN_PROGRESS: "#61a7ff",
   DEGRADED: "#e8b45a",
   BLOCKED: "#ef7181",
   UNKNOWN: "#73849c",
 };
+
+const KIND_COLOR: Record<ArchitectureNodeKind, string> = {
+  PLATFORM: "#8ca8ce",
+  DOMAIN: "#8b9dc2",
+  REPOSITORY: "#6e91aa",
+  SERVICE: "#62a79c",
+  PLUGIN: "#7197d0",
+  DATA: "#a18cc9",
+  CONTRACT: "#c89e61",
+  POLICY: "#ba879b",
+  COMPONENT: "#6f9c98",
+};
+
 const SCALE: Record<ArchitectureLevel, number> = { 0: 3.2, 1: 2.6, 2: 2, 3: 1.45 };
+
+function colorForNode(node: ArchitectureNode): THREE.Color {
+  const color = node.status === "UNKNOWN" ? KIND_COLOR[node.kind] : STATUS_COLOR[node.status];
+  return new THREE.Color(color);
+}
 
 function DemandControls() {
   const { camera, gl, invalidate } = useThree();
@@ -23,7 +41,7 @@ function DemandControls() {
     controls.enableDamping = true;
     controls.dampingFactor = 0.09;
     controls.minDistance = 7;
-    controls.maxDistance = 40;
+    controls.maxDistance = 60;
     controls.maxPolarAngle = Math.PI / 2.05;
     controls.target.set(0, 1.7, 0);
     const onChange = () => invalidate();
@@ -65,13 +83,17 @@ function BrickInstances({
       object.scale.set(size, 1, size * 0.78);
       object.updateMatrix();
       mesh.setMatrixAt(index, object.matrix);
-      mesh.setColorAt(index, node.id === selectedId ? selectedColor : new THREE.Color(STATUS[node.status]));
+      mesh.setColorAt(index, node.id === selectedId ? selectedColor : colorForNode(node));
       for (let stud = 0; stud < 2; stud += 1) {
-        object.position.set(node.position.x + (stud === 0 ? -size * 0.24 : size * 0.24), node.position.y + 0.285, node.position.z);
+        object.position.set(
+          node.position.x + (stud === 0 ? -size * 0.24 : size * 0.24),
+          node.position.y + 0.285,
+          node.position.z,
+        );
         object.scale.set(size * 0.28, 1, size * 0.28);
         object.updateMatrix();
         studMesh.setMatrixAt(index * 2 + stud, object.matrix);
-        studMesh.setColorAt(index * 2 + stud, node.id === selectedId ? selectedColor : new THREE.Color(STATUS[node.status]));
+        studMesh.setColorAt(index * 2 + stud, node.id === selectedId ? selectedColor : colorForNode(node));
       }
     });
     mesh.instanceMatrix.needsUpdate = true;
@@ -144,17 +166,17 @@ export default function ArchitectureScene({
   );
   return (
     <Canvas
-      camera={{ position: [13, 13, 19], fov: 42, near: 0.1, far: 120 }}
+      camera={{ position: [22, 20, 26], fov: 42, near: 0.1, far: 160 }}
       dpr={[1, 1.5]}
       frameloop="demand"
       gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
-      fallback={<div className="arch-canvas-fallback">WebGL tidak tersedia. Gunakan object stack 2D.</div>}
+      fallback={<div className="arch-canvas-fallback">WebGL tidak tersedia. Object stack dan inspector 2D tetap dapat digunakan.</div>}
       onPointerMissed={() => onSelect("")}
     >
       <color attach="background" args={["#09121f"]} />
       <ambientLight intensity={1.4} />
       <directionalLight position={[8, 16, 10]} intensity={1.25} />
-      <gridHelper args={[42, 42, "#314761", "#1a2a40"]} position={[0, 0.02, 0]} />
+      <gridHelper args={[100, 100, "#314761", "#1a2a40"]} position={[0, 0.02, 0]} />
       <axesHelper args={[2]} />
       <RelationshipLines nodes={nodes} edges={edges} />
       {layers.map((layer) => (
