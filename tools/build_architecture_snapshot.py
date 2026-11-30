@@ -35,10 +35,10 @@ def repo_ref(repository: dict[str, Any]) -> tuple[str, str | None]:
         return "VERIFIED_SOURCE", f"https://github.com/{full_name}/tree/{pin}"
     return "REFERENCE_ONLY", repository.get("url") or f"https://github.com/{full_name}"
 
-def grid_position(center_x: float, center_z: float, index: int, columns: int, spacing: float, level: int) -> dict[str, float]:
+def grid_position(center_x: float, center_z: float, index: int, columns: int, spacing: float, level: int, total_count: int) -> dict[str, float]:
     column = index % columns
     row = index // columns
-    rows = math.ceil((index + 1) / columns)
+    rows = math.ceil(total_count / columns)
     return {
         "x": center_x + (column - (columns - 1) / 2) * spacing,
         "y": 0.5 + level,
@@ -169,7 +169,7 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         }
         add_node(
             key, plugin.get("display_name") or key, "PLUGIN", 2, "plugin-portfolio",
-            grid_position(-24, 0, index, 6, 6, 2),
+            grid_position(-24, 0, index, 6, 6, 2, len(plugins)),
             (plugin.get("purpose") or "Plugin identity from the parent registry.")[:320],
             state, source_ref, attributes,
         )
@@ -199,7 +199,7 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         add_node(
             f"repo-{repository_id}", repository.get("full_name") or repository_id,
             "REPOSITORY", 2, "source-repositories",
-            grid_position(24, 0, index, 4, 7, 2),
+            grid_position(24, 0, index, 4, 7, 2, len(external_repositories)),
             repository.get("notes", "Repository identity from the parent source inventory.")[:300],
             state, reference, attributes,
         )
@@ -233,7 +233,7 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         governance_ids.add(node_id)
         add_node(
             node_id, label, kind, 2, "governance-contracts",
-            grid_position(0, 22, index, 3, 6, 2),
+            grid_position(0, 22, index, 3, 6, 2, len(governance_components)),
             summary, "VERIFIED_SOURCE", file_ref(source_path, source_commit),
             {"source_path": source_path},
         )
@@ -255,7 +255,7 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         ref_commit = source_commit if source_state == "VERIFIED_SOURCE" else "527d710a9081028698798e8bf5c8625e4ca74eb9"
         add_node(
             node_id, label, kind, 2, "mission-control-observatory",
-            grid_position(0, -22, index, 3, 6, 2),
+            grid_position(0, -22, index, 3, 6, 2, len(operational_components)),
             summary, source_state, file_ref(source_path, ref_commit),
             {"source_path": source_path, "implementation_state": "FOUNDATION_PREVIEW" if source_state == "LOCAL_DRAFT" else "REGISTERED"},
         )
@@ -283,7 +283,7 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         }
         add_node(
             f"contract-{integration_id.lower()}", integration_id, "CONTRACT", 3,
-            "compatibility-matrix", grid_position(0, 29, index, 4, 5, 3),
+            "compatibility-matrix", grid_position(0, 29, index, 4, 5, 3, len(integrations)),
             integration.get("purpose", "Declared integration handoff; runtime invocation is not implied.")[:300],
             "VERIFIED_SOURCE",
             file_ref("catalog/compatibility-matrix.json", source_commit, f"integration_id={integration_id}"),
@@ -319,8 +319,8 @@ def main() -> int:
         rendered = json.dumps(graph, ensure_ascii=False, indent=2) + "\n"
         output = Path(args.output)
         if args.check:
-            current = output.read_text(encoding="utf-8")
-            if current != rendered:
+            current = json.loads(output.read_text(encoding="utf-8"))
+            if current != graph:
                 print(f"FAIL: generated snapshot is stale: {output}")
                 return 1
             print(f"PASS: source snapshot matches registries ({len(graph['nodes'])} nodes, {len(graph['edges'])} edges)")

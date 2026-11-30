@@ -131,7 +131,7 @@
       "position": {
         "x": -39,
         "y": 2.5,
-        "z": 0
+        "z": -12
       },
       "status": "UNKNOWN",
       "summary": "Renderer-neutral production engine for health-promotion explainer media. Converts an approved PVEE health-truth/campaign handoff into visual identity, storyboard, motion, prompt references, audio/scene timing, renderer manifest, production QA and technical delivery.",
@@ -163,7 +163,7 @@
       "position": {
         "x": -33,
         "y": 2.5,
-        "z": 0
+        "z": -12
       },
       "status": "UNKNOWN",
       "summary": "Owns the engineering lifecycle for AI skills and plugins: intake, capability readiness, baseline, accepted architecture, controlled implementation, regression, independent verification, repository handoff and release preparation.",
@@ -195,7 +195,7 @@
       "position": {
         "x": -27,
         "y": 2.5,
-        "z": 0
+        "z": -12
       },
       "status": "UNKNOWN",
       "summary": "Independent assurance and redesign system for AI skills, prompts and plugin packages: evaluate evidence and architecture, score against criteria, expose gaps/risks, derive Octa-Prompt redesign and produce accepted change recommendations.",
@@ -227,7 +227,7 @@
       "position": {
         "x": -21,
         "y": 2.5,
-        "z": 0
+        "z": -12
       },
       "status": "UNKNOWN",
       "summary": "Specialist for restoration of old, damaged, faded, blurred, noisy or degraded photographs, with conservative reconstruction and preservation of original identity, historical context and visual evidence.",
@@ -259,7 +259,7 @@
       "position": {
         "x": -15,
         "y": 2.5,
-        "z": 0
+        "z": -12
       },
       "status": "UNKNOWN",
       "summary": "Structural auditor and architect of prompts under the eight Octa-Prompt pillars. Examines prompt completeness, consistency, authority, workflow, guardrails, recovery, completion gates and output schema; builds or revises prompts to that standard.",
@@ -291,7 +291,7 @@
       "position": {
         "x": -9,
         "y": 2.5,
-        "z": 0
+        "z": -12
       },
       "status": "UNKNOWN",
       "summary": "General analytical methodology engine. Selects and applies methods to investigate almost any suitable topic or decision across business, organizations, policy, society, technology, risk, strategy, evidence and evaluation.",
@@ -323,7 +323,7 @@
       "position": {
         "x": -39,
         "y": 2.5,
-        "z": 3
+        "z": -6
       },
       "status": "UNKNOWN",
       "summary": "Audio/voice-over-first production system. Owns source audio inspection, transcript and speaker provenance, timing precision, narrative segmentation, VO direction, sound design, subtitle synchronization, audio post and audio-led motion handoff.",
@@ -355,7 +355,7 @@
       "position": {
         "x": -33,
         "y": 2.5,
-        "z": 3
+        "z": -6
       },
       "status": "UNKNOWN",
       "summary": "Source-content-to-prompt system. Analyzes a supplied image, video, document, design, concept or other accessible content, extracts its relevant visual/semantic structure and constructs a reconstructed or new prompt for a target generator.",
@@ -387,7 +387,7 @@
       "position": {
         "x": -27,
         "y": 2.5,
-        "z": 3
+        "z": -6
       },
       "status": "UNKNOWN",
       "summary": "Defensive AI-agent security specialist. Threat-models jailbreak, prompt injection, context poisoning, tool misuse, data exfiltration and authorization failure; designs safe tests, layered defenses and incident response.",
@@ -419,7 +419,7 @@
       "position": {
         "x": -21,
         "y": 2.5,
-        "z": 3
+        "z": -6
       },
       "status": "UNKNOWN",
       "summary": "General visual-first motion-graphics and explainer production system. Owns visual concept, art direction, narrative-to-scene translation, storyboard, kinetic typography, motion choreography, timeline, render/export planning and visual delivery QA.",
@@ -451,7 +451,7 @@
       "position": {
         "x": -15,
         "y": 2.5,
-        "z": 3
+        "z": -6
       },
       "status": "UNKNOWN",
       "summary": "AI-agent lifecycle and ecosystem controller. Owns agent ideation, requirements, system design, implementation coordination, runtime integration, deployment, operations, versioning, tenant/registry, access and scale.",
@@ -483,7 +483,7 @@
       "position": {
         "x": -9,
         "y": 2.5,
-        "z": 3
+        "z": -6
       },
       "status": "UNKNOWN",
       "summary": "General-purpose photo editing and enhancement. Owns localized retouch, portrait cleanup, light/color correction, object/background editing, compositing, product/vehicle photography, detail enhancement, crop and social formatting.",
@@ -515,7 +515,7 @@
       "position": {
         "x": -39,
         "y": 2.5,
-        "z": 6
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "Technical anatomy and forensic reconstruction engine for AI plugins, skills, agents and related software systems. Examines manifests, skill topology, instruction logic, dependencies, schemas, tools, permissions, code, tests, evidence and failure paths; supervises controlled repair and independent verification.",
@@ -547,7 +547,7 @@
       "position": {
         "x": -33,
         "y": 2.5,
-        "z": 6
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "Compatibility redirect and migration aid that points to the A.S.F.R.E.E canonical package.",
@@ -579,7 +579,7 @@
       "position": {
         "x": -27,
         "y": 2.5,
-        "z": 6
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "General knowledge-work command workbench for learning, explanation, research, writing, critical thinking, productivity and coding workflows.",
@@ -611,7 +611,7 @@
       "position": {
         "x": -21,
         "y": 2.5,
-        "z": 6
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "56 command-alias library and task-profile router. Provides compact command-driven modes for writing, research, decision, strategy, career, business, health, learning and productivity.",
@@ -643,7 +643,7 @@
       "position": {
         "x": -15,
         "y": 2.5,
-        "z": 6
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "Capability inventory and staged-adoption catalog. Discovers and classifies skills, tools, workflows and agents; maps domains/dependencies/provenance and distinguishes discovered, inventoried, adapted, packaged, host-tested and executable states.",
@@ -675,7 +675,7 @@
       "position": {
         "x": -9,
         "y": 2.5,
-        "z": 6
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "Competency-development system that helps individuals and teams diagnose, learn, practice, simulate, apply and evaluate 12 People Skills and 8 Business Skills. Its reference catalogue contains 100 title-author entries transcribed from a user-supplied image.",
@@ -707,7 +707,7 @@
       "position": {
         "x": -39,
         "y": 2.5,
-        "z": 9
+        "z": 6
       },
       "status": "UNKNOWN",
       "summary": "Workflow and project-system architect. Designs reusable modular workflows, SOPs, project/workspace boundaries, handoffs, orchestration topology and automation design.",
@@ -739,7 +739,7 @@
       "position": {
         "x": -33,
         "y": 2.5,
-        "z": 9
+        "z": 6
       },
       "status": "UNKNOWN",
       "summary": "Business-domain operating system for strategy, market/customer insight, brand, product, marketing, finance, sales, customer lifecycle, operations, analytics and learning products.",
@@ -771,7 +771,7 @@
       "position": {
         "x": -27,
         "y": 2.5,
-        "z": 9
+        "z": 6
       },
       "status": "UNKNOWN",
       "summary": "Health-promotion communication authority for source dossier, health-claim evidence, Health Truth Registry/Fact Lock, audience and behavior objectives, campaign integrity, risk/ethics/accessibility governance and evaluation of audience outcomes.",
@@ -803,7 +803,7 @@
       "position": {
         "x": -21,
         "y": 2.5,
-        "z": 9
+        "z": 6
       },
       "status": "UNKNOWN",
       "summary": "A jointly evolved roadmap competency with two first-class manifestations: PRE Standalone and the native RPEDS workstream in A.S.F.R.E.E. They share the R0–R9 kernel, roadmap model, evidence/progress/gate contracts, adaptive planning, process audit, assurance, capability learning and release lineage while retaining dist",
@@ -835,7 +835,7 @@
       "position": {
         "x": -15,
         "y": 2.5,
-        "z": 9
+        "z": 6
       },
       "status": "UNKNOWN",
       "summary": "Engineering-method system for coding work: codebase understanding, minimal complete change design, repository audit, contextual change review, risk-based testing, security/reliability gates and evidence-based debt/efficiency evaluation.",
@@ -867,7 +867,7 @@
       "position": {
         "x": -9,
         "y": 2.5,
-        "z": 9
+        "z": 6
       },
       "status": "UNKNOWN",
       "summary": "A modular workday operating system that turns scattered tasks, projects, meetings, messages and notes into traceable priorities, schedules, follow-ups, learning reviews and guarded automation designs. Includes a dedicated Octa-Prompt prompt generator.",
@@ -963,7 +963,7 @@
       "position": {
         "x": 13.5,
         "y": 2.5,
-        "z": 0
+        "z": -7
       },
       "status": "UNKNOWN",
       "summary": "Repository identity from the parent source inventory.",
@@ -992,7 +992,7 @@
       "position": {
         "x": 20.5,
         "y": 2.5,
-        "z": 0
+        "z": -7
       },
       "status": "UNKNOWN",
       "summary": "Repository identity from the parent source inventory.",
@@ -1021,7 +1021,7 @@
       "position": {
         "x": 27.5,
         "y": 2.5,
-        "z": 0
+        "z": -7
       },
       "status": "UNKNOWN",
       "summary": "Repository identity from the parent source inventory.",
@@ -1050,7 +1050,7 @@
       "position": {
         "x": 34.5,
         "y": 2.5,
-        "z": 0
+        "z": -7
       },
       "status": "UNKNOWN",
       "summary": "Repository identity from the parent source inventory.",
@@ -1079,7 +1079,7 @@
       "position": {
         "x": 13.5,
         "y": 2.5,
-        "z": 3.5
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "Separate Universal AI Ecosystem Infrastructure Platform. Not one of the 20 plugins and not a plugin source repository.",
@@ -1108,7 +1108,7 @@
       "position": {
         "x": 20.5,
         "y": 2.5,
-        "z": 3.5
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "Current Plugin Creator deployment is 4.1.12 while public GitHub source is 4.1.9. Pinned as official source but explicitly marked behind. Parent contains only the 16 current SKILL.md instructions at owner's request; binaries and unrelated assets are excluded.",
@@ -1137,7 +1137,7 @@
       "position": {
         "x": 27.5,
         "y": 2.5,
-        "z": 3.5
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "Repository identity from the parent source inventory.",
@@ -1166,7 +1166,7 @@
       "position": {
         "x": 34.5,
         "y": 2.5,
-        "z": 3.5
+        "z": 0
       },
       "status": "UNKNOWN",
       "summary": "Repository identity from the parent source inventory.",
@@ -1253,7 +1253,7 @@
       "position": {
         "x": -6,
         "y": 2.5,
-        "z": 22
+        "z": 19
       },
       "status": "UNKNOWN",
       "summary": "Machine-readable identity, responsibility and source-state records.",
@@ -1275,7 +1275,7 @@
       "position": {
         "x": 0,
         "y": 2.5,
-        "z": 22
+        "z": 19
       },
       "status": "UNKNOWN",
       "summary": "Canonical repository identities, roles, pins and source inventory.",
@@ -1297,7 +1297,7 @@
       "position": {
         "x": 6,
         "y": 2.5,
-        "z": 22
+        "z": 19
       },
       "status": "UNKNOWN",
       "summary": "Declared producer-to-consumer integration contracts. A contract is not proof of live invocation.",
@@ -1385,7 +1385,7 @@
       "position": {
         "x": -6,
         "y": 2.5,
-        "z": -22
+        "z": -28
       },
       "status": "UNKNOWN",
       "summary": "Authenticated Next.js operational read model. Its credentials and live synchronization remain separate acceptance gates.",
@@ -1408,7 +1408,7 @@
       "position": {
         "x": 0,
         "y": 2.5,
-        "z": -22
+        "z": -28
       },
       "status": "UNKNOWN",
       "summary": "Normalized operational snapshots and event inbox; never overrides authoritative source systems.",
@@ -1431,7 +1431,7 @@
       "position": {
         "x": 6,
         "y": 2.5,
-        "z": -22
+        "z": -28
       },
       "status": "UNKNOWN",
       "summary": "Local architecture composition workspace on the draft feature branch.",
@@ -1454,7 +1454,7 @@
       "position": {
         "x": -6,
         "y": 2.5,
-        "z": -19
+        "z": -22
       },
       "status": "UNKNOWN",
       "summary": "Instanced semantic blocks, demand rendering, capped DPR and progressive LOD.",
@@ -1477,7 +1477,7 @@
       "position": {
         "x": 0,
         "y": 2.5,
-        "z": -19
+        "z": -22
       },
       "status": "UNKNOWN",
       "summary": "Versioned graph shape with source and evidence invariants.",
@@ -1500,7 +1500,7 @@
       "position": {
         "x": 6,
         "y": 2.5,
-        "z": -19
+        "z": -22
       },
       "status": "UNKNOWN",
       "summary": "Fail-closed structural and evidence validation for architecture snapshots.",
@@ -1546,7 +1546,7 @@
       "position": {
         "x": -7.5,
         "y": 3.5,
-        "z": 29
+        "z": 21.5
       },
       "status": "UNKNOWN",
       "summary": "Method blueprint supports technical plugin anatomy; A.S.F.R.E.E retains technical case authority.",
@@ -1577,7 +1577,7 @@
       "position": {
         "x": -2.5,
         "y": 3.5,
-        "z": 29
+        "z": 21.5
       },
       "status": "UNKNOWN",
       "summary": "A.S.F.R.E.E transfers a traceable technical anatomy dossier; Evaluator Team owns independent quality judgement.",
@@ -1608,7 +1608,7 @@
       "position": {
         "x": 2.5,
         "y": 3.5,
-        "z": 29
+        "z": 21.5
       },
       "status": "UNKNOWN",
       "summary": "Evaluator Team transfers accepted findings and acceptance criteria; SDO is the sole repository write owner.",
@@ -1639,7 +1639,7 @@
       "position": {
         "x": 7.5,
         "y": 3.5,
-        "z": 29
+        "z": 21.5
       },
       "status": "UNKNOWN",
       "summary": "SDO returns implementation/regression evidence; Evaluator Team independently retests and may reject.",
@@ -1670,7 +1670,7 @@
       "position": {
         "x": -7.5,
         "y": 3.5,
-        "z": 31.5
+        "z": 26.5
       },
       "status": "UNKNOWN",
       "summary": "Finder reconstructs a prompt from content; Anatomi owns optional eight-pillar structural hardening.",
@@ -1701,7 +1701,7 @@
       "position": {
         "x": -2.5,
         "y": 3.5,
-        "z": 31.5
+        "z": 26.5
       },
       "status": "UNKNOWN",
       "summary": "Anatomi owns prompt architecture; SDO owns package/source implementation and release lifecycle.",
@@ -1732,7 +1732,7 @@
       "position": {
         "x": 2.5,
         "y": 3.5,
-        "z": 31.5
+        "z": 26.5
       },
       "status": "UNKNOWN",
       "summary": "Old, aged, damaged or archival restoration routes directly to Master Photo Restoration; routine editing stays with Photo Fixer.",
@@ -1763,7 +1763,7 @@
       "position": {
         "x": 7.5,
         "y": 3.5,
-        "z": 31.5
+        "z": 26.5
       },
       "status": "UNKNOWN",
       "summary": "GODEX owns audio source/timing truth; Motion Graphic owns visual beats, storyboard and choreography.",
@@ -1794,7 +1794,7 @@
       "position": {
         "x": -7.5,
         "y": 3.5,
-        "z": 34
+        "z": 31.5
       },
       "status": "UNKNOWN",
       "summary": "GODEX supplies verified audio/VO/timing assets; Video Explainer integrates them into Promkes production.",
@@ -1825,7 +1825,7 @@
       "position": {
         "x": -2.5,
         "y": 3.5,
-        "z": 34
+        "z": 31.5
       },
       "status": "UNKNOWN",
       "summary": "PVEE owns health truth, Fact Lock and approved campaign brief; Video Explainer owns technical scene/renderer production.",
@@ -1856,7 +1856,7 @@
       "position": {
         "x": 2.5,
         "y": 3.5,
-        "z": 34
+        "z": 31.5
       },
       "status": "UNKNOWN",
       "summary": "Motion Graphic supplies distinct visual-art-direction support; Video Explainer integrates it under PVEE health constraints.",
@@ -1887,7 +1887,7 @@
       "position": {
         "x": 7.5,
         "y": 3.5,
-        "z": 34
+        "z": 31.5
       },
       "status": "UNKNOWN",
       "summary": "Video Explainer owns technical production QA; PVEE owns health communication safety and outcome interpretation.",
