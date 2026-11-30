@@ -6,7 +6,7 @@ begin
  select * into h from public.pre_host_subscriptions where host_id='asfree-rpeds';
  if r.adoption_state<>'VERIFIED' or r.readback_version<>'0.1.6'
     or r.readback_digest<>'1710d59089480ca5f1a54be0c243abdd33dd5425965553c76ffecdf037a4317c'
-    or r.artifact_sha256<>'1710d59089480ca5f1a54be0c243abdd33dd5425965553c76ffecdf037a4317'
+    or r.artifact_sha256<>'1710d59089480ca5f1a54be0c243abdd33dd5425965553c76ffecdf037a4317c'
     or r.reason<>'legacy runtime label awaiting classification'
     or r.receipt_payload<>'{"historical":"preserve-exactly","attempt":1}'::jsonb
     or r.test_results->0->>'status'<>'PASS' or r.deployment_ref is not null then

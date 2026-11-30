@@ -144,12 +144,13 @@ async function verifyGitHubOidc(req: Request, role: "publisher" | "verifier" | "
 async function authorizedHost(supabase: any, req: Request, hostId: string): Promise<boolean> {
   const { data: host, error } = await supabase.from("pre_host_subscriptions")
     .select("enabled,host_auth_secret_ref,host_auth_status").eq("host_id", hostId).maybeSingle();
-  if (error || !host || host.enabled !== true || host.host_auth_status !== "CONFIGURED") return false;
+  if (error || !host || host.enabled !== true) return false;
+  if (hostId === "asfree-rpeds" && await verifyGitHubOidc(req, "asfree-rpeds")) return true;
+  if (host.host_auth_status !== "CONFIGURED" || !host.host_auth_secret_ref) return false;
   const hostToken = req.headers.get("x-host-token") ??
     (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-  const hostSecret = host.host_auth_secret_ref ? await resolveSecret(supabase, host.host_auth_secret_ref) : null;
-  if (hostSecret && safeEqual(hostToken, hostSecret)) return true;
-  return hostId === "asfree-rpeds" && Boolean(await verifyGitHubOidc(req, "asfree-rpeds"));
+  const hostSecret = await resolveSecret(supabase, host.host_auth_secret_ref);
+  return Boolean(hostSecret && safeEqual(hostToken, hostSecret));
 }
 
 async function verifyGitHubPackageEvidence(
@@ -265,14 +266,14 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
   const supabase = clientFactory(url, serviceKey, { auth: { persistSession: false } });
   // OIDC-authenticated routes remain available without a long-lived HSO_SYNC_TOKEN.
   // HMAC stays as a guarded compatibility path for publisher traffic.
-  const syncToken = (await resolveSecret(supabase, "HSO_SYNC_TOKEN")) ?? "";
+  const getSyncToken = async () => (await resolveSecret(supabase, "HSO_SYNC_TOKEN")) ?? "";
   const path = new URL(req.url).pathname.replace(/\/+$/, "").split("/").pop() ?? "";
 
   if (req.method === "GET" && path === "health") {
     const verifierSecret = await resolveSecret(supabase, "PRE_RELEASE_VERIFIER_TOKEN");
     return reply({
       service: "pre-core-federation", status: "ACTIVE", signed_transport: true,
-      publisher_vault_configured: Boolean(syncToken),
+      publisher_vault_configured: Boolean(await getSyncToken()),
       independent_verifier_configured: Boolean(verifierSecret),
       artifact_storage: "pre-release-artifacts",
       reconciliation_endpoint: "POST /reconcile",
@@ -287,10 +288,11 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
     const actualDigest = await sha256Hex(bytes);
     if (actualDigest !== expectedDigest) return reply({ error: "artifact_digest_mismatch" }, 409);
 
-    const supplied = (req.headers.get("x-hso-signature") ?? "").replace(/^sha256=/i, "").trim().toLowerCase();
-    const expected = await hmacHex(syncToken, `${actualDigest}\\n${bytes.length}`);
-    const hmacAuthenticated = Boolean(syncToken && supplied && safeEqual(supplied, expected));
     const oidcAuthenticated = Boolean(await verifyGitHubOidc(req, "publisher"));
+    const syncToken = oidcAuthenticated ? "" : await getSyncToken();
+    const supplied = (req.headers.get("x-hso-signature") ?? "").replace(/^sha256=/i, "").trim().toLowerCase();
+    const expected = syncToken ? await hmacHex(syncToken, `${actualDigest}\\n${bytes.length}`) : "";
+    const hmacAuthenticated = Boolean(syncToken && supplied && safeEqual(supplied, expected));
     if (!hmacAuthenticated && !oidcAuthenticated) return reply({ error: "publisher_authentication_required" }, 401);
 
     const storagePath = `${actualDigest}.tar.gz`;
@@ -308,11 +310,9 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
     const digest = new URL(req.url).searchParams.get("sha256") ?? "";
     if (!validSha256(digest)) return reply({ error: "valid_sha256_required" }, 400);
     const bearer = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-    const verifierToken = await resolveSecret(supabase, "PRE_RELEASE_VERIFIER_TOKEN");
-    const verifierAuthenticated = Boolean(
-      (verifierToken && safeEqual(bearer, verifierToken)) ||
-      (await verifyGitHubOidc(req, "verifier"))
-    );
+    const oidcVerifier = await verifyGitHubOidc(req, "verifier");
+    const verifierToken = oidcVerifier ? null : await resolveSecret(supabase, "PRE_RELEASE_VERIFIER_TOKEN");
+    const verifierAuthenticated = Boolean(oidcVerifier || (verifierToken && safeEqual(bearer, verifierToken)));
     const hostId = new URL(req.url).searchParams.get("host_id");
     if (!verifierAuthenticated) {
       if (!hostId) return reply({ error: "host_id_required" }, 400);
@@ -343,7 +343,8 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
   if (req.method === "POST" && path === "release") {
     const raw = await req.text();
     const oidcPublisher = await verifyGitHubOidc(req, "publisher");
-    const hmacPublisher = syncToken ? await verifyHsoSignature(req, raw, syncToken) : false;
+    const legacySyncToken = oidcPublisher ? "" : await getSyncToken();
+    const hmacPublisher = legacySyncToken ? await verifyHsoSignature(req, raw, legacySyncToken) : false;
     if (!oidcPublisher && !hmacPublisher) return reply({ error: "invalid_signature" }, 401);
     let event: unknown;
     try { event = JSON.parse(raw); } catch { return reply({ error: "invalid_json" }, 400); }
@@ -660,11 +661,11 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
     if (hostAuthError) return reply({ error: "host_registry_read_failed" }, 500);
     if (!hostAuth) return reply({ error: "host_not_registered" }, 404);
     if (hostAuth.enabled !== true) return reply({ error: "host_disabled" }, 403);
-    if (hostAuth.host_auth_status !== "CONFIGURED" || !hostAuth.host_auth_secret_ref) {
+    const oidcHost = hostId === "asfree-rpeds" ? await verifyGitHubOidc(req, "asfree-rpeds") : null;
+    if (hostAuth.host_auth_status !== "CONFIGURED" || (!oidcHost && !hostAuth.host_auth_secret_ref)) {
       return reply({ error: "host_auth_not_configured" }, 503);
     }
-    const hostSecret = await resolveSecret(supabase, hostAuth.host_auth_secret_ref);
-    const oidcHost = hostId === "asfree-rpeds" ? await verifyGitHubOidc(req, "asfree-rpeds") : null;
+    const hostSecret = oidcHost ? null : await resolveSecret(supabase, hostAuth.host_auth_secret_ref);
     if (!oidcHost && (!hostSecret || !(await verifyHsoSignature(req, raw, hostSecret)))) {
       return reply({ error: "invalid_host_signature" }, 401);
     }
@@ -795,7 +796,8 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
     const hostId = typeof body.host_id === "string" ? body.host_id : null;
     const oidcReconciler = await verifyGitHubOidc(req, "reconciler");
     const oidcHostReconciler = await verifyGitHubOidc(req, "asfree-rpeds");
-    const hmacReconciler = syncToken ? await verifyHsoSignature(req, raw, syncToken) : false;
+    const legacySyncToken = (oidcReconciler || oidcHostReconciler) ? "" : await getSyncToken();
+    const hmacReconciler = legacySyncToken ? await verifyHsoSignature(req, raw, legacySyncToken) : false;
     if (!oidcReconciler && !oidcHostReconciler && !hmacReconciler) {
       return reply({ error: "invalid_signature" }, 401);
     }

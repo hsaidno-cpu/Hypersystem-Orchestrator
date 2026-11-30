@@ -1,5 +1,5 @@
 import {createFederationHandler} from "./index.ts";
-type Row=Record<string,any>;type State={tables:Record<string,Row[]>;artifact:Uint8Array};
+type Row=Record<string,any>;type State={tables:Record<string,Row[]>;artifact:Uint8Array;vaultReads?:number};
 class FakeQuery{
  private filters:Array<[string,unknown]>=[];private mode:"select"|"insert"|"update"="select";private payload:any;
  constructor(private state:State,private table:string){}
@@ -20,7 +20,7 @@ class FakeQuery{
  }
 }
 function clientFactory(state:State){return(_u:string,_k:string,_o:unknown)=>({
- from:(t:string)=>new FakeQuery(state,t),rpc:async()=>({data:null,error:{message:"not found"}}),
+ from:(t:string)=>new FakeQuery(state,t),rpc:async()=>{state.vaultReads=(state.vaultReads??0)+1;return {data:null,error:{message:"not found"}};},
  storage:{from:(_b:string)=>({download:async()=>({data:new Blob([state.artifact]),error:null}),upload:async()=>({data:{},error:null})})},
 });}
 function toHex(b:Uint8Array){return[...b].map(x=>x.toString(16).padStart(2,"0")).join("");}
@@ -86,6 +86,8 @@ Deno.test("Deno.serve HTTP routes: artifact/latest/adoption/reconcile and OIDC-o
   const reconciled=await fetch(base+"/reconcile",{method:"POST",headers:{"content-type":"application/json","x-hso-signature":await hmac(syncSecret,recBody)},body:recBody});
   if(reconciled.status!==200)throw new Error("POST /reconcile failed");
   const oidc=await verifierToken("https://supabase.integration.test/functions/v1/pre-core-federation");
+  Deno.env.delete("HSO_SYNC_TOKEN");Deno.env.delete("PRE_RELEASE_VERIFIER_TOKEN");
+  const vaultReadsBeforeOidc=state.vaultReads??0;
   globalThis.fetch=async(input:RequestInfo|URL,init?:RequestInit)=>{
    if(String(input)==="https://token.actions.githubusercontent.com/.well-known/jwks")
     return new Response(JSON.stringify({keys:[oidc.jwk]}),{status:200,headers:{"content-type":"application/json"}});
@@ -93,7 +95,9 @@ Deno.test("Deno.serve HTTP routes: artifact/latest/adoption/reconcile and OIDC-o
   };
   const attested=await fetch(base+"/attest",{method:"POST",headers:{authorization:"Bearer "+oidc.token,"content-type":"application/json"},body:"{}"});
   const aBody=await attested.json();if(attested.status!==422||aBody.error!=="complete_release_attestation_required")
-   throw new Error("OIDC-only POST /attest still depends on Vault verifier token");
+   throw new Error("OIDC-only POST /attest authentication path failed");
+  if((state.vaultReads??0)!==vaultReadsBeforeOidc)
+   throw new Error("OIDC-only POST /attest made unnecessary Vault RPC calls");
  }finally{
   globalThis.fetch=realFetch;await server.shutdown();
   for(const k of keys){const v=prior[k];if(v===undefined)Deno.env.delete(k);else Deno.env.set(k,v);}
