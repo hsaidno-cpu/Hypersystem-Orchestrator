@@ -81,8 +81,32 @@ def validate() -> None:
     for adapter in adapters:
         if adapter.get("adapter_status") not in allowed:
             raise ValueError(f"{adapter.get('target_id')}: invalid adapter_status")
-        if adapter["adapter_status"] == "planned" and (adapter.get("host_activation_test") != "NOT_RUN" or adapter.get("runtime_execution_test") != "NOT_RUN"):
-            raise ValueError(f"{adapter.get('target_id')}: planned adapter cannot claim completed tests")
+        status = adapter["adapter_status"]
+        activation = adapter.get("host_activation_test")
+        runtime = adapter.get("runtime_execution_test")
+        if status in {"planned", "adapter_implemented"} and (activation != "NOT_RUN" or runtime != "NOT_RUN"):
+            raise ValueError(f"{adapter.get('target_id')}: {status} adapter cannot claim host/runtime tests")
+        if status == "host_tested" and (activation != "PASS" or runtime != "NOT_RUN"):
+            raise ValueError(f"{adapter.get('target_id')}: host_tested requires host PASS and runtime NOT_RUN")
+        if status == "runtime_verified" and (activation != "PASS" or runtime != "PASS"):
+            raise ValueError(f"{adapter.get('target_id')}: runtime_verified requires host and runtime PASS")
+        if status == "adapter_implemented":
+            scope = adapter.get("implementation_scope")
+            evidence = adapter.get("implementation_evidence")
+            if not isinstance(scope, str) or not scope.strip():
+                raise ValueError(f"{adapter.get('target_id')}: adapter_implemented requires implementation_scope")
+            if not isinstance(evidence, list) or not evidence:
+                raise ValueError(f"{adapter.get('target_id')}: adapter_implemented requires implementation_evidence")
+            for relative_path in evidence:
+                if not isinstance(relative_path, str) or not relative_path.strip():
+                    raise ValueError(f"{adapter.get('target_id')}: implementation evidence paths must be non-empty strings")
+                path = Path(relative_path)
+                if path.is_absolute() or ".." in path.parts:
+                    raise ValueError(f"{adapter.get('target_id')}: unsafe implementation evidence path {relative_path!r}")
+                if not (ROOT / path).is_file():
+                    raise ValueError(f"{adapter.get('target_id')}: missing implementation evidence file {relative_path!r}")
+        elif adapter.get("implementation_evidence") or adapter.get("implementation_scope"):
+            raise ValueError(f"{adapter.get('target_id')}: implementation evidence is only valid for adapter_implemented")
     print(f"PASS: {len(records)} distribution records map one-to-one to catalog identities")
     print("PASS: eligibility, license, source, artifact and blocker invariants")
     print(f"PASS: {len(adapters)} adapter targets have explicit verification states")
