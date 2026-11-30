@@ -1,7 +1,7 @@
 import {canonicalRuntimePayload,verifyRuntimeAttestation} from "./runtime-attestation.ts";
 function b64url(bytes:Uint8Array){let s="";for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_");}
 Deno.test("Ed25519 runtime proof binds host release digest deployment identity and invocation",async()=>{
- const now=Date.now(),pair=await crypto.subtle.generateKey({name:"Ed25519"},true,["sign","verify"]);
+ const now=Date.now(),pair=await crypto.subtle.generateKey({name:"Ed25519"},true,["sign","verify"]) as CryptoKeyPair;
  const jwk=await crypto.subtle.exportKey("jwk",pair.publicKey);
  const payload={schema:"hso.host-runtime-attestation.v1",attestation_id:"attest-20261201-0001",
   nonce:"abcdefghijklmnopqrstuvwx0123456789ABCDEFG",host_id:"asfree-rpeds",event_id:"event-1",release_id:"release-1",

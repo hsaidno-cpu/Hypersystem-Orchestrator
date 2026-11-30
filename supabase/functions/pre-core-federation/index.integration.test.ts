@@ -21,7 +21,11 @@ class FakeQuery{
 }
 function clientFactory(state:State){return(_u:string,_k:string,_o:unknown)=>({
  from:(t:string)=>new FakeQuery(state,t),rpc:async()=>{state.vaultReads=(state.vaultReads??0)+1;return {data:null,error:{message:"not found"}};},
- storage:{from:(_b:string)=>({download:async()=>({data:new Blob([state.artifact]),error:null}),upload:async()=>({data:{},error:null})})},
+ storage:{from:(_b:string)=>({download:async()=>{
+   const artifactBuffer=new ArrayBuffer(state.artifact.byteLength);
+   new Uint8Array(artifactBuffer).set(state.artifact);
+   return {data:new Blob([artifactBuffer]),error:null};
+  },upload:async()=>({data:{},error:null})})},
 });}
 function toHex(b:Uint8Array){return[...b].map(x=>x.toString(16).padStart(2,"0")).join("");}
 async function hmac(secret:string,raw:string){
@@ -31,7 +35,7 @@ async function hmac(secret:string,raw:string){
 function b64url(b:Uint8Array){let s="";for(const x of b)s+=String.fromCharCode(x);return btoa(s).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_");}
 function b64json(v:unknown){return b64url(new TextEncoder().encode(JSON.stringify(v)));}
 async function verifierToken(aud:string){
- const pair=await crypto.subtle.generateKey({name:"RSASSA-PKCS1-v1_5",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["sign","verify"]);
+ const pair=await crypto.subtle.generateKey({name:"RSASSA-PKCS1-v1_5",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["sign","verify"]) as CryptoKeyPair;
  const jwk=await crypto.subtle.exportKey("jwk",pair.publicKey),now=Math.floor(Date.now()/1000);
  const claims={iss:"https://token.actions.githubusercontent.com",aud:aud,exp:now+600,nbf:now-30,
  repository:"hsaidno-cpu/pre-rpeds-shared-roadmap-dna",repository_id:"1474410668",repository_owner_id:"252522977",
