@@ -1,0 +1,10 @@
+{
+  "task_id": "TASK-FULLSTACK-NONPROD-001",
+  "task_type": "fullstack.api.contract_review",
+  "task": "Review a synthetic read-only JSON API contract and identify validation, error-handling, pagination, security and observability gaps. Do not write files, call external systems, deploy, or change credentials.",
+  "target_scope": "SYNTHETIC_NON_PRODUCTION_READ_ONLY",
+  "authority": "GOV01_APPROVED_SANDBOX",
+  "request_digest_sha256": "TO_BE_COMPUTED_BY_HSO_FROM_CANONICAL_TASK_OBJECT",
+  "skill_id": "backend-api-engineering",
+  "skill_sha256": "fa0e8d4bd4921d6efd5fde86212a0fc632d5385360263f56d27bfa92dd2a83a7"
+}
