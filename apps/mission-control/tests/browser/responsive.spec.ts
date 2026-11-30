@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("workspace remains navigable at a narrow mobile viewport", async ({ page }) => {
-  await page.goto("/tests/browser/index.html");
+  await page.goto("/");
   await expect(page.getByRole("heading", { name: "Lightweight 3D Rendering Core" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Object stack" })).toBeVisible();
 
