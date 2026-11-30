@@ -107,21 +107,26 @@ test("500-node / 850-edge render benchmark: runner baseline and low-end emulatio
       if (!button) throw new Error("Object row missing: " + label);
 
       const started = performance.now();
-      const updated = new Promise<void>((resolve, reject) => {
+      await new Promise<void>((resolve, reject) => {
         const observer = new MutationObserver(() => {
           if (inspector.textContent?.trim() === label) {
             observer.disconnect();
+            window.clearTimeout(timeout);
             resolve();
           }
         });
         observer.observe(inspector, { childList: true, characterData: true, subtree: true });
-        window.setTimeout(() => {
+        const timeout = window.setTimeout(() => {
           observer.disconnect();
           reject(new Error("Inspector update timeout for " + label));
         }, 2000);
+        button.click();
+        if (inspector.textContent?.trim() === label) {
+          observer.disconnect();
+          window.clearTimeout(timeout);
+          resolve();
+        }
       });
-      button.click();
-      if (inspector.textContent?.trim() !== label) await updated;
       results.push(performance.now() - started);
     }
     return results;
