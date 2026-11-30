@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ArchitectureEdge, ArchitectureLevel, ArchitectureNode, ArchitectureNodeKind } from "@/lib/architecture/model";
 
 const STATUS_COLOR: Record<ArchitectureNode["status"], string> = {
@@ -170,6 +170,22 @@ export default function ArchitectureScene({
   onFrame,
   onRendererCreated,
 }: ArchitectureSceneProps) {
+  const [webglAvailable, setWebglAvailable] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    try {
+      const probeCanvas = document.createElement("canvas");
+      const context = (probeCanvas.getContext("webgl2") || probeCanvas.getContext("webgl")) as
+        | WebGLRenderingContext
+        | WebGL2RenderingContext
+        | null;
+      setWebglAvailable(!!context);
+      context?.getExtension("WEBGL_lose_context")?.loseContext();
+    } catch {
+      setWebglAvailable(false);
+    }
+  }, []);
+
   const layers = useMemo(
     () => ([0, 1, 2, 3] as ArchitectureLevel[]).map((level) => ({
       level,
@@ -177,6 +193,14 @@ export default function ArchitectureScene({
     })),
     [nodes],
   );
+  if (webglAvailable === false) {
+    return <div className="arch-canvas-fallback" role="status">WebGL tidak tersedia. Object stack dan inspector 2D tetap dapat digunakan.</div>;
+  }
+
+  if (webglAvailable === null) {
+    return <div className="arch-loading" role="status">Memeriksa dukungan WebGL…</div>;
+  }
+
   return (
     <Canvas
       camera={{ position: [22, 20, 26], fov: 42, near: 0.1, far: 160 }}
