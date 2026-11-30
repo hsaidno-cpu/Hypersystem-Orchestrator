@@ -9,6 +9,7 @@ on:
       - "tools/build_architecture_snapshot.py"
       - "tests/test_architecture_graph.py"
       - "tests/test_architecture_snapshot.py"
+      - "docs/HSO-360-LIGHTWEIGHT-3D-CORE.md"
       - "catalog/plugins.json"
       - "catalog/repositories.json"
       - "catalog/compatibility-matrix.json"

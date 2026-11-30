@@ -90,7 +90,7 @@ A future persistence/remediation workflow must separate proposals from canonical
 | Gate | State |
 |---|---|
 | Source-backed catalog projection | Implemented in generator and static snapshot |
-| Graph contract and negative tests | Implemented; latest CI required |
+| Graph contract, deterministic snapshot and negative tests | GitHub Actions PASS on the implementation head; browser acceptance pending |
 | Auth and active-member route gate | Implemented; host/browser acceptance still required |
 | L0–L3 progressive projection | Implemented in client model |
 | Instancing and demand rendering | Implemented by design; device benchmark pending |
