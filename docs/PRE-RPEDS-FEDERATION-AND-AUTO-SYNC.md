@@ -115,3 +115,29 @@ The source PR and CI do not provision GitHub/Supabase secrets, create a Plugin C
 - PRE registry still has no release event, adoption receipt or capability contribution. Host policy profiles remain pending and automatic adoption remains disabled.
 
 **Status remains PARTIALLY_DEPLOYED.** Repository registration and source snapshot import do not constitute a signed release, host adoption or runtime verification.
+
+
+## Federation target isolation, runtime acceptance and OIDC scheduler — 28 November 2026
+
+- Every release must carry a non-empty, unique `target_host_ids` array. The initial release receipt creation, independent attestation, adoption update and reconciliation paths all fail closed when this target set is absent or invalid.
+- Reconciliation may create or update a receipt only for a host explicitly listed in that release's `target_host_ids`. A host subscription or matching release channel is not sufficient authorization to receive a release.
+- A host can submit an adoption receipt only for an event that names that host in its target set.
+- `VERIFIED` is reserved for live host runtime acceptance. In addition to release attestation, policy, adapter, rollback and successful test requirements, the envelope must include HTTPS `deployment_ref`, HTTPS `runtime_invocation_ref`, and at least one passing `LIVE_HOST_RUNTIME` test with an HTTPS evidence reference. CI-only test receipts cannot satisfy this gate.
+- The scheduled HSO reconciliation job uses the canonical Supabase Edge Function endpoint embedded in the client and requests a short-lived GitHub Actions OIDC JWT for that exact audience. The job is constrained to the canonical repository ID, main ref, exact workflow_ref, and schedule/workflow_dispatch events. It does not require `PRE_FEDERATION_URL` or expose `HSO_SYNC_TOKEN`.
+- The existing HMAC publisher relay remains separate and requires its existing secret. OIDC reconciliation is not permission to publish releases or impersonate host identities.
+- `HSO_SYNC_TOKEN` remains resolved server-side for the compatibility publisher path, but its absence no longer blocks OIDC-only routes such as scheduled reconciliation.
+- These changes are source/PR changes only. They do not deploy Edge Functions, run a production reconciliation, provision host credentials, or promote any host state.
+
+
+## Explicit package acceptance vs live runtime verification — 28 November 2026
+
+- The adoption state `PACKAGE_ACCEPTED` now represents package/CI acceptance only. It requires passing `PACKAGE_CI` evidence, exact version/digest read-back and the reviewed host policy/adapter/rollback envelope; it does not assert deployment or runtime activation.
+- `VERIFIED` is reserved for live host runtime verification. It requires an HTTPS deployment reference, HTTPS runtime invocation reference, and passing `LIVE_HOST_RUNTIME` evidence. The database migration adds matching constraints so direct writes cannot silently bypass the contract.
+- Migration `20261128210000_pre_rpeds_package_runtime_acceptance_v2.sql` conservatively reclassifies legacy `VERIFIED` receipts lacking deployment/runtime proof to `PACKAGE_ACCEPTED`, marks their test results as `PACKAGE_CI`, and clears host current-release/adoption fields where they were derived from those receipts. It is a PR artifact only; it has not been applied to Supabase.
+- The exact release target selector is now exercised by positive and negative tests: an explicitly targeted host is selected, a non-target host is excluded, and invalid/missing targets fail closed. The same selector is used in release receipt creation, attestation and scheduled reconciliation; adoption validates the individual host ID against the release target set.
+- Existing OIDC publisher and reconciler identities remain separate. The scheduled reconciler cannot publish a release or impersonate a host.
+
+
+### Scheduled reconciliation activation gate
+
+The 15-minute GitHub schedule is fail-closed behind the non-secret repository variable `PRE_FEDERATION_RECONCILIATION_ENABLED=true`. Leave it unset/false until the package/runtime migration has been applied, the Edge Function deployed and its version/hash read back. The first post-deploy acceptance should be a controlled manual `workflow_dispatch`; enable the recurring schedule only after Supabase receipts are verified. This prevents the merged workflow from invoking production Edge v7 during the deployment gap.
