@@ -7,10 +7,12 @@ ROOT = Path(__file__).resolve().parents[1]
 class PreFederationStaticContractTests(unittest.TestCase):
     def test_target_selector_is_used_in_every_multi_host_flow(self):
         edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
+        contract = (ROOT / "supabase/functions/pre-core-federation/contract.ts").read_text()
         self.assertGreaterEqual(edge.count("selectReleaseTargetHosts("), 3)
-        self.assertIn("isReleaseTarget(releaseTargets, hostId)", edge)
-        self.assertIn("release_target_host_ids_missing_or_invalid", edge)
-        self.assertIn("release_target_host_not_registered_or_disabled", edge)
+        self.assertIn("selectTargetedReleases(releases ?? [], host, hostId, true)", edge)
+        self.assertIn("canHostAccessRelease(hostAuth, hostId, true, releaseTargets)", edge)
+        self.assertIn("isReleaseTarget(targetHostIds, hostId)", contract)
+        self.assertIn("parseTargetHostIds(e.target_host_ids)", edge)
 
     def test_package_acceptance_and_runtime_verification_are_separate(self):
         edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
@@ -18,7 +20,7 @@ class PreFederationStaticContractTests(unittest.TestCase):
         self.assertIn('"PACKAGE_ACCEPTED"', edge)
         self.assertIn('hasPackageAcceptanceEvidence(body)', edge)
         self.assertIn('hasLiveRuntimeEvidence(body)', edge)
-        self.assertIn('verification_scope: state === "VERIFIED" ? "LIVE_HOST_RUNTIME" : "PACKAGE_CI"', edge)
+        self.assertIn('verification_scope: state === "VERIFIED" ? "LIVE_HOST_RUNTIME" : state === "PACKAGE_ACCEPTED" ? "PACKAGE_CI" : "HELD"', edge)
         self.assertIn('test.scope === "PACKAGE_CI"', contract)
         self.assertIn('test.scope === "LIVE_HOST_RUNTIME"', contract)
 
@@ -31,13 +33,21 @@ class PreFederationStaticContractTests(unittest.TestCase):
         self.assertIn("deployment_ref ~ '^https://", migration)
         self.assertIn("runtime_invocation_ref ~ '^https://", migration)
         self.assertIn('"scope":"LIVE_HOST_RUNTIME","status":"PASS"', migration)
-        self.assertIn("'legacy_state_reclassified_from', 'VERIFIED'", migration)
+        self.assertIn("pre_host_adoption_receipt_classifications", migration)
+        self.assertIn("classification_state", migration)
+        self.assertIn("trusted_run_attestation_matches", migration)
+        self.assertIn("original_test_results jsonb not null", migration)
+        self.assertIn("original_receipt_payload jsonb not null", migration)
+
 
     def test_legacy_receipts_are_downgraded_not_promoted(self):
         migration = (ROOT / "supabase/migrations/20261128210000_pre_rpeds_package_runtime_acceptance_v2.sql").read_text()
-        self.assertIn("where adoption_state = 'VERIFIED'", migration)
-        self.assertIn("case when legacy.package_ci_passed then 'PACKAGE_ACCEPTED' else 'HELD' end", migration)
+        self.assertIn("where r.adoption_state = 'VERIFIED'", migration)
+        self.assertIn("when legacy.deployment_ref is not null then 'HELD'", migration)
+        self.assertIn("when not coalesce(legacy.trusted_run_attestation_matches,false) then 'HELD'", migration)
+        self.assertIn("else 'PACKAGE_ACCEPTED'", migration)
         self.assertIn("current_kernel_version = null", migration)
+        self.assertIn("current_release_id = null", migration)
         self.assertIn("last_adopted_at = null", migration)
 
     def test_hso_reconciler_uses_short_lived_oidc_not_shared_secret(self):

@@ -54,7 +54,7 @@ export function hasPackageAcceptanceEvidence(value: unknown): boolean {
       evidence.run_status !== "completed" ||
       evidence.conclusion !== "success" ||
       !isHttpsEvidenceRef(evidence.run_url)) return false;
-  const expectedRunUrl = \`https://github.com/\${evidence.repository_full_name}/actions/runs/\${evidence.run_id}\`;
+  const expectedRunUrl = "https://github.com/" + evidence.repository_full_name + "/actions/runs/" + evidence.run_id;
   if (evidence.run_url !== expectedRunUrl) return false;
   if (!/^\.github\/workflows\/[A-Za-z0-9_.-]+\.ya?ml$/.test(evidence.workflow_path)) return false;
   return value.test_results.every((test) =>
