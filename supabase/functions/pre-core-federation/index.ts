@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.57.0";
-import { hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts } from "./contract.ts";
+import { canHostAccessRelease, hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases } from "./contract.ts";
 
 const corsHeaders = {
   "access-control-allow-origin": "*",
@@ -741,7 +741,7 @@ Deno.serve(async (req: Request) => {
       runtime_invocation_ref: body.runtime_invocation_ref ?? null,
       verification_scope: state === "VERIFIED" ? "LIVE_HOST_RUNTIME" : state === "PACKAGE_ACCEPTED" ? "PACKAGE_CI" : "HELD",
       acceptance_evidence: state === "PACKAGE_ACCEPTED"
-        ? { ...body.acceptance_evidence, normalized_test_results: body.test_results }
+        ? { ...(isObject(body.acceptance_evidence) ? body.acceptance_evidence : {}), normalized_test_results: body.test_results }
         : {},
       readback_version: body.readback_version ?? null,
       readback_digest: body.readback_digest ?? null,
