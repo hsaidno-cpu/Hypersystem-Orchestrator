@@ -78,15 +78,29 @@ class FullstackAdapterTests(unittest.TestCase):
         self.temp.cleanup()
 
     def tool_schema(self):
-        return {
+        base = {
+            "plugin_id":{"type":"string"},
+            "release_id":{"type":"string"},
+            "plugin_version":{"type":"string"},
+            "source_commit":{"type":"string"},
+            "source_scope_digest_sha256":{"type":"string"},
+        }
+        index = {
             "type":"object",
+            "additionalProperties":False,
+            "required":["operation",*base.keys()],
+            "properties":{"operation":{"const":"INDEX_STATUS"},**base},
+        }
+        invoke = {
+            "type":"object",
+            "additionalProperties":False,
+            "required":[
+                "operation",*base.keys(),"skill_id","skill_sha256","task_id","task_type",
+                "task","target_scope","authority","request_digest_sha256","idempotency_key",
+                "target_ref","approval_action_id","approval_nonce_sha256",
+            ],
             "properties":{
-                "operation":{"type":"string","enum":["INDEX_STATUS","INVOKE"]},
-                "plugin_id":{"type":"string"},
-                "release_id":{"type":"string"},
-                "plugin_version":{"type":"string"},
-                "source_commit":{"type":"string"},
-                "source_scope_digest_sha256":{"type":"string"},
+                "operation":{"const":"INVOKE"},**base,
                 "skill_id":{"type":"string"},"skill_sha256":{"type":"string"},
                 "task_id":{"type":"string"},"task_type":{"type":"string"},"task":{"type":"string"},
                 "target_scope":{"type":"string"},"authority":{"type":"string"},
@@ -94,8 +108,8 @@ class FullstackAdapterTests(unittest.TestCase):
                 "target_ref":{"type":"string"},"approval_action_id":{"type":"string"},
                 "approval_nonce_sha256":{"type":"string"},
             },
-            "additionalProperties":False,
         }
+        return {"oneOf":[index,invoke]}
 
     def rpc_discovery(self, names=None):
         tool_names = names or [adapter.TOOL_NAME]
