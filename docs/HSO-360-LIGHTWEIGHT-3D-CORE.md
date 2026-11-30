@@ -79,6 +79,32 @@ The current registry projection is a small baseline. Large-graph performance is 
 - Dependency metadata marked \`not_assessed\` remains unknown; an empty current array is not rendered as proof that no dependency exists.
 - Optional handoffs and routing relationships are not promoted into hard dependencies.
 
+## Browser acceptance and benchmark harness
+
+The browser suite lives under `apps/mission-control/tests/browser` and imports the actual workspace and scene components. The test harness is built separately with Vite so it can exercise the client workspace without bypassing the authenticated production route.
+
+Automated browser coverage:
+
+- WebGL enabled: source graph counts, L0–L3 projection, node selection, inspector metadata, descendant-aware snap movement, local draft creation, local `RELATED_TO` link and JSON export.
+- WebGL disabled: verify that the 2D object stack and inspector remain usable through the Canvas fallback.
+- Responsive: narrow 390×844 viewport, no horizontal page overflow, object-stack navigation and L3 visibility.
+- Server route: unauthenticated request to `/architecture` must redirect to `/login`; the test uses a local mock Supabase Auth endpoint that returns 401 and does not use production credentials.
+- Synthetic render workload: exactly 500 nodes and 850 edges (L0=1, L1=4, L2=360, L3=135). The benchmark records the runner baseline and a separately labelled low-end approximation.
+
+Benchmark fields include R3F frame intervals during scripted orbit interaction, synchronous `WebGLRenderer.render` submission duration, renderer draw calls, renderer geometry/texture counters, first-frame time, JavaScript fixture resource bytes and click-to-inspector latency over a 500-row object stack.
+
+**Interpretation limits:** CPU-throttled Chromium plus SwiftShader is a repeatable CI profile, not a physical low-end phone. The render-submit measurement does not include asynchronous GPU completion. Renderer counters are not total browser/GPU memory. The recorded frame intervals are taken during scripted camera movement and are not a sustained-session FPS guarantee. The authenticated active-member and inactive-member cases still require a real authorized test identity/session; the automated mock covers only the unauthenticated rejection path.
+
+Run locally after the Next production build:
+
+~~~bash
+npm run browser:build
+npx playwright install --with-deps chromium
+npm run test:browser
+~~~
+
+The benchmark JSON, screenshots/traces on failure, and Playwright report are uploaded as the `hso-360-browser-acceptance-<commit-sha>` GitHub Actions artifact.
+
 ## Security and governance
 
 The route requires Supabase Auth and an active \`public.hso_members\` membership, checked server-side. The visualization has no backend write path, credential access, GitHub mutation, source-registry writer, approval endpoint or execution action.
@@ -90,10 +116,10 @@ A future persistence/remediation workflow must separate proposals from canonical
 | Gate | State |
 |---|---|
 | Source-backed catalog projection | Implemented in generator and static snapshot |
-| Graph contract, deterministic snapshot and negative tests | GitHub Actions PASS on the implementation head; browser acceptance pending |
-| Auth and active-member route gate | Implemented; host/browser acceptance still required |
+| Graph contract, deterministic snapshot and negative tests | GitHub Actions PASS on the implementation head; browser suite added, execution pending |
+| Auth and active-member route gate | Unauthenticated redirect test added; active/inactive member acceptance still requires a real test identity |
 | L0–L3 progressive projection | Implemented in client model |
-| Instancing and demand rendering | Implemented by design; device benchmark pending |
+| Instancing and demand rendering | Implemented by design; automated 500-node CI benchmark pending; physical low-end device measurement pending |
 | LEGO local composition and JSON export | Implemented in browser state |
 | Live Supabase/GitHub/Notion read adapter | Not implemented |
 | Live runtime health and invocation states | Not implemented |
