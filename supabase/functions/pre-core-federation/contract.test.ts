@@ -1,4 +1,4 @@
-import { hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts } from "./contract.ts";
+import { canHostAccessRelease, hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases } from "./contract.ts";
 Deno.test("target host list must be non-empty, string-only and unique", () => {
   if (parseTargetHostIds(["asfree-rpeds", "pre-standalone"])?.length !== 2) throw new Error("valid target host list rejected");
   for (const invalid of [null, [], [" "], ["hso", 4], ["hso", "hso"]]) {
@@ -62,4 +62,73 @@ Deno.test("missing deployment reference cannot produce runtime VERIFIED", () => 
     test_results: [{ scope: "LIVE_HOST_RUNTIME", status: "PASS", evidence_ref: "https://logs.example.com/tests/runtime-123" }],
   };
   if (hasLiveRuntimeEvidence(invalid)) throw new Error("missing deployment reference accepted");
+});
+
+
+Deno.test("negative acceptance: valid host outside target receives no artifact access", () => {
+  if (canHostAccessRelease({ host_id: "hsar", enabled: true }, "hsar", true, ["asfree-rpeds"])) {
+    throw new Error("valid non-target host was authorized");
+  }
+});
+
+Deno.test("negative acceptance: targeted but disabled host is rejected", () => {
+  if (canHostAccessRelease({ host_id: "hsar", enabled: false }, "hsar", true, ["hsar"])) {
+    throw new Error("disabled target host was authorized");
+  }
+});
+
+Deno.test("negative acceptance: channel subscription is not release authorization", () => {
+  const subscribed = { host_id: "hsar", enabled: true, subscribed_channel: "stable" };
+  if (canHostAccessRelease(subscribed, "hsar", true, ["asfree-rpeds"])) {
+    throw new Error("channel subscription bypassed explicit target list");
+  }
+});
+
+Deno.test("negative acceptance: valid credentials cannot override invalid target IDs", () => {
+  const host = { host_id: "hsar", enabled: true };
+  for (const targets of [null, [], ["other-host"], ["hsar", "hsar"]]) {
+    if (canHostAccessRelease(host, "hsar", true, targets)) {
+      throw new Error("credential bypassed invalid/non-matching targets");
+    }
+  }
+});
+
+Deno.test("negative acceptance: historical release not targeted to host is not exposed", () => {
+  const host = { host_id: "hsar", enabled: true };
+  const releases = [
+    { event_id: "old-release", payload: { target_host_ids: ["asfree-rpeds"] } },
+    { event_id: "new-release", payload: { target_host_ids: ["pre-standalone"] } },
+  ];
+  if (selectTargetedReleases(releases, host, "hsar", true).length !== 0) {
+    throw new Error("historical non-target release was exposed");
+  }
+});
+
+Deno.test("positive acceptance: enabled authenticated target host is allowed", () => {
+  if (!canHostAccessRelease({ host_id: "hsar", enabled: true }, "hsar", true, ["hsar"])) {
+    throw new Error("enabled target host was rejected");
+  }
+});
+
+Deno.test("package acceptance requires structured GitHub run provenance", () => {
+  const runUrl = "https://github.com/hsaidno-cpu/A.S.F.R.E.E/actions/runs/46037511347";
+  const valid = {
+    deployment_ref: null,
+    runtime_invocation_ref: null,
+    acceptance_evidence: {
+      repository_full_name: "hsaidno-cpu/A.S.F.R.E.E",
+      workflow_path: ".github/workflows/pre-rpeds-host-adopt.yml",
+      run_id: 46037511347,
+      run_url: runUrl,
+      head_sha: "e71d367a0ba837ae5eeaed0323d58ca70c4bcdb0",
+      run_status: "completed",
+      conclusion: "success",
+    },
+    test_results: [{ scope: "PACKAGE_CI", status: "PASS", evidence_ref: runUrl }],
+  };
+  if (!hasPackageAcceptanceEvidence(valid)) throw new Error("structured package evidence rejected");
+  const badOrigin = { ...valid, acceptance_evidence: { ...valid.acceptance_evidence, run_url: "https://ci.example.com/run/1" } };
+  if (hasPackageAcceptanceEvidence(badOrigin)) throw new Error("non-GitHub run origin accepted");
+  const badScope = { ...valid, test_results: [{ scope: "LIVE_HOST_RUNTIME", status: "PASS", evidence_ref: runUrl }] };
+  if (hasPackageAcceptanceEvidence(badScope)) throw new Error("runtime scope accepted as package CI");
 });

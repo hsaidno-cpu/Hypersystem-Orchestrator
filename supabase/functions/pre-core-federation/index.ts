@@ -112,9 +112,13 @@ async function verifyGitHubOidc(req: Request, role: "publisher" | "verifier" | "
     const workflowRef = String(claims.workflow_ref ?? "");
     const allowed = {
       publisher: repo === "hsaidno-cpu/pre-rpeds-shared-roadmap-dna" &&
+        String(claims.repository_id ?? "") === "1474410668" &&
+        String(claims.repository_owner_id ?? "") === "252522977" &&
         ref === "refs/heads/main" &&
         workflowRef === "hsaidno-cpu/pre-rpeds-shared-roadmap-dna/.github/workflows/pre-release-publish.yml@refs/heads/main",
       verifier: repo === "hsaidno-cpu/pre-rpeds-shared-roadmap-dna" &&
+        String(claims.repository_id ?? "") === "1474410668" &&
+        String(claims.repository_owner_id ?? "") === "252522977" &&
         ref === "refs/heads/main" &&
         workflowRef === "hsaidno-cpu/pre-rpeds-shared-roadmap-dna/.github/workflows/pre-release-verify.yml@refs/heads/main",
       reconciler: repo === "hsaidno-cpu/Hypersystem-Orchestrator" &&
@@ -123,6 +127,8 @@ async function verifyGitHubOidc(req: Request, role: "publisher" | "verifier" | "
         ref === "refs/heads/main" &&
         workflowRef === "hsaidno-cpu/Hypersystem-Orchestrator/.github/workflows/pre-rpeds-federation.yml@refs/heads/main",
       "asfree-rpeds": repo === "hsaidno-cpu/A.S.F.R.E.E" &&
+        String(claims.repository_id ?? "") === "1464069866" &&
+        String(claims.repository_owner_id ?? "") === "252522977" &&
         ref === "refs/heads/main" &&
         workflowRef === "hsaidno-cpu/A.S.F.R.E.E/.github/workflows/pre-rpeds-host-adopt.yml@refs/heads/main",
     }[role];
@@ -134,14 +140,67 @@ async function verifyGitHubOidc(req: Request, role: "publisher" | "verifier" | "
 }
 
 async function authorizedHost(supabase: any, req: Request, hostId: string): Promise<boolean> {
-  const { data: host } = await supabase.from("pre_host_subscriptions")
-    .select("host_auth_secret_ref,host_auth_status").eq("host_id", hostId).maybeSingle();
-  if (!host || host.host_auth_status !== "CONFIGURED") return false;
+  const { data: host, error } = await supabase.from("pre_host_subscriptions")
+    .select("enabled,host_auth_secret_ref,host_auth_status").eq("host_id", hostId).maybeSingle();
+  if (error || !host || host.enabled !== true || host.host_auth_status !== "CONFIGURED") return false;
   const hostToken = req.headers.get("x-host-token") ??
     (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   const hostSecret = host.host_auth_secret_ref ? await resolveSecret(supabase, host.host_auth_secret_ref) : null;
   if (hostSecret && safeEqual(hostToken, hostSecret)) return true;
   return hostId === "asfree-rpeds" && Boolean(await verifyGitHubOidc(req, "asfree-rpeds"));
+}
+
+async function verifyGitHubPackageEvidence(
+  evidence: unknown,
+  hostRepositoryUrl: unknown,
+  testResults: unknown,
+): Promise<Record<string, unknown> | null> {
+  if (!isObject(evidence) || typeof hostRepositoryUrl !== "string") return null;
+  try {
+    const hostUrl = new URL(hostRepositoryUrl);
+    if (hostUrl.protocol !== "https:" || hostUrl.hostname !== "github.com") return null;
+    const hostRepository = hostUrl.pathname.replace(/^\//, "").replace(/\/$/, "");
+    const repository = String(evidence.repository_full_name ?? "");
+    const workflowPath = String(evidence.workflow_path ?? "");
+    const runId = String(evidence.run_id ?? "");
+    const headSha = String(evidence.head_sha ?? "").toLowerCase();
+    const runUrl = String(evidence.run_url ?? "");
+    if (repository !== hostRepository ||
+        !/^[0-9]+$/.test(runId) ||
+        !/^[a-f0-9]{40}$/.test(headSha) ||
+        !/^\.github\/workflows\/[A-Za-z0-9_.-]+\.ya?ml$/.test(workflowPath) ||
+        runUrl !== `https://github.com/${repository}/actions/runs/${runId}`) return null;
+    if (!Array.isArray(testResults) || testResults.length === 0 ||
+        testResults.some((test) => !isObject(test) || test.status !== "PASS" ||
+          test.scope !== "PACKAGE_CI" || test.evidence_ref !== runUrl)) return null;
+
+    const response = await fetch(
+      `https://api.github.com/repos/${repository}/actions/runs/${runId}`,
+      { headers: { accept: "application/vnd.github+json", "user-agent": "HSO-pre-core-federation" }, signal: AbortSignal.timeout(10000) },
+    );
+    if (!response.ok) return null;
+    const run = await response.json();
+    const repositoryId = Number(run?.repository?.id);
+    if (!Number.isSafeInteger(repositoryId) || repositoryId <= 0 ||
+        run?.repository?.full_name !== repository || run?.path !== workflowPath ||
+        String(run?.id ?? "") !== runId || run?.html_url !== runUrl ||
+        run?.head_sha !== headSha || run?.status !== "completed" ||
+        run?.conclusion !== "success") return null;
+    return {
+      repository_id: repositoryId,
+      repository_full_name: repository,
+      workflow_path: workflowPath,
+      run_id: Number(runId),
+      run_url: runUrl,
+      head_sha: headSha,
+      run_status: "completed",
+      conclusion: "success",
+      verification_source: "GITHUB_ACTIONS_RUN_API",
+      verified_at: new Date().toISOString(),
+    };
+  } catch {
+    return null;
+  }
 }
 
 function validSha256(value: unknown): value is string {
@@ -249,12 +308,20 @@ Deno.serve(async (req: Request) => {
     );
     const hostId = new URL(req.url).searchParams.get("host_id");
     if (!verifierAuthenticated) {
-      if (!hostId || !(await authorizedHost(supabase, req, hostId))) return reply({ error: "artifact_access_denied" }, 401);
-      const { data: released } = await supabase.from("pre_kernel_releases")
-        .select("event_id").eq("artifact_sha256", digest).eq("processing_state", "RELEASED")
+      if (!hostId) return reply({ error: "host_id_required" }, 400);
+      const { data: host, error: hostError } = await supabase.from("pre_host_subscriptions")
+        .select("host_id,enabled").eq("host_id", hostId).maybeSingle();
+      if (hostError) return reply({ error: "host_registry_read_failed" }, 500);
+      if (!host || host.enabled !== true) return reply({ error: "host_disabled_or_not_registered" }, 403);
+      if (!(await authorizedHost(supabase, req, hostId))) return reply({ error: "artifact_access_denied" }, 401);
+      const { data: releases, error: releaseError } = await supabase.from("pre_kernel_releases")
+        .select("event_id,payload").eq("artifact_sha256", digest).eq("processing_state", "RELEASED")
         .eq("artifact_digest_verified", true).eq("issuer_signature_verified", true)
-        .eq("contract_validated", true).limit(1).maybeSingle();
-      if (!released) return reply({ error: "artifact_not_released" }, 404);
+        .eq("contract_validated", true).order("received_at", { ascending: false }).limit(100);
+      if (releaseError) return reply({ error: "artifact_release_lookup_failed" }, 500);
+      if (selectTargetedReleases(releases ?? [], host, hostId, true).length === 0) {
+        return reply({ error: "host_not_in_release_target_set" }, 403);
+      }
     }
     const { data: file, error } = await supabase.storage.from("pre-release-artifacts").download(`${digest}.tar.gz`);
     if (error || !file) return reply({ error: "artifact_not_found" }, 404);
@@ -547,19 +614,21 @@ Deno.serve(async (req: Request) => {
     const { data: host, error: hostError } = await supabase.from("pre_host_subscriptions")
       .select("*").eq("host_id", hostId).maybeSingle();
     if (hostError || !host) return reply({ error: "host_not_registered" }, 404);
+    if (host.enabled !== true) return reply({ error: "host_disabled" }, 403);
     if (host.host_auth_status !== "CONFIGURED" || !host.host_auth_secret_ref) {
       return reply({ error: "host_auth_not_configured" }, 503);
     }
     if (!(await authorizedHost(supabase, req, hostId))) return reply({ error: "host_unauthorized" }, 401);
-    const { data: release, error: releaseError } = await supabase.from("pre_kernel_releases")
-      .select("event_id,release_version,release_id,source_locator,artifact_sha256,contract_version,compatibility_range,release_channel,capability_classes,processing_state,artifact_digest_verified,issuer_signature_verified,contract_validated,source_commit,verification_evidence,issued_at")
+    const { data: releases, error: releaseError } = await supabase.from("pre_kernel_releases")
+      .select("event_id,release_version,release_id,source_locator,artifact_sha256,contract_version,compatibility_range,release_channel,capability_classes,processing_state,artifact_digest_verified,issuer_signature_verified,contract_validated,source_commit,verification_evidence,issued_at,payload")
       .eq("processing_state", "RELEASED")
       .eq("artifact_digest_verified", true)
       .eq("issuer_signature_verified", true)
       .eq("contract_validated", true)
       .order("received_at", { ascending: false })
-      .limit(1).maybeSingle();
+      .limit(100);
     if (releaseError) return reply({ error: "release_lookup_failed", detail: releaseError.message }, 500);
+    const release = selectTargetedReleases(releases ?? [], host, hostId, true)[0] ?? null;
     const { data: receipts } = release ? await supabase.from("pre_host_adoption_receipts")
       .select("*").eq("event_id", release.event_id).eq("host_id", hostId).limit(1) : { data: [] };
     const safeHost = { ...host };
@@ -578,9 +647,12 @@ Deno.serve(async (req: Request) => {
     const allowed = ["QUEUED_FOR_TESTS","PR_OPENED","APPROVAL_PENDING","PACKAGE_ACCEPTED","ADOPTED","VERIFIED","HELD","QUARANTINED","REJECTED","RETRY_PENDING","DEAD_LETTER","ROLLED_BACK","REVOKED"];
     if (!eventId || !hostId || !allowed.includes(state)) return reply({ error: "invalid_adoption_envelope" }, 422);
 
-    const { data: hostAuth } = await supabase.from("pre_host_subscriptions")
-      .select("host_auth_secret_ref,host_auth_status,policy_profile_status").eq("host_id", hostId).maybeSingle();
+    const { data: hostAuth, error: hostAuthError } = await supabase.from("pre_host_subscriptions")
+      .select("host_id,enabled,repository_url,host_auth_secret_ref,host_auth_status,policy_profile_status")
+      .eq("host_id", hostId).maybeSingle();
+    if (hostAuthError) return reply({ error: "host_registry_read_failed" }, 500);
     if (!hostAuth) return reply({ error: "host_not_registered" }, 404);
+    if (hostAuth.enabled !== true) return reply({ error: "host_disabled" }, 403);
     if (hostAuth.host_auth_status !== "CONFIGURED" || !hostAuth.host_auth_secret_ref) {
       return reply({ error: "host_auth_not_configured" }, 503);
     }
@@ -594,8 +666,8 @@ Deno.serve(async (req: Request) => {
       .select("release_id,release_version,artifact_sha256,processing_state,artifact_digest_verified,issuer_signature_verified,contract_validated,payload").eq("event_id", eventId).maybeSingle();
     if (!release) return reply({ error: "release_not_found" }, 404);
     const releaseTargets = parseTargetHostIds(release.payload?.target_host_ids);
-    if (!releaseTargets || !isReleaseTarget(releaseTargets, hostId)) {
-      return reply({ error: "host_not_in_release_target_set" }, 403);
+    if (!canHostAccessRelease(hostAuth, hostId, true, releaseTargets)) {
+      return reply({ error: "host_not_in_release_target_set_or_disabled" }, 403);
     }
 
     const { data: receipt } = await supabase.from("pre_host_adoption_receipts")
@@ -627,7 +699,29 @@ Deno.serve(async (req: Request) => {
         return reply({ error: "acceptance_requires_all_tests_pass" }, 409);
       }
       if (state === "PACKAGE_ACCEPTED" && !hasPackageAcceptanceEvidence(body)) {
-        return reply({ error: "package_accepted_requires_package_ci_evidence_only" }, 409);
+        return reply({ error: "package_accepted_requires_scoped_ci_evidence_and_run_provenance" }, 409);
+      }
+      if (state === "PACKAGE_ACCEPTED") {
+        const attestation = await verifyGitHubPackageEvidence(
+          body.acceptance_evidence, hostAuth.repository_url, body.test_results,
+        );
+        if (!attestation) return reply({ error: "package_ci_run_origin_or_success_not_verified" }, 409);
+        const { error: attestationError } = await supabase.from("pre_host_ci_run_attestations").insert(attestation);
+        if (attestationError && attestationError.code !== "23505") {
+          return reply({ error: "package_ci_attestation_persistence_failed" }, 500);
+        }
+        if (attestationError?.code === "23505") {
+          const { data: priorAttestation, error: lookupError } = await supabase.from("pre_host_ci_run_attestations")
+            .select("repository_id,repository_full_name,workflow_path,run_id,run_url,head_sha,run_status,conclusion")
+            .eq("repository_id", attestation.repository_id).eq("run_id", attestation.run_id).maybeSingle();
+          if (lookupError || !priorAttestation ||
+              priorAttestation.run_url !== attestation.run_url ||
+              priorAttestation.head_sha !== attestation.head_sha ||
+              priorAttestation.conclusion !== "success") {
+            return reply({ error: "package_ci_attestation_conflict" }, 409);
+          }
+        }
+        body.acceptance_evidence = attestation;
       }
       if (state === "VERIFIED" && !hasLiveRuntimeEvidence(body)) {
         return reply({ error: "verified_requires_deployment_and_live_runtime_evidence" }, 409);
@@ -645,7 +739,8 @@ Deno.serve(async (req: Request) => {
       commit_ref: body.commit_ref ?? null,
       deployment_ref: body.deployment_ref ?? null,
       runtime_invocation_ref: body.runtime_invocation_ref ?? null,
-      verification_scope: state === "VERIFIED" ? "LIVE_HOST_RUNTIME" : "PACKAGE_CI",
+      verification_scope: state === "VERIFIED" ? "LIVE_HOST_RUNTIME" : state === "PACKAGE_ACCEPTED" ? "PACKAGE_CI" : "HELD",
+      acceptance_evidence: state === "PACKAGE_ACCEPTED" ? body.acceptance_evidence : {},
       readback_version: body.readback_version ?? null,
       readback_digest: body.readback_digest ?? null,
       rollback_ref: body.rollback_ref ?? null,
@@ -691,8 +786,7 @@ Deno.serve(async (req: Request) => {
     const { data: releases, error: releaseError } = await releaseQuery;
     if (releaseError) return reply({ error: "reconcile_release_lookup_failed", detail: releaseError.message }, 500);
     let hostQuery = supabase.from("pre_host_subscriptions")
-      .select("host_id,host_name,subscribed_channel,enabled,current_kernel_version,adapter_version,policy_profile_status,auto_adopt_nonbreaking")
-      .eq("enabled", true);
+      .select("host_id,host_name,subscribed_channel,enabled,current_kernel_version,adapter_version,policy_profile_status,auto_adopt_nonbreaking");
     if (hostId) hostQuery = hostQuery.eq("host_id", hostId);
     const { data: hosts, error: hostError } = await hostQuery;
     if (hostError) return reply({ error: "reconcile_host_lookup_failed", detail: hostError.message }, 500);
@@ -707,7 +801,15 @@ Deno.serve(async (req: Request) => {
         continue;
       }
       const targetHosts = selectReleaseTargetHosts(hosts ?? [], releaseTargets);
-      hostsSkippedNotTargeted += (hosts ?? []).length - targetHosts.length;
+      if (targetHosts.length !== releaseTargets.length || targetHosts.some((targetHost) => targetHost.enabled !== true)) {
+        releasesSkippedInvalidTargets++;
+        outcomes.push({ event_id: release.event_id, state: "SKIPPED_TARGET_HOST_MISSING_OR_DISABLED" });
+        continue;
+      }
+      const enabledHosts = (hosts ?? []).filter((host) => host.enabled === true);
+      hostsSkippedNotTargeted += enabledHosts.filter((host) =>
+        !isReleaseTarget(releaseTargets, host.host_id)
+      ).length;
       for (const host of targetHosts) {
         if (host.subscribed_channel !== "all" && host.subscribed_channel !== release.release_channel) continue;
         const { data: existing, error: existingError } = await supabase.from("pre_host_adoption_receipts")

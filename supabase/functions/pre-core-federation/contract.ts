@@ -44,11 +44,24 @@ function isHttpsEvidenceRef(value: unknown): value is string {
 export function hasPackageAcceptanceEvidence(value: unknown): boolean {
   if (!isRecord(value) || value.deployment_ref != null || value.runtime_invocation_ref != null) return false;
   if (!Array.isArray(value.test_results) || value.test_results.length === 0) return false;
-  if (value.test_results.some((test) => !isRecord(test) || test.status !== "PASS")) return false;
-  return value.test_results.some((test) =>
+  const evidence = value.acceptance_evidence;
+  if (!isRecord(evidence) ||
+      typeof evidence.repository_full_name !== "string" ||
+      typeof evidence.workflow_path !== "string" ||
+      (typeof evidence.run_id !== "string" && typeof evidence.run_id !== "number") ||
+      typeof evidence.head_sha !== "string" ||
+      !/^[a-f0-9]{40}$/i.test(evidence.head_sha) ||
+      evidence.run_status !== "completed" ||
+      evidence.conclusion !== "success" ||
+      !isHttpsEvidenceRef(evidence.run_url)) return false;
+  const expectedRunUrl = `https://github.com/${evidence.repository_full_name}/actions/runs/${evidence.run_id}`;
+  if (evidence.run_url !== expectedRunUrl) return false;
+  if (!/^\\.github\\/workflows\\/[A-Za-z0-9_.-]+\\.ya?ml$/.test(evidence.workflow_path)) return false;
+  return value.test_results.every((test) =>
     isRecord(test) &&
     test.scope === "PACKAGE_CI" &&
     test.status === "PASS" &&
+    test.evidence_ref === evidence.run_url &&
     isHttpsEvidenceRef(test.evidence_ref)
   );
 }
@@ -64,4 +77,30 @@ export function hasLiveRuntimeEvidence(value: unknown): boolean {
     test.status === "PASS" &&
     isHttpsEvidenceRef(test.evidence_ref)
   );
+}
+
+
+/** Shared authorization predicate for host-facing release access. */
+export function canHostAccessRelease(
+  host: unknown,
+  hostId: unknown,
+  credentialValid: boolean,
+  targetHostIds: unknown,
+): boolean {
+  if (!isRecord(host) || host.host_id !== hostId || host.enabled !== true) return false;
+  if (credentialValid !== true) return false;
+  return isReleaseTarget(targetHostIds, hostId);
+}
+
+export function selectTargetedReleases<T extends { payload?: unknown }>(
+  releases: readonly T[],
+  host: unknown,
+  hostId: unknown,
+  credentialValid: boolean,
+): T[] {
+  return releases.filter((release) => {
+    const payload = isRecord(release.payload) ? release.payload : null;
+    return payload !== null &&
+      canHostAccessRelease(host, hostId, credentialValid, payload.target_host_ids);
+  });
 }
