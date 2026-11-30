@@ -273,7 +273,7 @@ class CatalogValidationTests(unittest.TestCase):
         item = next(p for p in catalog["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
         source = next(r for r in repositories["repositories"] if r["repository_id"] == "vibe-coding-mentor")
         indexed = next(p for p in snapshots["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
-        self.assertEqual(catalog["expected_plugin_count"], 25)
+        self.assertEqual(catalog["expected_plugin_count"], 26)
         self.assertEqual(item["source_state"], "private_repository_source")
         self.assertEqual(item["source_repository_id"], "vibe-coding-mentor")
         self.assertEqual(item["source_classification"], "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED")
@@ -293,7 +293,7 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertEqual(source["license_status"], "NOT_ASSESSED")
         self.assertEqual(indexed["skill_count"], 10)
         self.assertEqual(indexed["source_commit"], source["pinned_commit"])
-        self.assertEqual(snapshots["total_skill_records"], 291)
+        self.assertEqual(snapshots["total_skill_records"], 331)
         self.assertTrue((ROOT / item["instruction_snapshot_path"]).is_file())
 
 if __name__ == "__main__":

@@ -133,3 +133,30 @@ The positions above are the central ecosystem's accepted responsibility baseline
 - **Evaluator Team** owns independent quality judgement and acceptance recommendation. It must not be replaced by Ponytail's self-assessment or SDO's implementation report.
 - **A.S.F.R.E.E** handles forensic anatomy and supervised reconstruction when the target is an AI plugin, skill, agent or system. It is not the default owner for ordinary software coding tasks.
 - **HSO** remains the ecosystem control plane. It selects the registered specialist for a work package and validates declared handoffs; it does not execute the specialist or imply runtime dispatch.
+
+
+## 4. Data Intelligence & Analytics — HSAR domain route
+
+| Dominant intent | Primary owner | Conditional support | Authority boundary |
+|---|---|---|---|
+| Dataset profiling, KPI/metric definition, EDA, statistics, experiment, forecasting, BI and reproducible analytical evidence | HSAR — `hsar-data-analytics-orchestrator` | SKILL ANALYZER for general method selection; Agent Skills Atlas Data Analytics for reference/method discovery; GrowthForge Data Decision Intelligence for business BI context; Evaluator Team for independent acceptance | HSAR owns dataset analysis and statistical interpretation. HSO owns ecosystem route arbitration and handoff. |
+
+**Non-duplication rules**
+- SKILL ANALYZER remains the owner of general analysis methodology; it is not the dataset pipeline owner.
+- A.S.F.R.E.E remains the owner of technical forensics of plugin/system artifacts, source, scripts, code, dependencies and permissions.
+- Agent Skills Atlas Data Analytics is a foundational capability/method reference, not a live SQL connector or runtime service.
+- GrowthForge Data Decision Intelligence contributes business interpretation and decision context, but does not silently redefine the canonical metric dictionary or source lineage.
+- Plugin Agent Orchestrator and Agent Jailbreak Skill DS are conditional respectively for an actual agent lifecycle deliverable and defensive agent/data-access security work.
+- CSO/Cortex remain supporting cognitive/research capabilities, not data-calculation authorities.
+- Each HSO work package has one primary decision owner. Conditional reviewers require a separate artifact/control and distinct handoff evidence.
+
+## 5. Roster reconciliation — preserve both six-member lists
+
+| Roster | Six members | Governance purpose |
+|---|---|---|
+| HSO core domain owners | SKILL ANALYZER; A.S.F.R.E.E; Evaluator Team; Skill Developer Orchestrator; AI Workflow Systems Orchestrator; PRE/RPEDS | Ecosystem-level domain ownership and roadmap/source/evaluation/workflow governance. |
+| HSAR primary forensic spearheads | SKILL ANALYZER; Anatomi Prompt v3.0 / Octa-Prompt; A.S.F.R.E.E; AI Workflow Systems Orchestrator; Evaluator Team; Skill Developer Orchestrator | HSAR's primary forensic and implementation-analysis roles. |
+
+PRE/RPEDS remains an HSO core owner and conditional HSAR specialist, not a seventh HSAR spearhead. Anatomi Prompt v3.0 remains an HSAR primary spearhead and is not thereby promoted to HSO core owner. The new Data Analytics orchestrator is a distinct HSAR domain route, not a seventh spearhead or seventh HSO core owner.
+
+The full delivery plan and capability gates live in `architecture/HSAR-DATA-ANALYTICS-INTEGRATION.md`.

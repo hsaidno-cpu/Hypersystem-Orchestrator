@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "registry_revision": "2026-11-26",
+  "registry_revision": "2026-11-28",
   "authority": "Hypersystem-Orchestrator parent registry",
-  "plugin_count": 25,
+  "plugin_count": 26,
   "installability_rule": "Eligible only when status is installable_public or installable_private, license_status is cleared, package_artifact exists, source_commit is pinned, and target adapter has host_tested or runtime_verified evidence.",
   "selection_modes": {
     "single": "Exactly one eligible plugin.",
@@ -517,6 +517,30 @@
         "INDEPENDENT_EVALUATION_NOT_COMPLETED"
       ],
       "eligibility_note": "Canonical private source and package parity are verified at commit 84214752bb298002b96f9ff1c60e16b7a09e99d7; package CI passed. Distribution remains restricted because no license/redistribution grant has been selected, source is private, no install artifact is published, the VCM host adapter is not configured, builder tests are NOT_RUN and independent evaluation is outstanding."
+    },
+    {
+      "plugin_key": "hsar",
+      "display_name": "HSAR — Hyperdeep Forensic System Anatomy & Architecture Registry",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.6.1",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE",
+        "PACKAGE_LICENSE_NOT_INDEPENDENTLY_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "HOST_ADAPTER_NOT_CONFIGURED",
+        "FIVE_P0_ANALYTICS_DEPENDENCIES_NOT_PROVISIONED",
+        "INDEPENDENT_RELEASE_ACCEPTANCE_NOT_COMPLETED"
+      ],
+      "eligibility_note": "Plugin Creator exact-ID read-back confirms HSAR 0.6.1 as USER/PRIVATE. The HSO public repository contains metadata-only catalog and instruction pointers; it does not mirror private instructions or establish redistribution rights. No canonical HSAR Git source repository, public install artifact, independent license clearance, authenticated HSO host adapter or provisioned P0 analytics runtime is evidenced. Keep snapshot_only and non-installable."
     }
   ]
 }
