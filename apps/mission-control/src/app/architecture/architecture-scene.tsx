@@ -33,6 +33,13 @@ function colorForNode(node: ArchitectureNode): THREE.Color {
   return new THREE.Color(color);
 }
 
+function FrameProbe({ onFrame }: { onFrame?: (sample: { deltaMs: number; elapsedMs: number }) => void }) {
+  useFrame((state, delta) => {
+    onFrame?.({ deltaMs: delta * 1000, elapsedMs: state.clock.elapsedTime * 1000 });
+  });
+  return null;
+}
+
 function DemandControls() {
   const { camera, gl, invalidate } = useThree();
   const ref = useRef<OrbitControls | null>(null);
@@ -146,17 +153,23 @@ function RelationshipLines({ nodes, edges }: { nodes: ArchitectureNode[]; edges:
   return <lineSegments geometry={geometry}><lineBasicMaterial color="#607b9b" transparent opacity={0.62} /></lineSegments>;
 }
 
+export interface ArchitectureSceneProps {
+  nodes: ArchitectureNode[];
+  edges: ArchitectureEdge[];
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+  onFrame?: (sample: { deltaMs: number; elapsedMs: number }) => void;
+  onRendererCreated?: (renderer: THREE.WebGLRenderer) => void;
+}
+
 export default function ArchitectureScene({
   nodes,
   edges,
   selectedId,
   onSelect,
-}: {
-  nodes: ArchitectureNode[];
-  edges: ArchitectureEdge[];
-  selectedId: string | null;
-  onSelect: (id: string) => void;
-}) {
+  onFrame,
+  onRendererCreated,
+}: ArchitectureSceneProps) {
   const layers = useMemo(
     () => ([0, 1, 2, 3] as ArchitectureLevel[]).map((level) => ({
       level,
@@ -172,6 +185,7 @@ export default function ArchitectureScene({
       gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
       fallback={<div className="arch-canvas-fallback">WebGL tidak tersedia. Object stack dan inspector 2D tetap dapat digunakan.</div>}
       onPointerMissed={() => onSelect("")}
+      onCreated={(state) => onRendererCreated?.(state.gl)}
     >
       <color attach="background" args={["#09121f"]} />
       <ambientLight intensity={1.4} />
@@ -183,6 +197,7 @@ export default function ArchitectureScene({
         <BrickInstances key={layer.level} nodes={layer.nodes} selectedId={selectedId} onSelect={onSelect} />
       ))}
       <DemandControls />
+      {onFrame && <FrameProbe onFrame={onFrame} />}
     </Canvas>
   );
 }
