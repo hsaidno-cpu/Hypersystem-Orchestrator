@@ -5,12 +5,16 @@ on:
     paths:
       - "supabase/functions/pre-core-federation/**"
       - "supabase/migrations/*pre_release_private_artifact_bucket*"
+      - "supabase/migrations/*pre_rpeds_package_runtime_acceptance*"
+      - "supabase/diagnostics/pre_rpeds_package_runtime_acceptance_preflight.sql"
       - ".github/workflows/pre-federation-edge-ci.yml"
   push:
     branches: [main]
     paths:
       - "supabase/functions/pre-core-federation/**"
       - "supabase/migrations/*pre_release_private_artifact_bucket*"
+      - "supabase/migrations/*pre_rpeds_package_runtime_acceptance*"
+      - "supabase/diagnostics/pre_rpeds_package_runtime_acceptance_preflight.sql"
       - ".github/workflows/pre-federation-edge-ci.yml"
 
 permissions:

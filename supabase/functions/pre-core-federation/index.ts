@@ -740,7 +740,9 @@ Deno.serve(async (req: Request) => {
       deployment_ref: body.deployment_ref ?? null,
       runtime_invocation_ref: body.runtime_invocation_ref ?? null,
       verification_scope: state === "VERIFIED" ? "LIVE_HOST_RUNTIME" : state === "PACKAGE_ACCEPTED" ? "PACKAGE_CI" : "HELD",
-      acceptance_evidence: state === "PACKAGE_ACCEPTED" ? body.acceptance_evidence : {},
+      acceptance_evidence: state === "PACKAGE_ACCEPTED"
+        ? { ...body.acceptance_evidence, normalized_test_results: body.test_results }
+        : {},
       readback_version: body.readback_version ?? null,
       readback_digest: body.readback_digest ?? null,
       rollback_ref: body.rollback_ref ?? null,

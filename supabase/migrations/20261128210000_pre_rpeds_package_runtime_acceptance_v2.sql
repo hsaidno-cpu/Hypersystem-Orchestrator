@@ -1,5 +1,6 @@
 -- Separate package CI acceptance from live host runtime verification.
--- Legacy receipts are snapshotted and conservatively held; original evidence is never rewritten.
+-- Raw historical test_results and receipt_payload are preserved. A separately verified run
+-- attestation is required before any historical receipt can become PACKAGE_ACCEPTED.
 
 alter table public.pre_host_adoption_receipts
   add column if not exists runtime_invocation_ref text,
@@ -32,8 +33,10 @@ create table if not exists public.pre_host_adoption_receipt_classifications (
   all_tests_pass boolean not null,
   evidence_refs jsonb not null,
   evidence_refs_have_github_run_origin boolean not null,
+  trusted_run_attestation_matches boolean not null,
   classification_state text not null check (classification_state in ('PACKAGE_ACCEPTED','HELD')),
   classification_reason text not null,
+  classification_evidence jsonb not null default '{}'::jsonb,
   classified_at timestamptz not null default now(),
   unique (migration_key, receipt_id)
 );
@@ -65,52 +68,101 @@ revoke update, delete on table public.pre_host_ci_run_attestations from service_
 grant select, insert on table public.pre_host_adoption_receipt_classifications to service_role;
 grant select, insert on table public.pre_host_ci_run_attestations to service_role;
 
+-- Exact source evidence independently read from GitHub Actions API on 2026-11-30:
+-- public A.S.F.R.E.E repo, host-acceptance workflow, completed/success, exact run and head SHA.
+insert into public.pre_host_ci_run_attestations (
+  repository_id, repository_full_name, workflow_path, run_id, run_url,
+  head_sha, run_status, conclusion, verification_source
+)
+values (
+  1464069866,
+  'hsaidno-cpu/A.S.F.R.E.E',
+  '.github/workflows/pre-rpeds-host-adopt.yml',
+  46037511347,
+  'https://github.com/hsaidno-cpu/A.S.F.R.E.E/actions/runs/46037511347',
+  'e71d367a0ba837ae5eeaed0323d58ca70c4bcdb0',
+  'completed',
+  'success',
+  'GITHUB_ACTIONS_RUN_API_READBACK_2026-11-30'
+)
+on conflict (repository_id, run_id) do nothing;
+
 with legacy as (
   select r.*,
     h.sync_state as host_sync_state,
     h.current_kernel_version as host_current_kernel_version,
     h.current_release_id as host_current_release_id,
     h.last_adopted_at as host_last_adopted_at,
+    h.repository_url as host_repository_url,
     k.release_version as canonical_release_version,
     k.release_id as canonical_release_id,
     k.artifact_sha256 as canonical_artifact_sha256,
     k.processing_state as canonical_release_state,
-    h.repository_url as host_repository_url,
     (r.readback_version is not null and r.readback_version is not distinct from k.release_version)
       as readback_version_matches,
     (r.readback_digest is not null and r.readback_digest is not distinct from k.artifact_sha256
       and r.artifact_sha256 is not distinct from k.artifact_sha256) as readback_digest_matches,
-    (jsonb_typeof(r.test_results) = 'array' and jsonb_array_length(r.test_results) > 0
+    case when jsonb_typeof(r.test_results) = 'array' then
+      jsonb_array_length(r.test_results) > 0
       and not exists (
-        select 1 from jsonb_array_elements(
-          case when jsonb_typeof(r.test_results) = 'array' then r.test_results else '[]'::jsonb end
-        ) as tests(item)
+        select 1 from jsonb_array_elements(r.test_results) as tests(item)
         where jsonb_typeof(tests.item) <> 'object' or tests.item->>'status' is distinct from 'PASS'
       )
-    ) as all_tests_pass,
+      else false end as all_tests_pass,
     coalesce((
       select jsonb_agg(tests.item->'evidence_ref')
       from jsonb_array_elements(
         case when jsonb_typeof(r.test_results) = 'array' then r.test_results else '[]'::jsonb end
       ) as tests(item) where tests.item ? 'evidence_ref'
     ), '[]'::jsonb) as evidence_refs,
-    (jsonb_typeof(r.test_results) = 'array' and jsonb_array_length(r.test_results) > 0
+    case when jsonb_typeof(r.test_results) = 'array' then
+      jsonb_array_length(r.test_results) > 0
       and h.repository_url is not null
       and not exists (
-        select 1 from jsonb_array_elements(
-          case when jsonb_typeof(r.test_results) = 'array' then r.test_results else '[]'::jsonb end
-        ) as tests(item)
+        select 1 from jsonb_array_elements(r.test_results) as tests(item)
         where coalesce(tests.item->>'evidence_ref','') !~ '^https://github[.]com/[^/]+/[^/]+/actions/runs/[0-9]+/?$'
           or split_part(
             regexp_replace(tests.item->>'evidence_ref','^https://github[.]com/',''),
             '/actions/runs/', 1
           ) <> regexp_replace(rtrim(h.repository_url,'/'), '^https://github[.]com/','')
       )
-    ) as evidence_refs_have_github_run_origin
+      else false end as evidence_refs_have_github_run_origin,
+    case when jsonb_typeof(r.test_results) = 'array' then
+      jsonb_array_length(r.test_results) > 0
+      and h.repository_url is not null
+      and (select count(distinct tests.item->>'evidence_ref')
+           from jsonb_array_elements(r.test_results) as tests(item)) = 1
+      and exists (
+        select 1
+        from public.pre_host_ci_run_attestations a
+        where a.repository_full_name = regexp_replace(rtrim(h.repository_url,'/'), '^https://github[.]com/','')
+          and a.run_url = (
+            select tests.item->>'evidence_ref'
+            from jsonb_array_elements(r.test_results) as tests(item)
+            limit 1
+          )
+          and a.run_status = 'completed'
+          and a.conclusion = 'success'
+      )
+      else false end as trusted_run_attestation_matches
   from public.pre_host_adoption_receipts r
   left join public.pre_host_subscriptions h on h.host_id = r.host_id
   left join public.pre_kernel_releases k on k.event_id = r.event_id
   where r.adoption_state = 'VERIFIED'
+),
+classified as (
+  select legacy.*,
+    case
+      when legacy.deployment_ref is not null then 'HELD'
+      when legacy.canonical_release_state is distinct from 'RELEASED' then 'HELD'
+      when not coalesce(legacy.readback_version_matches,false)
+        or not coalesce(legacy.readback_digest_matches,false) then 'HELD'
+      when not coalesce(legacy.all_tests_pass,false) then 'HELD'
+      when not coalesce(legacy.evidence_refs_have_github_run_origin,false) then 'HELD'
+      when not coalesce(legacy.trusted_run_attestation_matches,false) then 'HELD'
+      else 'PACKAGE_ACCEPTED'
+    end as result_state
+  from legacy
 )
 insert into public.pre_host_adoption_receipt_classifications (
   migration_key, receipt_id, event_id, host_id, original_adoption_state,
@@ -120,56 +172,106 @@ insert into public.pre_host_adoption_receipt_classifications (
   original_host_current_release_id, original_host_last_adopted_at,
   canonical_release_version, canonical_release_id, canonical_artifact_sha256,
   readback_version_matches, readback_digest_matches, all_tests_pass,
-  evidence_refs, evidence_refs_have_github_run_origin, classification_state, classification_reason
+  evidence_refs, evidence_refs_have_github_run_origin, trusted_run_attestation_matches,
+  classification_state, classification_reason, classification_evidence
 )
 select
   '20261128210000_pre_rpeds_package_runtime_acceptance_v2',
-  legacy.id, legacy.event_id, legacy.host_id, legacy.adoption_state,
-  legacy.deployment_ref, legacy.readback_version, legacy.readback_digest,
-  legacy.artifact_sha256, legacy.test_results, legacy.receipt_payload,
-  legacy.reason, legacy.host_sync_state, legacy.host_current_kernel_version,
-  legacy.host_current_release_id, legacy.host_last_adopted_at,
-  legacy.canonical_release_version, legacy.canonical_release_id, legacy.canonical_artifact_sha256,
-  coalesce(legacy.readback_version_matches,false),
-  coalesce(legacy.readback_digest_matches,false),
-  coalesce(legacy.all_tests_pass,false),
-  legacy.evidence_refs,
-  coalesce(legacy.evidence_refs_have_github_run_origin,false),
-  'HELD',
+  classified.id, classified.event_id, classified.host_id, classified.adoption_state,
+  classified.deployment_ref, classified.readback_version, classified.readback_digest,
+  classified.artifact_sha256, classified.test_results, classified.receipt_payload,
+  classified.reason, classified.host_sync_state, classified.host_current_kernel_version,
+  classified.host_current_release_id, classified.host_last_adopted_at,
+  classified.canonical_release_version, classified.canonical_release_id, classified.canonical_artifact_sha256,
+  coalesce(classified.readback_version_matches,false),
+  coalesce(classified.readback_digest_matches,false),
+  coalesce(classified.all_tests_pass,false),
+  classified.evidence_refs,
+  coalesce(classified.evidence_refs_have_github_run_origin,false),
+  coalesce(classified.trusted_run_attestation_matches,false),
+  classified.result_state,
   case
-    when legacy.deployment_ref is not null then 'HELD: deployment_ref exists without a runtime invocation proof.'
-    when legacy.canonical_release_state is distinct from 'RELEASED' then 'HELD: canonical release missing or not RELEASED.'
-    when not coalesce(legacy.readback_version_matches,false) or not coalesce(legacy.readback_digest_matches,false)
-      then 'HELD: readback version/digest mismatch against canonical release.'
-    when not coalesce(legacy.all_tests_pass,false) then 'HELD: original test evidence empty, malformed or not all PASS.'
-    when not coalesce(legacy.evidence_refs_have_github_run_origin,false)
+    when classified.result_state = 'PACKAGE_ACCEPTED'
+      then 'PACKAGE_ACCEPTED: canonical readback matches, every original test passed, and the registered host CI run has an API-verified successful attestation. This is not live runtime verification.'
+    when classified.deployment_ref is not null
+      then 'HELD: deployment_ref exists without a runtime invocation proof; deployment is not reclassified as package-only.'
+    when not coalesce(classified.readback_version_matches,false)
+      or not coalesce(classified.readback_digest_matches,false)
+      then 'HELD: readback version/digest does not match the canonical release.'
+    when not coalesce(classified.all_tests_pass,false)
+      then 'HELD: original test evidence is empty, malformed or not all PASS.'
+    when not coalesce(classified.evidence_refs_have_github_run_origin,false)
       then 'HELD: evidence references do not match the registered host GitHub Actions origin.'
-    else 'HELD: migration does not attest remote CI run success; fresh API-verified PACKAGE_CI evidence is required.'
-  end
-from legacy
+    else 'HELD: no matching independent GitHub Actions run attestation was available.'
+  end,
+  case when classified.result_state = 'PACKAGE_ACCEPTED' then (
+    select jsonb_build_object(
+      'repository_id', a.repository_id,
+      'repository_full_name', a.repository_full_name,
+      'workflow_path', a.workflow_path,
+      'run_id', a.run_id,
+      'run_url', a.run_url,
+      'head_sha', a.head_sha,
+      'run_status', a.run_status,
+      'conclusion', a.conclusion,
+      'verification_source', a.verification_source,
+      'verified_at', a.verified_at,
+      'normalized_test_results', (
+        select jsonb_agg(
+          case when jsonb_typeof(tests.item) = 'object'
+            then tests.item || jsonb_build_object('scope','PACKAGE_CI')
+            else tests.item end
+        )
+        from jsonb_array_elements(classified.test_results) as tests(item)
+      )
+    )
+    from public.pre_host_ci_run_attestations a
+    where a.repository_full_name = regexp_replace(rtrim(classified.host_repository_url,'/'), '^https://github[.]com/','')
+      and a.run_url = (
+        select tests.item->>'evidence_ref'
+        from jsonb_array_elements(classified.test_results) as tests(item)
+        limit 1
+      )
+      and a.run_status = 'completed'
+      and a.conclusion = 'success'
+    )
+  else '{}'::jsonb end
+from classified
 on conflict (migration_key, receipt_id) do nothing;
 
--- Original test_results, receipt_payload, reason, readback and deployment fields are untouched.
+-- Update state only; raw test_results, receipt_payload, reason, readback and deployment refs stay intact.
 update public.pre_host_adoption_receipts r
-set adoption_state = 'HELD',
-    verification_scope = 'HELD',
+set adoption_state = c.classification_state,
+    verification_scope = case when c.classification_state = 'PACKAGE_ACCEPTED' then 'PACKAGE_CI' else 'HELD' end,
     runtime_invocation_ref = null,
-    acceptance_evidence = '{}'::jsonb
-where r.adoption_state = 'VERIFIED'
-  and exists (select 1 from public.pre_host_adoption_receipt_classifications c
-    where c.migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2'
-      and c.receipt_id = r.id);
+    acceptance_evidence = c.classification_evidence
+from public.pre_host_adoption_receipt_classifications c
+where c.migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2'
+  and c.receipt_id = r.id;
 
+-- Package acceptance never means a host is deployed/adopted. Clear live pointers.
 update public.pre_host_subscriptions h
-set sync_state = 'HELD',
+set sync_state = case
+      when exists (
+        select 1 from public.pre_host_adoption_receipt_classifications c
+        where c.migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2'
+          and c.host_id = h.host_id and c.classification_state = 'HELD'
+      ) then 'HELD'
+      when exists (
+        select 1 from public.pre_host_adoption_receipt_classifications c
+        where c.migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2'
+          and c.host_id = h.host_id and c.classification_state = 'PACKAGE_ACCEPTED'
+      ) then 'PACKAGE_ACCEPTED'
+      else h.sync_state end,
     current_kernel_version = null,
     current_release_id = null,
     last_adopted_at = null,
     updated_at = now()
-where h.sync_state = 'VERIFIED'
-  and exists (select 1 from public.pre_host_adoption_receipt_classifications c
-    where c.migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2'
-      and c.host_id = h.host_id);
+where exists (
+  select 1 from public.pre_host_adoption_receipt_classifications c
+  where c.migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2'
+    and c.host_id = h.host_id
+);
 
 alter table public.pre_host_adoption_receipts
   drop constraint if exists pre_host_adoption_receipts_adoption_state_check;
@@ -198,8 +300,7 @@ alter table public.pre_host_adoption_receipts
     adoption_state <> 'PACKAGE_ACCEPTED'
     or (
       verification_scope = 'PACKAGE_CI'
-      and deployment_ref is null
-      and runtime_invocation_ref is null
+      and deployment_ref is null and runtime_invocation_ref is null
       and readback_version is not null and readback_digest is not null
       and jsonb_typeof(acceptance_evidence) = 'object'
       and acceptance_evidence->>'run_status' = 'completed'
@@ -207,8 +308,10 @@ alter table public.pre_host_adoption_receipts
       and acceptance_evidence->>'run_url' is not null
       and acceptance_evidence->>'run_url' ~ '^https://github[.]com/[^/]+/[^/]+/actions/runs/[0-9]+/?$'
       and acceptance_evidence->>'head_sha' ~ '^[a-f0-9]{40}$'
-      and jsonb_typeof(test_results) = 'array' and jsonb_array_length(test_results) > 0
-      and test_results @> '[{"scope":"PACKAGE_CI","status":"PASS"}]'::jsonb
+      and case when jsonb_typeof(acceptance_evidence->'normalized_test_results') = 'array'
+        then jsonb_array_length(acceptance_evidence->'normalized_test_results') > 0
+          and acceptance_evidence->'normalized_test_results' @> '[{"scope":"PACKAGE_CI","status":"PASS"}]'::jsonb
+        else false end
     )
   );
 
@@ -220,8 +323,10 @@ alter table public.pre_host_adoption_receipts
       verification_scope = 'LIVE_HOST_RUNTIME'
       and deployment_ref is not null and deployment_ref ~ '^https://[^/]+'
       and runtime_invocation_ref is not null and runtime_invocation_ref ~ '^https://[^/]+'
-      and jsonb_typeof(test_results) = 'array' and jsonb_array_length(test_results) > 0
-      and test_results @> '[{"scope":"LIVE_HOST_RUNTIME","status":"PASS"}]'::jsonb
+      and case when jsonb_typeof(test_results) = 'array'
+        then jsonb_array_length(test_results) > 0
+          and test_results @> '[{"scope":"LIVE_HOST_RUNTIME","status":"PASS"}]'::jsonb
+        else false end
     )
   );
 
@@ -238,6 +343,7 @@ declare
   host_repository_url text;
   evidence_repository text;
   evidence_url text;
+  evidence_tests jsonb;
   attestation_exists boolean;
 begin
   if new.adoption_state not in ('PACKAGE_ACCEPTED','VERIFIED') then return new; end if;
@@ -259,14 +365,27 @@ begin
     end if;
     evidence_url := new.acceptance_evidence->>'run_url';
     evidence_repository := new.acceptance_evidence->>'repository_full_name';
+    evidence_tests := new.acceptance_evidence->'normalized_test_results';
     select repository_url into host_repository_url from public.pre_host_subscriptions where host_id = new.host_id;
 
     if host_repository_url is null
-       or evidence_repository is distinct from regexp_replace(rtrim(host_repository_url,'/'), '^https://github[.]com/', '')
+       or evidence_repository is distinct from regexp_replace(rtrim(host_repository_url,'/'), '^https://github[.]com/','')
        or evidence_url is null
        or evidence_url !~ '^https://github[.]com/[^/]+/[^/]+/actions/runs/[0-9]+/?$' then
       raise exception 'package evidence origin does not match registered host repository' using errcode = '23514';
     end if;
+    if jsonb_typeof(evidence_tests) <> 'array' or jsonb_array_length(evidence_tests) = 0
+       or exists (
+         select 1 from jsonb_array_elements(evidence_tests) as tests(item)
+         where jsonb_typeof(tests.item) <> 'object'
+           or tests.item->>'scope' is distinct from 'PACKAGE_CI'
+           or tests.item->>'status' is distinct from 'PASS'
+           or tests.item->>'evidence_ref' is distinct from evidence_url
+       ) then
+      raise exception 'PACKAGE_ACCEPTED requires every test to pass with the attested run reference'
+        using errcode = '23514';
+    end if;
+
     select exists (
       select 1 from public.pre_host_ci_run_attestations a
       where a.repository_full_name = evidence_repository
@@ -285,6 +404,22 @@ begin
        or new.deployment_ref is null or new.deployment_ref !~ '^https://[^/]+'
        or new.runtime_invocation_ref is null or new.runtime_invocation_ref !~ '^https://[^/]+' then
       raise exception 'VERIFIED requires live deployment and runtime invocation references' using errcode = '23514';
+    end if;
+    if jsonb_typeof(new.test_results) <> 'array' or jsonb_array_length(new.test_results) = 0
+       or not exists (
+         select 1 from jsonb_array_elements(new.test_results) as tests(item)
+         where tests.item->>'scope' = 'LIVE_HOST_RUNTIME'
+           and tests.item->>'status' = 'PASS'
+           and tests.item->>'evidence_ref' ~ '^https://[^/]+'
+       )
+       or exists (
+         select 1 from jsonb_array_elements(new.test_results) as tests(item)
+         where jsonb_typeof(tests.item) <> 'object'
+           or tests.item->>'status' is distinct from 'PASS'
+           or coalesce(tests.item->>'evidence_ref','') !~ '^https://[^/]+'
+       ) then
+      raise exception 'VERIFIED requires all PASS tests and HTTPS LIVE_HOST_RUNTIME evidence'
+        using errcode = '23514';
     end if;
   end if;
   return new;
@@ -318,14 +453,16 @@ values (
     'readback_version_matches', (select count(*) from public.pre_host_adoption_receipt_classifications where migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2' and readback_version_matches),
     'readback_digest_matches', (select count(*) from public.pre_host_adoption_receipt_classifications where migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2' and readback_digest_matches),
     'all_tests_pass', (select count(*) from public.pre_host_adoption_receipt_classifications where migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2' and all_tests_pass),
-    'evidence_origins_match', (select count(*) from public.pre_host_adoption_receipt_classifications where migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2' and evidence_refs_have_github_run_origin)
+    'evidence_origins_match', (select count(*) from public.pre_host_adoption_receipt_classifications where migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2' and evidence_refs_have_github_run_origin),
+    'trusted_run_attestations_match', (select count(*) from public.pre_host_adoption_receipt_classifications where migration_key = '20261128210000_pre_rpeds_package_runtime_acceptance_v2' and trusted_run_attestation_matches)
   ),
   jsonb_build_object(
     'verified_receipts_after', (select count(*) from public.pre_host_adoption_receipts where adoption_state = 'VERIFIED'),
     'package_accepted_receipts_after', (select count(*) from public.pre_host_adoption_receipts where adoption_state = 'PACKAGE_ACCEPTED'),
     'held_receipts_after', (select count(*) from public.pre_host_adoption_receipts where adoption_state = 'HELD'),
     'verified_hosts_after', (select count(*) from public.pre_host_subscriptions where sync_state = 'VERIFIED'),
-    'active_adoption_pointers_after', (select count(*) from public.pre_host_subscriptions where current_release_id is not null and last_adopted_at is not null)
+    'hosts_with_package_only_state_after', (select count(*) from public.pre_host_subscriptions where sync_state = 'PACKAGE_ACCEPTED'),
+    'live_adoption_pointers_after', (select count(*) from public.pre_host_subscriptions where current_release_id is not null and last_adopted_at is not null)
   )
 )
 on conflict (migration_key) do nothing;
@@ -335,4 +472,4 @@ comment on column public.pre_host_adoption_receipts.verification_scope is
 comment on column public.pre_host_adoption_receipts.runtime_invocation_ref is
   'HTTPS reference to a live invocation observed in the named host runtime. Required for VERIFIED.';
 comment on column public.pre_host_adoption_receipts.acceptance_evidence is
-  'Normalized API-verified GitHub Actions provenance for PACKAGE_ACCEPTED; original test_results remain unchanged.';
+  'API-verified GitHub Actions provenance plus normalized test evidence; raw legacy test_results remain unchanged.';

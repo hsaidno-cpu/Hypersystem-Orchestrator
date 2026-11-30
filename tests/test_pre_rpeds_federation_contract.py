@@ -57,5 +57,35 @@ class PreFederationStaticContractTests(unittest.TestCase):
         self.assertIn('"schedule", "workflow_dispatch"', edge)
 
 
+    def test_target_isolation_and_disabled_host_are_wired_into_routes(self):
+        edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
+        self.assertIn("selectTargetedReleases(releases ?? [], host, hostId, true)", edge)
+        self.assertIn("canHostAccessRelease(hostAuth, hostId, true, releaseTargets)", edge)
+        self.assertIn("host.enabled !== true", edge)
+        self.assertIn("hostAuth.enabled !== true", edge)
+
+    def test_reconciliation_rejects_missing_or_disabled_declared_targets(self):
+        edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
+        reconcile = edge.split('if (req.method === "POST" && path === "reconcile")', 1)[1]
+        self.assertIn("targetHosts.length !== releaseTargets.length", reconcile)
+        self.assertIn("targetHost.enabled !== true", reconcile)
+        self.assertIn("SKIPPED_TARGET_HOST_MISSING_OR_DISABLED", reconcile)
+
+    def test_migration_preserves_historical_tests_and_adds_independent_provenance(self):
+        migration = (ROOT / "supabase/migrations/20261128210000_pre_rpeds_package_runtime_acceptance_v2.sql").read_text()
+        self.assertIn("original_test_results jsonb not null", migration)
+        self.assertIn("original_receipt_payload jsonb not null", migration)
+        self.assertIn("pre_host_ci_run_attestations", migration)
+        self.assertIn("pre_enforce_host_adoption_evidence_contract", migration)
+        self.assertNotIn("test_results = case", migration)
+
+    def test_preflight_is_read_only_and_checks_canonical_readback(self):
+        preflight = (ROOT / "supabase/diagnostics/pre_rpeds_package_runtime_acceptance_preflight.sql").read_text()
+        self.assertIn("readback_version_matches", preflight)
+        self.assertIn("readback_digest_matches", preflight)
+        self.assertIn("trusted_run_attestation_matches", preflight)
+        self.assertNotIn("UPDATE ", preflight.upper())
+        self.assertNotIn("ALTER TABLE", preflight.upper())
+
 if __name__ == "__main__":
     unittest.main()

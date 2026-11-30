@@ -141,3 +141,30 @@ The source PR and CI do not provision GitHub/Supabase secrets, create a Plugin C
 ### Scheduled reconciliation activation gate
 
 The 15-minute GitHub schedule is fail-closed behind the non-secret repository variable `PRE_FEDERATION_RECONCILIATION_ENABLED=true`. Leave it unset/false until the package/runtime migration has been applied, the Edge Function deployed and its version/hash read back. The first post-deploy acceptance should be a controlled manual `workflow_dispatch`; enable the recurring schedule only after Supabase receipts are verified. This prevents the merged workflow from invoking production Edge v7 during the deployment gap.
+
+
+## Corrective security and historical-evidence contract — 30 November 2026
+
+### Host target isolation
+- `authorizedHost()` requires a registered host with `enabled=true` before accepting host credentials or host OIDC identity.
+- `GET /artifact` requires the requested host to be enabled, authenticated and explicitly included in at least one matching RELEASED artifact's `payload.target_host_ids`. The verifier role remains a separate service-level trust path.
+- `GET /latest` selects the newest RELEASED artifact addressed to that host. A globally newer release for another host is not returned.
+- `POST /adoption` rejects disabled hosts and hosts outside the release target set. Channel subscription is a delivery preference, never authorization.
+- `POST /reconcile` skips the entire release when any declared target is missing or disabled; it never processes only a permissive subset.
+
+### Negative acceptance set
+1. Authenticated host outside the release target set → HTTP 403.
+2. Target host with `enabled=false` → rejected before host credential use.
+3. Matching channel subscription but absent from `target_host_ids` → HTTP 403.
+4. Valid credential with missing, malformed or non-matching target set → HTTP 403.
+5. Historical release not targeted to the host → not returned by `GET /latest`; `GET /artifact` returns HTTP 403.
+
+### Package/runtime evidence and migration
+- Original `test_results`, `receipt_payload`, `reason`, read-back fields and historical `deployment_ref` are snapshotted and left unchanged. Normalized package evidence is stored separately in `acceptance_evidence`.
+- A legacy `VERIFIED` receipt with a deployment reference but no runtime invocation proof is always `HELD`; it is never reclassified as package-only.
+- A legacy receipt may become `PACKAGE_ACCEPTED` only if canonical read-back matches, every original test passes, evidence references match the registered host repository, and the exact GitHub Actions run is independently API-verified as completed/success. Package acceptance clears live deployment pointers and does not assert runtime activation.
+- In this verified baseline, the one A.S.F.R.E.E receipt has matching release version/digest, 7/7 passing results, matching repository origin and a successful API-read-back of run `46037511347`. It is eligible for `PACKAGE_ACCEPTED`, never `VERIFIED`.
+- The migration adds a separate classification ledger, append-only GitHub run-attestation table, canonical release/read-back trigger, SQL state/evidence checks and preflight/postflight reconciliation counters.
+- Read-only preflight: `supabase/diagnostics/pre_rpeds_package_runtime_acceptance_preflight.sql`.
+
+**Source-only change.** No migration is applied, no Edge Function is deployed, no reconciliation is run, and no host credential or auto-adoption setting is changed.
