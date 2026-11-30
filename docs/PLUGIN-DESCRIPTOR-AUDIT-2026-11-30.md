@@ -40,7 +40,7 @@ A version discrepancy also exists for HSAR: Plugin Creator read-back reports **0
 | Package | Plugin Creator ID | Version | Current release | HSO status |
 |---|---|---:|---|---|
 | HSO REA Defense Orchestrator | `plugins_6b0d5d7addcc8191ad746776d2550e91` | 0.1.0 | `pluginrel_6b0d5d7ea950819181a93897bada6367` | Not present in the audited 26-entry HSO catalog; package documentation describes HSO PR #72 as a proposal. |
-| Multifunctional Fullstack Developer Orchestrator | `plugins_6b0d6890c7648191a6e5c6dd3ea03c3c` | 0.1.0 | `pluginrel_6b0d6893f6708191a6e5c6dd3ea03c3c` | Not present in the audited 26-entry HSO catalog; README and 16 specialist skills exist, but Superhead/verification/CLI-MCP descriptor set is absent. |
+| Multifunctional Fullstack Developer Orchestrator | `plugins_6b0d6890c7648191a6e5c6dd3ea03c3c` | 0.1.0 | `pluginrel_6b0d6893f67081919ef28ba9773b62b9` | Not present in the audited 26-entry HSO catalog; README and 16 specialist skills exist, but Superhead/verification/CLI-MCP descriptor set is absent. |
 
 **Correction required in REA docs:** the Plugin Creator identity and release do exist as listed above. HSO registration remains a separate proposal and must not be represented as live registration until the parent registry is reconciled and GOV-01 gates are met.
 
