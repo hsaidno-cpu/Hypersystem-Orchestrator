@@ -26,10 +26,20 @@ Deno.test("a targeted host is selected and a non-target host is excluded", () =>
 });
 
 Deno.test("package acceptance is distinct from live runtime verification", () => {
+  const packageRunUrl = "https://github.com/hsaidno-cpu/A.S.F.R.E.E/actions/runs/46037511347";
   const packageReceipt = {
     deployment_ref: null,
     runtime_invocation_ref: null,
-    test_results: [{ scope: "PACKAGE_CI", status: "PASS", evidence_ref: "https://ci.example.com/run/1" }],
+    acceptance_evidence: {
+      repository_full_name: "hsaidno-cpu/A.S.F.R.E.E",
+      workflow_path: ".github/workflows/pre-rpeds-host-adopt.yml",
+      run_id: 46037511347,
+      run_url: packageRunUrl,
+      head_sha: "e71d367a0ba837ae5eeaed0323d58ca70c4bcdb0",
+      run_status: "completed",
+      conclusion: "success",
+    },
+    test_results: [{ scope: "PACKAGE_CI", status: "PASS", evidence_ref: packageRunUrl }],
   };
   if (!hasPackageAcceptanceEvidence(packageReceipt)) {
     throw new Error("package CI evidence was rejected");
