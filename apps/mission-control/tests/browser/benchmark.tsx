@@ -22,7 +22,6 @@ type BenchmarkReport = {
     geometries: number | null;
     textures: number | null;
     frameIntervalMs: MetricSet;
-    frameRateFromP95: number | null;
     renderSubmitMs: MetricSet;
     firstFrameMs: number | null;
   };
@@ -33,7 +32,7 @@ type BenchmarkReport = {
     viewport: { width: number; height: number; devicePixelRatio: number };
   };
   method: {
-    frameInterval: "R3F useFrame delta while interaction is active";
+    frameInterval: "R3F useFrame inter-callback intervals during scripted pointer/orbit movement; includes scheduling gaps and is not sustained FPS";
     renderSubmit: "Synchronous WebGLRenderer.render JavaScript submission duration; excludes asynchronous GPU completion";
   };
 };
@@ -233,7 +232,6 @@ export default function ArchitectureBenchmark() {
         geometries: renderer.current?.info.memory.geometries ?? null,
         textures: renderer.current?.info.memory.textures ?? null,
         frameIntervalMs: frameMetrics,
-        frameRateFromP95: frameMetrics.p95 ? Number((1000 / frameMetrics.p95).toFixed(2)) : null,
         renderSubmitMs: metricSet(renderSubmit.current),
         firstFrameMs: firstFrame.current === null ? null : Number(firstFrame.current.toFixed(2)),
       },
@@ -244,7 +242,7 @@ export default function ArchitectureBenchmark() {
         viewport: { width: window.innerWidth, height: window.innerHeight, devicePixelRatio: window.devicePixelRatio },
       },
       method: {
-        frameInterval: "R3F useFrame delta while interaction is active",
+        frameInterval: "R3F useFrame inter-callback intervals during scripted pointer/orbit movement; includes scheduling gaps and is not sustained FPS",
         renderSubmit: "Synchronous WebGLRenderer.render JavaScript submission duration; excludes asynchronous GPU completion",
       },
     };
