@@ -267,6 +267,11 @@ select
 from classified
 on conflict (migration_key, receipt_id) do nothing;
 
+-- Widen the legacy state constraint before reclassifying rows to PACKAGE_ACCEPTED.
+-- The final v2 constraint is installed after all historical rows have been classified.
+alter table public.pre_host_adoption_receipts
+  drop constraint if exists pre_host_adoption_receipts_adoption_state_check;
+
 -- Update state only; raw test_results, receipt_payload, reason, readback and deployment refs stay intact.
 update public.pre_host_adoption_receipts r
 set adoption_state = c.classification_state,
