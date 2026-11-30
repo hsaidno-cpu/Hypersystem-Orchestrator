@@ -1,3 +1,4 @@
+import re
 import unittest
 from pathlib import Path
 
@@ -8,8 +9,8 @@ class PreFederationStaticContractTests(unittest.TestCase):
     def test_target_selector_is_used_in_every_multi_host_flow(self):
         edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
         contract = (ROOT / "supabase/functions/pre-core-federation/contract.ts").read_text()
-        self.assertGreaterEqual(edge.count("selectReleaseTargetHosts("), 3)
-        self.assertIn("selectTargetedReleases(releases ?? [], host, hostId, true)", edge)
+        self.assertGreaterEqual(len(re.findall(r"selectReleaseTargetHosts(?:<any>)?\\(", edge)), 3)
+        self.assertRegex(edge, r"selectTargetedReleases(?:<any>)?\\(releases \\?\\? \\[\\], host, hostId, true\\)")
         self.assertIn("hostReleaseAccessStatus(hostAuth, hostId, true, releaseTargets)", edge)
         self.assertIn("isReleaseTarget(targetHostIds, hostId)", contract)
         self.assertIn("parseTargetHostIds(e.target_host_ids)", edge)
@@ -73,7 +74,7 @@ class PreFederationStaticContractTests(unittest.TestCase):
 
     def test_target_isolation_and_disabled_host_are_wired_into_routes(self):
         edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
-        self.assertIn("selectTargetedReleases(releases ?? [], host, hostId, true)", edge)
+        self.assertRegex(edge, r"selectTargetedReleases(?:<any>)?\\(releases \\?\\? \\[\\], host, hostId, true\\)")
         self.assertIn("hostReleaseAccessStatus(hostAuth, hostId, true, releaseTargets)", edge)
         self.assertIn("host.enabled !== true", edge)
         self.assertIn("hostAuth.enabled !== true", edge)

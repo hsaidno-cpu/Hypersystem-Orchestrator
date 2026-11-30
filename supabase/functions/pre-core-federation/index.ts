@@ -584,7 +584,7 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
 
     const capabilityClasses = Array.isArray(release.capability_classes) ? release.capability_classes : [];
     const isBreaking = release.payload?.is_breaking === true || body.is_breaking === true;
-    const sharedDna = capabilityClasses.length > 0 && capabilityClasses.every((value) => value === "SHARED_DNA");
+    const sharedDna = capabilityClasses.length > 0 && capabilityClasses.every((value: unknown) => value === "SHARED_DNA");
     const receipts = [];
     for (const host of targetHosts) {
       if (host.enabled !== true || (host.subscribed_channel !== "all" && host.subscribed_channel !== release.payload?.release_channel)) continue;
