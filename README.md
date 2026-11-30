@@ -80,7 +80,7 @@ The current change adds:
 - [Cross-platform adapter matrix](docs/PLATFORM-ADAPTER-MATRIX.md)
 - [Package and installation contracts](contracts/)
 
-**Implementation status:** this is a versioned architecture, schema, static eligibility registry and dry-run resolver baseline. No production installer, remote MCP gateway or platform adapter is implemented by this change. At the initial baseline, zero child plugin portfolio packages are marked installable. The separate HSO Claude Code adapter is an ecosystem integration package and does not promote any child catalog record to installable. The resolver returns blockers rather than pretending that registered identities or instruction snapshots are ready for installation.
+**Implementation status:** this is a versioned architecture, schema, static eligibility registry and dry-run resolver baseline. No general-purpose child-plugin production installer or remote MCP gateway is implemented. A narrow native Claude Code marketplace/skills adapter is provided separately; its host activation and runtime evidence remain NOT_RUN. At the initial baseline, zero child plugin portfolio packages are marked installable. The separate HSO Claude Code adapter is an ecosystem integration package and does not promote any child catalog record to installable. The resolver returns blockers rather than pretending that registered identities or instruction snapshots are ready for installation.
 
 Run:
 

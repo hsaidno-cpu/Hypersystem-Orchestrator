@@ -1,7 +1,7 @@
 # Cross-Platform Adapter Matrix
 
 **Version:** 1.0.0 — 23 November 2026.  
-**Status:** Platform targets only; no adapter is currently implemented or host-tested by this change.
+**Status:** Platform targets and adapter evidence. The Claude Code marketplace/skills adapter is implemented but not host-tested; other target adapters remain planned.
 
 ## Purpose
 
