@@ -308,6 +308,30 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
     }
     return graph
 
+def first_difference(expected: Any, actual: Any, path: str = "$") -> tuple[str, Any, Any] | None:
+    if isinstance(expected, dict) and isinstance(actual, dict):
+        for key in sorted(set(expected) | set(actual)):
+            if key not in expected:
+                return f"{path}.{key}", "<missing>", actual[key]
+            if key not in actual:
+                return f"{path}.{key}", expected[key], "<missing>"
+            difference = first_difference(expected[key], actual[key], f"{path}.{key}")
+            if difference:
+                return difference
+        return None
+    if isinstance(expected, list) and isinstance(actual, list):
+        if len(expected) != len(actual):
+            return f"{path}.length", len(expected), len(actual)
+        for index, (left, right) in enumerate(zip(expected, actual)):
+            difference = first_difference(left, right, f"{path}[{index}]")
+            if difference:
+                return difference
+        return None
+    if expected != actual:
+        return path, expected, actual
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-commit", default=DEFAULT_SOURCE_COMMIT)
@@ -321,6 +345,12 @@ def main() -> int:
         if args.check:
             current = json.loads(output.read_text(encoding="utf-8"))
             if current != graph:
+                difference = first_difference(graph, current)
+                if difference:
+                    path, expected, actual = difference
+                    print(f"DIFF: {path}")
+                    print(f"EXPECTED: {str(expected)[:300]}")
+                    print(f"ACTUAL: {str(actual)[:300]}")
                 print(f"FAIL: generated snapshot is stale: {output}")
                 return 1
             print(f"PASS: source snapshot matches registries ({len(graph['nodes'])} nodes, {len(graph['edges'])} edges)")
