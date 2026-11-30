@@ -6,7 +6,7 @@ const appRoot = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   root: resolve(appRoot, "tests/browser"),
-  esbuild: { tsconfigRaw: { compilerOptions: { jsx: "react-jsx" } } },
+  oxc: { jsx: { runtime: "automatic" } },
   resolve: {
     alias: {
       "@": resolve(appRoot, "src"),
