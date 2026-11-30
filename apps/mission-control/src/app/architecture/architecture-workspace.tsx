@@ -180,7 +180,7 @@ export default function ArchitectureWorkspace() {
         </div>
         <div className="arch-top-actions">
           <span className="arch-local-flag">SOURCE SNAPSHOT · NOT LIVE</span>
-          <Link className="arch-button arch-button-muted" href="/">Mission Control</Link>
+          <a className="arch-button arch-button-muted" href="/">Mission Control</a>
         </div>
       </header>
 
@@ -249,7 +249,9 @@ export default function ArchitectureWorkspace() {
             <div className="arch-viewer-controls"><span>Drag: orbit · Scroll: zoom · Right-drag: pan</span><span>Snap: {GRID_SIZE}u</span></div>
           </div>
           <div className="arch-scene-wrap">
-            <Scene nodes={visible.nodes} edges={visible.edges} selectedId={selectedId} onSelect={selectNode}/>
+            <Suspense fallback={<div className="arch-loading">Loading 3D scene…</div>}>
+              <Scene nodes={visible.nodes} edges={visible.edges} selectedId={selectedId} onSelect={selectNode}/>
+            </Suspense>
           </div>
           <div className="arch-scene-footer">
             <span><i className="arch-tree-dot dot-unknown"/> Registry-backed identities · runtime UNKNOWN</span>
