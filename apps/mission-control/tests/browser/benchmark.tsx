@@ -154,7 +154,7 @@ export function build500NodeWorkload() {
     });
   }
 
-  if (nodes.length !== 500 || edges.length !== 850) {
+  if (Number(nodes.length) !== 500 || Number(edges.length) !== 850) {
     throw new Error("Benchmark composition invariant failed: expected exactly 500 nodes and 850 edges.");
   }
 
