@@ -19,9 +19,12 @@ def signed_receipt(config, response, *, operation, rpc_id, expected):
     receipt = {
         "receipt_version": "1.0.0",
         "host_id": adapter.HOST_ID,
+        "action_id": adapter.ACTION_ID,
         "mcp_server_label": adapter.SERVER_LABEL,
         "operation": operation,
         "mcp_request_id": rpc_id,
+        "mcp_call_id": "mcp-call-" + rpc_id,
+        "host_request_id": "host-request-" + rpc_id,
         "plugin_id": adapter.PLUGIN_ID,
         "release_id": adapter.RELEASE_ID,
         "plugin_version": adapter.PLUGIN_VERSION,
@@ -255,6 +258,62 @@ class FullstackAdapterTests(unittest.TestCase):
             with self.assertRaisesRegex(adapter.FullstackMCPError,"immutable canonical source pin"):
                 adapter.invoke_fullstack_engineering_skill(self.root,"receipts/one.json",payload,
                     {"approval_verified":True,"approval_receipt":{},"nonce_ledger_path":str(self.root/"nonce.db")})
+
+    def test_invocation_writes_once_and_returns_verified_exact_target_readback(self):
+        payload=self.payload()
+        target_path="receipts/fullstack-invocation.json"
+        approval=self.approval(payload,target_path,self.config)
+        context={
+            "approval_verified":True,
+            "approval_receipt":approval,
+            "nonce_ledger_path":str(self.root/"durable-nonces.sqlite3"),
+        }
+        args,digest=adapter._validate_task(payload)
+        output="Synthetic API contract review: validate inputs, bound pagination and normalize errors."
+        response={
+            "operation":"INVOKE",
+            "status":"COMPLETED",
+            "plugin":{
+                "plugin_id":adapter.PLUGIN_ID,"plugin_key":adapter.PLUGIN_KEY,
+                "version":adapter.PLUGIN_VERSION,"release_id":adapter.RELEASE_ID,
+                "source_repository":adapter.SOURCE_REPOSITORY,
+                "source_commit":adapter.SOURCE_COMMIT,
+                "source_scope_digest_sha256":adapter.SOURCE_SCOPE_DIGEST,
+            },
+            "skill_id":payload["skill_id"],
+            "skill_sha256":payload["skill_sha256"],
+            "task_id":payload["task_id"],
+            "request_digest_sha256":digest,
+            "output":output,
+            "output_sha256":adapter.sha256_bytes(output.encode()),
+        }
+        rpc_id="hso-fullstack-call-e2e-001"
+        response["host_receipt"]=signed_receipt(
+            self.config,response,operation="INVOKE",rpc_id=rpc_id,
+            expected={
+                "skill_id":payload["skill_id"],"skill_sha256":payload["skill_sha256"],
+                "task_id":payload["task_id"],"request_digest_sha256":digest,
+                "target_path":target_path,
+                "approval_nonce_sha256":adapter.sha256_bytes(approval["nonce"].encode()),
+            },
+        )
+        with patch.dict(os.environ,self.env,clear=True), \\
+             patch.object(adapter,"_check_public_dns"), \\
+             patch.object(adapter,"_obtain_token",return_value="ephemeral-host-token"), \\
+             patch.object(adapter,"_discover_tool",return_value=("session-1",adapter.MCP_PROTOCOL_VERSION,[{"name":adapter.TOOL_NAME}])), \\
+             patch.object(adapter,"_call_tool",return_value=(response,rpc_id)) as call:
+            result=adapter.invoke_fullstack_engineering_skill(self.root,target_path,payload,context)
+        call.assert_called_once()
+        target=self.root/target_path
+        self.assertTrue(target.is_file())
+        self.assertEqual(result["target_path"],target_path)
+        self.assertEqual(result["sha256"],hashlib.sha256(target.read_bytes()).hexdigest())
+        self.assertEqual(result["sha256"],result["observed_sha256"])
+        self.assertEqual(result["verification"],"HOST_RECEIPT_AND_EXACT_TARGET_READBACK_VERIFIED")
+        artifact=json.loads(target.read_text(encoding="utf-8"))
+        self.assertEqual(artifact["host_output"],output)
+        self.assertEqual(artifact["target_readback"],"PENDING_HSO_RUNTIME_INDEPENDENT_READBACK")
+        self.assertFalse((self.root/(target_path+".final")).exists())
 
     def test_safe_target_refuses_traversal_and_readback_detects_exact_bytes(self):
         with self.assertRaisesRegex(adapter.FullstackMCPError,"safe relative path"):
