@@ -123,6 +123,19 @@ class FullstackAdapterTests(unittest.TestCase):
         )
         return result
 
+    def test_hso_runtime_trusts_handler_but_does_not_register_live_capability(self):
+        from tools import hso_super_orchestrator as runtime
+        self.assertIn("fullstack_remote_mcp_skill_invoke", runtime.HANDLERS)
+        self.assertEqual(
+            runtime.TRUSTED_ADAPTERS["fullstack_remote_mcp_skill_invoke"],
+            "builtin.hso.fullstack-remote-mcp",
+        )
+        registry=json.loads(runtime.CAPABILITIES_PATH.read_text(encoding="utf-8"))
+        self.assertFalse(any(
+            item.get("capability_id") == adapter.ACTION_ID
+            for item in registry["capabilities"]
+        ))
+
     def test_missing_host_configuration_is_not_configured_without_network(self):
         with patch.dict(os.environ, {}, clear=True), patch.object(adapter, "_obtain_token") as token:
             result=adapter.probe_fullstack_remote_host(self.root)
