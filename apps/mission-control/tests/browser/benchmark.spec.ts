@@ -24,7 +24,7 @@ type BrowserReport = {
 };
 
 async function exerciseScene(page: import("@playwright/test").Page): Promise<BrowserReport & { jsTransferBytes: number }> {
-  await page.goto("/tests/browser/index.html?mode=benchmark");
+  await page.goto("/?mode=benchmark");
   await expect(page.getByRole("heading", { name: /500-node benchmark/ })).toBeVisible();
   const canvas = page.locator("canvas");
   await expect(canvas).toBeVisible();
@@ -91,7 +91,7 @@ test("500-node / 850-edge render benchmark: runner baseline and low-end emulatio
   const lowEnd = await exerciseScene(page);
 
   // Measure object-stack click -> inspector DOM update on the same 500-node graph.
-  await page.goto("/tests/browser/index.html?mode=workspace-500");
+  await page.goto("/?mode=workspace-500");
   await expect(page.getByRole("heading", { name: "Lightweight 3D Rendering Core" })).toBeVisible();
   await page.getByRole("button", { name: "L3" }).click();
   await expect(page.getByText("500/500 objek")).toBeVisible();
