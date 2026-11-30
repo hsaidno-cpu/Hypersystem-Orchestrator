@@ -19,6 +19,7 @@ class FullstackEngineeringRoutingContractTests(unittest.TestCase):
         cls.snapshots = json.loads((ROOT / "catalog/instruction-snapshots.json").read_text(encoding="utf-8"))
         cls.routes = json.loads((ROOT / "catalog/hso-routing-policy.json").read_text(encoding="utf-8"))
         cls.capabilities = json.loads((ROOT / "catalog/hso-runtime-capabilities.json").read_text(encoding="utf-8"))
+        cls.distribution = json.loads((ROOT / "catalog/distribution-registry.json").read_text(encoding="utf-8"))
 
     def test_private_package_pointer_and_skill_count(self):
         row = next(x for x in self.catalog["plugins"] if x["plugin_key"] == PLUGIN_KEY)
@@ -39,6 +40,16 @@ class FullstackEngineeringRoutingContractTests(unittest.TestCase):
         pointer = ROOT / row["instruction_snapshot_path"]
         self.assertTrue(pointer.is_file())
         self.assertIn("private instruction bodies", pointer.read_text(encoding="utf-8").lower())
+
+    def test_distribution_stays_snapshot_only_and_non_installable(self):
+        record = next(x for x in self.distribution["plugins"] if x["plugin_key"] == PLUGIN_KEY)
+        self.assertEqual(self.distribution["plugin_count"], len(self.distribution["plugins"]))
+        self.assertEqual(self.distribution["plugin_count"], 27)
+        self.assertEqual(record["distribution_status"], "snapshot_only")
+        self.assertEqual(record["source_state"], "pending_repository")
+        self.assertIsNone(record["package_artifact"])
+        self.assertIn("PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE", record["blockers"])
+        self.assertIn("HSO_HOST_CAPABILITY_NOT_CONFIGURED", record["blockers"])
 
     def test_route_has_one_primary_owner(self):
         route = self.routes["task_types"][TASK_TYPE]
