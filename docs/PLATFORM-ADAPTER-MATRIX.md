@@ -14,7 +14,7 @@ MCP is a common remote tool transport where supported. It is not a universal wra
 | Target | Intended mode | Adapter | Host activation | Runtime |
 |---|---|---|---|---|
 | ChatGPT | Remote MCP app/connector | PLANNED | NOT_RUN | NOT_RUN |
-| Claude | Remote/local MCP where supported | PLANNED | NOT_RUN | NOT_RUN |
+| Claude Code | Native plugin marketplace + skills | ADAPTER_IMPLEMENTED | NOT_RUN | NOT_RUN |
 | Gemini CLI | Host MCP configuration | PLANNED | NOT_RUN | NOT_RUN |
 | VS Code / GitHub Copilot | Agent plugin bundle, MCP and/or skill package | PLANNED | NOT_RUN | NOT_RUN |
 | Generic MCP host | Remote/local MCP | PLANNED | NOT_RUN | NOT_RUN |
@@ -44,8 +44,12 @@ CI schema success cannot be reused as A3-A6 proof. Keep NOT_RUN until evidence e
 ### ChatGPT
 Build a remote MCP adapter and document account/workspace requirements. Copying a GitHub URL does not install an app into an account. The user or workspace administrator completes host-side connection and permission steps.
 
-### Claude
-Map to MCP and/or native integration surfaces supported by the exact product/client version. Keep native and MCP capability claims separate.
+### Claude Code
+The root HSO repository is the marketplace host. Its marketplace entry points to one skills-only package at integrations/claude-code/plugins/hso-ecosystem. The package is deliberately outside the child-plugin source submodules and does not bundle the child catalog, private snapshots, hooks or MCP servers.
+
+The native marketplace/skill packaging adapter is implemented. The exact Claude Code CLI/UI version has not yet been used to install the marketplace, activate the plugin or invoke its skills: host activation and runtime execution remain NOT_RUN. Remote/local MCP integration is a separate planned adapter and is not implied by this package.
+
+See [Claude Code Adapter](CLAUDE-CODE-ADAPTER.md) for installation, local validation and required host evidence.
 
 ### Gemini CLI
 Generate host configuration only after validating the installed CLI's transport, command format, allowlists and exclusions. Keep credentials out of checked-in config.

@@ -1,0 +1,20 @@
+{
+  "name": "hso-ecosystem",
+  "displayName": "HSO Ecosystem",
+  "version": "0.1.0",
+  "description": "Governance-aware repository auditing and cross-platform plugin adapter design for Hypersystem Orchestrator.",
+  "author": {
+    "name": "hsaidno-cpu",
+    "url": "https://github.com/hsaidno-cpu"
+  },
+  "homepage": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator",
+  "repository": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator",
+  "license": "Apache-2.0",
+  "keywords": [
+    "hso",
+    "ecosystem",
+    "repository-audit",
+    "plugin-engineering",
+    "governance"
+  ]
+}
