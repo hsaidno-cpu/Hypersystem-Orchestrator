@@ -137,7 +137,7 @@ test("500-node / 850-edge render benchmark: runner baseline and low-end emulatio
     capturedAt: new Date().toISOString(),
     evidenceClass: "CI_BROWSER_MEASUREMENT",
     host: "GitHub-hosted Linux runner; Chromium; SwiftShader software renderer",
-    workload: { nodes: 500, edges: 850, distribution: { L0: 1, L1: 4, L2: 360, L3: 135 } },
+    workload: { nodes: 500, edges: 850, sourceBackedNodes: 69, sourceBackedEdges: 93, syntheticExtensionNodes: 431, syntheticExtensionEdges: 757, distribution: { L0: 1, L1: 4, L2: 360, L3: 135 } },
     baseline,
     lowEndEmulation: {
       ...lowEnd,
