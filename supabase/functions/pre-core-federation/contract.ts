@@ -80,16 +80,26 @@ export function hasLiveRuntimeEvidence(value: unknown): boolean {
 }
 
 
-/** Shared authorization predicate for host-facing release access. */
+/** HTTP status oracle for the host/release authorization contract. */
+export function hostReleaseAccessStatus(
+  host: unknown,
+  hostId: unknown,
+  credentialValid: boolean,
+  targetHostIds: unknown,
+): 200 | 401 | 403 {
+  if (!isRecord(host) || host.host_id !== hostId || host.enabled !== true) return 403;
+  if (credentialValid !== true) return 401;
+  return isReleaseTarget(targetHostIds, hostId) ? 200 : 403;
+}
+
+/** Boolean compatibility wrapper for filtering and callers that need an allow/deny value. */
 export function canHostAccessRelease(
   host: unknown,
   hostId: unknown,
   credentialValid: boolean,
   targetHostIds: unknown,
 ): boolean {
-  if (!isRecord(host) || host.host_id !== hostId || host.enabled !== true) return false;
-  if (credentialValid !== true) return false;
-  return isReleaseTarget(targetHostIds, hostId);
+  return hostReleaseAccessStatus(host, hostId, credentialValid, targetHostIds) === 200;
 }
 
 export function selectTargetedReleases<T extends { payload?: unknown }>(

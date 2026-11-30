@@ -10,7 +10,7 @@ class PreFederationStaticContractTests(unittest.TestCase):
         contract = (ROOT / "supabase/functions/pre-core-federation/contract.ts").read_text()
         self.assertGreaterEqual(edge.count("selectReleaseTargetHosts("), 3)
         self.assertIn("selectTargetedReleases(releases ?? [], host, hostId, true)", edge)
-        self.assertIn("canHostAccessRelease(hostAuth, hostId, true, releaseTargets)", edge)
+        self.assertIn("hostReleaseAccessStatus(hostAuth, hostId, true, releaseTargets)", edge)
         self.assertIn("isReleaseTarget(targetHostIds, hostId)", contract)
         self.assertIn("parseTargetHostIds(e.target_host_ids)", edge)
 
@@ -73,7 +73,7 @@ class PreFederationStaticContractTests(unittest.TestCase):
     def test_target_isolation_and_disabled_host_are_wired_into_routes(self):
         edge = (ROOT / "supabase/functions/pre-core-federation/index.ts").read_text()
         self.assertIn("selectTargetedReleases(releases ?? [], host, hostId, true)", edge)
-        self.assertIn("canHostAccessRelease(hostAuth, hostId, true, releaseTargets)", edge)
+        self.assertIn("hostReleaseAccessStatus(hostAuth, hostId, true, releaseTargets)", edge)
         self.assertIn("host.enabled !== true", edge)
         self.assertIn("hostAuth.enabled !== true", edge)
 

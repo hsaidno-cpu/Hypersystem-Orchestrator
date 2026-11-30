@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.57.0";
-import { canHostAccessRelease, hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases } from "./contract.ts";
+import { hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, hostReleaseAccessStatus, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases } from "./contract.ts";
 
 const corsHeaders = {
   "access-control-allow-origin": "*",
@@ -666,8 +666,9 @@ Deno.serve(async (req: Request) => {
       .select("release_id,release_version,artifact_sha256,processing_state,artifact_digest_verified,issuer_signature_verified,contract_validated,payload").eq("event_id", eventId).maybeSingle();
     if (!release) return reply({ error: "release_not_found" }, 404);
     const releaseTargets = parseTargetHostIds(release.payload?.target_host_ids);
-    if (!canHostAccessRelease(hostAuth, hostId, true, releaseTargets)) {
-      return reply({ error: "host_not_in_release_target_set_or_disabled" }, 403);
+    const hostReleaseStatus = hostReleaseAccessStatus(hostAuth, hostId, true, releaseTargets);
+    if (hostReleaseStatus !== 200) {
+      return reply({ error: "host_not_in_release_target_set_or_disabled" }, hostReleaseStatus);
     }
 
     const { data: receipt } = await supabase.from("pre_host_adoption_receipts")

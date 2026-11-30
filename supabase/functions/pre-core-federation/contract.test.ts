@@ -1,4 +1,4 @@
-import { canHostAccessRelease, hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases } from "./contract.ts";
+import { canHostAccessRelease, hasLiveRuntimeEvidence, hasPackageAcceptanceEvidence, hostReleaseAccessStatus, isReleaseTarget, parseTargetHostIds, selectReleaseTargetHosts, selectTargetedReleases } from "./contract.ts";
 Deno.test("target host list must be non-empty, string-only and unique", () => {
   if (parseTargetHostIds(["asfree-rpeds", "pre-standalone"])?.length !== 2) throw new Error("valid target host list rejected");
   for (const invalid of [null, [], [" "], ["hso", 4], ["hso", "hso"]]) {
@@ -75,48 +75,51 @@ Deno.test("missing deployment reference cannot produce runtime VERIFIED", () => 
 });
 
 
-Deno.test("negative acceptance: valid host outside target receives no artifact access", () => {
+Deno.test("negative acceptance: valid host outside target receives HTTP 403", () => {
+  const status = hostReleaseAccessStatus({ host_id: "hsar", enabled: true }, "hsar", true, ["asfree-rpeds"]);
+  if (status !== 403) throw new Error(`non-target host expected 403, got ${status}`);
   if (canHostAccessRelease({ host_id: "hsar", enabled: true }, "hsar", true, ["asfree-rpeds"])) {
     throw new Error("valid non-target host was authorized");
   }
 });
 
-Deno.test("negative acceptance: targeted but disabled host is rejected", () => {
-  if (canHostAccessRelease({ host_id: "hsar", enabled: false }, "hsar", true, ["hsar"])) {
-    throw new Error("disabled target host was authorized");
-  }
+Deno.test("negative acceptance: targeted but disabled host receives HTTP 403", () => {
+  const status = hostReleaseAccessStatus({ host_id: "hsar", enabled: false }, "hsar", true, ["hsar"]);
+  if (status !== 403) throw new Error(`disabled target host expected 403, got ${status}`);
 });
 
-Deno.test("negative acceptance: channel subscription is not release authorization", () => {
+Deno.test("negative acceptance: channel subscription does not override target set (HTTP 403)", () => {
   const subscribed = { host_id: "hsar", enabled: true, subscribed_channel: "stable" };
-  if (canHostAccessRelease(subscribed, "hsar", true, ["asfree-rpeds"])) {
-    throw new Error("channel subscription bypassed explicit target list");
-  }
+  const status = hostReleaseAccessStatus(subscribed, "hsar", true, ["asfree-rpeds"]);
+  if (status !== 403) throw new Error(`channel subscription bypass expected 403, got ${status}`);
 });
 
-Deno.test("negative acceptance: valid credentials cannot override invalid target IDs", () => {
+Deno.test("negative acceptance: valid credentials with invalid target IDs receive HTTP 403", () => {
   const host = { host_id: "hsar", enabled: true };
   for (const targets of [null, [], ["other-host"], ["hsar", "hsar"]]) {
-    if (canHostAccessRelease(host, "hsar", true, targets)) {
-      throw new Error("credential bypassed invalid/non-matching targets");
-    }
+    const status = hostReleaseAccessStatus(host, "hsar", true, targets);
+    if (status !== 403) throw new Error(`invalid targets expected 403, got ${status}`);
   }
 });
 
-Deno.test("negative acceptance: historical release not targeted to host is not exposed", () => {
+Deno.test("negative acceptance: historical release not targeted to host receives HTTP 403 and is not exposed", () => {
   const host = { host_id: "hsar", enabled: true };
   const releases = [
     { event_id: "old-release", payload: { target_host_ids: ["asfree-rpeds"] } },
     { event_id: "new-release", payload: { target_host_ids: ["pre-standalone"] } },
   ];
+  if (hostReleaseAccessStatus(host, "hsar", true, releases[0].payload.target_host_ids) !== 403) {
+    throw new Error("historical non-target release did not fail with 403");
+  }
   if (selectTargetedReleases(releases, host, "hsar", true).length !== 0) {
     throw new Error("historical non-target release was exposed");
   }
 });
 
-Deno.test("positive acceptance: enabled authenticated target host is allowed", () => {
-  if (!canHostAccessRelease({ host_id: "hsar", enabled: true }, "hsar", true, ["hsar"])) {
-    throw new Error("enabled target host was rejected");
+Deno.test("positive acceptance: enabled authenticated target host receives HTTP 200", () => {
+  const status = hostReleaseAccessStatus({ host_id: "hsar", enabled: true }, "hsar", true, ["hsar"]);
+  if (status !== 200 || !canHostAccessRelease({ host_id: "hsar", enabled: true }, "hsar", true, ["hsar"])) {
+    throw new Error("enabled target host did not pass HTTP status oracle");
   }
 });
 
