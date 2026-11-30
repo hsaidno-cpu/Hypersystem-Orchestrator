@@ -326,7 +326,7 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
         .eq("artifact_digest_verified", true).eq("issuer_signature_verified", true)
         .eq("contract_validated", true).order("received_at", { ascending: false }).limit(100);
       if (releaseError) return reply({ error: "artifact_release_lookup_failed" }, 500);
-      if (selectTargetedReleases(releases ?? [], host, hostId, true).length === 0) {
+      if (selectTargetedReleases<any>(releases ?? [], host, hostId, true).length === 0) {
         return reply({ error: "host_not_in_release_target_set" }, 403);
       }
     }
@@ -363,7 +363,7 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
     if (targetHostIds.some((hostId) => !enabledHostIds.has(hostId))) {
       return reply({ error: "release_target_host_not_registered_or_disabled" }, 422);
     }
-    const targetHosts = selectReleaseTargetHosts(hosts ?? [], targetHostIds);
+    const targetHosts = selectReleaseTargetHosts<any>(hosts ?? [], targetHostIds);
     const expectedLocator = `${url}/functions/v1/pre-core-federation/artifact?sha256=${e.artifact_sha256}`;
     if (e.source_locator !== expectedLocator) return reply({ error: "source_locator_must_reference_registered_private_artifact" }, 422);
     const { data: storedArtifact, error: artifactReadError } = await supabase.storage
@@ -492,7 +492,7 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
       .select("host_id,policy_profile_status,auto_adopt_nonbreaking,enabled,subscribed_channel")
       .eq("enabled", true);
     if (hostError) return reply({ error: "attestation_host_registry_read_failed", detail: hostError.message }, 500);
-    const targetHosts = selectReleaseTargetHosts(hosts ?? [], releaseTargets);
+    const targetHosts = selectReleaseTargetHosts<any>(hosts ?? [], releaseTargets);
     if (targetHosts.length !== releaseTargets.length) {
       return reply({ error: "release_target_host_not_registered_or_disabled" }, 422);
     }
@@ -635,7 +635,7 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
       .order("received_at", { ascending: false })
       .limit(100);
     if (releaseError) return reply({ error: "release_lookup_failed", detail: releaseError.message }, 500);
-    const release = selectTargetedReleases(releases ?? [], host, hostId, true)[0] ?? null;
+    const release = selectTargetedReleases<any>(releases ?? [], host, hostId, true)[0] ?? null;
     const { data: receipts } = release ? await supabase.from("pre_host_adoption_receipts")
       .select("*").eq("event_id", release.event_id).eq("host_id", hostId).limit(1) : { data: [] };
     const safeHost = { ...host };
@@ -825,14 +825,14 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
         outcomes.push({ event_id: release.event_id, state: "SKIPPED_INVALID_TARGET_HOSTS" });
         continue;
       }
-      const targetHosts = selectReleaseTargetHosts(hosts ?? [], releaseTargets);
+      const targetHosts = selectReleaseTargetHosts<any>(hosts ?? [], releaseTargets);
       if (targetHosts.length !== releaseTargets.length || targetHosts.some((targetHost) => targetHost.enabled !== true)) {
         releasesSkippedInvalidTargets++;
         outcomes.push({ event_id: release.event_id, state: "SKIPPED_TARGET_HOST_MISSING_OR_DISABLED" });
         continue;
       }
-      const enabledHosts = (hosts ?? []).filter((host) => host.enabled === true);
-      hostsSkippedNotTargeted += enabledHosts.filter((host) =>
+      const enabledHosts = (hosts ?? []).filter((host: any) => host.enabled === true);
+      hostsSkippedNotTargeted += enabledHosts.filter((host: any) =>
         !isReleaseTarget(releaseTargets, host.host_id)
       ).length;
       for (const host of targetHosts) {
@@ -846,7 +846,7 @@ export function createFederationHandler(clientFactory:(...args:any[])=>any=creat
           continue;
         }
         const classes = Array.isArray(release.capability_classes) ? release.capability_classes : [];
-        const sharedDnaOnly = classes.length > 0 && classes.every((value) => value === "SHARED_DNA");
+        const sharedDnaOnly = classes.length > 0 && classes.every((value: unknown) => value === "SHARED_DNA");
         const nonBreaking = release.payload?.is_breaking === false;
         const eligible = sharedDnaOnly && nonBreaking && host.policy_profile_status === "VERIFIED" && host.auto_adopt_nonbreaking === true;
         const state = eligible ? "QUEUED_FOR_TESTS" : "HELD";

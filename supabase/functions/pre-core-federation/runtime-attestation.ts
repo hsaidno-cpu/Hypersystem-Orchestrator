@@ -44,7 +44,9 @@ export async function verifyRuntimeAttestation(
     const canonical=canonicalRuntimePayload(p);
     const key=await crypto.subtle.importKey("jwk",publicJwk,{name:"Ed25519"},false,["verify"]);
     const sig=decodeBase64Url(envelope.signature);if(sig.byteLength!==64)return null;
-    if(!await crypto.subtle.verify({name:"Ed25519"},key,sig,new TextEncoder().encode(canonical)))return null;
+    const sigBuffer=new ArrayBuffer(sig.byteLength);new Uint8Array(sigBuffer).set(sig);
+    const data=new TextEncoder().encode(canonical),dataBuffer=new ArrayBuffer(data.byteLength);new Uint8Array(dataBuffer).set(data);
+    if(!await crypto.subtle.verify({name:"Ed25519"},key,sigBuffer,dataBuffer))return null;
     return {attestationId,keyId:envelope.key_id,nonce,invocationId,deploymentRef,runtimeInvocationRef,
       issuedAt,payloadSha256:await sha256Hex(canonical),signature:envelope.signature,payload:p};
   }catch{return null;}

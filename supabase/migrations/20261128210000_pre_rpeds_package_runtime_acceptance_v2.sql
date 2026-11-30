@@ -46,18 +46,34 @@ create index if not exists pre_host_adoption_receipt_classifications_receipt_idx
 
 create table if not exists public.pre_host_ci_run_attestations (
   id uuid primary key default gen_random_uuid(),
-  repository_id bigint not null,
-  repository_full_name text not null,
-  workflow_path text not null,
-  run_id bigint not null,
-  run_url text not null,
-  head_sha text not null,
-  run_status text not null,
-  conclusion text not null,
-  verified_at timestamptz not null default now(),
-  verification_source text not null,
-  unique (repository_id, run_id)
+  repository_id bigint not null, repository_full_name text not null, head_repository_id bigint not null,
+  workflow_path text not null, head_branch text not null, event_name text not null,
+  run_id bigint not null, run_url text not null, head_sha text not null,
+  run_status text not null, conclusion text not null, required_job_results jsonb not null,
+  verified_at timestamptz not null default now(), verification_source text not null,
+  unique (repository_id,run_id), check(head_repository_id>0),
+  check(jsonb_typeof(required_job_results)='array' and jsonb_array_length(required_job_results)>0)
 );
+create table if not exists public.pre_host_ci_workflow_policies (
+  host_id text primary key references public.pre_host_subscriptions(host_id) on delete restrict,
+  repository_id bigint not null, repository_full_name text not null, workflow_path text not null,
+  branch text not null, allowed_events jsonb not null, required_job_names jsonb not null,
+  enabled boolean not null default false, created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check(repository_id>0),
+  check(jsonb_typeof(allowed_events)='array' and jsonb_array_length(allowed_events)>0),
+  check(jsonb_typeof(required_job_names)='array' and jsonb_array_length(required_job_names)>0)
+);
+alter table public.pre_host_ci_workflow_policies enable row level security;
+revoke all on table public.pre_host_ci_workflow_policies from anon,authenticated;
+grant select on table public.pre_host_ci_workflow_policies to service_role;
+-- A.S.F.R.E.E is the only host with exact API read-back evidence for its CI workflow policy.
+-- All other hosts fail closed until separately reviewed.
+insert into public.pre_host_ci_workflow_policies(host_id,repository_id,repository_full_name,workflow_path,branch,allowed_events,required_job_names,enabled)
+values('asfree-rpeds',1464069866,'hsaidno-cpu/A.S.F.R.E.E',
+ '.github/workflows/pre-rpeds-host-adopt.yml','main','["workflow_dispatch"]'::jsonb,'["accept-release"]'::jsonb,true)
+on conflict(host_id) do nothing;
+
 
 alter table public.pre_host_adoption_receipt_classifications enable row level security;
 alter table public.pre_host_ci_run_attestations enable row level security;
@@ -70,20 +86,16 @@ grant select, insert on table public.pre_host_ci_run_attestations to service_rol
 
 -- Exact source evidence independently read from GitHub Actions API on 2026-11-30:
 -- public A.S.F.R.E.E repo, host-acceptance workflow, completed/success, exact run and head SHA.
-insert into public.pre_host_ci_run_attestations (
-  repository_id, repository_full_name, workflow_path, run_id, run_url,
-  head_sha, run_status, conclusion, verification_source
-)
-values (
-  1464069866,
-  'hsaidno-cpu/A.S.F.R.E.E',
-  '.github/workflows/pre-rpeds-host-adopt.yml',
-  46037511347,
-  'https://github.com/hsaidno-cpu/A.S.F.R.E.E/actions/runs/46037511347',
-  'e71d367a0ba837ae5eeaed0323d58ca70c4bcdb0',
-  'completed',
-  'success',
-  'GITHUB_ACTIONS_RUN_API_READBACK_2026-11-30'
+insert into public.pre_host_ci_run_attestations(
+ repository_id,repository_full_name,head_repository_id,workflow_path,head_branch,event_name,
+ run_id,run_url,head_sha,run_status,conclusion,required_job_results,verification_source
+) values(
+ 1464069866,'hsaidno-cpu/A.S.F.R.E.E',1464069866,'.github/workflows/pre-rpeds-host-adopt.yml',
+ 'main','workflow_dispatch',46037511347,
+ 'https://github.com/hsaidno-cpu/A.S.F.R.E.E/actions/runs/46037511347',
+ 'e71d367a0ba837ae5eeaed0323d58ca70c4bcdb0','completed','success',
+ '[{"name":"accept-release","job_id":140636559766,"status":"completed","conclusion":"success"}]'::jsonb,
+ 'GITHUB_ACTIONS_RUN_AND_JOBS_API_READBACK_2026-12-01'
 )
 on conflict (repository_id, run_id) do nothing;
 
@@ -215,6 +227,10 @@ select
       'run_id', a.run_id,
       'run_url', a.run_url,
       'head_sha', a.head_sha,
+      'head_repository_id', a.head_repository_id,
+      'head_branch', a.head_branch,
+      'event_name', a.event_name,
+      'required_job_results', a.required_job_results,
       'run_status', a.run_status,
       'conclusion', a.conclusion,
       'verification_source', a.verification_source,
@@ -238,7 +254,9 @@ select
         limit 1
       )
       and a.head_sha = split_part(coalesce(classified.commit_ref,''), '/commit/', 2)
-      and a.run_status = 'completed'
+      and a.head_repository_id=1464069866 and a.head_branch='main' and a.event_name='workflow_dispatch'
+      and a.required_job_results @> '[{"name":"accept-release","status":"completed","conclusion":"success"}]'::jsonb
+      and a.run_status='completed'
       and a.conclusion = 'success'
     )
   else '{}'::jsonb end
@@ -400,7 +418,11 @@ begin
         and a.workflow_path = new.acceptance_evidence->>'workflow_path'
         and a.run_id::text = new.acceptance_evidence->>'run_id'
         and a.head_sha = new.acceptance_evidence->>'head_sha'
-        and a.run_status = 'completed' and a.conclusion = 'success'
+        and a.head_repository_id::text=new.acceptance_evidence->>'head_repository_id'
+        and a.head_branch=new.acceptance_evidence->>'head_branch'
+        and a.event_name=new.acceptance_evidence->>'event_name'
+        and a.required_job_results=new.acceptance_evidence->'required_job_results'
+        and a.run_status='completed' and a.conclusion='success'
     ) into attestation_exists;
     if not attestation_exists then
       raise exception 'package evidence has no independently API-verified GitHub Actions run attestation'

@@ -6,11 +6,15 @@
 with external_attested_run as (
   select
     1464069866::bigint as repository_id,
+    1464069866::bigint as head_repository_id,
     'hsaidno-cpu/A.S.F.R.E.E'::text as repository_full_name,
     '.github/workflows/pre-rpeds-host-adopt.yml'::text as workflow_path,
     46037511347::bigint as run_id,
     'https://github.com/hsaidno-cpu/A.S.F.R.E.E/actions/runs/46037511347'::text as run_url,
     'e71d367a0ba837ae5eeaed0323d58ca70c4bcdb0'::text as head_sha,
+    'main'::text as head_branch,
+    'workflow_dispatch'::text as event_name,
+    '[{"name":"accept-release","job_id":140636559766,"status":"completed","conclusion":"success"}]'::jsonb as required_job_results,
     'completed'::text as run_status,
     'success'::text as conclusion
 ),
@@ -53,6 +57,8 @@ legacy as (
             select t.item->>'evidence_ref' from jsonb_array_elements(r.test_results) as t(item) limit 1
           )
           and split_part(coalesce(r.commit_ref,''),'/commit/',2) = a.head_sha
+          and a.head_repository_id=1464069866 and a.head_branch='main' and a.event_name='workflow_dispatch'
+          and a.required_job_results @> '[{"name":"accept-release","status":"completed","conclusion":"success"}]'::jsonb
           and a.run_status='completed' and a.conclusion='success'
       )
       else false end as trusted_run_attestation_matches,

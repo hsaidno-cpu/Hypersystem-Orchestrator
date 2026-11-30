@@ -72,6 +72,16 @@ Deno.test("Deno.serve HTTP routes: artifact/latest/adoption/reconcile and OIDC-o
   const body=JSON.stringify({event_id:release.event_id,host_id:"hsar",adoption_state:"HELD",reason:"integration"});
   const adopted=await fetch(base+"/adoption",{method:"POST",headers:{"content-type":"application/json","x-hso-signature":await hmac(hostSecret,body)},body});
   const adoptedBody=await adopted.json();if(adopted.status!==200||adoptedBody.adoption_state!=="HELD")throw new Error("POST /adoption failed");
+  const verifiedBody=JSON.stringify({event_id:release.event_id,host_id:"hsar",adoption_state:"VERIFIED",
+    adapter_disposition:"DIRECT_COMPATIBLE",adapter_version:"0.1.0",policy_refs:["https://policy.example/policy/1"],
+    rollback_ref:"https://github.com/hsaidno-cpu/HSAR/commit/abcdef1234567890",readback_version:"1.0.0",
+    readback_digest:digest,artifact_sha256:digest,runtime_attestation:{algorithm:"Ed25519",key_id:"not-enrolled",
+      payload:{schema:"hso.host-runtime-attestation.v1"},signature:"invalid"}});
+  const verifiedResponse=await fetch(base+"/adoption",{method:"POST",
+    headers:{"content-type":"application/json","x-hso-signature":await hmac(hostSecret,verifiedBody)},body:verifiedBody});
+  const verifiedBodyResult=await verifiedResponse.json();
+  if(verifiedResponse.status!==409||verifiedBodyResult.error!=="signed_host_runtime_attestation_invalid_or_untrusted")
+    throw new Error("unregistered runtime key was allowed to produce VERIFIED");
   const recBody=JSON.stringify({trigger_kind:"integration-test"});
   const reconciled=await fetch(base+"/reconcile",{method:"POST",headers:{"content-type":"application/json","x-hso-signature":await hmac(syncSecret,recBody)},body:recBody});
   if(reconciled.status!==200)throw new Error("POST /reconcile failed");
