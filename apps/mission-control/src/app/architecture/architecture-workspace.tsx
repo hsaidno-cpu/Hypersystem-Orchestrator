@@ -1,16 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import Link from "next/link";
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { ARCHITECTURE_LEVELS, GRID_SIZE, getVisibleGraph, snapCoordinate } from "@/lib/architecture/model";
 import type { ArchitectureEdge, ArchitectureGraph, ArchitectureLevel, ArchitectureNode, ArchitectureNodeKind } from "@/lib/architecture/model";
 import { sourceArchitectureGraph } from "@/lib/architecture/source-graph";
 
-const Scene = dynamic(() => import("./architecture-scene"), {
-  ssr: false,
-  loading: () => <div className="arch-loading">Loading 3D scene…</div>,
-});
+const Scene = lazy(() => import("./architecture-scene"));
 const PALETTE: { kind: ArchitectureNodeKind; label: string }[] = [
   { kind: "PLUGIN", label: "Plugin" },
   { kind: "SERVICE", label: "Service" },
