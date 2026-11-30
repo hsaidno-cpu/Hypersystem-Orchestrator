@@ -10,6 +10,8 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": resolve(appRoot, "src"),
+      "next/dynamic": resolve(appRoot, "tests/browser/next-dynamic.tsx"),
+      "next/link": resolve(appRoot, "tests/browser/next-link.tsx"),
     },
   },
   build: {
