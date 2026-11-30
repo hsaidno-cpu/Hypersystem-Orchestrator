@@ -356,6 +356,7 @@ def _verify_signed_host_receipt(
     required = {
         "receipt_version": "1.0.0",
         "host_id": HOST_ID,
+        "action_id": ACTION_ID,
         "mcp_server_label": SERVER_LABEL,
         "operation": operation,
         "mcp_request_id": request_id,
@@ -371,6 +372,9 @@ def _verify_signed_host_receipt(
     for key, value in required.items():
         if receipt.get(key) != value:
             raise FullstackMCPError(f"host receipt is not bound to expected {key}")
+    for field in ("mcp_call_id", "host_request_id"):
+        if not isinstance(receipt.get(field), str) or not receipt[field]:
+            raise FullstackMCPError(f"host receipt is missing {field}")
     auth = receipt.get("auth_context")
     if not isinstance(auth, dict):
         raise FullstackMCPError("host receipt is missing verified OAuth auth_context")
@@ -713,15 +717,9 @@ def invoke_fullstack_engineering_skill(
         "target_readback": "PENDING_HSO_RUNTIME_INDEPENDENT_READBACK",
     }
     serialized = (json.dumps(artifact, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    # Single create-only write followed by exact-byte read-back. The digest is returned
+    # to HSO; it is not embedded in the artifact whose own digest it would change.
     target = _write_exact_target(workspace, target_path, serialized)
-    artifact["target_readback"] = {
-        "status": "VERIFIED_BY_ADAPTER",
-        **target,
-    }
-    serialized = (json.dumps(artifact, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    # Rewrite is intentionally forbidden: recompute final artifact before the first write.
-    # The target is written once below using the final receipt/read-back fields.
-    target = _write_exact_target(workspace, target_path + ".final", serialized)
     return {
         "target_path": target["target_path"],
         "sha256": target["sha256"],
