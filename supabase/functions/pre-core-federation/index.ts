@@ -123,6 +123,7 @@ async function verifyGitHubOidc(req: Request, role: "publisher" | "verifier" | "
         workflowRef === "hsaidno-cpu/pre-rpeds-shared-roadmap-dna/.github/workflows/pre-release-verify.yml@refs/heads/main",
       reconciler: repo === "hsaidno-cpu/Hypersystem-Orchestrator" &&
         String(claims.repository_id ?? "") === "1467501661" &&
+        String(claims.repository_owner_id ?? "") === "252522977" &&
         ["schedule", "workflow_dispatch"].includes(String(claims.event_name ?? "")) &&
         ref === "refs/heads/main" &&
         workflowRef === "hsaidno-cpu/Hypersystem-Orchestrator/.github/workflows/pre-rpeds-federation.yml@refs/heads/main",

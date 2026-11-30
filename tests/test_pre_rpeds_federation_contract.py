@@ -68,6 +68,7 @@ class PreFederationStaticContractTests(unittest.TestCase):
         self.assertIn("request_oidc_token(base_url)", client)
         self.assertIn("post_oidc(endpoint, oidc_token, payload)", client)
         self.assertIn('"schedule", "workflow_dispatch"', edge)
+        self.assertGreaterEqual(edge.count('String(claims.repository_owner_id ?? "") === "252522977"'), 4)
 
 
     def test_target_isolation_and_disabled_host_are_wired_into_routes(self):
