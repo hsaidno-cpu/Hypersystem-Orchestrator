@@ -9,10 +9,10 @@ test("workspace remains navigable at a narrow mobile viewport", async ({ page })
     viewportWidth: window.innerWidth,
     documentWidth: document.documentElement.scrollWidth,
     workbenchColumns: getComputedStyle(document.querySelector(".arch-workbench")!).gridTemplateColumns,
-    canvasWidth: document.querySelector("canvas")?.getBoundingClientRect().width ?? 0,
+    sceneWidth: document.querySelector(".arch-scene-wrap")?.getBoundingClientRect().width ?? 0,
   }));
   expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth + 1);
-  expect(layout.canvasWidth).toBeGreaterThan(300);
+  expect(layout.sceneWidth).toBeGreaterThan(300);
 
   await page.getByRole("button", { name: "L3" }).click();
   await expect(page.getByText("69/69 objek")).toBeVisible();
