@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 
 type BrowserReport = {
-  workload: { nodes: number; edges: number; levels: Record<string, number> };
+  workload: { nodes: number; edges: number; levels: Record<string, number>; sourceBackedNodes: number; sourceBackedEdges: number; syntheticExtensionNodes: number; syntheticExtensionEdges: number };
   graphics: {
     webgl: boolean;
     renderer: string | null;
@@ -10,7 +10,6 @@ type BrowserReport = {
     geometries: number | null;
     textures: number | null;
     frameIntervalMs: { count: number; p50: number | null; p95: number | null; max: number | null };
-    frameRateFromP95: number | null;
     renderSubmitMs: { count: number; p50: number | null; p95: number | null; max: number | null };
     firstFrameMs: number | null;
   };
@@ -79,6 +78,8 @@ function distribution(values: number[]) {
 
 test("500-node / 850-edge render benchmark: runner baseline and low-end emulation", async ({ page }, testInfo) => {
   const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Network.enable");
+  await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
 
   // Profile A: runner baseline. Chromium uses SwiftShader in this controlled CI setup.
   await page.setViewportSize({ width: 1440, height: 960 });
@@ -153,7 +154,7 @@ test("500-node / 850-edge render benchmark: runner baseline and low-end emulatio
     caveats: [
       "SwiftShader and CDP CPU throttling are repeatable CI approximations, not physical low-end mobile hardware.",
       "WebGLRenderer.render duration measures synchronous JavaScript submission and excludes asynchronous GPU completion.",
-      "Frame intervals are R3F useFrame deltas collected during scripted camera interaction; they are not a guarantee of sustained user-session FPS.",
+      "Frame intervals are R3F useFrame inter-callback intervals during scripted pointer/orbit movement; they include browser event scheduling gaps and are not sustained FPS.",
       "Memory values are Three.js renderer counters, not total browser-process or GPU memory.",
     ],
   };
