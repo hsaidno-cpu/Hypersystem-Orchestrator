@@ -81,7 +81,7 @@ export default defineConfig({
     },
     {
       command: "npm run browser:preview",
-      url: "http://127.0.0.1:4173/tests/browser/index.html",
+      url: "http://127.0.0.1:4173/",
       reuseExistingServer: !onCi,
       timeout: 60_000,
     },
