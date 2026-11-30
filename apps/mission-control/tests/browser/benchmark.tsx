@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import ArchitectureScene from "@/app/architecture/architecture-scene";
-import type { ArchitectureEdge, ArchitectureNode } from "@/lib/architecture/model";
+import type { ArchitectureEdge, ArchitectureGraph, ArchitectureNode } from "@/lib/architecture/model";
 
 type MetricSet = {
   count: number;
@@ -59,7 +59,7 @@ function metricSet(values: number[]): MetricSet {
   };
 }
 
-function build500NodeWorkload() {
+export function build500NodeWorkload() {
   const nodes: ArchitectureNode[] = [];
   const edges: ArchitectureEdge[] = [];
   const root: ArchitectureNode = {
@@ -177,7 +177,20 @@ function build500NodeWorkload() {
     });
   }
 
-  return { nodes, edges };
+  const graph: ArchitectureGraph = {
+    schema_version: "1.0.0",
+    graph_id: "hso-360-benchmark-500",
+    snapshot: {
+      mode: "DEMO_FIXTURE",
+      authoritative: false,
+      captured_at: null,
+      source_commit: null,
+      note: "Deterministic synthetic 500-node / 850-edge browser benchmark fixture; not production data.",
+    },
+    nodes,
+    edges,
+  };
+  return { nodes, edges, graph };
 }
 
 export default function ArchitectureBenchmark() {
