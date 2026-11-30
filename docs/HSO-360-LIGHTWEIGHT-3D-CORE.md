@@ -89,7 +89,7 @@ Automated browser coverage:
 - WebGL disabled: verify that the 2D object stack and inspector remain usable through the Canvas fallback.
 - Responsive: narrow 390×844 viewport, no horizontal page overflow, object-stack navigation and L3 visibility.
 - Server route: unauthenticated request to `/architecture` must redirect to `/login`; the test uses a local mock Supabase Auth endpoint that returns 401 and does not use production credentials.
-- Synthetic render workload: exactly 500 nodes and 850 edges (L0=1, L1=4, L2=360, L3=135). The benchmark records the runner baseline and a separately labelled low-end approximation.
+- Representative source-anchored render workload: preserve the 69-node / 93-edge HSO source snapshot, then add 431 deterministic synthetic extension nodes and 757 synthetic edges for exactly 500 nodes / 850 edges (L0=1, L1=4, L2=360, L3=135). The full graph remains `DEMO_FIXTURE` / non-authoritative, and node runtime status remains `UNKNOWN`. The benchmark records the runner baseline and a separately labelled low-end approximation.
 
 Benchmark fields include R3F frame intervals during scripted orbit interaction, synchronous `WebGLRenderer.render` submission duration, renderer draw calls, renderer geometry/texture counters, first-frame time, JavaScript fixture resource bytes and click-to-inspector latency over a 500-row object stack.
 
