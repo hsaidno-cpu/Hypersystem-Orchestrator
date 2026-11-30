@@ -1,11 +1,16 @@
 "use client";
 
-import { lazy, Suspense, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import { ARCHITECTURE_LEVELS, GRID_SIZE, getVisibleGraph, snapCoordinate } from "@/lib/architecture/model";
 import type { ArchitectureEdge, ArchitectureGraph, ArchitectureLevel, ArchitectureNode, ArchitectureNodeKind } from "@/lib/architecture/model";
 import { sourceArchitectureGraph } from "@/lib/architecture/source-graph";
 
-const Scene = lazy(() => import("./architecture-scene"));
+const Scene = dynamic(() => import("./architecture-scene"), {
+  ssr: false,
+  loading: () => <div className="arch-loading">Loading 3D scene…</div>,
+});
 const PALETTE: { kind: ArchitectureNodeKind; label: string }[] = [
   { kind: "PLUGIN", label: "Plugin" },
   { kind: "SERVICE", label: "Service" },
@@ -175,7 +180,7 @@ export default function ArchitectureWorkspace({ initialGraph = sourceArchitectur
         </div>
         <div className="arch-top-actions">
           <span className="arch-local-flag">SOURCE SNAPSHOT · NOT LIVE</span>
-          <a className="arch-button arch-button-muted" href="/">Mission Control</a>
+          <Link className="arch-button arch-button-muted" href="/">Mission Control</Link>
         </div>
       </header>
 
@@ -244,9 +249,7 @@ export default function ArchitectureWorkspace({ initialGraph = sourceArchitectur
             <div className="arch-viewer-controls"><span>Drag: orbit · Scroll: zoom · Right-drag: pan</span><span>Snap: {GRID_SIZE}u</span></div>
           </div>
           <div className="arch-scene-wrap">
-            <Suspense fallback={<div className="arch-loading">Loading 3D scene…</div>}>
-              <Scene nodes={visible.nodes} edges={visible.edges} selectedId={selectedId} onSelect={selectNode}/>
-            </Suspense>
+            <Scene nodes={visible.nodes} edges={visible.edges} selectedId={selectedId} onSelect={selectNode}/>
           </div>
           <div className="arch-scene-footer">
             <span><i className="arch-tree-dot dot-unknown"/> Registry-backed identities · runtime UNKNOWN</span>
