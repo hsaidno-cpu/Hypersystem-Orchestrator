@@ -1,9 +1,22 @@
 -- READ-ONLY preflight for migration 20261128210000_pre_rpeds_package_runtime_acceptance_v2.
--- This runs against the current schema before runtime_invocation_ref/verification_scope exist.
+-- Runs against the current schema before runtime_invocation_ref/verification_scope exist.
+-- external_attested_run is an immutable snapshot of the GitHub Actions API read-back
+-- independently inspected on 2026-11-30; no post-migration table is referenced here.
 
-with legacy as (
+with external_attested_run as (
   select
-    r.event_id, r.host_id, r.adoption_state, r.deployment_ref,
+    1464069866::bigint as repository_id,
+    'hsaidno-cpu/A.S.F.R.E.E'::text as repository_full_name,
+    '.github/workflows/pre-rpeds-host-adopt.yml'::text as workflow_path,
+    46037511347::bigint as run_id,
+    'https://github.com/hsaidno-cpu/A.S.F.R.E.E/actions/runs/46037511347'::text as run_url,
+    'e71d367a0ba837ae5eeaed0323d58ca70c4bcdb0'::text as head_sha,
+    'completed'::text as run_status,
+    'success'::text as conclusion
+),
+legacy as (
+  select
+    r.event_id, r.host_id, r.adoption_state, r.deployment_ref, r.commit_ref,
     r.readback_version, r.readback_digest, r.artifact_sha256, r.test_results,
     k.release_version, k.release_id, k.artifact_sha256 as canonical_artifact_sha256,
     k.processing_state as canonical_release_state,
@@ -31,13 +44,15 @@ with legacy as (
       else false end as evidence_refs_match_host_repo,
     case when jsonb_typeof(r.test_results) = 'array' then
       jsonb_array_length(r.test_results) > 0
-      and (select count(distinct t.item->>'evidence_ref') from jsonb_array_elements(r.test_results) as t(item)) = 1
+      and (select count(distinct t.item->>'evidence_ref')
+           from jsonb_array_elements(r.test_results) as t(item)) = 1
       and exists (
-        select 1 from public.pre_host_ci_run_attestations a
+        select 1 from external_attested_run a
         where a.repository_full_name = regexp_replace(rtrim(h.repository_url,'/'),'^https://github[.]com/','')
           and a.run_url = (
             select t.item->>'evidence_ref' from jsonb_array_elements(r.test_results) as t(item) limit 1
           )
+          and split_part(coalesce(r.commit_ref,''),'/commit/',2) = a.head_sha
           and a.run_status='completed' and a.conclusion='success'
       )
       else false end as trusted_run_attestation_matches,
