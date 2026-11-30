@@ -87,7 +87,14 @@ class FullstackAdapterTests(unittest.TestCase):
                 "plugin_version":{"type":"string"},
                 "source_commit":{"type":"string"},
                 "source_scope_digest_sha256":{"type":"string"},
+                "skill_id":{"type":"string"},"skill_sha256":{"type":"string"},
+                "task_id":{"type":"string"},"task_type":{"type":"string"},"task":{"type":"string"},
+                "target_scope":{"type":"string"},"authority":{"type":"string"},
+                "request_digest_sha256":{"type":"string"},"idempotency_key":{"type":"string"},
+                "target_ref":{"type":"string"},"approval_action_id":{"type":"string"},
+                "approval_nonce_sha256":{"type":"string"},
             },
+            "additionalProperties":False,
         }
 
     def rpc_discovery(self, names=None):
@@ -239,6 +246,14 @@ class FullstackAdapterTests(unittest.TestCase):
 
     def approval(self,payload,target_path,config):
         args,digest=adapter._validate_task(payload)
+        idempotency_key="idempotency-fullstack-test-001"
+        nonce="a"*32
+        args.update({
+            "idempotency_key":idempotency_key,
+            "target_ref":target_path,
+            "approval_action_id":adapter.ACTION_ID,
+            "approval_nonce_sha256":adapter.sha256_bytes(nonce.encode()),
+        })
         now=datetime.now(timezone.utc)
         return {
             "action_id":adapter.ACTION_ID,"plugin_id":adapter.PLUGIN_ID,
@@ -250,8 +265,11 @@ class FullstackAdapterTests(unittest.TestCase):
             "tool_arguments_sha256":adapter.sha256_json(args),
             "skill_id":payload["skill_id"],"skill_sha256":payload["skill_sha256"],
             "task_id":payload["task_id"],"request_digest_sha256":digest,
-            "target_path":target_path,"authority":payload["authority"],
-            "nonce":"a"*32,"approver":"hsaidno-cpu",
+            "target_path":target_path,"target_ref":target_path,
+            "idempotency_key":idempotency_key,"approval_action_id":adapter.ACTION_ID,
+            "approval_nonce_sha256":adapter.sha256_bytes(nonce.encode()),
+            "authority":payload["authority"],
+            "nonce":nonce,"approver":"hsaidno-cpu",
             "issued_at":now.isoformat().replace("+00:00","Z"),
             "expires_at":(now+timedelta(minutes=3)).isoformat().replace("+00:00","Z"),
         }
@@ -279,6 +297,7 @@ class FullstackAdapterTests(unittest.TestCase):
         context={
             "approval_verified":True,
             "approval_receipt":approval,
+            "idempotency_key":"idempotency-fullstack-test-001",
             "nonce_ledger_path":str(self.root/"durable-nonces.sqlite3"),
         }
         args,digest=adapter._validate_task(payload)
@@ -297,6 +316,8 @@ class FullstackAdapterTests(unittest.TestCase):
             "skill_sha256":payload["skill_sha256"],
             "task_id":payload["task_id"],
             "request_digest_sha256":digest,
+            "idempotency_key":context["idempotency_key"],
+            "target_ref":target_path,
             "output":output,
             "output_sha256":adapter.sha256_bytes(output.encode()),
         }
@@ -306,7 +327,9 @@ class FullstackAdapterTests(unittest.TestCase):
             expected={
                 "skill_id":payload["skill_id"],"skill_sha256":payload["skill_sha256"],
                 "task_id":payload["task_id"],"request_digest_sha256":digest,
-                "target_path":target_path,
+                "target_path":target_path,"target_ref":target_path,
+                "idempotency_key":context["idempotency_key"],
+                "approval_action_id":adapter.ACTION_ID,
                 "approval_nonce_sha256":adapter.sha256_bytes(approval["nonce"].encode()),
             },
         )
@@ -323,6 +346,27 @@ class FullstackAdapterTests(unittest.TestCase):
         self.assertEqual(artifact["host_output"],output)
         self.assertEqual(artifact["target_readback"],"PENDING_HSO_RUNTIME_INDEPENDENT_READBACK")
         self.assertFalse((self.root/(target_path+".final")).exists())
+
+    def test_existing_target_is_rejected_before_remote_dispatch(self):
+        payload=self.payload()
+        target_path="receipts/existing.json"
+        (self.root/"receipts").mkdir()
+        (self.root/target_path).write_text("keep",encoding="utf-8")
+        approval=self.approval(payload,target_path,self.config)
+        context={
+            "approval_verified":True,
+            "approval_receipt":approval,
+            "idempotency_key":"idempotency-fullstack-test-001",
+            "nonce_ledger_path":str(self.root/"durable-nonces.sqlite3"),
+        }
+        with patch.dict(os.environ,self.env,clear=True), \
+             patch.object(adapter,"_check_public_dns"), \
+             patch.object(adapter,"_obtain_token") as token, \
+             patch.object(adapter,"_call_tool") as call:
+            with self.assertRaisesRegex(adapter.FullstackMCPError,"already exists"):
+                adapter.invoke_fullstack_engineering_skill(self.root,target_path,payload,context)
+        token.assert_not_called()
+        call.assert_not_called()
 
     def test_safe_target_refuses_traversal_and_readback_detects_exact_bytes(self):
         with self.assertRaisesRegex(adapter.FullstackMCPError,"safe relative path"):
