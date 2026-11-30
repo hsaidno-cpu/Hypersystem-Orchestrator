@@ -62,7 +62,7 @@ The client fails closed if the host lists another tool, more than one tool, a di
 
 ## Request and approval binding
 
-The invocation is restricted to `SYNTHETIC_NON_PRODUCTION_READ_ONLY`. The payload includes task ID/type/text, skill ID/hash, exact plugin/release/version/source commit/scope digest, target scope, authority and a canonical request digest.
+The invocation is restricted to `SYNTHETIC_NON_PRODUCTION_READ_ONLY`. The HSO handler enriches the validated task payload with the HSO runtime idempotency key, exact target reference, approval action ID and SHA-256 of the GOV-01 approval nonce. The remote tool schema is closed (`additionalProperties=false`) and distinguishes the exact `INDEX_STATUS` and `INVOKE` request shapes.
 
 The HSO runtime must authenticate a GOV-01 HMAC approval before dispatch. That approval must be bound to action ID, target path, authority, plugin ID/release/version, source commit/scope digest, MCP server/tool, URL digest, skill ID/hash, task ID/request digest, expiry, approver and unique nonce. The adapter validates all bindings again and consumes the approval nonce in the durable local nonce ledger.
 
