@@ -293,7 +293,7 @@ class FullstackAdapterTests(unittest.TestCase):
         with patch.dict(os.environ,self.env,clear=True),patch.object(adapter,"_check_public_dns"),patch.object(adapter,"_obtain_token") as token:
             with self.assertRaisesRegex(adapter.FullstackMCPError,"has not authenticated"):
                 adapter.invoke_fullstack_engineering_skill(self.root,"receipts/one.json",payload,
-                    {"approval_verified":False,"nonce_ledger_path":str(self.root/"nonce.db")})
+                    {"approval_verified":False,"idempotency_key":"idempotency-negative-approval-001","nonce_ledger_path":str(self.root/"nonce.db")})
         token.assert_not_called()
 
     def test_invocation_rejects_wrong_skill_digest_before_dispatch(self):
@@ -387,7 +387,7 @@ class FullstackAdapterTests(unittest.TestCase):
             adapter._write_exact_target(self.root,"../outside.json",b"{}")
         result=adapter._write_exact_target(self.root,"receipts/readback.json",b"{\"ok\":true}\n")
         self.assertEqual(result["sha256"],result["readback_sha256"])
-        with self.assertRaises(FileExistsError):
+        with self.assertRaisesRegex(adapter.FullstackMCPError,"already exists"):
             adapter._write_exact_target(self.root,"receipts/readback.json",b"{}")
 
 
