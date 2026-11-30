@@ -297,11 +297,7 @@ class FullstackAdapterTests(unittest.TestCase):
                 "approval_nonce_sha256":adapter.sha256_bytes(approval["nonce"].encode()),
             },
         )
-        with patch.dict(os.environ,self.env,clear=True), \\
-             patch.object(adapter,"_check_public_dns"), \\
-             patch.object(adapter,"_obtain_token",return_value="ephemeral-host-token"), \\
-             patch.object(adapter,"_discover_tool",return_value=("session-1",adapter.MCP_PROTOCOL_VERSION,[{"name":adapter.TOOL_NAME}])), \\
-             patch.object(adapter,"_call_tool",return_value=(response,rpc_id)) as call:
+        with patch.dict(os.environ,self.env,clear=True), patch.object(adapter,"_check_public_dns"), patch.object(adapter,"_obtain_token",return_value="ephemeral-host-token"), patch.object(adapter,"_discover_tool",return_value=("session-1",adapter.MCP_PROTOCOL_VERSION,[{"name":adapter.TOOL_NAME}])), patch.object(adapter,"_call_tool",return_value=(response,rpc_id)) as call:
             result=adapter.invoke_fullstack_engineering_skill(self.root,target_path,payload,context)
         call.assert_called_once()
         target=self.root/target_path
