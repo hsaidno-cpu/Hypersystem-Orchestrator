@@ -36,8 +36,7 @@ function b64url(b:Uint8Array){let s="";for(const x of b)s+=String.fromCharCode(x
 function b64json(v:unknown){return b64url(new TextEncoder().encode(JSON.stringify(v)));}
 async function verifierToken(aud:string){
  const pair=await crypto.subtle.generateKey({name:"RSASSA-PKCS1-v1_5",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["sign","verify"]) as CryptoKeyPair;
- const jwk=await crypto.subtle.exportKey("jwk",pair.publicKey),now=Math.floor(Date.now()/1000);
- jwk.kid="fixture-key";
+ const jwk={...(await crypto.subtle.exportKey("jwk",pair.publicKey)),kid:"fixture-key"},now=Math.floor(Date.now()/1000);
  const claims={iss:"https://token.actions.githubusercontent.com",aud:aud,exp:now+600,nbf:now-30,
  repository:"hsaidno-cpu/pre-rpeds-shared-roadmap-dna",repository_id:"1474410668",repository_owner_id:"252522977",
  ref:"refs/heads/main",workflow_ref:"hsaidno-cpu/pre-rpeds-shared-roadmap-dna/.github/workflows/pre-release-verify.yml@refs/heads/main"};
