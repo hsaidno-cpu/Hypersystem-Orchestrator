@@ -2,12 +2,13 @@ import hashlib
 import hmac
 import unittest
 import tempfile
+from unittest.mock import patch
 from pathlib import Path
 from datetime import datetime, timezone
 
 from tools import hsar_som_resolver as som
 from tools.hsar_som_assurance import canonical, digest, wilson_lower_bound
-from tools.hsar_som_audit import record_context_reference
+from tools.hsar_som_audit import record_context_reference, verify_receipt
 
 AUDIT_DIR = tempfile.TemporaryDirectory(prefix="hsar-som-audit-tests-")
 AUDIT_PATH = Path(AUDIT_DIR.name) / "hso-audit.jsonl"
@@ -425,6 +426,118 @@ class HsarSomResolverTests(unittest.TestCase):
         data["edges"][0]["target_component_id"] = "MISSING"
         with self.assertRaises(som.SomError):
             resolve(data, task())
+
+
+    def test_one_dangling_reference_taints_otherwise_valid_capability(self):
+        data = graph()
+        a = next(item for item in data["components"] if item["component_id"] == "A")
+        claim = next(item for item in a["capabilities"] if item["capability_id"] == "statistics")
+        claim["evidence_refs"].append("missing:forged-reference")
+        out = resolve(data, task())
+        profile = next(item for item in out["capability_assurance"]
+                       if item["component_id"] == "A" and item["capability_id"] == "statistics")
+        candidate = next(item for item in out["candidate_scores"] if item["component_id"] == "A")
+        self.assertEqual(profile["assurance_state"], "CAPABILITY_CLAIMED")
+        self.assertIn("UNRESOLVED_EVIDENCE_REFERENCES", profile["failure_reasons"])
+        self.assertNotIn("statistics", candidate["matched_capabilities"])
+        self.assertNotIn("A", [item["component_id"] for item in out["team_members"]])
+
+    def test_duplicate_performance_run_id_taints_capability(self):
+        data = graph()
+        evaluations = [item for item in data["evidence_records"]
+                       if item["component_id"] == "A" and item.get("evaluation")]
+        evaluations[1]["evaluation"]["run_id"] = evaluations[0]["evaluation"]["run_id"]
+        reseal(evaluations[1])
+        out = resolve(data, task())
+        profile = next(item for item in out["capability_assurance"]
+                       if item["component_id"] == "A" and item["capability_id"] == "statistics")
+        self.assertEqual(profile["assurance_state"], "CAPABILITY_CLAIMED")
+        self.assertIn("DUPLICATE_PERFORMANCE_RUN_ID", profile["failure_reasons"])
+
+    def test_previous_leader_must_exist_in_current_component_registry(self):
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
+        current_graph = graph()
+        current_graph["components"] = [
+            item for item in current_graph["components"] if item["component_id"] != "A"
+        ]
+        current_graph["edges"] = [
+            edge for edge in current_graph["edges"]
+            if edge["source_component_id"] != "A" and edge["target_component_id"] != "A"
+        ]
+        next_task = task("api_design", "engineering")
+        out = resolve(
+            current_graph, next_task, previous, handoff(previous, next_task),
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
+        self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_LEADER_UNREGISTERED")
+        self.assertIsNone(out["leadership"]["lead_coordinator"])
+
+    def test_previous_graph_digest_mismatch_blocks_transfer(self):
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
+        altered_graph = graph()
+        altered_graph["graph_revision"] = "tampered-after-receipt"
+        next_task = task("api_design", "engineering")
+        out = resolve(
+            graph(), next_task, previous, handoff(previous, next_task),
+            previous_context={"graph": altered_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
+        self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_CONTEXT_UNVERIFIED")
+        self.assertIsNone(out["leadership"]["lead_coordinator"])
+
+    def test_missing_reference_event_blocks_transfer_and_retains_verified_lead(self):
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
+        next_task = task("api_design", "engineering")
+        broken = handoff(previous, next_task)
+        broken["reference_manifest"][0]["ledger_event_hash"] = "0" * 64
+        out = resolve(
+            graph(), next_task, previous, broken,
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
+        self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_REFERENCE_INTEGRITY")
+        self.assertEqual(out["leadership"]["lead_coordinator"]["component_id"], "A")
+        self.assertEqual(out["leadership"]["transfer_state"], "TRANSFER_BLOCKED_REFERENCE_INTEGRITY")
+
+    def test_invalid_handoff_schema_blocks_without_assigning_next_leader(self):
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
+        next_task = task("api_design", "engineering")
+        invalid = handoff(previous, next_task)
+        invalid["unexpected_operator_override"] = True
+        out = resolve(
+            graph(), next_task, previous, invalid,
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
+        self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_CONTEXT_GAP")
+        self.assertEqual(out["leadership"]["lead_coordinator"]["component_id"], "A")
+        self.assertNotEqual(out["leadership"]["lead_coordinator"]["component_id"], "B")
+
+    def test_audit_append_failure_rolls_back_all_leadership_assignments(self):
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
+        next_task = task("api_design", "engineering")
+        with patch("tools.hsar_som_resolver.append_decision_receipt",
+                   side_effect=som.SomAuditError("injected ledger outage")):
+            out = resolve(
+                graph(), next_task, previous, handoff(previous, next_task),
+                previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+            )
+        self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_AUDIT_UNAVAILABLE")
+        self.assertEqual(out["leadership"]["lead_coordinator"]["component_id"], "A")
+        b = next(item for item in out["team_members"] if item["component_id"] == "B")
+        self.assertIn("domain_specialist", b["assigned_roles"])
+        self.assertNotIn("lead_orchestrator", b["assigned_roles"])
+        a = next(item for item in out["team_members"] if item["component_id"] == "A")
+        self.assertIn("lead_orchestrator", a["assigned_roles"])
+
+    def test_decision_receipt_anchor_reconstructs_collaboration_trace(self):
+        out = resolve(graph(), task("statistics", "data"), audit_path=AUDIT_PATH)
+        verified, reason = verify_receipt(out, KEYS, AUDIT_PATH)
+        self.assertTrue(verified, reason)
+        self.assertTrue(out["collaboration_relationships"])
+        self.assertTrue(out["audit_anchor"]["event_id"])
 
 if __name__ == "__main__":
     unittest.main()
