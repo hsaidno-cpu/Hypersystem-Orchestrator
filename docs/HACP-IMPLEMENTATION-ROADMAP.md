@@ -1,7 +1,7 @@
 # HACP Implementation Roadmap
 
 **Document ID:** HSO-ROADMAP-HACP-001  
-**Version:** 1.4.0  
+**Version:** 1.3.1  
 **Status:** PROPOSED / NOT-IMPLEMENTED  
 **Parent architecture:** HSO-ARCH-HACP-001  
 **Approval authority:** GOV-01
