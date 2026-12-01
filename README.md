@@ -242,3 +242,16 @@ The HSO federation registry is catalog/pre-rpeds-federation.json. Its runtime so
 A defensive TypeScript package proposal for artifact exposure audits, integrity baselines, inert canary observability, bounded MCP access, and release verification is documented in [proposals/rea-defense-orchestrator/README.md](proposals/rea-defense-orchestrator/README.md). Its descriptor is [orchestrator.manifest.json](proposals/rea-defense-orchestrator/orchestrator.manifest.json), with the required source/identity/CI/GOV-01 gates in [registration-checklist.md](proposals/rea-defense-orchestrator/registration-checklist.md).
 
 **Status: PROPOSED_REGISTRATION only.** It is not added to `catalog/plugins.json` until a canonical child repository, immutable source commit, genuine platform identity/release evidence, source-package parity, and GOV-01 approval are available.
+
+## HSO Autonomous Control Plane (HACP)
+
+HACP is the HSO-owned logical control plane that extends the existing CP-01..CP-09 contract. It does not replace the HSO runtime or create a second source of truth. The architecture is proposed and not implemented.
+
+- [HACP architecture](architecture/HACP-ARCHITECTURE.md)
+- [HACP 16-subsystem registry](catalog/hacp-subsystem-registry.yaml)
+- [HACP autonomy gates G0-G5](governance/hacp-autonomy-gates.yaml)
+- [HACP implementation roadmap](docs/HACP-IMPLEMENTATION-ROADMAP.md)
+- [HACP P0 reconciliation and contract freeze](docs/HACP-P0-RECONCILIATION-AND-CONTRACT-FREEZE.md)
+- [HACP ↔ HSAR-SOM integration contract](architecture/HACP-HSAR-SOM-INTEGRATION.md) and [schema](contracts/hso-hsar-som-integration.schema.json)
+
+Kestra OSS is the proposed replaceable workflow execution backend, not policy or approval authority. HSO PostgreSQL 16 is the canonical HACP Action Ledger and governance-state store; Kestra's own database is limited to execution metadata. The existing Next.js Mission Control is targeted for self-hosted Docker deployment behind Caddy and the HSO FastAPI API, with no Vercel dependency. GOV-01 remains the human approval authority. See the architecture, registry, autonomy-gates and roadmap documents for the complete contract. The self-hosted topology is proposed and is not a deployment claim.
