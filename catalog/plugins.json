@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-11-30",
-  "expected_plugin_count": 27,
+  "catalog_revision": "2026-12-01",
+  "expected_plugin_count": 28,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1331,6 +1331,63 @@
       "source_sync_status": "GITHUB_SOURCE_NOT_IDENTIFIED",
       "source_instruction_parity_status": "NOT_COMPARED",
       "source_instruction_parity_note": "Private skill bodies remain in Plugin Creator and are not mirrored. No canonical Git repository exists for source/package parity comparison."
+    },
+    {
+      "plugin_key": "external-security-research-orchestrator",
+      "display_name": "External Security Research Orchestrator (ESRO)",
+      "plugin_creator_id": "plugins_6b0cd9f7ef1481918289d2f5376ca942",
+      "primary_domain": "authorized-external-bug-bounty-and-red-team",
+      "purpose": "A scope-first external security research workflow for official bug bounty and authorized third-party red-team engagements. Coordinates external reconnaissance, web/API testing, identity review, public cloud posture, VPN/perimeter review, owner-supplied APK static analysis, public supply-chain reconnaissance, evidence redaction, severity triage and report writing.",
+      "responsibility_owner": "ESRO owns the external security assessment workflow, program-policy interpretation, scope gating, safe validation planning, finding lifecycle, evidence hygiene, severity rationale and disclosure-ready reporting for explicitly authorized external attack surfaces.",
+      "boundary": "External attack surface only. No internal Active Directory operations, lateral movement, persistence, stealth/evasion, malware, C2, phishing, social engineering, credential stuffing, password spraying, MFA fatigue, denial of service, destructive state changes, bulk extraction or testing of third-party infrastructure without explicit inclusion. Every active test requires a validated written authorization and exact target/method scope. Plugin skills provide workflow guidance, not scanner execution or an authorization grant. Public HSO repository stores metadata only; private instruction bodies are not mirrored.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": "0.1.1",
+      "version_evidence": "Plugin Creator exact-ID update/read-back on 2026-11-30 confirms USER/PRIVATE package plugins_6b0cd9f7ef1481918289d2f5376ca942, version 0.1.1, current release pluginrel_6b0cdb1690c4819195b4b2fefd8a90cb. The update aligns install guidance to current ChatGPT plan/surface eligibility. Updated package archive SHA-256: b520d6dda0a66122b1945baac6c91a9ccd09d06c31f1accfbbf8ae86664a3e96. This is package metadata evidence only; canonical Git source, host skill indexing, runtime invocation and independent release acceptance are not established.",
+      "related_plugins": [
+        "skill-analyzer",
+        "evaluator-team",
+        "skill-developer-orchestrator",
+        "plugin-agent-orchestrator"
+      ],
+      "primary_triggers": [
+        "Perform an official bug bounty assessment of explicitly listed public web, API, identity, cloud, VPN/perimeter or supply-chain assets.",
+        "Conduct an authorized external red-team engagement with written target, method, time and rate boundaries.",
+        "Review an owner/program-supplied Android APK statically without using discovered credentials.",
+        "Prepare minimal reproducible security evidence, program-aligned severity rationale and a disclosure-ready finding report."
+      ],
+      "negative_triggers": [
+        "Internal Active Directory, internal network enumeration or lateral movement.",
+        "Persistence, stealth, evasion, malware, command-and-control or payload staging.",
+        "Phishing, social engineering, credential stuffing, password spraying, MFA fatigue or brute force.",
+        "Denial of service, destructive tests, bulk extraction or accessing another user's private data.",
+        "Testing third-party/CDN/cloud/SaaS infrastructure not explicitly listed in the written program scope.",
+        "Automated scanning or live exploit execution without a validated scope gate and host-native tools."
+      ],
+      "source_classification": "NOT_IDENTIFIED",
+      "instruction_snapshot_path": "plugin-instructions/external-security-research-orchestrator/SOURCE-POINTER.md",
+      "instruction_skill_count": 13,
+      "instruction_capture_date": "2026-11-30",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "target_version": null,
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "source_repository_version": null,
+      "deployed_plugin_version": "0.1.1",
+      "plugin_creator_current_release_id": "pluginrel_6b0cdb1690c4819195b4b2fefd8a90cb",
+      "plugin_creator_scope": "USER",
+      "plugin_creator_discoverability": "PRIVATE",
+      "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
+      "platform_package_version": "0.1.1",
+      "platform_current_release_id": "pluginrel_6b0cdb1690c4819195b4b2fefd8a90cb",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "The ChatGPT Plugin Creator USER/PRIVATE package is verified at 0.1.1. No canonical child GitHub source has been established. The public HSO parent records metadata and a private package pointer only; no source/package parity or redistribution rights are claimed.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "The 13 private SKILL.md files are part of the Plugin Creator release and are not copied into this public HSO repository. No canonical child source is registered for file-level comparison. Host indexing and invocation receipts remain NOT_RUN."
     }
   ]
 }
