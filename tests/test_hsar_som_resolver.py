@@ -367,24 +367,31 @@ class HsarSomResolverTests(unittest.TestCase):
         self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED")
         self.assertIsNone(out["leadership"]["lead_coordinator"])
 
-    def test_unsigned_previous_receipt_cannot_authorize_handoff(self):
-        previous = resolve(graph(), task())
-        previous["receipt_signature"] = None
-        previous["receipt_trust_state"] = "UNSIGNED_NOT_HANDOFF_ELIGIBLE"
+    def test_unanchored_previous_receipt_cannot_authorize_handoff(self):
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task)
         next_task = task("api_design", "engineering")
-        out = resolve(graph(), next_task, previous, handoff(previous, next_task))
+        out = resolve(
+            graph(), next_task, previous, handoff(previous, next_task),
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
         self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED")
         self.assertIsNone(out["leadership"]["lead_coordinator"])
 
     def test_recomputed_digest_cannot_forge_previous_receipt(self):
-        previous = resolve(graph(), task())
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
         previous["decision_status"] = "NO_ELIGIBLE_LEAD"
         payload = {k: v for k, v in previous.items()
-                   if k not in {"receipt_digest", "receipt_key_id", "receipt_signature", "receipt_trust_state"}}
+                   if k not in {"receipt_digest", "receipt_signature", "receipt_signing_key_id", "audit_anchor"}}
         previous["receipt_digest"] = digest(payload)
         next_task = task("api_design", "engineering")
-        out = resolve(graph(), next_task, previous, handoff(previous, next_task))
+        out = resolve(
+            graph(), next_task, previous, handoff(previous, next_task),
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
         self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED")
+        self.assertIsNone(out["leadership"]["lead_coordinator"])
 
     def test_resolver_does_not_change_execution_or_governance(self):
         out = resolve(graph(), task())
@@ -407,10 +414,10 @@ class HsarSomResolverTests(unittest.TestCase):
         second = resolve(graph(), task())
         self.assertEqual(first["decision_id"], second["decision_id"])
         self.assertEqual(first, second)
-        self.assertEqual(first["receipt_trust_state"], "SIGNED")
-        self.assertEqual(first["receipt_key_id"], "ci-decision-signer")
+        self.assertEqual(first["receipt_signing_key_id"], "ci-decision-signer")
+        self.assertIsNotNone(first["receipt_signature"])
         payload = {k: v for k, v in first.items()
-                   if k not in {"receipt_digest", "receipt_key_id", "receipt_signature", "receipt_trust_state"}}
+                   if k not in {"receipt_digest", "receipt_signature", "receipt_signing_key_id", "audit_anchor"}}
         self.assertEqual(first["receipt_digest"], digest(payload))
 
     def test_unknown_graph_edge_is_rejected(self):
