@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_revision": "2026-12-01",
+  "components": [
+    {
+      "component_id": "hso-obsidian-knowledge-bridge",
+      "display_name": "HSO Obsidian Knowledge Bridge",
+      "component_class": "knowledge-integration-bridge",
+      "repository_id": "hso-obsidian-knowledge-bridge",
+      "version": "0.1.0",
+      "lifecycle_state": "IMPLEMENTATION_BASELINE",
+      "acceptance_state": "PARTIAL",
+      "runtime_state": "NOT_CONNECTED",
+      "canonical_repository": "hsaidno-cpu/hso-obsidian-knowledge-bridge",
+      "repository_visibility": "private",
+      "source_branch": "feat/obsidian-knowledge-bridge",
+      "source_head_sha": "de70b0042c4147e86c60e1e8a4563d06e47cfafb",
+      "pull_request": {
+        "number": 1,
+        "url": "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge/pull/1",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "base_branch": "main",
+        "head_branch": "feat/obsidian-knowledge-bridge"
+      },
+      "ci_evidence": [
+        {
+          "workflow": "CI",
+          "run_id": 46552983075,
+          "event": "push",
+          "conclusion": "success",
+          "exact_head_sha": "de70b0042c4147e86c60e1e8a4563d06e47cfafb",
+          "evidence_url": "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge/actions/runs/46552983075",
+          "test_summary": "6 test files, 24 tests passed; typecheck and build passed"
+        },
+        {
+          "workflow": "CI",
+          "run_id": 46552976736,
+          "event": "pull_request",
+          "conclusion": "success",
+          "exact_head_sha": "de70b0042c4147e86c60e1e8a4563d06e47cfafb",
+          "evidence_url": "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge/actions/runs/46552976736",
+          "test_summary": "6 test files, 24 tests passed; typecheck and build passed"
+        }
+      ],
+      "intended_systems": [
+        "HSO",
+        "HSAR",
+        "Obsidian",
+        "GitHub",
+        "Supabase"
+      ],
+      "implementation_capabilities": [
+        "authenticated Obsidian Local REST API client",
+        "Streamable HTTP MCP client",
+        "Markdown and YAML frontmatter parsing with Zod validation and unknown-field preservation",
+        "SHA-256 content fingerprints and canonical JSON",
+        "SQLite sync-state, event and one-time nonce ledger",
+        "three-way sync conflict classification",
+        "create-only AI proposal notes",
+        "Ed25519 GOV-01 approval permit and exact-scope verification",
+        "GitHub Actions exact-head provenance verifier",
+        "metadata-only Supabase event adapter",
+        "read-only provisional HSAR identity adapter"
+      ],
+      "authority_boundaries": {
+        "obsidian": "Human- and agent-explorable Markdown knowledge workspace; not an operational database or governance authority.",
+        "hsar": "Canonical ecosystem identity and anatomy registry; bridge adapter is read-only until an approved HSAR contract exists.",
+        "github": "Canonical component source, commits, pull requests, releases and CI provenance.",
+        "supabase": "Operational metadata and synchronization event projection only; no note body or Obsidian credential replication.",
+        "gov01": "Sole human authority for governance-sensitive existing-note updates, bound to exact action, target, digests, SHAs, CI evidence, expiry and nonce."
+      },
+      "acceptance": [
+        {
+          "id": "AC-01",
+          "status": "PARTIAL",
+          "evidence": "REST and MCP clients implemented; live target vault and credentials are not provisioned."
+        },
+        {
+          "id": "AC-02",
+          "status": "PARTIAL",
+          "evidence": "Read/search code implemented; live vault read/search not executed."
+        },
+        {
+          "id": "AC-03",
+          "status": "PARTIAL",
+          "evidence": "Create-only proposal path and mocked HTTP tests; live note creation not executed."
+        },
+        {
+          "id": "AC-04",
+          "status": "PARTIAL",
+          "evidence": "Three-way digest classifier implemented and unit-tested; real two-source edit scenario not executed."
+        },
+        {
+          "id": "AC-05",
+          "status": "PARTIAL",
+          "evidence": "Frontmatter passthrough and wikilink round-trip test passed; representative vault round-trip not executed."
+        },
+        {
+          "id": "AC-06",
+          "status": "PARTIAL",
+          "evidence": "SHA-256 and SQLite event ledger implemented; production provenance read-back not executed."
+        },
+        {
+          "id": "AC-07",
+          "status": "PARTIAL",
+          "evidence": "Ed25519 GOV-01 gate, exact scope, CI verifier and nonce replay protection implemented; real GOV-01 public key not provisioned."
+        },
+        {
+          "id": "AC-08",
+          "status": "PARTIAL",
+          "evidence": "Bounded read recovery implemented; Obsidian stop/restart recovery test not executed."
+        },
+        {
+          "id": "AC-09",
+          "status": "PARTIAL",
+          "evidence": "No delete method, create-only proposal and permit-gated If-Match update; live stale-ETag acceptance pending."
+        },
+        {
+          "id": "AC-10",
+          "status": "PARTIAL",
+          "evidence": "Exact-head CI passed typecheck, 24 tests and build; live integration/security acceptance remains pending."
+        }
+      ],
+      "blockers": [
+        "No authenticated connection to the user's actual Obsidian vault has been established.",
+        "Obsidian Local REST API with MCP plugin setup, API key and trusted certificate are not provisioned to the bridge runtime.",
+        "Conditional stale-ETag behavior is not verified on a disposable note in the target vault; existing-note writes remain disabled by default.",
+        "GOV-01 public key is not provisioned; private key must remain outside the repository and bridge runtime.",
+        "HSAR adapter endpoint/schema is provisional and requires canonical contract confirmation.",
+        "Supabase project URL, table schema and secret are not provisioned.",
+        "Parent HSO registration PR is draft and not merged; no release tag has been created."
+      ],
+      "prohibited_actions": [
+        "delete notes",
+        "merge pull requests",
+        "deploy services",
+        "change repository rulesets",
+        "provision credentials",
+        "increase autonomy policy"
+      ],
+      "last_verified": "2026-12-01T01:24:12Z",
+      "registration_state": "PROPOSED_IN_PARENT_CATALOG_DRAFT_PR"
+    }
+  ]
+}

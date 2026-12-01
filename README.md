@@ -95,6 +95,14 @@ The resolver is plan-only. It does not download, install, enable, authorize or e
 
 [Ponytail integration and ownership contract](docs/PONYTAIL-ENGINEERING-INTEGRATION.md). The package is USER/PRIVATE; only its metadata pointer is kept here. The upstream Ponytail repository is cited as methodology provenance, not as the derivative package's canonical source.
 
+## Engineering components
+
+Platform-level infrastructure and integration components are tracked separately from the 25 ChatGPT plugin identities in [catalog/engineering-components.json](catalog/engineering-components.json). The registry records component ownership, source repository, exact source head, CI provenance, authority boundaries and host-acceptance state. A registry entry does not imply deployment or runtime readiness.
+
+The initial HSO Obsidian Knowledge Bridge record is a **private implementation baseline** with a draft child PR. Exact-head CI has passed, but its runtime remains `NOT_CONNECTED` and all ten host acceptance criteria remain `PARTIAL` until a real Obsidian vault, Local REST API with MCP endpoint, credentials and live security tests are verified. It is an engineering component, not a plugin catalog identity or a Git submodule.
+
+See [Engineering Component Registry](docs/ENGINEERING-COMPONENT-REGISTRY.md) and [its schema](contracts/engineering-component-catalog.schema.json).
+
 ## Repository map
 
 - catalog/ — plugin identity, source inventory, compatibility, distribution eligibility and platform adapter registry.
