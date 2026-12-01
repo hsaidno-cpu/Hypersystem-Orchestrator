@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hso.local/contracts/architecture-graph.schema.json",
+  "title": "HSO Architecture Graph",
+  "description": "Evidence-aware semantic graph. Demo and source snapshots cannot claim runtime authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "graph_id", "snapshot", "nodes", "edges"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "graph_id": { "type": "string", "minLength": 1 },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "authoritative", "captured_at", "source_commit", "note"],
+      "properties": {
+        "mode": { "enum": ["DEMO_FIXTURE", "SOURCE_SNAPSHOT", "LIVE_READ_MODEL"] },
+        "authoritative": { "type": "boolean" },
+        "captured_at": { "type": ["string", "null"], "format": "date-time" },
+        "source_commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "note": { "type": "string" }
+      },
+      "allOf": [{
+        "if": { "properties": { "mode": { "const": "DEMO_FIXTURE" } } },
+        "then": { "properties": { "authoritative": { "const": false } } }
+      }, {
+        "if": { "properties": { "mode": { "const": "SOURCE_SNAPSHOT" } } },
+        "then": {
+          "properties": {
+            "authoritative": { "const": false },
+            "source_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+          }
+        }
+      }]
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "kind", "level", "parent_id", "position", "status", "summary", "source", "evidence_ref"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["PLATFORM", "DOMAIN", "REPOSITORY", "SERVICE", "PLUGIN", "DATA", "CONTRACT", "POLICY", "COMPONENT"] },
+          "level": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "parent_id": { "type": ["string", "null"] },
+          "position": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y", "z"],
+            "properties": {
+              "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" }
+            }
+          },
+          "status": { "enum": ["VERIFIED", "IN_PROGRESS", "DEGRADED", "BLOCKED", "UNKNOWN"] },
+          "summary": { "type": "string" },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["state", "ref"],
+            "properties": {
+              "state": { "enum": ["REFERENCE_ONLY", "NOT_LINKED", "LOCAL_DRAFT", "VERIFIED_SOURCE"] },
+              "ref": { "type": ["string", "null"] }
+            }
+          },
+          "evidence_ref": { "type": ["string", "null"] },
+          "attributes": {
+            "type": "object",
+            "description": "Flat, non-secret scalar metadata used by inspectors; never credentials.",
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+          }
+        },
+        "allOf": [{
+          "if": { "properties": { "status": { "const": "VERIFIED" } } },
+          "then": { "properties": { "evidence_ref": { "type": "string", "minLength": 1 } } }
+        }, {
+          "if": { "properties": { "source": { "properties": { "state": { "const": "VERIFIED_SOURCE" } } } } },
+          "then": { "properties": { "source": { "properties": { "ref": { "type": "string", "minLength": 1 } } } } }
+        }]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "from", "to", "kind", "evidence_status", "evidence_ref"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "from": { "type": "string", "minLength": 1 },
+          "to": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["CONTAINS", "DEPENDS_ON", "USES", "ROUTES_TO", "RELATED_TO"] },
+          "evidence_status": { "enum": ["VERIFIED", "UNKNOWN"] },
+          "evidence_ref": { "type": ["string", "null"] }
+        },
+        "allOf": [{
+          "if": { "properties": { "evidence_status": { "const": "VERIFIED" } } },
+          "then": { "properties": { "evidence_ref": { "type": "string", "minLength": 1 } } }
+        }]
+      }
+    }
+  }
+}

@@ -42,7 +42,7 @@ export default async function Home() {
  const blockers=alerts.length+items.filter(x=>String(x.gate_state).toUpperCase()==="BLOCKED").length;
  const fresh=evidence.filter(x=>x.freshness==="FRESH").length;
  return <main className="shell">
-  <header className="topbar"><div className="brand"><div className="brandmark">HSO</div><div><div className="eyebrow">Hypersystem Orchestrator · Control plane</div><h1>Mission Control</h1><div className="subtitle">Satu panel observasi. Sumber kebenaran tetap berada pada pemiliknya.</div></div></div><div className="actions"><RefreshButton/><form action="/api/logout" method="post"><button className="button secondary">Keluar</button></form></div></header>
+  <header className="topbar"><div className="brand"><div className="brandmark">HSO</div><div><div className="eyebrow">Hypersystem Orchestrator · Control plane</div><h1>Mission Control</h1><div className="subtitle">Satu panel observasi. Sumber kebenaran tetap berada pada pemiliknya.</div></div></div><div className="actions"><RefreshButton/><Link className="button secondary" href="/architecture">Architecture Observatory</Link><form action="/api/logout" method="post"><button className="button secondary">Keluar</button></form></div></header>
   <div className="banner"><strong>Operating boundary.</strong> GitHub adalah sumber engineering; Notion adalah sumber tata kelola, roadmap, dan evidence index; Supabase menyimpan snapshot operasional. Dashboard ini tidak otomatis menyetujui, merge, deploy, atau mengubah keputusan.</div>
   <section className="grid">
    <Metric label="Connected sources" value={connected+"/"+sources.length} note="Sumber yang lulus autentikasi dan sync"/>
