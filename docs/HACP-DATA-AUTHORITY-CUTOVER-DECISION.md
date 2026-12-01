@@ -1,0 +1,196 @@
+# HACP Data Authority & Cutover Decision
+
+**Decision ID:** HSO-HACP-DACD-001  
+**Version:** 1.0.0  
+**Status:** PROPOSED / GOV-01 RATIFICATION PENDING  
+**Owner:** HSO / GOV-01  
+**Inspection date:** 2026-11-30  
+**Scope:** Notion execution history, Supabase Mission Control data services, HSO PostgreSQL 16 operational target  
+**Implementation:** NOT STARTED  
+**Approval:** NONE — this document is a decision proposal, not authorization to provision, migrate, or cut over.
+
+## 1. Executive decision
+
+The target ownership model is:
+
+- **HSO PostgreSQL 16:** the only canonical operational Action Ledger and authority for new HACP Action state, policy decisions, GOV-01 approvals, capability readiness, canonical event sequence, verification state and audit sequence.
+- **Notion:** preserve existing execution history as a read-only historical archive after an accepted migration; continue as the human-readable governance, decision and project-control layer. It must not independently author new HACP Action status after cutover.
+- **Supabase:** retain as a separate auxiliary service for identity/access, domain-specific data, integration adapters and rebuildable Mission Control projections where useful. It must not be a competing HACP Action Ledger or the canonical HACP event inbox after cutover.
+- **Kestra:** retain its own separate execution metadata database. It must not own HSO Action, approval, policy, verification or closure state.
+- **GitHub:** remain authoritative for source code, branches, commits, pull requests and CI evidence.
+
+This is the proposed logical authority model. **The physical HSO PostgreSQL 16 host is not yet selected or provisioned.** The exact provider, infrastructure account/project, region, VM/instance ID, private endpoint and operations owner are unresolved blockers. P0.1 therefore remains BLOCKED pending GOV-01 ratification and a named infrastructure target.
+
+## 2. Evidence snapshot
+
+### 2.1 Notion historical execution ledger
+
+Read-only inspection of the HSO Workflow Execution Ledger data source returned **9 historical records**:
+
+- 5 records have an Audit URL.
+- 5 records have an Execution Receipt URL.
+- 0 records have a populated Head Commit SHA property.
+- The records include historical PASS, PASS_WITH_CAVEATS, HOLD, BLOCKED, CI, manual verification, sandbox runtime and a blocked Remote MCP attempt.
+
+These are historical records with different evidence completeness. They must not be rewritten as if they were created under HACP's future Action schema. Missing SHA, receipt or audit evidence must remain missing; no retroactive verification or reconstructed history may be invented.
+
+Source: [HSO Workflow Execution Ledger](https://app.notion.com/p/42299868397f81c89570eeafc780bf91).
+
+### 2.2 Supabase Mission Control project
+
+Read-only project inspection returned:
+
+| Attribute | Observed value |
+|---|---|
+| Project ref | `ehgmtkkppmceaffhwcpc` |
+| Project status | ACTIVE_HEALTHY |
+| Region | `ap-northeast-1` (Tokyo) |
+| PostgreSQL engine | 17 |
+| Engine version | `17.12.0.002` |
+| Applied migrations | 20 |
+| HSO source records | 8; all `not_configured` |
+| HSO sync runs | 2 |
+| HSO integration events | 0 |
+| HSO source snapshots | 0 |
+| HSO work items / executions / evidence / decisions | 0 / 0 / 0 / 0 |
+| HSO members | 0 |
+| HSO completion criteria | 12 |
+
+The project is PostgreSQL 17, not the required PostgreSQL 16 target. It is a Supabase-managed project and must not be relabelled as the HSO-owned PG16 Action Ledger.
+
+The public schema also contains separate, populated domains. Observed examples include migration inventory (54 runs, 10 sources, 745 paths, 735 blobs, 289 capabilities and 289 capability assessments), Universal Ecosystem Atlas (20 resources, 2 conversation captures, 14 relationships and 3 source cursors), and PRE records. Those are not HACP Action Ledger rows and must not be bulk-moved into the ledger simply because they reside in the same Supabase project.
+
+The inspected foundation migration creates or supports `hso_sources`, `hso_sync_runs`, `hso_integration_events`, `hso_source_snapshots`, `hso_work_items`, `hso_executions`, `hso_evidence_records`, `hso_decisions`, `hso_prompt_artifacts` and `hso_notifications`. A separate access migration defines `hso_members` and Supabase Auth/RLS-based dashboard access. RLS is enabled on the inspected HSO tables; browser-facing members are read-only, with backend service-role writes.
+
+Sources:
+- [Mission Control README on main](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/bee743a3ba7c6e533b9600b5eaa8935ed8ff45c2/apps/mission-control/README.md)
+- [Supabase foundation migration](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/bee743a3ba7c6e533b9600b5eaa8935ed8ff45c2/supabase/migrations/20261124063356_hso_mission_control_foundation_v1.sql)
+- [Supabase access migration](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/bee743a3ba7c6e533b9600b5eaa8935ed8ff45c2/supabase/migrations/20261124063509_hso_mission_control_member_access_v1.sql)
+
+### 2.3 PostgreSQL 16 infrastructure availability
+
+The HSMART headquarters records PostgreSQL 16 CI/integration test evidence. It does not establish a deployed HSO database. The same infrastructure decision record keeps provider, region, cloud account, network, OIDC and secret-management choices separately gated; no authenticated hosting/deployment control plane is available in this inspection.
+
+Therefore:
+
+- PostgreSQL 16 **test compatibility** is evidenced.
+- An HSO-owned PostgreSQL 16 **operational host** is NOT_IDENTIFIED.
+- No endpoint, host ID, provider, region, backup target or restore receipt is claimed.
+- The Supabase PG17 project is not a substitute.
+
+## 3. Proposed target placement and ownership
+
+Provision one dedicated PostgreSQL 16 instance as an HSO-controlled private database service. Preferred shape: a dedicated HSO-managed VM or private managed database under an HSO-controlled infrastructure account, isolated from the Mission Control UI, worker execution plane and Kestra persistence.
+
+| Control | Proposed requirement | Current state |
+|---|---|---|
+| Service identity | `hso-core-db` | PROPOSED |
+| Engine | PostgreSQL 16, exact minor version pinned | NOT_PROVISIONED |
+| Provider / infrastructure account | HSO-controlled account with owner/admin and billing authority | NOT_SELECTED |
+| Region / residency | Explicitly chosen by GOV-01 after latency, recovery and data-residency review | NOT_SELECTED |
+| Host / instance ID | Dedicated VM or private managed PG instance | NOT_SELECTED |
+| Network | Private endpoint; no public database listener; access only from approved HSO services and admin path | NOT_PROVISIONED |
+| Transport / storage | TLS in transit, encrypted storage and encrypted backups | NOT_PROVISIONED |
+| Recovery | Automated backups, WAL/PITR where supported, retention policy and tested restore | NOT_PROVISIONED |
+| Operations | Named owner for patching, monitoring, capacity, backup verification and incident response | NOT_ASSIGNED |
+| Separation | Separate from Supabase PG17 and Kestra's internal database | REQUIRED |
+
+A provider, region or server is deliberately not guessed. The physical placement is a P0.1 infrastructure decision still requiring GOV-01. No paid service or infrastructure has been created by this proposal.
+
+## 4. Notion history preservation contract
+
+Notion history is preserved, not discarded or silently reinterpreted.
+
+1. Export every ledger row and its stable Notion page ID, database/data-source identity, property values, rich text, relations, creation/edit timestamps and original URL.
+2. Export each page's block tree and child content; preserve attachments and evidence links as references with source metadata. Do not copy credentials, secrets or raw restricted evidence into GitHub or a new archive.
+3. Create a versioned export manifest containing the export timestamp, pagination/cursor completion, row count, page IDs, relation counts, attachment-reference inventory and canonical SHA-256 digest per exported record.
+4. Preserve the original Notion values exactly. Store any future imported copy in a distinct legacy-history namespace, logically equivalent to `legacy_execution_records` plus its source/evidence references; do not force legacy records into the HACP Action state machine.
+5. Preserve source identity fields such as `source_system=notion`, `source_page_id`, source URL, original timestamps, export batch ID, source digest and import/read-back digest.
+6. Reconcile the expected 9 rows against exported/imported counts and per-record hashes, and verify relation/attachment references. Any missing page, truncated pagination, inaccessible child block or digest mismatch sets migration status to PARTIAL/BLOCKED.
+7. Keep the original Notion database intact as a human-searchable read-only archive after cutover. No bulk delete, destructive schema replacement or archival removal is authorized.
+8. Notion remains the human governance/decision documentation layer. It may link to HACP Action IDs and render read-only projections, but it must not be a second writer of canonical Action state after cutover.
+
+A historical Notion status such as `SUCCEEDED`, `PASS` or `PASS_WITH_CAVEATS` is not automatically equivalent to HACP `VERIFIED`. Historical evidence is preserved as historical evidence.
+
+## 5. Supabase role after cutover
+
+Supabase is retained selectively; the whole project is neither migrated wholesale nor shut down as part of HACP cutover.
+
+| Existing Supabase responsibility | Proposed role after HACP cutover | Authority rule |
+|---|---|---|
+| `hso_work_items`, `hso_executions`, `hso_evidence_records`, `hso_decisions` | Optional read-only Mission Control projections | Rebuildable from HSO PostgreSQL and authoritative source references; never write canonical HACP state |
+| `hso_source_snapshots` | Optional source-observation snapshots for non-ledger domains or a rebuildable projection | Snapshot freshness/hash is not approval or Action state |
+| `hso_sync_runs` | Auxiliary connector/projection job telemetry | Cannot close an HACP Action or attest verification |
+| `hso_integration_events` | Retain for non-HACP domain integrations or transition archive; remove from the canonical HACP event-ingress path after cutover | HACP provider events must first be durably accepted into the HSO PostgreSQL inbox before acknowledgement |
+| `hso_sources` | Optional source/federation registry projection; keep provider-specific identities authoritative at their owners | Cannot override GitHub, Notion or HSO identity authority |
+| `hso_prompt_artifacts`, `hso_notifications` | Auxiliary derived artifacts/notifications where useful | No policy, approval or lifecycle authority |
+| `hso_members` + Supabase Auth/RLS | Retain provisionally as Mission Control identity/access until a separate identity migration is approved and tested | Preserve least privilege, RLS and server-only privileged credentials; identity membership is not GOV-01 approval |
+| `hso_migration_*`, `hso_atlas_*`, `pre_*` and other domain tables | Remain in their existing domain boundary unless a separate migration decision is approved | Do not bulk-transfer them into the HACP Action Ledger |
+
+After cutover, the HACP write path is **provider/operator → HSO API → PostgreSQL inbox/ledger → outbox/projection → optional Supabase read model → Mission Control**. HSO API validates policy and approval before dispatch. PostgreSQL commit is the durable acceptance point; a Supabase projection or Edge Function success is not.
+
+For any transitional webhook adapter, the sender must not acknowledge an HACP event as accepted until HSO PostgreSQL has durably persisted its provider/delivery identity and payload digest. Supabase must not become an asynchronous buffer whose loss can erase the only copy of an HACP event.
+
+The Mission Control UI must not write directly to PostgreSQL or Supabase canonical-state tables. Commands go through the HSO API. Supabase Auth may remain the UI identity provider provisionally, but its session or member row cannot authorize an HACP action by itself.
+
+## 6. Migration and cutover sequence
+
+This sequence is a future implementation plan, not permission to execute it.
+
+1. **Inventory freeze:** record a point-in-time inventory of Notion, Supabase tables, migration history, Edge Function versions, Auth/RLS policies, source IDs and active consumers.
+2. **Backup/export:** obtain a verified Supabase backup and complete Notion export. Preserve original systems; record manifests and digests.
+3. **Contract readiness:** complete P0.2 first so the legacy mapping target and canonical Action/Receipt/State definitions are fixed. Build migrations only after the owner accepts the target host and schema.
+4. **Staging import:** load legacy Notion and only the explicitly selected Supabase operational records into staging tables on the HSO PG16 target. Do not copy unrelated Atlas, migration inventory, PRE or Auth data into the Action Ledger.
+5. **Reconciliation:** compare source/export/import record counts, per-record hashes, relations, event delivery IDs, source cursors, references and timestamps. Missing or conflicting data blocks cutover.
+6. **Shadow read:** run read-only comparison between the legacy Notion/Supabase views and HSO PostgreSQL. No dual-authoritative writes.
+7. **Cutover freeze:** create a unique cutover ID and durably record the authority epoch and migration phase in the HSO operator record; pause legacy execution-ledger writes and HACP event dispatch; drain in-flight operations; capture a final source watermark; re-export or re-read the frozen Notion ledger after writes are paused; compare every row, relation and attachment reference against the prior export; import any changed rows into staging; record final export and staging digests. Do not switch authority until the operator can prove whether the system is still in PRE_CUTOVER or has crossed the one-way authority boundary.
+8. **Switch authority:** enable new HACP Action writes only through HSO API to PostgreSQL. Supabase becomes projection/auxiliary only; Notion remains historical archive and governance documentation.
+9. **Post-cutover acceptance:** verify HSO PostgreSQL read-back, audit continuity, replay/deduplication, projection lag and Mission Control read-only behavior. Keep legacy systems intact through the agreed observation window.
+10. **Rollback:** before cutover, abort without changing authority. After cutover, stop intake/dispatch and recover or forward-fix from PostgreSQL backup/WAL and durable inbox/outbox. Do not silently resume writes to Notion or Supabase as a second ledger.
+
+No historical records or Supabase tables are to be deleted as part of the first cutover.
+
+## 7. P0.1 acceptance conditions
+
+P0.1 is a combined technical reconciliation and governance gate. The technical baseline may be marked reconciled when exact refs, dependency order, file overlaps, HSO responsibility boundaries, SOM interface semantics and the logical data-authority proposal are consistent. **P0.1 is not accepted** until every non-compensable governance/infrastructure gate is evidenced:
+
+- PR #66 and PR #78 are recorded as merged to current main; their merges are not treated as live HSAR invocation or SOM operational acceptance.
+- PR #69 is based on the exact current main SHA, all catalog/distribution/architecture/unit tests pass on its exact head, publisher integration evidence is read back, and required review plus GOV-01 disposition are complete.
+- PR #70 is based on the refreshed PR #69 dependency head, all exact-head checks pass, stale SOM acceptance language is corrected, and HACP/SOM responsibility and interface boundaries are linked.
+- GOV-01 explicitly ratifies this data-authority decision.
+- A real HSO-controlled PostgreSQL 16 target is named by provider/account, region, host/instance ID and private endpoint; ownership and operational responsibility are confirmed.
+- Backup, restore, network, TLS, storage encryption and least-privilege access requirements are accepted.
+- Notion historical records and Supabase data domains have a versioned preservation/migration map, complete export/read-back criteria, no-dual-write rule, rollback and links from the HACP control page.
+- The physical PostgreSQL 16 target and the source-authority decision are not inferred from the connected Supabase PostgreSQL 17 project or from prior CI compatibility tests.
+
+Current PR status, exact SHAs and CI evidence are maintained in the dated P0.1 checkpoint in [HACP P0 Reconciliation & Contract Freeze](HACP-P0-RECONCILIATION-AND-CONTRACT-FREEZE.md). Do not reuse CI from an earlier head.
+
+Until these conditions pass: P0.1 = BLOCKED; P0.2 = NOT STARTED. This decision proposal does not authorize merge, hosting procurement, credential provisioning, database migration, Kestra installation, production deployment or autonomy expansion.
+
+## 8. Governance and change control
+
+- GOV-01 is the sole HSO human decision authority; no implicit second approver is introduced.
+- Every consequential operation remains blocked until the approval service actually enforces exact Action ID, repository/target, operation, base and head SHA, scope/argument digest, policy/evidence digest, expiry and durable one-time nonce consumption. A proposal or ratification record is not an executable approval receipt.
+- A changed commit, target, migration scope, policy or evidence invalidates the earlier approval.
+- This proposal is not itself an approval receipt. No signed approval, durable nonce consumption or HACP Approval adapter is claimed.
+- Any material change to this decision requires a new version and synchronized GitHub/Notion read-back.
+
+## 9. Evidence and limitations
+
+This decision proposal is based on read-only evidence inspected on 2026-11-30. It is a point-in-time snapshot, not a live guarantee that project metadata, table counts or infrastructure remain unchanged. The 9 Notion records and Supabase counts must be re-enumerated with complete pagination and consistent snapshots during migration preparation.
+
+No HACP runtime, PostgreSQL 16 operational host, database migration, Kestra installation, credential change, production deployment or autonomy increase was performed.
+
+
+## 10. Evidence refresh — 1 December 2026
+
+This is a read-only control-plane reconciliation update. It does not revise or ratify the proposed authority decision.
+
+- HSO main is now 2ef1837ab1487b0179aa7984a7a063f1c103da90. PR #66 is merged; PR #78 HSAR-SOM is merged but its resolver remains planning-only and does not grant execution, approval or Action-state authority.
+- PR #69 ESRO has been rebased onto current main at 5be5f8bb2708a707e5fb9727157392d1383d1dca. ESRO remains snapshot_only, private, pending a canonical Git source, and non-installable. Its exact-head CI has not yet been evidenced after this rebase.
+- PR #70 HACP is being reconciled as a dependent documentation change above the refreshed #69 branch. Neither PR is merged or approved by this checkpoint.
+- The prior 30 November infrastructure inspection remains a historical snapshot: the connected Supabase project was PostgreSQL 17.12, not the HSO PostgreSQL 16 target; the physical HSO PG16 provider/account/region/host/private endpoint remains NOT_SELECTED.
+- The Notion Execution Ledger's 9 historical records remain preservation obligations. No export/import, historical status translation, dual-write or deletion occurred.
+- GOV-01 ratification of this decision remains pending. No host was selected, purchased or provisioned; no Supabase schema, credential, Edge Function or production data was changed.
+
+**Current disposition:** PROPOSED / GOV-01 RATIFICATION PENDING / PHYSICAL PG16 TARGET NOT_SELECTED / P0.1 BLOCKED. Re-enumerate the Notion and Supabase records with complete pagination and consistent snapshots before any migration plan is accepted. The 30 November counts must not be treated as a live guarantee.
