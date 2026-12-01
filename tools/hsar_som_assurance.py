@@ -165,6 +165,8 @@ def assess_graph(graph: dict[str, Any], evaluation_profile: str,
                  now: datetime | None = None) -> dict[str, Any]:
     """Derive assurance states. Caller-supplied status labels are never trusted."""
     trusted_keys = trusted_keys if trusted_keys is not None else load_trusted_keys()
+    if trusted_keys:
+        trusted_keys = validate_trusted_keys(trusted_keys)
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         raise AssuranceError("assessment time must be timezone-aware")

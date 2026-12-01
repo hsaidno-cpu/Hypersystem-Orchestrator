@@ -38,6 +38,32 @@
         "package_digest": {
           "type": "string",
           "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "repository_node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_tree_sha": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{40}$"
+        },
+        "package_manifest_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "package_digest_algorithm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "package_file_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "commit_signature_verified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         }
       }
     },
@@ -200,6 +226,91 @@
         "signature": {
           "type": "string",
           "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "evaluation_attestation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evaluator_kind"
+          ],
+          "properties": {
+            "evaluator_kind": {
+              "enum": [
+                "independent_static_package_evaluator",
+                "verified_github_actions_check_run"
+              ]
+            },
+            "check_results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "check",
+                  "passed",
+                  "detail"
+                ],
+                "properties": {
+                  "check": {
+                    "type": "string"
+                  },
+                  "passed": {
+                    "type": "boolean"
+                  },
+                  "detail": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "repository": {
+              "type": "string"
+            },
+            "check_run_id": {
+              "type": "integer"
+            },
+            "check_suite_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "check_name": {
+              "type": "string"
+            },
+            "check_app_slug": {
+              "type": "string"
+            },
+            "head_sha": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{40}$"
+            },
+            "job_conclusion": {
+              "type": "string"
+            },
+            "details_url": {
+              "type": "string"
+            },
+            "log_sha256": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{64}$"
+            },
+            "test_runner": {
+              "enum": [
+                "unittest",
+                "pytest",
+                "node-test-summary"
+              ]
+            },
+            "failed_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "skipped_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       }
     },

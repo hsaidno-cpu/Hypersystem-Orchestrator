@@ -53,7 +53,7 @@ def parse_test_results(log_text: str, job_conclusion: str) -> dict[str, Any] | N
         log_text, flags=re.IGNORECASE
     ))
     if unittest_runs:
-        sample_size = sum(int(x) for x in unittest_runs)
+        total_tests = sum(int(x) for x in unittest_runs)
         failures = 0
         errors = 0
         skipped = 0
@@ -62,7 +62,8 @@ def parse_test_results(log_text: str, job_conclusion: str) -> dict[str, Any] | N
             failures += sum(int(x) for x in re.findall(r"failures=(\d+)", summary))
             errors += sum(int(x) for x in re.findall(r"errors=(\d+)", summary))
             skipped += sum(int(x) for x in re.findall(r"skipped=(\d+)", summary))
-        success_count = max(0, sample_size - failures - errors - skipped)
+        sample_size = max(0, total_tests - skipped)
+        success_count = max(0, sample_size - failures - errors)
         if failures or errors:
             outcome = "FAIL"
         elif job_conclusion == "success":
@@ -84,7 +85,7 @@ def parse_test_results(log_text: str, job_conclusion: str) -> dict[str, Any] | N
             for count, label in re.findall(r"(\d+)\s+(passed|failed|errors?|skipped|deselected)", match.group(1), flags=re.IGNORECASE):
                 normalized = "error" if label.lower().startswith("error") else label.lower()
                 totals[normalized] += int(count)
-        sample_size = sum(totals.values()) - totals["deselected"]
+        sample_size = totals["passed"] + totals["failed"] + totals["error"]
         if sample_size <= 0:
             return None
         success_count = totals["passed"]
