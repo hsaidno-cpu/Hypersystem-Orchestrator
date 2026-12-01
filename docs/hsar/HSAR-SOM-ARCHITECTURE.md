@@ -5,14 +5,14 @@
 
 ## 1. Capability truth model
 
-The graph separates the capability claim from the evidence that may justify using it. A capability record can only declare CLAIMED. The resolver never trusts a caller-supplied SOURCE_VERIFIED or PERFORMANCE_VALIDATED label.
+The graph separates the capability claim from the evidence that may justify using it. A capability record can only declare CAPABILITY_CLAIMED. The resolver never trusts a caller-supplied CAPABILITY_EVIDENCE_VERIFIED or CAPABILITY_PERFORMANCE_VALIDATED label.
 
 | State | Meaning | Resolver treatment |
 |---|---|---|
-| CLAIMED | Self-declared proficiency, no current trusted source attestation | Visible for forensics; excluded from coverage, collaboration, and leadership |
-| SOURCE_VERIFIED | Signed and current source snapshot binds canonical repository, package version, commit, path, Git blob SHA and package digest | May satisfy low-risk tasks only when the task policy explicitly permits SOURCE_VERIFIED |
-| PERFORMANCE_VALIDATED | Source is verified and signed evaluation runs meet sample/run minimums and the 95% Wilson lower-bound threshold for the task evaluation profile | Default leadership eligibility |
-| EXPIRED / UNVERIFIED | Evidence is stale, missing, untrusted, mismatched or invalid | Falls back to CLAIMED; never used for leadership |
+| CAPABILITY_CLAIMED | Self-declared proficiency, no current trusted source attestation | Visible for forensics; excluded from coverage, collaboration, and leadership |
+| CAPABILITY_EVIDENCE_VERIFIED | Signed and current source snapshot binds canonical repository, package version, commit, path, Git blob SHA and package digest | May satisfy low-risk tasks only when the task policy explicitly permits CAPABILITY_EVIDENCE_VERIFIED |
+| CAPABILITY_PERFORMANCE_VALIDATED | Source is verified and signed evaluation runs meet sample/run minimums and the 95% Wilson lower-bound threshold for the task evaluation profile | Default leadership eligibility |
+| EXPIRED / UNVERIFIED | Evidence is stale, missing, untrusted, mismatched or invalid | Falls back to CAPABILITY_CLAIMED; never used for leadership |
 
 The assurance engine derives these states from evidence records. Input graph claims cannot promote themselves.
 
@@ -53,27 +53,27 @@ These are initial conservative policy defaults, not empirically calibrated thres
 ## 5. Situational resolver behavior
 
 - Capability coverage is computed only from capabilities that meet the task's minimum assurance state.
-- High- and critical-risk tasks always require PERFORMANCE_VALIDATED, even if a task asks for the lower SOURCE_VERIFIED threshold.
+- High- and critical-risk tasks always require CAPABILITY_PERFORMANCE_VALIDATED, even if a task asks for the lower CAPABILITY_EVIDENCE_VERIFIED threshold.
 - Performance comparisons are scoped to a declared evaluation profile; incomparable workloads are not blended.
 - Claimed-only entities remain visible in candidate diagnostics but cannot become team participants or leaders.
 - Collaboration edges are generated only between evidence-qualified participants.
 - Candidate scores use capability fit, source freshness, performance lower bound, domain fit and availability.
 - A previous lead must still be present and evidence-qualified in the current graph before it can be retained during a blocked transfer.
 
-The receipt binds graph, task, assurance-profile and handoff digests. Decision receipts are HMAC-signed by a separate key scoped only to decision_receipt; the signature binds decision ID, receipt digest, key ID and trust state. A missing or invalid signature blocks receipt use for handoff. This authenticates possession of the machine key, not a human identity or GOV-01 approval.
+The receipt binds graph, task, assurance-profile and handoff digests. Decision receipts are HMAC-signed by a separate key scoped only to decision_receipt; the signature binds decision ID, receipt digest and signer key ID. A missing or invalid signature, missing audit anchor, altered event, or invalid audit chain blocks receipt use for handoff. This authenticates possession of the machine key, not a human identity or GOV-01 approval.
 
 ## 6. HSO and governance boundary
 
-This remains an offline, planning-only HSAR component. It does not invoke plugins, grant credentials, create approvals, change HSO routing policy, merge, release, deploy, change rulesets or raise autonomy. It does not write to a WORM ledger. Existing HSO hash-chained JSONL audit is a separate local audit facility; its own contract explicitly identifies hash-chain-only unsigned integrity.
+This remains an offline, planning-only HSAR component. It does not invoke plugins, grant credentials, create approvals, change HSO routing policy, merge, release, deploy, change rulesets or raise autonomy. Decision receipts and context-reference snapshots can be appended to the existing HSO hash-chained JSONL AuditLog; HSAR-SOM does not create a parallel ledger. Receipt HMAC signatures are role-scoped and checked against trusted runtime keys. The ledger still provides hash-chain integrity plus local fsync only: it is not WORM, has no remote immutable-retention guarantee, and HMAC is symmetric rather than public-key non-repudiation.
 
 The accepted HSAR v0.3.0 contract and canonical component identities remain untouched. Canonical child repositories remain authoritative for plugin and skill source. HSO owns ecosystem routing; HSAR derives expertise and situational leadership from evidence.
 
 ## 7. Operational readiness gaps
 
 Before operational adoption:
-1. Build a source collector that reads canonical source repositories at exact commit pins and emits signed source snapshots.
+1. Build and run a canonical source collector that reads each authoritative superhead/orchestrator/plugin/skill/subskill repository at exact release/commit/path pins and emits signed source snapshots. The current sample graph is claim-only and is not the live population.
 2. Provision verifier keys in a protected runtime secret store, with documented custody, rotation and revocation.
 3. Collect reproducible unit, integration, host-invocation and benchmark evidence.
 4. Backtest thresholds and ranking against representative workload outcomes, with confidence intervals and adversarial cases.
-5. Connect receipts to the existing HSO audit chain and the approved durable/WORM control plane, with independent read-back verification.
+5. Extend the existing HSO AuditLog integration to the approved remote durable/WORM control plane, with independent read-back verification and retention policy. Current local hash-chain append is an interim integration, not WORM.
 6. Perform authorized live-host acceptance. This PR does not invoke hosts or assert live capability.
