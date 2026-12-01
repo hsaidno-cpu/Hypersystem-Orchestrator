@@ -543,5 +543,19 @@ class HsarSomResolverTests(unittest.TestCase):
         self.assertTrue(out["collaboration_relationships"])
         self.assertTrue(out["audit_anchor"]["event_id"])
 
+
+    def test_failed_performance_evaluation_cannot_validate_capability(self):
+        data = graph()
+        failed = next(item for item in data["evidence_records"]
+                      if item["component_id"] == "A" and item.get("evaluation"))
+        failed["outcome"] = "FAIL"
+        failed["evaluation"]["success_count"] = 5
+        reseal(failed)
+        out = resolve(data, task())
+        profile = next(item for item in out["capability_assurance"]
+                       if item["component_id"] == "A" and item["capability_id"] == "statistics")
+        self.assertEqual(profile["assurance_state"], "CAPABILITY_EVIDENCE_VERIFIED")
+        self.assertIn("PERFORMANCE_EVALUATION_FAILED", profile["failure_reasons"])
+
 if __name__ == "__main__":
     unittest.main()
