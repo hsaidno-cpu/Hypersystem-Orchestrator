@@ -97,6 +97,13 @@ def seal_receipt(receipt: dict[str, Any], trusted_keys: dict[str, Any]) -> dict[
     }
 
 
+def _receipt_chunks(receipt: dict[str, Any]) -> list[str]:
+    # Existing AuditLog redacts strings longer than 512 bytes. Keep each canonical
+    # JSON chunk below that threshold so the complete signed receipt is preserved.
+    payload = canonical(receipt)
+    return [payload[index:index + 400] for index in range(0, len(payload), 400)] or ["{}"]
+
+
 def _decision_trace(receipt: dict[str, Any]) -> dict[str, Any]:
     return {
         "decision_id": receipt["decision_id"],
@@ -127,6 +134,7 @@ def append_decision_receipt(receipt: dict[str, Any], ledger_path: str | Path) ->
         task_digest=receipt["task_digest"],
         handoff_digest=receipt["handoff_digest"],
         decision_trace=_decision_trace(receipt),
+        receipt_payload_chunks=_receipt_chunks(receipt),
     )
     return {
         "ledger_path": str(path),
@@ -174,8 +182,21 @@ def verify_receipt(
     if not event:
         return False, "DECISION_RECEIPT_LEDGER_EVENT_MISSING"
     details = event.get("details", {})
+    chunks = details.get("receipt_payload_chunks")
+    try:
+        stored_receipt = json.loads("".join(chunks)) if isinstance(chunks, list) and all(
+            isinstance(chunk, str) and len(chunk) <= 400 for chunk in chunks
+        ) else None
+    except (json.JSONDecodeError, TypeError):
+        stored_receipt = None
     if (
-        event.get("event_type") != "HSAR_SOM_DECISION_RECORDED"
+        not isinstance(stored_receipt, dict)
+        or _receipt_content(stored_receipt) != content
+        or stored_receipt.get("receipt_digest") != expected_digest
+        or stored_receipt.get("receipt_signature") != expected_signature
+        or stored_receipt.get("receipt_signing_key_id") != key_id
+        or stored_receipt.get("audit_anchor") is not None
+        or event.get("event_type") != "HSAR_SOM_DECISION_RECORDED"
         or event.get("event_hash") != anchor.get("event_hash")
         or event.get("sequence") != anchor.get("sequence")
         or details.get("decision_id") != receipt.get("decision_id")
