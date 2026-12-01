@@ -1,0 +1,9 @@
+{
+ "schema_version":"1.0.0","graph_revision":"example-2026-12-01",
+ "components":[
+  {"component_id":"hsar-data-analytics-orchestrator","display_name":"HSAR Data Intelligence & Analytics","entity_type":"superhead","status":"active","availability":"available","reliability_score":0.9,"reliability_evidence_refs":["example:evaluation:data"],"domain_tags":["data","statistics"],"supported_roles":["lead_orchestrator","research_lead"],"capabilities":[{"capability_id":"statistical_analysis","proficiency":5,"evidence_strength":0.95,"evidence_refs":["example:statistical-suite"]},{"capability_id":"dataset_profiling","proficiency":5,"evidence_strength":0.9,"evidence_refs":["example:profiling-suite"]}]},
+  {"component_id":"geospatial-mapping-skill","display_name":"Geospatial Mapping Skill","entity_type":"skill","status":"active","availability":"available","reliability_score":0.88,"reliability_evidence_refs":["example:evaluation:geo"],"domain_tags":["geospatial","mapping"],"supported_roles":["domain_specialist","technical_lead"],"capabilities":[{"capability_id":"geospatial_mapping","proficiency":5,"evidence_strength":0.9,"evidence_refs":["example:map-validation"]}]},
+  {"component_id":"evaluator-team","display_name":"Evaluator Team","entity_type":"evaluator","status":"active","availability":"available","reliability_score":0.93,"reliability_evidence_refs":["example:evaluation:qa"],"domain_tags":["quality","verification"],"supported_roles":["evaluator","challenger"],"capabilities":[{"capability_id":"source_validation","proficiency":5,"evidence_strength":0.96,"evidence_refs":["example:source-audit"]}]}
+ ],
+ "edges":[]
+}
