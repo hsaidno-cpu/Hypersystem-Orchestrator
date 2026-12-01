@@ -352,6 +352,8 @@ def resolve(
             transfer_state = (
                 "TRANSFER_BLOCKED_PREVIOUS_LEADER_UNREGISTERED"
                 if previous_reason in {"PREVIOUS_LEADER_NOT_REGISTERED", "PREVIOUS_LEADER_IDENTITY_MISMATCH"}
+                else "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN"
+                if previous_reason == "PREVIOUS_LEADER_NO_LONGER_EVIDENCE_QUALIFIED"
                 else "TRANSFER_BLOCKED_PREVIOUS_CONTEXT_UNVERIFIED"
                 if previous_reason in {"PREVIOUS_GRAPH_DIGEST_MISMATCH", "PREVIOUS_TASK_DIGEST_MISMATCH",
                                        "PREVIOUS_TASK_IDENTITY_MISMATCH", "PREVIOUS_GRAPH_TASK_SNAPSHOT_REQUIRED"}
@@ -489,7 +491,6 @@ def resolve(
                 )
             # An unanchored receipt is returned for diagnostics only; it cannot authorize a later handoff.
             result["audit_anchor"] = None
-            result["explanations"].append(f"HSO audit persistence unavailable: {type(exc).__name__}")
 
     result["receipt_digest"] = result.get("receipt_digest") or digest({
         key: value for key, value in result.items()
