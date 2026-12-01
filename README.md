@@ -230,3 +230,10 @@ The parent repository's license governs only material authored in this repositor
 PRE Standalone and RPEDS are two first-class manifestations of one jointly evolved roadmap competency. PRE remains independently usable. RPEDS remains the native A.S.F.R.E.E roadmap workstream with its four original modules. They share R0–R9 semantics, roadmap objects, evidence, progress, gate, adaptive decision, audit, closure, learning and release contracts while keeping host-specific extensions. AFSA adapts shared capabilities to each host's SOP, authority, security, privacy and data boundaries without deleting host behavior.
 
 The HSO federation registry is catalog/pre-rpeds-federation.json. Its runtime source and operating contract are documented in docs/PRE-RPEDS-FEDERATION-AND-AUTO-SYNC.md. The Supabase registry and pre-core-federation Edge Function are deployed, but end-to-end release event delivery remains unaccepted. Plugin Creator USER/PRIVATE releases still need an authenticated publisher or scheduled polling bridge; no canonical PRE source repository or event publisher is registered. Auto-adoption remains disabled until host adapters, scoped credentials, CI, rollback and read-back are verified.
+
+
+## Proposed REA Defense Superhead
+
+A defensive TypeScript package proposal for artifact exposure audits, integrity baselines, inert canary observability, bounded MCP access, and release verification is documented in [proposals/rea-defense-orchestrator/README.md](proposals/rea-defense-orchestrator/README.md). Its descriptor is [orchestrator.manifest.json](proposals/rea-defense-orchestrator/orchestrator.manifest.json), with the required source/identity/CI/GOV-01 gates in [registration-checklist.md](proposals/rea-defense-orchestrator/registration-checklist.md).
+
+**Status: PROPOSED_REGISTRATION only.** It is not added to `catalog/plugins.json` until a canonical child repository, immutable source commit, genuine platform identity/release evidence, source-package parity, and GOV-01 approval are available.

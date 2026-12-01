@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "id": "hso-rea-defense-orchestrator",
+  "name": "HSO REA Defense Orchestrator",
+  "displayName": "Reverse Engineering Abuse Defense Orchestrator",
+  "type": "superhead-orchestrator",
+  "parentEcosystem": "HSO-HSAR",
+  "packageVersion": "0.1.0",
+  "registrationStatus": "PROPOSED_REGISTRATION",
+  "masterSkill": "rea-defense-orchestrator",
+  "capabilities": [
+    "artifact-discovery",
+    "reverse-engineering-risk-assessment",
+    "secret-exposure-detection",
+    "build-hardening-guidance",
+    "artifact-integrity-baselining",
+    "ed25519-manifest-signing",
+    "inert-canary-generation",
+    "bounded-resource-scanning",
+    "mcp-agent-integration",
+    "compatibility-preserving-verification"
+  ],
+  "mcp": {
+    "transport": "stdio",
+    "tools": [
+      "rea_assess_project",
+      "rea_harden_project",
+      "rea_verify_project"
+    ],
+    "prompt": "harden_software_against_rea"
+  },
+  "subskills": [
+    "rea-artifact-discovery",
+    "rea-exposure-auditor",
+    "rea-build-hardening-advisor",
+    "rea-integrity-baseline",
+    "rea-canary-observability",
+    "rea-resource-governor",
+    "rea-mcp-agent-bridge",
+    "rea-regression-verifier"
+  ],
+  "governance": {
+    "humanApprover": "GOV-01",
+    "autonomousMerge": false,
+    "autonomousDeployment": false,
+    "autonomousCredentialProvisioning": false
+  },
+  "registrationRequires": [
+    "canonical child source repository and immutable source commit",
+    "real Plugin Creator identity and release metadata, if distributed through Plugin Creator",
+    "source/package parity and license/provenance evidence",
+    "catalog and instruction-snapshot reconciliation",
+    "CI and MCP host-invocation evidence",
+    "GOV-01 approval"
+  ],
+  "prohibited": [
+    "third-party token or compute exhaustion",
+    "remote denial-of-service",
+    "destructive anti-analysis behavior",
+    "unauthorized network probing or exfiltration"
+  ]
+}
