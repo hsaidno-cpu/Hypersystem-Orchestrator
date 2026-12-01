@@ -23,12 +23,13 @@ KEYS = {
 NOW = datetime(2026, 12, 1, 6, 0, tzinfo=timezone.utc)
 PROFILE = "general-profile-v1"
 
-def reseal(item):
-    if item["evidence_type"] == "source_snapshot":
-        key_id = "ci-source-verifier"
-    else:
-        run_id = item.get("evaluation", {}).get("run_id")
-        key_id = "ci-performance-verifier-1" if run_id == "run-1" else "ci-performance-verifier-2"
+def reseal(item, key_id=None):
+    if key_id is None:
+        if item["evidence_type"] == "source_snapshot":
+            key_id = "ci-source-verifier"
+        else:
+            run_id = item.get("evaluation", {}).get("run_id")
+            key_id = "ci-performance-verifier-1" if run_id == "run-1" else "ci-performance-verifier-2"
     item["key_id"] = key_id
     payload = {k: v for k, v in item.items() if k not in {"evidence_digest", "signature"}}
     secret = KEYS[key_id]["secret"]
@@ -219,8 +220,7 @@ class HsarSomResolverTests(unittest.TestCase):
     def test_source_attestation_cannot_use_performance_signing_key(self):
         data = graph()
         source = next(x for x in data["evidence_records"] if x["evidence_type"] == "source_snapshot")
-        source["key_id"] = "ci-performance-verifier-1"
-        reseal(source)
+        reseal(source, key_id="ci-performance-verifier-1")
         out = resolve(data, task())
         profile = next(x for x in out["capability_assurance"]
                        if x["component_id"] == "A" and x["capability_id"] == "statistics")
@@ -243,8 +243,7 @@ class HsarSomResolverTests(unittest.TestCase):
         data = graph()
         for item in data["evidence_records"]:
             if item.get("evaluation"):
-                item["key_id"] = "ci-performance-verifier-1"
-                reseal(item)
+                reseal(item, key_id="ci-performance-verifier-1")
         out = resolve(data, task())
         profile = next(x for x in out["capability_assurance"]
                        if x["component_id"] == "A" and x["capability_id"] == "statistics")
