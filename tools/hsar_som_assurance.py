@@ -209,14 +209,20 @@ def assess_graph(graph: dict[str, Any], evaluation_profile: str,
             if not latest_source:
                 state = "CAPABILITY_CLAIMED"
                 reasons = ["NO_CURRENT_VERIFIED_SOURCE_ATTESTATION"]
-            elif (len(runs) >= required_runs and len(evaluator_ids) >= required_evaluators
+            elif (all(item.get("outcome") == "PASS" for item in performance_records)
+                  and len(runs) >= required_runs and len(evaluator_ids) >= required_evaluators
                   and len(evaluator_key_ids) >= required_evaluator_keys
                   and samples >= required_samples and lower_bound >= minimum_lcb):
                 state = "CAPABILITY_PERFORMANCE_VALIDATED"
                 reasons = []
             else:
                 state = "CAPABILITY_EVIDENCE_VERIFIED"
-                reasons = ["PERFORMANCE_EVIDENCE_BELOW_VALIDATION_THRESHOLD"]
+                failure_reason = (
+                    "PERFORMANCE_EVALUATION_FAILED"
+                    if any(item.get("outcome") == "FAIL" for item in performance_records)
+                    else "PERFORMANCE_EVIDENCE_BELOW_VALIDATION_THRESHOLD"
+                )
+                reasons = [failure_reason]
             if reference_gaps:
                 reasons.append("UNRESOLVED_EVIDENCE_REFERENCES")
             if invalid_reasons:
