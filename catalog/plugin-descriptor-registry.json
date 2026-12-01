@@ -1,0 +1,1048 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "HSO-PLUGIN-DESCRIPTOR-REGISTRY/1.0.0",
+  "audit_date": "2026-11-30",
+  "hso_catalog_baseline": {
+    "revision": "2026-11-28",
+    "registered_plugin_count": 26
+  },
+  "scope": {
+    "registered_plugin_records": 26,
+    "additional_private_packages_pending_hso_registration": 2
+  },
+  "rules": {
+    "platform_plugin_json_is_not_orchestrator_manifest": true,
+    "test_file_presence_is_not_test_execution": true,
+    "descriptor_does_not_create_live_hsar_registration": true,
+    "package_archive_sha256_must_be_computed_from_exact_release_archive_bytes": true,
+    "unknown_values_must_not_be_inferred": true
+  },
+  "registered_plugins": [
+    {
+      "plugin_key": "video-explainer-promkes-v4-1-12",
+      "display_name": "Video Explainer Promkes V4.1.12",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "Plugin_2c5d40bf09dc8191baf81bad205c8e41",
+        "version": "4.1.12",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 100,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "PRESENT_SPECIALIZED",
+        "verification_document": true,
+        "license_file": true
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-video-explainer-promkes-v4-1-12",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "OFFICIAL_PUBLIC_SOURCE_LAGGING",
+      "distribution_status": "blocked",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "skill-developer-orchestrator",
+      "display_name": "Skill Developer Orchestrator",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "Plugin_a5294996e38c8191b8e20b2d9f61447a",
+        "version": "0.1.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 8,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 1,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-skill-developer-orchestrator",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "integrated_submodule",
+      "distribution_status": "blocked",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "evaluator-team",
+      "display_name": "Evaluator Team",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "Plugin_be5d3d62da24819189f807692271c1a2",
+        "version": "1.0.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 13,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 1,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-evaluator-team",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "master-photo-restoration",
+      "display_name": "Master Photo Restoration",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6ae29cf104e8819195a90b3c2327d83a",
+        "version": "1.0.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 4,
+        "root_readme": false,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-master-photo-restoration",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "anatomi-prompt-v3-octa-prompt",
+      "display_name": "Anatomi Prompt V3.0 — Octa-Prompt",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6ae56293e9508191a2149d7ac0fc8501",
+        "version": "3.0.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 21,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 2,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-anatomi-prompt-v3-octa-prompt",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "integrated_submodule",
+      "distribution_status": "private_source_restricted",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "skill-analyzer",
+      "display_name": "SKILL ANALYZER",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6ae2a122f5c881919193c9b0ba51961e",
+        "version": "1.0.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 50,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 6,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-skill-analyzer",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "integrated_submodule",
+      "distribution_status": "review_required",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "godex-motion-audio",
+      "display_name": "GODEX Motion Audio",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6ae564da711c8191a4757bbc4cc20a5b",
+        "version": "2.0.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 19,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-godex-motion-audio",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "ai-prompt-finder-creator",
+      "display_name": "AI Prompt Finder & Creator",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6ae57d424a2481918295d281919fbb7d",
+        "version": "1.1.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 26,
+        "root_readme": false,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-ai-prompt-finder-creator",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "agent-jailbreak-skill-ds",
+      "display_name": "Agent Jailbreak Skill DS",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6ae85f228fbc819185f07fe3f8216ea9",
+        "version": "0.2.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 14,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-agent-jailbreak-skill-ds",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "motion-graphic-arifanara-v-01",
+      "display_name": "Motion Graphic by arifanara V.01",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6ae9780e0f5481919ce74d7db24a6870",
+        "version": "0.2.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 30,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-motion-graphic-arifanara-v-01",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "plugin-agent-orchestrator",
+      "display_name": "Plugin Agent Orchestrator",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6afdf05931ec8191ac2379c848d4ca10",
+        "version": "2.0.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 86,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 1,
+        "cli_mcp_evidence": "PRESENT_SPECIALIST_SKILLS",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-plugin-agent-orchestrator",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "photo-fixer",
+      "display_name": "Photo Fixer",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6afeb1f444d081918e5e191e062b82ad",
+        "version": "1.0.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 19,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-photo-fixer",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "candidate_repository",
+      "distribution_status": "candidate_incomplete",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "asfree-canonical",
+      "display_name": "A.S.F.R.E.E",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6aff3f4ff7d48191a411f6efb0cc435a",
+        "version": "0.5.0-rc.2",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 55,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 3,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": true
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-asfree-canonical",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "integrated_submodule",
+      "distribution_status": "review_required",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "asfree-legacy",
+      "display_name": "A.S.F.R.E.E Legacy",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6aff3ad51a408191a8d49b1c6003195b",
+        "version": "1.0.4",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 6,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_APPLICABLE_REDIRECT",
+        "verification_document": false,
+        "license_file": true
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": null,
+        "registration_status": "NOT_APPLICABLE_LEGACY_REDIRECT"
+      },
+      "source_state": "canonical_redirect",
+      "distribution_status": "legacy_redirect",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "cortex-workbench",
+      "display_name": "Cortex Workbench",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6aff5719a40081919b30cffcfa7f949e",
+        "version": "1.0.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 16,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 1,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-cortex-workbench",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "commandcraft-56",
+      "display_name": "CommandCraft 56",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6aff58549e288191a4564e2940493a3b",
+        "version": "0.1.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 17,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-commandcraft-56",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "agent-skills-atlas",
+      "display_name": "Agent Skills Atlas",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6aff5be096648191b70b95d7494684bd",
+        "version": "0.3.1",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 43,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "PRESENT_REFERENCE_ONLY",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-agent-skills-atlas",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "people-business-competency-academy",
+      "display_name": "People & Business Competency Academy",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b039ef9d14c81918f521f6fe56a8ddc",
+        "version": "0.1.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 14,
+        "root_readme": false,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-people-business-competency-academy",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "workflow-systems-orchestrator",
+      "display_name": "AI Workflow Systems Orchestrator",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b014289e4208191bbaa159e5ecf2a22",
+        "version": "0.2.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 17,
+        "root_readme": false,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-workflow-systems-orchestrator",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "growthforge-business-os",
+      "display_name": "GrowthForge Business OS",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b01ce5f6c388191816eaee46f4598a2",
+        "version": "1.3.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 37,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 2,
+        "cli_mcp_evidence": "PRESENT_REFERENCE_ONLY",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-growthforge-business-os",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "pvee-promkes-super-orchestrator",
+      "display_name": "PVEE Promkes Super Orchestrator",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b029d31109c8191b34f7d50723971cb",
+        "version": "2.0.2",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 37,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "PRESENT_PARTIAL",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-pvee-promkes-super-orchestrator",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "candidate_repository",
+      "distribution_status": "candidate_incomplete",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "progressive-roadmap-evaluator",
+      "display_name": "PRE–RPEDS Shared Roadmap DNA",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b038580bc488191ac56d9e586071bfc",
+        "version": "0.1.6",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 38,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 4,
+        "cli_mcp_evidence": "PRESENT_ARCHITECTURE_REFERENCE",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-progressive-roadmap-evaluator",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "private_repository_source",
+      "distribution_status": "private_source_restricted",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "ponytail-engineering-optimizer",
+      "display_name": "Ponytail Engineering System",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b044f34a5a481919ffc95eadee4383b",
+        "version": "0.1.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 13,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-ponytail-engineering-optimizer",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "executive-workday-orchestrator",
+      "display_name": "Executive Workday Orchestrator",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b073a60088081918a8958ab761cb505",
+        "version": "0.1.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 17,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-executive-workday-orchestrator",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "vibe-coding-mentor",
+      "display_name": "Vibe Coding Mentor",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b0744bffe9c8191a5eb9c932fcc3f24",
+        "version": "0.1.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 18,
+        "root_readme": false,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-vibe-coding-mentor",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "private_repository_source",
+      "distribution_status": "private_source_restricted",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "hsar",
+      "display_name": "HSAR — Hyperdeep Forensic System Anatomy & Architecture Registry",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b07184f648081918f51a8495b59deac",
+        "version": "0.6.7",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 100,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 3,
+        "cli_mcp_evidence": "PRESENT_LOCAL_CLI_REFERENCES",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT_OR_TO_BE_STANDARDIZED",
+        "cli_mcp_guide": "GENERATED_WITH_EVIDENCE_LIMITS",
+        "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
+        "orchestrator_manifest": "GENERATED",
+        "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
+        "package_sha256": "PENDING_ARCHIVE_BYTES"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-hsar",
+        "registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    }
+  ],
+  "pending_hso_registration": [
+    {
+      "plugin_key": "hso-rea-defense-orchestrator",
+      "display_name": "HSO REA Defense Orchestrator",
+      "hso_catalog_status": "NOT_IN_26_ENTRY_CATALOG",
+      "plugin_creator": {
+        "id": "plugins_6b0d5d7addcc8191ad746776d2550e91",
+        "version": "0.1.0",
+        "release_id": "pluginrel_6b0d5d7ea950819181a93897bada6367",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 52,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": true,
+        "test_file_count": 1,
+        "cli_mcp_evidence": "PRESENT_LOCAL_CLI_AND_STDIO_MCP",
+        "verification_document": true,
+        "hsar_superhead_document": true,
+        "orchestrator_manifest": true,
+        "package_sha256": false
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-rea-defense-orchestrator",
+        "registration_status": "PROPOSED_NOT_REGISTERED"
+      },
+      "hso_proposal_evidence": "PR #72 described in package documentation as draft/open; not treated as live catalog registration.",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "multifunctional-fullstack-developer-orchestrator",
+      "display_name": "Multifunctional Fullstack Developer Orchestrator",
+      "hso_catalog_status": "NOT_IN_26_ENTRY_CATALOG",
+      "plugin_creator": {
+        "id": "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c",
+        "version": "0.1.0",
+        "release_id": "pluginrel_6b0d6893f67081919ef28ba9773b62b9",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 27,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "hsar_superhead_document": false,
+        "orchestrator_manifest": false,
+        "package_sha256": false
+      },
+      "hsar": {
+        "proposed_superhead_id": "hso-multifunctional-fullstack-developer-orchestrator",
+        "registration_status": "DESCRIPTOR_PROPOSED_NOT_REGISTERED"
+      },
+      "hso_proposal_evidence": "Private package identity verified; HSO catalog registration and Superhead acceptance are not confirmed.",
+      "package_archive_sha256": null,
+      "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    }
+  ]
+}
