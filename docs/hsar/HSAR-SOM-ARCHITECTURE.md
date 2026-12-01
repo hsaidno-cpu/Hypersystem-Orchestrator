@@ -60,7 +60,7 @@ These are initial conservative policy defaults, not empirically calibrated thres
 - Candidate scores use capability fit, source freshness, performance lower bound, domain fit and availability.
 - A previous lead must still be present and evidence-qualified in the current graph before it can be retained during a blocked transfer.
 
-The receipt binds graph, task, assurance-profile and handoff digests. The receipt digest detects accidental or post-generation content changes; it is not a digital signature and does not authenticate the actor who created it.
+The receipt binds graph, task, assurance-profile and handoff digests. Decision receipts are HMAC-signed by a separate key scoped only to decision_receipt; the signature binds decision ID, receipt digest, key ID and trust state. A missing or invalid signature blocks receipt use for handoff. This authenticates possession of the machine key, not a human identity or GOV-01 approval.
 
 ## 6. HSO and governance boundary
 

@@ -8,9 +8,11 @@
   "minimum_independent_evaluator_keys": 2,
   "minimum_evaluation_samples": 10,
   "minimum_wilson_lower_bound": 0.60,
+  "decision_receipt_evidence_type": "decision_receipt",
   "maximum_future_clock_skew_seconds": 300,
   "leadership_default_assurance_state": "PERFORMANCE_VALIDATED",
   "notes": [
+    "Decision receipts require a separate role-scoped signer before they can authorize leadership handoff.",
     "Source snapshot and performance evaluation evidence must be signed by different role-scoped verifier keys.",
     "Performance validation requires distinct evaluator identities and distinct performance verifier key IDs.",
     "HMAC verifier keys are runtime secrets and must never be committed to the repository.",

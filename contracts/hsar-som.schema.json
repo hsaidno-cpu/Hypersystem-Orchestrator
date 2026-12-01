@@ -172,7 +172,8 @@
                    "task_scope_digest", "graph_revision", "graph_digest", "task_digest", "handoff_digest",
                    "capability_assurance_digest", "capability_assurance", "selection_weights", "leadership",
                    "team_members", "collaboration_relationships", "team_capability_coverage", "missing_capabilities",
-                   "candidate_scores", "governance", "explanations", "receipt_digest"],
+                   "candidate_scores", "governance", "explanations", "receipt_digest",
+                   "receipt_key_id", "receipt_signature", "receipt_trust_state"],
       "properties": {
         "schema_version": {"const": "1.1.0"},
         "decision_id": {"type": "string"},
@@ -204,7 +205,10 @@
           }
         },
         "explanations": {"type": "array", "items": {"type": "string"}},
-        "receipt_digest": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+        "receipt_digest": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "receipt_key_id": {"type": ["string", "null"]},
+        "receipt_signature": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+        "receipt_trust_state": {"enum": ["SIGNED", "UNSIGNED_NOT_HANDOFF_ELIGIBLE"]}
       }
     }
   }

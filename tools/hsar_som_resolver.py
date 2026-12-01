@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """HSAR-SOM, planning-only resolver gated by independently verified evidence."""
 from __future__ import annotations
-import argparse, hashlib, json, sys
-from datetime import datetime, timezone
+import argparse, hashlib, hmac, json, os, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
-from tools.hsar_som_assurance import assess_graph, canonical, digest
+from tools.hsar_som_assurance import assess_graph, canonical, digest, load_trusted_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "contracts" / "hsar-som.schema.json"
@@ -117,14 +116,78 @@ def handoff_is_complete(previous, task, handoff):
         and all(isinstance(handoff[k], list) for k in list_fields)
     )
 
-def previous_receipt_integrity_valid(previous):
-    if not isinstance(previous, dict) or not isinstance(previous.get("receipt_digest"), str):
+def _receipt_payload(receipt):
+    excluded = {"receipt_digest", "receipt_key_id", "receipt_signature", "receipt_trust_state"}
+    return {key: value for key, value in receipt.items() if key not in excluded}
+
+def _receipt_signature_material(receipt_digest, decision_id, key_id, trust_state):
+    return canonical({
+        "decision_id": decision_id,
+        "receipt_digest": receipt_digest,
+        "key_id": key_id,
+        "receipt_trust_state": trust_state
+    }).encode("utf-8")
+
+def sign_decision_receipt(result, trusted_keys):
+    candidates = {
+        key_id: config for key_id, config in trusted_keys.items()
+        if isinstance(config, dict) and "decision_receipt" in config.get("allowed_evidence_types", [])
+        and isinstance(config.get("secret"), str) and config["secret"]
+    }
+    requested_key = os.environ.get("HSAR_SOM_DECISION_SIGNING_KEY_ID")
+    if requested_key:
+        config = candidates.get(requested_key)
+        if config is None:
+            raise SomError("configured decision signing key is absent or lacks decision_receipt scope")
+        key_id = requested_key
+    elif len(candidates) == 1:
+        key_id, config = next(iter(candidates.items()))
+    else:
+        key_id, config = None, None
+
+    result["receipt_digest"] = digest(result)
+    if config is None:
+        result["receipt_key_id"] = None
+        result["receipt_signature"] = None
+        result["receipt_trust_state"] = "UNSIGNED_NOT_HANDOFF_ELIGIBLE"
+        return result
+
+    trust_state = "SIGNED"
+    material = _receipt_signature_material(
+        result["receipt_digest"], result["decision_id"], key_id, trust_state
+    )
+    signature = hmac.new(config["secret"].encode("utf-8"), material, hashlib.sha256).hexdigest()
+    result["receipt_key_id"] = key_id
+    result["receipt_signature"] = signature
+    result["receipt_trust_state"] = trust_state
+    return result
+
+def previous_receipt_integrity_valid(previous, trusted_keys, schema):
+    if not isinstance(previous, dict):
         return False
-    payload = {key: value for key, value in previous.items() if key != "receipt_digest"}
-    return digest(payload) == previous["receipt_digest"]
+    try:
+        validate(previous, "decision_receipt", schema)
+    except SomError:
+        return False
+    if previous.get("receipt_trust_state") != "SIGNED":
+        return False
+    key_id = previous.get("receipt_key_id")
+    config = trusted_keys.get(key_id) if isinstance(key_id, str) else None
+    if (not isinstance(config, dict) or "decision_receipt" not in config.get("allowed_evidence_types", [])
+            or not isinstance(config.get("secret"), str) or not config["secret"]):
+        return False
+    expected_digest = digest(_receipt_payload(previous))
+    if not hmac.compare_digest(str(previous.get("receipt_digest", "")), expected_digest):
+        return False
+    material = _receipt_signature_material(
+        expected_digest, previous["decision_id"], key_id, previous["receipt_trust_state"]
+    )
+    expected_signature = hmac.new(config["secret"].encode("utf-8"), material, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(str(previous.get("receipt_signature", "")), expected_signature)
 
 def resolve(graph, task, previous=None, handoff=None, schema=None, trusted_keys=None, now=None):
     schema = schema or load(SCHEMA_PATH)
+    trusted_keys = trusted_keys if trusted_keys is not None else load_trusted_keys()
     validate(graph, "capability_graph", schema)
     validate(task, "task_context", schema)
     handoff_schema_valid = True
@@ -197,7 +260,7 @@ def resolve(graph, task, previous=None, handoff=None, schema=None, trusted_keys=
     if previous_lead and proposed and previous_lead.get("component_id") != proposed["component_id"]:
         previous_id = previous_lead.get("component_id")
         previous_component = components.get(previous_id)
-        if not previous_receipt_integrity_valid(previous):
+        if not previous_receipt_integrity_valid(previous, trusted_keys, schema):
             transfer_state, blocked_next, active = "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED", proposed, None
         else:
             prior_capabilities = previous_component.get("capabilities", []) if previous_component else []
@@ -282,7 +345,7 @@ def resolve(graph, task, previous=None, handoff=None, schema=None, trusted_keys=
             "Task leadership remains a recommendation and never grants execution permission or governance approval."
         ]
     }
-    result["receipt_digest"] = digest(result)
+    sign_decision_receipt(result, trusted_keys)
     validate(result, "decision_receipt", schema)
     return result
 
