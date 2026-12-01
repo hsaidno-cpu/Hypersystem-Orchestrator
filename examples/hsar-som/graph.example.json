@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1.0",
+  "graph_revision": "claim-only-example-2026-12-01",
+  "components": [
+    {
+      "component_id": "hsar-data-analytics-orchestrator",
+      "display_name": "HSAR Data Intelligence & Analytics",
+      "entity_type": "superhead",
+      "status": "active",
+      "availability": "available",
+      "domain_tags": ["data", "statistics"],
+      "supported_roles": ["lead_orchestrator", "research_lead"],
+      "capabilities": [
+        {"capability_id": "statistical_analysis", "proficiency": 5, "claim_state": "CAPABILITY_CLAIMED", "evidence_refs": []},
+        {"capability_id": "dataset_profiling", "proficiency": 5, "claim_state": "CAPABILITY_CLAIMED", "evidence_refs": []}
+      ]
+    },
+    {
+      "component_id": "geospatial-mapping-skill",
+      "display_name": "Geospatial Mapping Skill",
+      "entity_type": "skill",
+      "status": "active",
+      "availability": "available",
+      "domain_tags": ["geospatial", "mapping"],
+      "supported_roles": ["domain_specialist", "technical_lead"],
+      "capabilities": [
+        {"capability_id": "geospatial_mapping", "proficiency": 5, "claim_state": "CAPABILITY_CLAIMED", "evidence_refs": []}
+      ]
+    },
+    {
+      "component_id": "evaluator-team",
+      "display_name": "Evaluator Team",
+      "entity_type": "evaluator",
+      "status": "active",
+      "availability": "available",
+      "domain_tags": ["quality", "verification"],
+      "supported_roles": ["evaluator", "challenger"],
+      "capabilities": [
+        {"capability_id": "source_validation", "proficiency": 5, "claim_state": "CAPABILITY_CLAIMED", "evidence_refs": []}
+      ]
+    }
+  ],
+  "edges": [],
+  "evidence_records": []
+}
