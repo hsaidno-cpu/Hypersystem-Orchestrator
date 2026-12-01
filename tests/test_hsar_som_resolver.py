@@ -30,6 +30,14 @@ class HsarSomResolverTests(unittest.TestCase):
         self.assertEqual(som.resolve(data,task())["leadership"]["lead_coordinator"]["component_id"],"A")
         self.assertEqual(som.resolve(data,task("api_design","engineering"))["leadership"]["lead_coordinator"]["component_id"],"B")
 
+    def test_all_entity_types_can_lead_when_best_fit(self):
+        for kind in ("superhead","orchestrator","plugin","skill","subskill","agent","evaluator","engineering_component"):
+            data=graph()
+            data["components"][1]["entity_type"]=kind
+            with self.subTest(entity_type=kind):
+                out=som.resolve(data,task("api_design","engineering"))
+                self.assertEqual(out["leadership"]["lead_coordinator"]["component_id"],"B")
+
     def test_skill_can_lead_on_stronger_evidence(self):
         data=graph(); data["components"][0]["capabilities"][0]["evidence_strength"]=.7
         self.assertEqual(som.resolve(data,task())["leadership"]["lead_coordinator"]["component_id"],"C")
@@ -82,10 +90,12 @@ class HsarSomResolverTests(unittest.TestCase):
 
     def test_multi_role_and_co_lead_assignment(self):
         data=task(); data["selection_policy"]={"co_lead_margin":1.0}
+        data["desired_roles"]=["research_lead","integrator"]
         out=som.resolve(graph(),data)
         self.assertTrue(out["leadership"]["co_leads"])
         member=next(x for x in out["team_members"] if x["component_id"]=="A")
         self.assertIn("lead_orchestrator",member["assigned_roles"])
+        self.assertIn("research_lead",member["assigned_roles"])
 
     def test_deterministic_replay(self):
         first=som.resolve(graph(),task())
