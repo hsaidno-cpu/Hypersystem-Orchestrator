@@ -49,6 +49,32 @@ def load_policy() -> dict[str, Any]:
     return value
 
 
+def validate_trusted_keys(value: dict[str, Any]) -> dict[str, Any]:
+    """Validate role-scoped keys and reject duplicate secrets under different IDs."""
+    required_fields = {"secret", "allowed_evidence_types"}
+    if not isinstance(value, dict) or not value:
+        raise AssuranceError("trusted evidence keys must be a non-empty role-scoped key map")
+    seen_secret_digests: set[str] = set()
+    for key_id, config in value.items():
+        if (not isinstance(key_id, str) or not isinstance(config, dict)
+                or not required_fields.issubset(config)
+                or not isinstance(config["secret"], str) or not config["secret"]
+                or not isinstance(config["allowed_evidence_types"], list)
+                or not config["allowed_evidence_types"]
+                or any(not isinstance(item, str) for item in config["allowed_evidence_types"])):
+            raise AssuranceError("each trusted key must define a secret and non-empty allowed_evidence_types")
+        secret_digest = hashlib.sha256(config["secret"].encode("utf-8")).hexdigest()
+        if secret_digest in seen_secret_digests:
+            raise AssuranceError("trusted key IDs must not reuse the same secret")
+        seen_secret_digests.add(secret_digest)
+        allowed = set(config["allowed_evidence_types"])
+        if "source_snapshot" in allowed and allowed != {"source_snapshot"}:
+            raise AssuranceError("source_snapshot keys must be scoped only to source_snapshot")
+        if "decision_receipt" in allowed and allowed != {"decision_receipt"}:
+            raise AssuranceError("decision_receipt keys must be scoped only to decision_receipt")
+    return value
+
+
 def load_trusted_keys() -> dict[str, str]:
     """Load verifier secrets from the runtime environment; never from the repository."""
     raw = os.environ.get("HSAR_EVIDENCE_HMAC_KEYS_JSON", "")
@@ -58,23 +84,26 @@ def load_trusted_keys() -> dict[str, str]:
         value = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise AssuranceError("HSAR_EVIDENCE_HMAC_KEYS_JSON is not valid JSON") from exc
-    required_fields = {"secret", "allowed_evidence_types"}
-    if not isinstance(value, dict) or not value:
-        raise AssuranceError("trusted evidence keys must be a non-empty role-scoped key map")
-    for key_id, config in value.items():
-        if (not isinstance(key_id, str) or not isinstance(config, dict)
-                or not required_fields.issubset(config)
-                or not isinstance(config["secret"], str) or not config["secret"]
-                or not isinstance(config["allowed_evidence_types"], list)
-                or not config["allowed_evidence_types"]
-                or any(not isinstance(item, str) for item in config["allowed_evidence_types"])):
-            raise AssuranceError("each trusted key must define a secret and non-empty allowed_evidence_types")
-    return value
+    return validate_trusted_keys(value)
 
 
 def _signed_payload(record: dict[str, Any]) -> dict[str, Any]:
     return {key: value for key, value in record.items()
             if key not in {"evidence_digest", "signature"}}
+
+
+def sign_attestation(record: dict[str, Any], key_id: str,
+                     trusted_keys: dict[str, Any]) -> dict[str, Any]:
+    """Return a canonical HMAC-signed evidence record using a role-scoped key."""
+    trusted_keys = validate_trusted_keys(trusted_keys)
+    config = trusted_keys.get(key_id)
+    if not isinstance(config, dict) or record.get("evidence_type") not in config.get("allowed_evidence_types", []):
+        raise AssuranceError(f"signing key is absent or not authorized for {record.get('evidence_type')}")
+    payload = _signed_payload(record)
+    evidence_digest = digest(payload)
+    material = canonical({**payload, "evidence_digest": evidence_digest}).encode("utf-8")
+    signature = hmac.new(config["secret"].encode("utf-8"), material, hashlib.sha256).hexdigest()
+    return {**payload, "evidence_digest": evidence_digest, "key_id": key_id, "signature": signature}
 
 
 def verify_attestation(record: dict[str, Any], trusted_keys: dict[str, str],
