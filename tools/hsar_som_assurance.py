@@ -99,11 +99,11 @@ def sign_attestation(record: dict[str, Any], key_id: str,
     config = trusted_keys.get(key_id)
     if not isinstance(config, dict) or record.get("evidence_type") not in config.get("allowed_evidence_types", []):
         raise AssuranceError(f"signing key is absent or not authorized for {record.get('evidence_type')}")
-    payload = _signed_payload(record)
+    payload = {**_signed_payload(record), "key_id": key_id}
     evidence_digest = digest(payload)
     material = canonical({**payload, "evidence_digest": evidence_digest}).encode("utf-8")
     signature = hmac.new(config["secret"].encode("utf-8"), material, hashlib.sha256).hexdigest()
-    return {**payload, "evidence_digest": evidence_digest, "key_id": key_id, "signature": signature}
+    return {**payload, "evidence_digest": evidence_digest, "signature": signature}
 
 
 def verify_attestation(record: dict[str, Any], trusted_keys: dict[str, str],
