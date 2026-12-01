@@ -1,85 +1,79 @@
 # HSAR Situational Orchestration Mesh (HSAR-SOM)
 
-**Contract:** 1.0.0-draft  
+**Contract:** 1.1.0-draft  
 **Status:** Additive architecture proposal. Existing HSAR v0.3.0 remains authoritative until GOV-01 accepts this proposal and a governed adoption change is approved.
 
-## 1. Architectural intent
+## 1. Capability truth model
 
-HSAR-SOM changes orchestration from a fixed hierarchy into a context-aware capability network. It does not flatten or replace component anatomy. It adds a separate graph for capabilities, collaboration relationships and task-scoped role assignments.
+The graph separates the capability claim from the evidence that may justify using it. A capability record can only declare CLAIMED. The resolver never trusts a caller-supplied SOURCE_VERIFIED or PERFORMANCE_VALIDATED label.
 
-The graph answers four questions without conflating them:
-
-1. Structure: what is a component made of? Use existing composition and dependency relationships.
-2. Expertise: what can each component demonstrably do? Use capability profiles with provenance and evidence.
-3. Collaboration: which components overlap, complement, validate or depend on each other?
-4. Leadership: who should coordinate this task and phase, given priority, risk, evidence and availability?
-
-A superhead title is not a permanent leadership privilege. A plugin, skill or subskill can lead when its demonstrated capability fit is strongest.
-
-## 2. Architectural principles
-
-1. No Permanent Orchestration Supremacy.
-2. Situational Leadership.
-3. Collaborative Authority.
-4. Overlap Means Collaboration.
-5. Dynamic Role Assignment.
-6. Adaptive Leadership Transfer.
-7. Capability-Based Participation.
-8. Multi-Agent Synergy.
-9. Traceable Collaboration.
-10. Governance Integrity.
-
-An overlap is not a conflict by default. It is a collaboration trigger. Shared capability can support peer review and redundancy; complementary capability can close coverage gaps. Neither relationship grants exclusive ownership.
-
-## 3. Relationship planes
-
-| Plane | Relationship examples | Mutability |
+| State | Meaning | Resolver treatment |
 |---|---|---|
-| Structural anatomy | part_of, parent_of, child_of, depends_on | Changes only when source anatomy changes |
-| Capability | has_capability, evidenced_by, validated_by | Evolves with source/version/performance evidence |
-| Collaboration | overlaps_with, complements, collaborates_with, co_leads, validates | Dynamic and task-relevant |
-| Assignment | leads, co_leads, contributes_to, assigned_as | Task/phase scoped and time bounded |
+| CLAIMED | Self-declared proficiency, no current trusted source attestation | Visible for forensics; excluded from coverage, collaboration, and leadership |
+| SOURCE_VERIFIED | Signed and current source snapshot binds canonical repository, package version, commit, path, Git blob SHA and package digest | May satisfy low-risk tasks only when the task policy explicitly permits SOURCE_VERIFIED |
+| PERFORMANCE_VALIDATED | Source is verified and signed evaluation runs meet sample/run minimums and the 95% Wilson lower-bound threshold for the task evaluation profile | Default leadership eligibility |
+| EXPIRED / UNVERIFIED | Evidence is stale, missing, untrusted, mismatched or invalid | Falls back to CLAIMED; never used for leadership |
 
-Structural relations must never be rewritten merely because task leadership changes.
+The assurance engine derives these states from evidence records. Input graph claims cannot promote themselves.
 
-## 4. Situational leadership resolution
+## 2. Provenance binding
 
-For each task revision, the resolver evaluates requested capability and minimum proficiency, evidence strength and evidence references, historical reliability backed by evaluation evidence, domain fit, availability/capacity, priority, risk and complexity.
+A capability source binding contains:
+- Canonical repository identity.
+- Published package version.
+- Exact source commit SHA.
+- Exact source path and Git blob SHA.
+- Package/artifact SHA-256 digest.
 
-Default weights shift toward evidence and reliability for high-risk work. Explicit task weights must be non-negative and sum to 1.0. The resolver excludes unavailable, unproven and evidence-ineligible candidates from leadership. It does not manufacture capability claims.
+A source attestation references that exact binding. A new commit, source path, blob, package version or package digest creates a different binding and invalidates old attestations for the changed source. Source identity and observed runtime version are separate facts; this contract records the source version and does not infer a runtime deployment version.
 
-The output is a ranked recommendation, not an invocation receipt. Identical graph, task and handoff inputs produce a deterministic decision.
+A passing source snapshot is not an invocation receipt. Static inspection, unit tests, integration tests, host invocation and benchmark results remain distinct evidence types.
 
-## 5. Collaboration formation
+## 3. Signed evidence and trust keys
 
-Capability intersections generate overlaps_with relationships. Complementary matched capabilities generate complements relationships. Explicit registered relationships are preserved when both participants are relevant to the task.
+Each evidence record is bound to component ID, capability ID, source-binding digest, evidence type, outcome, observation time, expiry, evidence digest and verifier key ID. The current v1 contract uses HMAC-SHA256 attestations. The verifier key map is supplied only through the runtime environment variable HSAR_EVIDENCE_HMAC_KEYS_JSON. Keys must never be committed to the repository, examples, logs or decision receipts.
 
-The team is evaluated as a whole. One entity is not forced to own every required capability. Multiple contributors can jointly satisfy the task. Co-leads are allowed when the score gap falls within the task's configured margin.
+The signature covers a canonical JSON representation of the evidence payload and its evidence digest. Unknown keys, altered payloads, malformed timestamps, future-dated evidence, expired evidence, unresolved references and source-binding mismatches fail closed.
 
-## 6. Dynamic roles and leadership transfer
+HMAC is a symmetric trust mechanism: every holder of a verifier key can also mint attestations. Key custody, rotation, separation of duties and restricted access are therefore security-critical. This implementation does not claim public-key non-repudiation or independent third-party identity proof. A later asymmetric-attestation migration may use a public-key trust store and independently verifiable signatures.
 
-Roles are assigned per task and phase. One entity may hold multiple roles. Example roles include Lead Orchestrator, Co-Orchestrator, Domain Specialist, Technical Lead, Research Lead, Evaluator, Challenger, Integrator, Executor and Knowledge Contributor.
+## 4. Performance assurance
 
-A proposed lead change is accepted only when a complete handoff references the previous decision, matches task scope digest and current context revision, states a transfer reason, and carries completed and pending work, open risks, decisions, artifacts and approval-state references.
+Performance records must reference the same source binding and declare:
+- Evaluation profile, suite and dataset digest.
+- Evaluator identity and version.
+- Unique run ID.
+- Sample count and successful count.
+- Observation and expiry timestamps.
 
-If any required item is missing, stale or mismatched, the resolver retains the previous coordinator and reports TRANSFER_BLOCKED_CONTEXT_GAP. It does not silently switch leadership or discard state.
+Only verified evidence matching the task's declared evaluation profile is comparable. The current policy requires at least two distinct runs, ten total samples and a 95% Wilson lower confidence bound of at least 0.60. The resolver uses the lower bound, not a self-reported reliability score or a raw average, so small samples cannot masquerade as certainty.
 
-## 7. HSO outer routing compatibility
+These are initial conservative policy defaults, not empirically calibrated thresholds. They must be benchmarked against representative historical outcomes before operational adoption. Failed evaluations remain evidence and reduce measured reliability; they are not silently discarded.
 
-HSO remains the ecosystem control plane for dispatch, capability availability, dependency handling, authorization and execution. A legacy outer primary_owner field, where required by HSO, is only a dispatch-compatibility coordinator. It is not an exclusive owner of capability and does not define HSAR's internal task leadership.
+## 5. Situational resolver behavior
 
-This slice does not change HSO routing policies or workflow schemas. HSAR-SOM proposes internal leadership after routing; it cannot bypass an unavailable adapter or claim an unverified plugin invocation.
+- Capability coverage is computed only from capabilities that meet the task's minimum assurance state.
+- High- and critical-risk tasks always require PERFORMANCE_VALIDATED, even if a task asks for the lower SOURCE_VERIFIED threshold.
+- Performance comparisons are scoped to a declared evaluation profile; incomparable workloads are not blended.
+- Claimed-only entities remain visible in candidate diagnostics but cannot become team participants or leaders.
+- Collaboration edges are generated only between evidence-qualified participants.
+- Candidate scores use capability fit, source freshness, performance lower bound, domain fit and availability.
+- A previous lead must still be present and evidence-qualified in the current graph before it can be retained during a blocked transfer.
 
-The six primary forensic spearheads in HSAR v0.3.0 remain an initial specialist cohort, not a closed leadership hierarchy. The existing specialist sequence remains a dependency-aware default, not a permanent command chain. Parallel work and phase-specific leadership are allowed when dependencies and evidence permit.
+The receipt binds graph, task, assurance-profile and handoff digests. The receipt digest detects accidental or post-generation content changes; it is not a digital signature and does not authenticate the actor who created it.
 
-## 8. Governance boundary
+## 6. HSO and governance boundary
 
-HSAR-SOM assigns expertise and coordination roles only. It cannot grant credentials, repository permissions, runtime capabilities or approvals. It cannot merge, release, deploy, change rulesets, activate credentials or broaden autonomy. Existing action-specific governance and evidence requirements remain authoritative.
+This remains an offline, planning-only HSAR component. It does not invoke plugins, grant credentials, create approvals, change HSO routing policy, merge, release, deploy, change rulesets or raise autonomy. It does not write to a WORM ledger. Existing HSO hash-chained JSONL audit is a separate local audit facility; its own contract explicitly identifies hash-chain-only unsigned integrity.
 
-Every decision includes graph/task/handoff digests, scoring weights, candidate scores, collaboration relationships, task roles and governance state. Performance-derived reliability must link to evidence and be periodically recalibrated.
+The accepted HSAR v0.3.0 contract and canonical component identities remain untouched. Canonical child repositories remain authoritative for plugin and skill source. HSO owns ecosystem routing; HSAR derives expertise and situational leadership from evidence.
 
-## 9. Implementation boundary
+## 7. Operational readiness gaps
 
-The first slice is a deterministic, offline, planning-only resolver with JSON Schema contracts, examples and unit tests. It does not call plugins or mutate external systems. Before operational use, populate the capability graph from canonical HSAR/source records, reconcile entity IDs and versions, verify evidence references, calibrate scoring against representative tasks, and integrate invocation receipts as a separate proof layer.
-
-The accepted HSAR v0.3.0 contract is preserved. Adoption requires a later GOV-01 decision against an exact reviewed head SHA and its evidence.
+Before operational adoption:
+1. Build a source collector that reads canonical source repositories at exact commit pins and emits signed source snapshots.
+2. Provision verifier keys in a protected runtime secret store, with documented custody, rotation and revocation.
+3. Collect reproducible unit, integration, host-invocation and benchmark evidence.
+4. Backtest thresholds and ranking against representative workload outcomes, with confidence intervals and adversarial cases.
+5. Connect receipts to the existing HSO audit chain and the approved durable/WORM control plane, with independent read-back verification.
+6. Perform authorized live-host acceptance. This PR does not invoke hosts or assert live capability.

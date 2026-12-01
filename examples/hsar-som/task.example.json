@@ -1,13 +1,19 @@
 {
- "task_id":"INFOGRAPHIC-REGIONAL-JOBS-001","task_revision":"1","context_revision":"research-phase-1",
- "scope_digest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
- "title":"Regional popular-jobs infographic research","priority":"high","risk_level":"high","complexity":4,
- "required_capabilities":[
-  {"capability_id":"statistical_analysis","weight":0.4,"min_proficiency":4},
-  {"capability_id":"geospatial_mapping","weight":0.35,"min_proficiency":4},
-  {"capability_id":"source_validation","weight":0.25,"min_proficiency":4}
- ],
- "required_domains":["data","geospatial","quality"],
- "desired_roles":["research_lead","domain_specialist","evaluator"],
- "governance_policy_ref":"HSO-GOVERNANCE-BASELINE"
+  "task_id": "INFOGRAPHIC-REGIONAL-JOBS-001",
+  "task_revision": "1",
+  "context_revision": "research-phase-1",
+  "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "title": "Regional popular-jobs infographic research",
+  "priority": "high",
+  "risk_level": "high",
+  "complexity": 4,
+  "required_capabilities": [
+    {"capability_id": "statistical_analysis", "weight": 0.4, "min_proficiency": 4},
+    {"capability_id": "geospatial_mapping", "weight": 0.35, "min_proficiency": 4},
+    {"capability_id": "source_validation", "weight": 0.25, "min_proficiency": 4}
+  ],
+  "required_domains": ["data", "geospatial", "quality"],
+  "desired_roles": ["research_lead", "domain_specialist", "evaluator"],
+  "evaluation_profile": "regional-research-v1",
+  "governance_policy_ref": "HSO-GOVERNANCE-BASELINE"
 }

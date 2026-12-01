@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Evidence assurance for HSAR-SOM. All trust decisions fail closed."""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+POLICY_PATH = ROOT / "contracts" / "hsar-som-assurance-policy.json"
+
+
+class AssuranceError(ValueError):
+    pass
+
+
+def canonical(value: Any) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def digest(value: Any) -> str:
+    return hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
+
+
+def parse_time(value: str) -> datetime:
+    if not isinstance(value, str):
+        raise ValueError("timestamp is not a string")
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("timestamp must include a timezone")
+    return parsed.astimezone(timezone.utc)
+
+
+def load_policy() -> dict[str, Any]:
+    try:
+        value = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise AssuranceError(f"cannot load assurance policy: {exc}") from exc
+    required = {"minimum_independent_runs", "minimum_evaluation_samples",
+                "minimum_wilson_lower_bound", "performance_evidence_types",
+                "source_evidence_type", "maximum_future_clock_skew_seconds"}
+    if not required.issubset(value):
+        raise AssuranceError("assurance policy is incomplete")
+    return value
+
+
+def load_trusted_keys() -> dict[str, str]:
+    """Load verifier secrets from the runtime environment; never from the repository."""
+    raw = os.environ.get("HSAR_EVIDENCE_HMAC_KEYS_JSON", "")
+    if not raw:
+        return {}
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise AssuranceError("HSAR_EVIDENCE_HMAC_KEYS_JSON is not valid JSON") from exc
+    if not isinstance(value, dict) or any(not isinstance(k, str) or not isinstance(v, str) or not v
+                                          for k, v in value.items()):
+        raise AssuranceError("trusted evidence keys must be a non-empty string map")
+    return value
+
+
+def _signed_payload(record: dict[str, Any]) -> dict[str, Any]:
+    return {key: value for key, value in record.items()
+            if key not in {"evidence_digest", "signature"}}
+
+
+def verify_attestation(record: dict[str, Any], trusted_keys: dict[str, str],
+                       now: datetime, policy: dict[str, Any]) -> tuple[bool, str]:
+    key_id = record.get("key_id")
+    secret = trusted_keys.get(key_id) if isinstance(key_id, str) else None
+    if not secret:
+        return False, "UNTRUSTED_VERIFIER_KEY"
+    try:
+        observed = parse_time(record["observed_at"])
+        expires = parse_time(record["expires_at"])
+        current = now.astimezone(timezone.utc)
+    except (KeyError, TypeError, ValueError):
+        return False, "INVALID_EVIDENCE_TIMESTAMP"
+    if observed > current.timestamp() * 0 + current:
+        skew = (observed - current).total_seconds()
+        if skew > int(policy["maximum_future_clock_skew_seconds"]):
+            return False, "EVIDENCE_FROM_FUTURE"
+    if expires <= current:
+        return False, "EVIDENCE_EXPIRED"
+    if expires <= observed:
+        return False, "INVALID_EVIDENCE_VALIDITY_WINDOW"
+    payload = _signed_payload(record)
+    expected_digest = digest(payload)
+    if not hmac.compare_digest(str(record.get("evidence_digest", "")), expected_digest):
+        return False, "EVIDENCE_DIGEST_MISMATCH"
+    signed_material = canonical({**payload, "evidence_digest": expected_digest}).encode("utf-8")
+    expected_signature = hmac.new(secret.encode("utf-8"), signed_material, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(str(record.get("signature", "")), expected_signature):
+        return False, "EVIDENCE_SIGNATURE_INVALID"
+    return True, "VERIFIED"
+
+
+def wilson_lower_bound(successes: int, samples: int, z: float = 1.96) -> float:
+    if samples <= 0 or successes < 0 or successes > samples:
+        return 0.0
+    p = successes / samples
+    z2 = z * z
+    denominator = 1 + z2 / samples
+    center = p + z2 / (2 * samples)
+    margin = z * ((p * (1 - p) / samples + z2 / (4 * samples * samples)) ** 0.5)
+    return max(0.0, (center - margin) / denominator)
+
+
+def _freshness(record: dict[str, Any], now: datetime) -> float:
+    observed = parse_time(record["observed_at"])
+    expires = parse_time(record["expires_at"])
+    total = max(1.0, (expires - observed).total_seconds())
+    remaining = max(0.0, (expires - now.astimezone(timezone.utc)).total_seconds())
+    return min(1.0, remaining / total)
+
+
+def assess_graph(graph: dict[str, Any], evaluation_profile: str,
+                 trusted_keys: dict[str, str] | None = None,
+                 now: datetime | None = None) -> dict[str, Any]:
+    """Derive assurance states. Caller-supplied status labels are never trusted."""
+    trusted_keys = trusted_keys if trusted_keys is not None else load_trusted_keys()
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise AssuranceError("assessment time must be timezone-aware")
+    policy = load_policy()
+    evidence_by_id: dict[str, dict[str, Any]] = {}
+    for item in graph.get("evidence_records", []):
+        evidence_id = item.get("evidence_id")
+        if not isinstance(evidence_id, str) or evidence_id in evidence_by_id:
+            raise AssuranceError("evidence_id is missing or duplicated")
+        evidence_by_id[evidence_id] = item
+
+    verified: dict[str, tuple[bool, str]] = {}
+    for evidence_id, record in evidence_by_id.items():
+        verified[evidence_id] = verify_attestation(record, trusted_keys, now, policy)
+
+    profiles: list[dict[str, Any]] = []
+    by_component_capability: dict[tuple[str, str], dict[str, Any]] = {}
+    for component in graph["components"]:
+        component_id = component["component_id"]
+        for claim in component["capabilities"]:
+            capability_id = claim["capability_id"]
+            refs = claim.get("evidence_refs", [])
+            referenced = [evidence_by_id[x] for x in refs if x in evidence_by_id]
+            reference_gaps = sorted(set(refs) - set(evidence_by_id))
+            matching: list[dict[str, Any]] = []
+            invalid_reasons: list[str] = []
+            for record in referenced:
+                if record.get("component_id") != component_id or record.get("capability_id") != capability_id:
+                    invalid_reasons.append("EVIDENCE_SUBJECT_MISMATCH")
+                    continue
+                ok, reason = verified[record["evidence_id"]]
+                if not ok:
+                    invalid_reasons.append(reason)
+                    continue
+                matching.append(record)
+            source_binding = claim.get("source_binding")
+            source_digest = digest(source_binding) if source_binding else None
+            source_records = [
+                item for item in matching
+                if item.get("evidence_type") == policy["source_evidence_type"]
+                and item.get("outcome") == "PASS"
+                and source_binding is not None
+                and item.get("source_binding") == source_binding
+                and item.get("source_binding_digest") == source_digest
+            ]
+            latest_source = max(source_records, key=lambda x: parse_time(x["observed_at"])) if source_records else None
+            performance_records = [
+                item for item in matching
+                if item.get("evidence_type") in policy["performance_evidence_types"]
+                and item.get("source_binding_digest") == source_digest
+                and item.get("evaluation", {}).get("evaluation_profile") == evaluation_profile
+                and isinstance(item.get("evaluation"), dict)
+            ] if latest_source else []
+            runs = {item["evaluation"]["run_id"] for item in performance_records}
+            samples = sum(int(item["evaluation"]["sample_size"]) for item in performance_records)
+            successes = sum(int(item["evaluation"]["success_count"]) for item in performance_records)
+            lower_bound = wilson_lower_bound(successes, samples)
+            required_runs = int(policy["minimum_independent_runs"])
+            required_samples = int(policy["minimum_evaluation_samples"])
+            minimum_lcb = float(policy["minimum_wilson_lower_bound"])
+            if not latest_source:
+                state = "CLAIMED"
+                reasons = ["NO_CURRENT_VERIFIED_SOURCE_ATTESTATION"]
+            elif (len(runs) >= required_runs and samples >= required_samples
+                  and lower_bound >= minimum_lcb):
+                state = "PERFORMANCE_VALIDATED"
+                reasons = []
+            else:
+                state = "SOURCE_VERIFIED"
+                reasons = ["PERFORMANCE_EVIDENCE_BELOW_VALIDATION_THRESHOLD"]
+            if reference_gaps:
+                reasons.append("UNRESOLVED_EVIDENCE_REFERENCES")
+            if invalid_reasons:
+                reasons.extend(sorted(set(invalid_reasons)))
+            source_freshness = _freshness(latest_source, now) if latest_source else 0.0
+            evaluation_freshness = min(
+                (_freshness(item, now) for item in performance_records), default=0.0)
+            profile = {
+                "component_id": component_id,
+                "capability_id": capability_id,
+                "assurance_state": state,
+                "source_binding": source_binding,
+                "source_binding_digest": source_digest,
+                "source_version": (source_binding or {}).get("package_version"),
+                "source_commit_sha": (source_binding or {}).get("commit_sha"),
+                "source_repository": (source_binding or {}).get("canonical_repository"),
+                "source_path": (source_binding or {}).get("source_path"),
+                "verified_source_evidence_ids": sorted(x["evidence_id"] for x in source_records),
+                "verified_performance_evidence_ids": sorted(x["evidence_id"] for x in performance_records),
+                "performance_profile": evaluation_profile,
+                "performance": {
+                    "sample_count": samples,
+                    "success_count": successes,
+                    "independent_run_count": len(runs),
+                    "success_rate": round(successes / samples, 6) if samples else None,
+                    "wilson_lower_bound_95": round(lower_bound, 6) if samples else None,
+                    "minimum_samples": required_samples,
+                    "minimum_runs": required_runs,
+                    "minimum_wilson_lower_bound": minimum_lcb
+                },
+                "source_freshness": round(source_freshness, 6),
+                "performance_freshness": round(evaluation_freshness, 6),
+                "freshness_state": "CURRENT" if latest_source else "UNVERIFIED",
+                "failure_reasons": sorted(set(reasons))
+            }
+            profiles.append(profile)
+            by_component_capability[(component_id, capability_id)] = profile
+    return {
+        "policy_version": policy.get("policy_version", "1.0.0"),
+        "evaluation_profile": evaluation_profile,
+        "assessed_at": now.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "trusted_key_ids": sorted(trusted_keys),
+        "profiles": profiles,
+        "profile_index": by_component_capability
+    }
