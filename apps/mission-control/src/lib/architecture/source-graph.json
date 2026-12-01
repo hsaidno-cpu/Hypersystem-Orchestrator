@@ -5,7 +5,7 @@
     "mode": "SOURCE_SNAPSHOT",
     "authoritative": false,
     "captured_at": null,
-    "source_commit": "ad2fae9a52ada358f633dcf28709a480b2af1eb4",
+    "source_commit": "a4bd20b39fd17bba90ae65b680879fb5f22d7292",
     "note": "Read-only projection of HSO parent registries at the recorded source commit. Node runtime status remains UNKNOWN. Registry mappings and contract-test declarations do not prove host activation, live invocation, package parity, external repository freshness or production health."
   },
   "nodes": [
@@ -24,13 +24,12 @@
       "summary": "Canonical parent ecosystem repository. The snapshot describes registered architecture and declared relationships, not live runtime health.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/README.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/README.md"
       },
       "evidence_ref": null,
       "attributes": {
         "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
-        "branch": "main",
-        "source_commit": "ad2fae9a52ada358f633dcf28709a480b2af1eb4",
+        "source_commit": "a4bd20b39fd17bba90ae65b680879fb5f22d7292",
         "authority": "parent ecosystem registry"
       }
     },
@@ -49,7 +48,7 @@
       "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -71,7 +70,7 @@
       "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -93,7 +92,7 @@
       "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -115,7 +114,7 @@
       "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -201,7 +200,7 @@
       "summary": "Independent assurance and redesign system for AI skills, prompts and plugin packages: evaluate evidence and architecture, score against criteria, expose gaps/risks, derive Octa-Prompt redesign and produce accepted change recommendations.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=evaluator-team"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=evaluator-team"
       },
       "evidence_ref": null,
       "attributes": {
@@ -233,7 +232,7 @@
       "summary": "Specialist for restoration of old, damaged, faded, blurred, noisy or degraded photographs, with conservative reconstruction and preservation of original identity, historical context and visual evidence.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=master-photo-restoration"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=master-photo-restoration"
       },
       "evidence_ref": null,
       "attributes": {
@@ -329,7 +328,7 @@
       "summary": "Audio/voice-over-first production system. Owns source audio inspection, transcript and speaker provenance, timing precision, narrative segmentation, VO direction, sound design, subtitle synchronization, audio post and audio-led motion handoff.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=godex-motion-audio"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=godex-motion-audio"
       },
       "evidence_ref": null,
       "attributes": {
@@ -361,7 +360,7 @@
       "summary": "Source-content-to-prompt system. Analyzes a supplied image, video, document, design, concept or other accessible content, extracts its relevant visual/semantic structure and constructs a reconstructed or new prompt for a target generator.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=ai-prompt-finder-creator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=ai-prompt-finder-creator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -393,7 +392,7 @@
       "summary": "Defensive AI-agent security specialist. Threat-models jailbreak, prompt injection, context poisoning, tool misuse, data exfiltration and authorization failure; designs safe tests, layered defenses and incident response.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=agent-jailbreak-skill-ds"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=agent-jailbreak-skill-ds"
       },
       "evidence_ref": null,
       "attributes": {
@@ -425,7 +424,7 @@
       "summary": "General visual-first motion-graphics and explainer production system. Owns visual concept, art direction, narrative-to-scene translation, storyboard, kinetic typography, motion choreography, timeline, render/export planning and visual delivery QA.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=motion-graphic-arifanara-v-01"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=motion-graphic-arifanara-v-01"
       },
       "evidence_ref": null,
       "attributes": {
@@ -457,7 +456,7 @@
       "summary": "AI-agent lifecycle and ecosystem controller. Owns agent ideation, requirements, system design, implementation coordination, runtime integration, deployment, operations, versioning, tenant/registry, access and scale.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=plugin-agent-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=plugin-agent-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -585,7 +584,7 @@
       "summary": "General knowledge-work command workbench for learning, explanation, research, writing, critical thinking, productivity and coding workflows.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=cortex-workbench"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=cortex-workbench"
       },
       "evidence_ref": null,
       "attributes": {
@@ -617,7 +616,7 @@
       "summary": "56 command-alias library and task-profile router. Provides compact command-driven modes for writing, research, decision, strategy, career, business, health, learning and productivity.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=commandcraft-56"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=commandcraft-56"
       },
       "evidence_ref": null,
       "attributes": {
@@ -649,7 +648,7 @@
       "summary": "Capability inventory and staged-adoption catalog. Discovers and classifies skills, tools, workflows and agents; maps domains/dependencies/provenance and distinguishes discovered, inventoried, adapted, packaged, host-tested and executable states.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=agent-skills-atlas"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=agent-skills-atlas"
       },
       "evidence_ref": null,
       "attributes": {
@@ -681,7 +680,7 @@
       "summary": "Competency-development system that helps individuals and teams diagnose, learn, practice, simulate, apply and evaluate 12 People Skills and 8 Business Skills. Its reference catalogue contains 100 title-author entries transcribed from a user-supplied image.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=people-business-competency-academy"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=people-business-competency-academy"
       },
       "evidence_ref": null,
       "attributes": {
@@ -713,7 +712,7 @@
       "summary": "Workflow and project-system architect. Designs reusable modular workflows, SOPs, project/workspace boundaries, handoffs, orchestration topology and automation design.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=workflow-systems-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=workflow-systems-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -745,7 +744,7 @@
       "summary": "Business-domain operating system for strategy, market/customer insight, brand, product, marketing, finance, sales, customer lifecycle, operations, analytics and learning products.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=growthforge-business-os"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=growthforge-business-os"
       },
       "evidence_ref": null,
       "attributes": {
@@ -841,7 +840,7 @@
       "summary": "Engineering-method system for coding work: codebase understanding, minimal complete change design, repository audit, contextual change review, risk-based testing, security/reliability gates and evidence-based debt/efficiency evaluation.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=ponytail-engineering-optimizer"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=ponytail-engineering-optimizer"
       },
       "evidence_ref": null,
       "attributes": {
@@ -873,7 +872,7 @@
       "summary": "A modular workday operating system that turns scattered tasks, projects, meetings, messages and notes into traceable priorities, schedules, follow-ups, learning reviews and guarded automation designs. Includes a dedicated Octa-Prompt prompt generator.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=executive-workday-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=executive-workday-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -937,7 +936,7 @@
       "summary": "Private HSAR 0.6.1 package for governed system/plugin forensics, evidence assurance and a distinct Data Intelligence & Analytics domain that owns dataset analysis and statistical interpretation.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=hsar"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=hsar"
       },
       "evidence_ref": null,
       "attributes": {
@@ -969,7 +968,7 @@
       "summary": "A modular engineering team orchestrator for software product/fullstack, IT systems, cloud/platform, reliability, defensive security and AI/ML/LLM engineering, coordinated through one master orchestrator and eighteen focused specialist skills.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1001,7 +1000,7 @@
       "summary": "A scope-first external security research workflow for official bug bounty and authorized third-party red-team engagements. Coordinates external reconnaissance, web/API testing, identity review, public cloud posture, VPN/perimeter review, owner-supplied APK static analysis, public supply-chain reconnaissance, evidence r",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1352,7 +1351,7 @@
       "summary": "Machine-readable identity, responsibility and source-state records.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1374,7 +1373,7 @@
       "summary": "Canonical repository identities, roles, pins and source inventory.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1396,7 +1395,7 @@
       "summary": "Declared producer-to-consumer integration contracts. A contract is not proof of live invocation.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1418,7 +1417,7 @@
       "summary": "Installability, package, rights and dependency-readiness metadata.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/distribution-registry.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/distribution-registry.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1440,7 +1439,7 @@
       "summary": "Domain accountability and one-owner-per-concern boundaries.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/architecture/RESPONSIBILITY-MATRIX.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/architecture/RESPONSIBILITY-MATRIX.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1462,7 +1461,7 @@
       "summary": "Primary trigger, negative trigger and non-duplication boundaries.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/architecture/PLUGIN-POSITIONING.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/architecture/PLUGIN-POSITIONING.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1484,7 +1483,7 @@
       "summary": "Authenticated Next.js operational read model. Its credentials and live synchronization remain separate acceptance gates.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/README.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/apps/mission-control/README.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1507,7 +1506,7 @@
       "summary": "Normalized operational snapshots and event inbox; never overrides authoritative source systems.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1645,7 +1644,7 @@
       "summary": "Method blueprint supports technical plugin anatomy; A.S.F.R.E.E retains technical case authority.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1676,7 +1675,7 @@
       "summary": "A.S.F.R.E.E transfers a traceable technical anatomy dossier; Evaluator Team owns independent quality judgement.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1707,7 +1706,7 @@
       "summary": "Evaluator Team transfers accepted findings and acceptance criteria; SDO is the sole repository write owner.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1738,7 +1737,7 @@
       "summary": "SDO returns implementation/regression evidence; Evaluator Team independently retests and may reject.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1769,7 +1768,7 @@
       "summary": "Finder reconstructs a prompt from content; Anatomi owns optional eight-pillar structural hardening.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1800,7 +1799,7 @@
       "summary": "Anatomi owns prompt architecture; SDO owns package/source implementation and release lifecycle.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1831,7 +1830,7 @@
       "summary": "Old, aged, damaged or archival restoration routes directly to Master Photo Restoration; routine editing stays with Photo Fixer.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1862,7 +1861,7 @@
       "summary": "GODEX owns audio source/timing truth; Motion Graphic owns visual beats, storyboard and choreography.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1893,7 +1892,7 @@
       "summary": "GODEX supplies verified audio/VO/timing assets; Video Explainer integrates them into Promkes production.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1924,7 +1923,7 @@
       "summary": "PVEE owns health truth, Fact Lock and approved campaign brief; Video Explainer owns technical scene/renderer production.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1955,7 +1954,7 @@
       "summary": "Motion Graphic supplies distinct visual-art-direction support; Video Explainer integrates it under PVEE health constraints.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1986,7 +1985,7 @@
       "summary": "Video Explainer owns technical production QA; PVEE owns health communication safety and outcome interpretation.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2017,7 +2016,7 @@
       "summary": "Defensive security review transfers requirements into the agent lifecycle; security judgement remains independent.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2048,7 +2047,7 @@
       "summary": "Workflow Systems owns reusable workflow design; Plugin Agent Orchestrator owns agent runtime/product lifecycle.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2079,7 +2078,7 @@
       "summary": "Ponytail transfers a minimal-complete engineering dossier; SDO owns accepted source changes, regression execution, pull request and release preparation.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2103,7 +2102,7 @@
       "to": "plugin-portfolio",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json"
     },
     {
       "id": "contains-hso-source-repositories",
@@ -2111,7 +2110,7 @@
       "to": "source-repositories",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json"
     },
     {
       "id": "contains-hso-governance-contracts",
@@ -2119,7 +2118,7 @@
       "to": "governance-contracts",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json"
     },
     {
       "id": "contains-hso-mission-control-observatory",
@@ -2127,7 +2126,7 @@
       "to": "mission-control-observatory",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
     },
     {
       "id": "contains-plugin-video-explainer-promkes-v4-1-12",
@@ -2135,7 +2134,7 @@
       "to": "video-explainer-promkes-v4-1-12",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=video-explainer-promkes-v4-1-12"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=video-explainer-promkes-v4-1-12"
     },
     {
       "id": "contains-plugin-skill-developer-orchestrator",
@@ -2143,7 +2142,7 @@
       "to": "skill-developer-orchestrator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=skill-developer-orchestrator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=skill-developer-orchestrator"
     },
     {
       "id": "contains-plugin-evaluator-team",
@@ -2151,7 +2150,7 @@
       "to": "evaluator-team",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=evaluator-team"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=evaluator-team"
     },
     {
       "id": "contains-plugin-master-photo-restoration",
@@ -2159,7 +2158,7 @@
       "to": "master-photo-restoration",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=master-photo-restoration"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=master-photo-restoration"
     },
     {
       "id": "contains-plugin-anatomi-prompt-v3-octa-prompt",
@@ -2167,7 +2166,7 @@
       "to": "anatomi-prompt-v3-octa-prompt",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=anatomi-prompt-v3-octa-prompt"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=anatomi-prompt-v3-octa-prompt"
     },
     {
       "id": "contains-plugin-skill-analyzer",
@@ -2175,7 +2174,7 @@
       "to": "skill-analyzer",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=skill-analyzer"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=skill-analyzer"
     },
     {
       "id": "contains-plugin-godex-motion-audio",
@@ -2183,7 +2182,7 @@
       "to": "godex-motion-audio",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=godex-motion-audio"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=godex-motion-audio"
     },
     {
       "id": "contains-plugin-ai-prompt-finder-creator",
@@ -2191,7 +2190,7 @@
       "to": "ai-prompt-finder-creator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=ai-prompt-finder-creator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=ai-prompt-finder-creator"
     },
     {
       "id": "contains-plugin-agent-jailbreak-skill-ds",
@@ -2199,7 +2198,7 @@
       "to": "agent-jailbreak-skill-ds",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=agent-jailbreak-skill-ds"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=agent-jailbreak-skill-ds"
     },
     {
       "id": "contains-plugin-motion-graphic-arifanara-v-01",
@@ -2207,7 +2206,7 @@
       "to": "motion-graphic-arifanara-v-01",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=motion-graphic-arifanara-v-01"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=motion-graphic-arifanara-v-01"
     },
     {
       "id": "contains-plugin-plugin-agent-orchestrator",
@@ -2215,7 +2214,7 @@
       "to": "plugin-agent-orchestrator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=plugin-agent-orchestrator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=plugin-agent-orchestrator"
     },
     {
       "id": "contains-plugin-photo-fixer",
@@ -2223,7 +2222,7 @@
       "to": "photo-fixer",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=photo-fixer"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=photo-fixer"
     },
     {
       "id": "contains-plugin-asfree-canonical",
@@ -2231,7 +2230,7 @@
       "to": "asfree-canonical",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=asfree-canonical"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=asfree-canonical"
     },
     {
       "id": "contains-plugin-asfree-legacy",
@@ -2239,7 +2238,7 @@
       "to": "asfree-legacy",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=asfree-legacy"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=asfree-legacy"
     },
     {
       "id": "contains-plugin-cortex-workbench",
@@ -2247,7 +2246,7 @@
       "to": "cortex-workbench",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=cortex-workbench"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=cortex-workbench"
     },
     {
       "id": "contains-plugin-commandcraft-56",
@@ -2255,7 +2254,7 @@
       "to": "commandcraft-56",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=commandcraft-56"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=commandcraft-56"
     },
     {
       "id": "contains-plugin-agent-skills-atlas",
@@ -2263,7 +2262,7 @@
       "to": "agent-skills-atlas",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=agent-skills-atlas"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=agent-skills-atlas"
     },
     {
       "id": "contains-plugin-people-business-competency-academy",
@@ -2271,7 +2270,7 @@
       "to": "people-business-competency-academy",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=people-business-competency-academy"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=people-business-competency-academy"
     },
     {
       "id": "contains-plugin-workflow-systems-orchestrator",
@@ -2279,7 +2278,7 @@
       "to": "workflow-systems-orchestrator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=workflow-systems-orchestrator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=workflow-systems-orchestrator"
     },
     {
       "id": "contains-plugin-growthforge-business-os",
@@ -2287,7 +2286,7 @@
       "to": "growthforge-business-os",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=growthforge-business-os"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=growthforge-business-os"
     },
     {
       "id": "contains-plugin-pvee-promkes-super-orchestrator",
@@ -2295,7 +2294,7 @@
       "to": "pvee-promkes-super-orchestrator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=pvee-promkes-super-orchestrator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=pvee-promkes-super-orchestrator"
     },
     {
       "id": "contains-plugin-progressive-roadmap-evaluator",
@@ -2303,7 +2302,7 @@
       "to": "progressive-roadmap-evaluator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=progressive-roadmap-evaluator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=progressive-roadmap-evaluator"
     },
     {
       "id": "contains-plugin-ponytail-engineering-optimizer",
@@ -2311,7 +2310,7 @@
       "to": "ponytail-engineering-optimizer",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=ponytail-engineering-optimizer"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=ponytail-engineering-optimizer"
     },
     {
       "id": "contains-plugin-executive-workday-orchestrator",
@@ -2319,7 +2318,7 @@
       "to": "executive-workday-orchestrator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=executive-workday-orchestrator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=executive-workday-orchestrator"
     },
     {
       "id": "contains-plugin-vibe-coding-mentor",
@@ -2327,7 +2326,7 @@
       "to": "vibe-coding-mentor",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=vibe-coding-mentor"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=vibe-coding-mentor"
     },
     {
       "id": "contains-plugin-hsar",
@@ -2335,7 +2334,7 @@
       "to": "hsar",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=hsar"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=hsar"
     },
     {
       "id": "contains-plugin-multifunctional-fullstack-developer-orchestrator",
@@ -2343,7 +2342,7 @@
       "to": "multifunctional-fullstack-developer-orchestrator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
     },
     {
       "id": "contains-plugin-external-security-research-orchestrator",
@@ -2351,7 +2350,7 @@
       "to": "external-security-research-orchestrator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
     },
     {
       "id": "contains-repo-skill-analyzer",
@@ -2359,7 +2358,7 @@
       "to": "repo-skill-analyzer",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=skill-analyzer"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=skill-analyzer"
     },
     {
       "id": "contains-repo-asfree",
@@ -2367,7 +2366,7 @@
       "to": "repo-asfree",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=asfree"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=asfree"
     },
     {
       "id": "contains-repo-anatomi-prompt-strategis",
@@ -2375,7 +2374,7 @@
       "to": "repo-anatomi-prompt-strategis",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=anatomi-prompt-strategis"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=anatomi-prompt-strategis"
     },
     {
       "id": "contains-repo-photo-fixer-candidate",
@@ -2383,7 +2382,7 @@
       "to": "repo-photo-fixer-candidate",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=photo-fixer-candidate"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=photo-fixer-candidate"
     },
     {
       "id": "contains-repo-hsmart",
@@ -2391,7 +2390,7 @@
       "to": "repo-hsmart",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=hsmart"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=hsmart"
     },
     {
       "id": "contains-repo-video-explainer-promkes",
@@ -2399,7 +2398,7 @@
       "to": "repo-video-explainer-promkes",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=video-explainer-promkes"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=video-explainer-promkes"
     },
     {
       "id": "contains-repo-skill-developer-orchestrator",
@@ -2407,7 +2406,7 @@
       "to": "repo-skill-developer-orchestrator",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=skill-developer-orchestrator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=skill-developer-orchestrator"
     },
     {
       "id": "contains-repo-pvee-promkes-candidate",
@@ -2415,7 +2414,7 @@
       "to": "repo-pvee-promkes-candidate",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=pvee-promkes-candidate"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=pvee-promkes-candidate"
     },
     {
       "id": "contains-repo-vibe-coding-mentor",
@@ -2423,7 +2422,7 @@
       "to": "repo-vibe-coding-mentor",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=vibe-coding-mentor"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=vibe-coding-mentor"
     },
     {
       "id": "contains-repo-pre-rpeds-shared-roadmap-dna",
@@ -2431,7 +2430,7 @@
       "to": "repo-pre-rpeds-shared-roadmap-dna",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=pre-rpeds-shared-roadmap-dna"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=pre-rpeds-shared-roadmap-dna"
     },
     {
       "id": "contains-repo-hso-obsidian-knowledge-bridge",
@@ -2439,7 +2438,7 @@
       "to": "repo-hso-obsidian-knowledge-bridge",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=hso-obsidian-knowledge-bridge"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=hso-obsidian-knowledge-bridge"
     },
     {
       "id": "maps-video-explainer-promkes-v4-1-12-video-explainer-promkes",
@@ -2447,7 +2446,7 @@
       "to": "repo-video-explainer-promkes",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=video-explainer-promkes-v4-1-12 | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=video-explainer-promkes"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=video-explainer-promkes-v4-1-12 | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=video-explainer-promkes"
     },
     {
       "id": "maps-skill-developer-orchestrator-skill-developer-orchestrator",
@@ -2455,7 +2454,7 @@
       "to": "repo-skill-developer-orchestrator",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=skill-developer-orchestrator | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=skill-developer-orchestrator"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=skill-developer-orchestrator | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=skill-developer-orchestrator"
     },
     {
       "id": "maps-anatomi-prompt-v3-octa-prompt-anatomi-prompt-strategis",
@@ -2463,7 +2462,7 @@
       "to": "repo-anatomi-prompt-strategis",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=anatomi-prompt-v3-octa-prompt | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=anatomi-prompt-strategis"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=anatomi-prompt-v3-octa-prompt | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=anatomi-prompt-strategis"
     },
     {
       "id": "maps-skill-analyzer-skill-analyzer",
@@ -2471,7 +2470,7 @@
       "to": "repo-skill-analyzer",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=skill-analyzer | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=skill-analyzer"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=skill-analyzer | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=skill-analyzer"
     },
     {
       "id": "maps-photo-fixer-photo-fixer-candidate",
@@ -2479,7 +2478,7 @@
       "to": "repo-photo-fixer-candidate",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=photo-fixer | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=photo-fixer-candidate"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=photo-fixer | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=photo-fixer-candidate"
     },
     {
       "id": "maps-asfree-canonical-asfree",
@@ -2487,7 +2486,7 @@
       "to": "repo-asfree",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=asfree-canonical | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=asfree"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=asfree-canonical | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=asfree"
     },
     {
       "id": "maps-asfree-legacy-asfree",
@@ -2495,7 +2494,7 @@
       "to": "repo-asfree",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=asfree-legacy | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=asfree"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=asfree-legacy | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=asfree"
     },
     {
       "id": "maps-pvee-promkes-super-orchestrator-pvee-promkes-candidate",
@@ -2503,7 +2502,7 @@
       "to": "repo-pvee-promkes-candidate",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=pvee-promkes-super-orchestrator | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=pvee-promkes-candidate"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=pvee-promkes-super-orchestrator | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=pvee-promkes-candidate"
     },
     {
       "id": "maps-progressive-roadmap-evaluator-pre-rpeds-shared-roadmap-dna",
@@ -2511,7 +2510,7 @@
       "to": "repo-pre-rpeds-shared-roadmap-dna",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=progressive-roadmap-evaluator | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=pre-rpeds-shared-roadmap-dna"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=progressive-roadmap-evaluator | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=pre-rpeds-shared-roadmap-dna"
     },
     {
       "id": "maps-vibe-coding-mentor-vibe-coding-mentor",
@@ -2519,7 +2518,7 @@
       "to": "repo-vibe-coding-mentor",
       "kind": "RELATED_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=vibe-coding-mentor | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=vibe-coding-mentor"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=vibe-coding-mentor | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=vibe-coding-mentor"
     },
     {
       "id": "contains-plugin-catalog",
@@ -2527,7 +2526,7 @@
       "to": "plugin-catalog",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json"
     },
     {
       "id": "contains-repository-registry",
@@ -2535,7 +2534,7 @@
       "to": "repository-registry",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json"
     },
     {
       "id": "contains-compatibility-matrix",
@@ -2543,7 +2542,7 @@
       "to": "compatibility-matrix",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json"
     },
     {
       "id": "contains-distribution-registry",
@@ -2551,7 +2550,7 @@
       "to": "distribution-registry",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/distribution-registry.json"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/distribution-registry.json"
     },
     {
       "id": "contains-responsibility-matrix",
@@ -2559,7 +2558,7 @@
       "to": "responsibility-matrix",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/architecture/RESPONSIBILITY-MATRIX.md"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/architecture/RESPONSIBILITY-MATRIX.md"
     },
     {
       "id": "contains-plugin-positioning",
@@ -2567,7 +2566,7 @@
       "to": "plugin-positioning",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/architecture/PLUGIN-POSITIONING.md"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/architecture/PLUGIN-POSITIONING.md"
     },
     {
       "id": "contains-mission-control-app",
@@ -2575,7 +2574,7 @@
       "to": "mission-control-app",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/apps/mission-control/README.md"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/apps/mission-control/README.md"
     },
     {
       "id": "contains-supabase-read-model",
@@ -2583,7 +2582,7 @@
       "to": "supabase-read-model",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
     },
     {
       "id": "contains-observatory-workspace",
@@ -2631,7 +2630,7 @@
       "to": "contract-int-analyzer-asfree-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
     },
     {
       "id": "handoff-target-INT-ANALYZER-ASFREE-001",
@@ -2639,7 +2638,7 @@
       "to": "asfree-canonical",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
     },
     {
       "id": "handoff-source-INT-ASFREE-EVALUATOR-001",
@@ -2647,7 +2646,7 @@
       "to": "contract-int-asfree-evaluator-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
     },
     {
       "id": "handoff-target-INT-ASFREE-EVALUATOR-001",
@@ -2655,7 +2654,7 @@
       "to": "evaluator-team",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
     },
     {
       "id": "handoff-source-INT-EVALUATOR-SDO-001",
@@ -2663,7 +2662,7 @@
       "to": "contract-int-evaluator-sdo-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
     },
     {
       "id": "handoff-target-INT-EVALUATOR-SDO-001",
@@ -2671,7 +2670,7 @@
       "to": "skill-developer-orchestrator",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
     },
     {
       "id": "handoff-source-INT-SDO-EVALUATOR-001",
@@ -2679,7 +2678,7 @@
       "to": "contract-int-sdo-evaluator-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
     },
     {
       "id": "handoff-target-INT-SDO-EVALUATOR-001",
@@ -2687,7 +2686,7 @@
       "to": "evaluator-team",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
     },
     {
       "id": "handoff-source-INT-FINDER-ANATOMI-001",
@@ -2695,7 +2694,7 @@
       "to": "contract-int-finder-anatomi-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
     },
     {
       "id": "handoff-target-INT-FINDER-ANATOMI-001",
@@ -2703,7 +2702,7 @@
       "to": "anatomi-prompt-v3-octa-prompt",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
     },
     {
       "id": "handoff-source-INT-ANATOMI-SDO-001",
@@ -2711,7 +2710,7 @@
       "to": "contract-int-anatomi-sdo-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
     },
     {
       "id": "handoff-target-INT-ANATOMI-SDO-001",
@@ -2719,7 +2718,7 @@
       "to": "skill-developer-orchestrator",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
     },
     {
       "id": "handoff-source-INT-PHOTO-RESTORE-ROUTE-001",
@@ -2727,7 +2726,7 @@
       "to": "contract-int-photo-restore-route-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
     },
     {
       "id": "handoff-target-INT-PHOTO-RESTORE-ROUTE-001",
@@ -2735,7 +2734,7 @@
       "to": "master-photo-restoration",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
     },
     {
       "id": "handoff-source-INT-GODEX-MOTION-001",
@@ -2743,7 +2742,7 @@
       "to": "contract-int-godex-motion-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
     },
     {
       "id": "handoff-target-INT-GODEX-MOTION-001",
@@ -2751,7 +2750,7 @@
       "to": "motion-graphic-arifanara-v-01",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
     },
     {
       "id": "handoff-source-INT-GODEX-VIDEO-001",
@@ -2759,7 +2758,7 @@
       "to": "contract-int-godex-video-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
     },
     {
       "id": "handoff-target-INT-GODEX-VIDEO-001",
@@ -2767,7 +2766,7 @@
       "to": "video-explainer-promkes-v4-1-12",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
     },
     {
       "id": "handoff-source-INT-PVEE-VIDEO-001",
@@ -2775,7 +2774,7 @@
       "to": "contract-int-pvee-video-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
     },
     {
       "id": "handoff-target-INT-PVEE-VIDEO-001",
@@ -2783,7 +2782,7 @@
       "to": "video-explainer-promkes-v4-1-12",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
     },
     {
       "id": "handoff-source-INT-MOTION-VIDEO-001",
@@ -2791,7 +2790,7 @@
       "to": "contract-int-motion-video-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
     },
     {
       "id": "handoff-target-INT-MOTION-VIDEO-001",
@@ -2799,7 +2798,7 @@
       "to": "video-explainer-promkes-v4-1-12",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
     },
     {
       "id": "handoff-source-INT-VIDEO-PVEE-001",
@@ -2807,7 +2806,7 @@
       "to": "contract-int-video-pvee-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
     },
     {
       "id": "handoff-target-INT-VIDEO-PVEE-001",
@@ -2815,7 +2814,7 @@
       "to": "pvee-promkes-super-orchestrator",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
     },
     {
       "id": "handoff-source-INT-JAILBREAK-AGENT-001",
@@ -2823,7 +2822,7 @@
       "to": "contract-int-jailbreak-agent-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
     },
     {
       "id": "handoff-target-INT-JAILBREAK-AGENT-001",
@@ -2831,7 +2830,7 @@
       "to": "plugin-agent-orchestrator",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
     },
     {
       "id": "handoff-source-INT-WORKFLOW-AGENT-001",
@@ -2839,7 +2838,7 @@
       "to": "contract-int-workflow-agent-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
     },
     {
       "id": "handoff-target-INT-WORKFLOW-AGENT-001",
@@ -2847,7 +2846,7 @@
       "to": "plugin-agent-orchestrator",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
     },
     {
       "id": "handoff-source-INT-PONYTAIL-SDO-001",
@@ -2855,7 +2854,7 @@
       "to": "contract-int-ponytail-sdo-001",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
     },
     {
       "id": "handoff-target-INT-PONYTAIL-SDO-001",
@@ -2863,7 +2862,7 @@
       "to": "skill-developer-orchestrator",
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 type BrowserReport = {
   workload: { nodes: number; edges: number; levels: Record<string, number>; sourceBackedNodes: number; sourceBackedEdges: number; syntheticExtensionNodes: number; syntheticExtensionEdges: number };
@@ -164,8 +164,16 @@ test("500-node / 850-edge render benchmark: runner baseline and low-end emulatio
   await writeFile(outputPath, JSON.stringify(output, null, 2) + "\n", "utf8");
   await testInfo.attach("hso-360-500-node-benchmark", { path: outputPath, contentType: "application/json" });
 
+  const sourceGraph = JSON.parse(
+    await readFile(new URL("../../src/lib/architecture/source-graph.json", import.meta.url), "utf8"),
+  ) as { nodes: unknown[]; edges: unknown[] };
+
   expect(baseline.workload.nodes).toBe(500);
   expect(baseline.workload.edges).toBe(850);
+  expect(baseline.workload.sourceBackedNodes).toBe(sourceGraph.nodes.length);
+  expect(baseline.workload.sourceBackedEdges).toBe(sourceGraph.edges.length);
+  expect(baseline.workload.syntheticExtensionNodes).toBe(500 - sourceGraph.nodes.length);
+  expect(baseline.workload.syntheticExtensionEdges).toBe(850 - sourceGraph.edges.length);
   expect(baseline.graphics.webgl).toBe(true);
   expect(baseline.graphics.frameIntervalMs.count).toBeGreaterThan(10);
   expect(lowEnd.workload.nodes).toBe(500);

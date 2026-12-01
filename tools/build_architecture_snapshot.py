@@ -13,7 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER_REPO = "hsaidno-cpu/Hypersystem-Orchestrator"
-DEFAULT_SOURCE_COMMIT = "ad2fae9a52ada358f633dcf28709a480b2af1eb4"
+DEFAULT_SOURCE_COMMIT = "a4bd20b39fd17bba90ae65b680879fb5f22d7292"
 
 def read_json(root: Path, relative: str) -> dict[str, Any]:
     path = root / relative
@@ -122,7 +122,7 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         {"x": 0, "y": 0.5, "z": 0},
         "Canonical parent ecosystem repository. The snapshot describes registered architecture and declared relationships, not live runtime health.",
         "VERIFIED_SOURCE", file_ref("README.md", source_commit),
-        {"repository": OWNER_REPO, "branch": "main", "source_commit": source_commit, "authority": "parent ecosystem registry"},
+        {"repository": OWNER_REPO, "source_commit": source_commit, "authority": "parent ecosystem registry"},
     )
 
     containers = [
