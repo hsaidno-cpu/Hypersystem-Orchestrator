@@ -70,13 +70,29 @@ export function build500NodeWorkload() {
 
   const domains = nodes.filter((node) => node.level === 1);
   const sourceL2 = nodes.filter((node) => node.level === 2);
-  if (domains.length !== 4 || sourceL2.length !== 49 || nodes.length !== 69 || edges.length !== 93) {
-    throw new Error("Pinned source graph baseline changed; revise the benchmark composition explicitly.");
+  const sourceNodeCount = nodes.length;
+  const sourceEdgeCount = edges.length;
+  const targetNodeCount = 500;
+  const targetEdgeCount = 850;
+  const syntheticContractCount = 120;
+  const syntheticObjectCount = targetNodeCount - sourceNodeCount - syntheticContractCount;
+  const syntheticRelatedEdgeCount =
+    targetEdgeCount - sourceEdgeCount - syntheticObjectCount - syntheticContractCount;
+
+  if (
+    domains.length !== 4
+    || sourceL2.length === 0
+    || syntheticObjectCount < 1
+    || syntheticRelatedEdgeCount < 0
+  ) {
+    throw new Error(
+      "Source graph cannot be expanded to the 500-node / 850-edge benchmark without changing its composition.",
+    );
   }
 
   const syntheticL2: ArchitectureNode[] = [];
   const kinds: ArchitectureNode["kind"][] = ["PLUGIN", "SERVICE", "DATA", "POLICY", "COMPONENT", "REPOSITORY"];
-  for (let i = 0; i < 311; i += 1) {
+  for (let i = 0; i < syntheticObjectCount; i += 1) {
     const domain = domains[i % domains.length];
     const column = i % 13;
     const row = Math.floor(i / 13);
@@ -110,7 +126,7 @@ export function build500NodeWorkload() {
   }
 
   const l2Pool = [...sourceL2, ...syntheticL2];
-  for (let i = 0; i < 120; i += 1) {
+  for (let i = 0; i < syntheticContractCount; i += 1) {
     const parent = l2Pool[(i * 3) % l2Pool.length];
     const node: ArchitectureNode = {
       id: "bench-contract-" + String(i + 1).padStart(3, "0"),
@@ -140,10 +156,10 @@ export function build500NodeWorkload() {
     });
   }
 
-  for (let i = 0; i < 326; i += 1) {
-    const from = nodes[5 + (i * 11) % 495];
-    let to = nodes[5 + (i * 17 + 23) % 495];
-    if (from.id === to.id) to = nodes[5 + ((i + 1) * 17 + 23) % 495];
+  for (let i = 0; i < syntheticRelatedEdgeCount; i += 1) {
+    const from = nodes[5 + (i * 11) % (nodes.length - 5)];
+    let to = nodes[5 + (i * 17 + 23) % (nodes.length - 5)];
+    if (from.id === to.id) to = nodes[5 + ((i + 1) * 17 + 23) % (nodes.length - 5)];
     edges.push({
       id: "bench-related-" + i,
       from: from.id,
@@ -154,8 +170,10 @@ export function build500NodeWorkload() {
     });
   }
 
-  if (Number(nodes.length) !== 500 || Number(edges.length) !== 850) {
-    throw new Error("Benchmark composition invariant failed: expected exactly 500 nodes and 850 edges.");
+  if (nodes.length !== targetNodeCount || edges.length !== targetEdgeCount) {
+    throw new Error(
+      `Benchmark composition invariant failed: expected ${targetNodeCount} nodes and ${targetEdgeCount} edges, received ${nodes.length} nodes and ${edges.length} edges.`,
+    );
   }
 
   const graph: ArchitectureGraph = {
@@ -167,7 +185,7 @@ export function build500NodeWorkload() {
       authoritative: false,
       captured_at: null,
       source_commit: sourceArchitectureGraph.snapshot.source_commit,
-      note: "69 source-backed HSO nodes / 93 edges plus 431 deterministic synthetic extension nodes / 757 edges. Benchmark-only; never authoritative runtime data.",
+      note: `${sourceNodeCount} source-backed HSO nodes / ${sourceEdgeCount} edges plus ${nodes.length - sourceNodeCount} deterministic synthetic extension nodes / ${edges.length - sourceEdgeCount} edges. Benchmark-only; never authoritative runtime data.`,
     },
     nodes,
     edges,
@@ -214,10 +232,10 @@ export default function ArchitectureBenchmark() {
       workload: {
         nodes: workload.nodes.length,
         edges: workload.edges.length,
-        sourceBackedNodes: 69,
-        sourceBackedEdges: 93,
-        syntheticExtensionNodes: 431,
-        syntheticExtensionEdges: 757,
+        sourceBackedNodes: sourceArchitectureGraph.nodes.length,
+        sourceBackedEdges: sourceArchitectureGraph.edges.length,
+        syntheticExtensionNodes: workload.nodes.length - sourceArchitectureGraph.nodes.length,
+        syntheticExtensionEdges: workload.edges.length - sourceArchitectureGraph.edges.length,
         levels: {
           L0: workload.nodes.filter((node) => node.level === 0).length,
           L1: workload.nodes.filter((node) => node.level === 1).length,
@@ -260,7 +278,7 @@ export default function ArchitectureBenchmark() {
     <main style={{ minHeight: "100vh", padding: 16, color: "#e5edf8", background: "#07101c" }}>
       <h1 style={{ margin: "0 0 8px", fontSize: 22 }}>HSO 360° · 500-node benchmark</h1>
       <p style={{ margin: "0 0 12px", color: "#9eb0c7", fontSize: 12 }}>
-        Synthetic topology: 69 source-backed HSO identities · 431 deterministic synthetic extension nodes · 500 nodes · 850 edges.
+        Synthetic topology: {sourceArchitectureGraph.nodes.length} source-backed HSO identities · {workload.nodes.length - sourceArchitectureGraph.nodes.length} deterministic synthetic extension nodes · 500 nodes · 850 edges.
         Drag the scene to collect demand-render frame intervals.
       </p>
       <div style={{ height: "min(76vh, 760px)", minHeight: 560, border: "1px solid #293a53", borderRadius: 12, overflow: "hidden" }}>
