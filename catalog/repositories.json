@@ -202,6 +202,24 @@
       "package_file_count": 37,
       "package_parity_status": "MATCH",
       "package_parity_evidence": "37/37 text files were transferred from the exact Plugin Creator v0.1.6 file read-back into Git blobs. Independent archive digest and signed release attestation remain pending."
+    },
+    {
+      "repository_id": "hso-obsidian-knowledge-bridge",
+      "full_name": "hsaidno-cpu/hso-obsidian-knowledge-bridge",
+      "url": "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge",
+      "visibility": "private",
+      "default_branch": "main",
+      "role": "ecosystem_integration_component_source",
+      "status": "implementation_baseline_pending_acceptance",
+      "reviewed_branch": "feat/obsidian-knowledge-bridge",
+      "reviewed_branch_head": "de70b0042c4147e86c60e1e8a4563d06e47cfafb",
+      "draft_pull_request": "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge/pull/1",
+      "exact_head_ci": [
+        "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge/actions/runs/46552983075",
+        "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge/actions/runs/46552976736"
+      ],
+      "verified_artifact": "Private standalone TypeScript engineering component. Exact feature branch head de70b0042c4147e86c60e1e8a4563d06e47cfafb passed GitHub Actions typecheck, 6 test files / 24 tests, and build on 2026-12-01. PR #1 is draft. Live Obsidian vault connectivity, host acceptance, Supabase provisioning, canonical HSAR API conformance and release status remain unverified.",
+      "notes": "Platform integration component, not a ChatGPT plugin identity. Not added to catalog/plugins.json, not a submodule, and not distributable. Promote registration only after GOV-01 approves the parent PR and host acceptance evidence."
     }
   ],
   "search_scope": {
