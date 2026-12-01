@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import os
 import uuid
 from pathlib import Path
 from typing import Any
@@ -66,6 +67,12 @@ def seal_receipt(receipt: dict[str, Any], trusted_keys: dict[str, Any]) -> dict[
         and config.get("secret")
         and "decision_receipt" in config.get("allowed_evidence_types", [])
     )
+    requested_key_id = os.environ.get("HSAR_SOM_DECISION_SIGNING_KEY_ID")
+    if requested_key_id:
+        candidates = [item for item in candidates if item == requested_key_id]
+    elif len(candidates) > 1:
+        # Never choose an identity implicitly when multiple decision signers are trusted.
+        candidates = []
     if not candidates:
         return {
             **content,
