@@ -955,6 +955,70 @@
       }
     },
     {
+      "id": "multifunctional-fullstack-developer-orchestrator",
+      "label": "Multifunctional Fullstack Developer Orchestrator",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -27,
+        "y": 2.5,
+        "z": 12
+      },
+      "status": "UNKNOWN",
+      "summary": "A modular engineering team orchestrator for software product/fullstack, IT systems, cloud/platform, reliability, defensive security and AI/ML/LLM engineering, coordinated through one master orchestrator and eighteen focused specialist skills.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "fullstack-it-platform-and-ai-engineering",
+        "responsibility_owner": "Owns the engineering design and bounded implementation workflow for software, IT, platform and AI systems; HSO retains ecosystem routing/governance and HSAR retains system anatomy/evidence.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "0.1.0",
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "external-security-research-orchestrator",
+      "label": "External Security Research Orchestrator (ESRO)",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -21,
+        "y": 2.5,
+        "z": 12
+      },
+      "status": "UNKNOWN",
+      "summary": "A scope-first external security research workflow for official bug bounty and authorized third-party red-team engagements. Coordinates external reconnaissance, web/API testing, identity review, public cloud posture, VPN/perimeter review, owner-supplied APK static analysis, public supply-chain reconnaissance, evidence r",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "authorized-external-bug-bounty-and-red-team",
+        "responsibility_owner": "ESRO owns the external security assessment workflow, program-policy interpretation, scope gating, safe validation planning, finding lifecycle, evidence hygiene, severity rationale and disclosure-ready reporting for explicitly authorized external attack surfaces.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "0.1.1",
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.1",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
       "id": "repo-skill-analyzer",
       "label": "hsaidno-cpu/skill-analyzer",
       "kind": "REPOSITORY",
@@ -1242,6 +1306,35 @@
         "pinned_commit": "98008cdf3e082fd4cc8de03e51b2863fbae8cf11",
         "submodule_path": null,
         "license_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "repo-hso-obsidian-knowledge-bridge",
+      "label": "hsaidno-cpu/hso-obsidian-knowledge-bridge",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 27.5,
+        "y": 2.5,
+        "z": 7
+      },
+      "status": "UNKNOWN",
+      "summary": "Platform integration component, not a ChatGPT plugin identity. Not added to catalog/plugins.json, not a submodule, and not distributable. Promote registration only after GOV-01 approves the parent PR and host acceptance evidence.",
+      "source": {
+        "state": "REFERENCE_ONLY",
+        "ref": "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "hsaidno-cpu/hso-obsidian-knowledge-bridge",
+        "role": "ecosystem_integration_component_source",
+        "visibility": "private",
+        "registry_status": "implementation_baseline_pending_acceptance",
+        "default_branch": "main",
+        "pinned_commit": null,
+        "submodule_path": null,
+        "license_status": null
       }
     },
     {
@@ -2245,6 +2338,22 @@
       "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=hsar"
     },
     {
+      "id": "contains-plugin-multifunctional-fullstack-developer-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "multifunctional-fullstack-developer-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
+    },
+    {
+      "id": "contains-plugin-external-security-research-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "external-security-research-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
+    },
+    {
       "id": "contains-repo-skill-analyzer",
       "from": "source-repositories",
       "to": "repo-skill-analyzer",
@@ -2323,6 +2432,14 @@
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
       "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=pre-rpeds-shared-roadmap-dna"
+    },
+    {
+      "id": "contains-repo-hso-obsidian-knowledge-bridge",
+      "from": "source-repositories",
+      "to": "repo-hso-obsidian-knowledge-bridge",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/ad2fae9a52ada358f633dcf28709a480b2af1eb4/catalog/repositories.json#repository_id=hso-obsidian-knowledge-bridge"
     },
     {
       "id": "maps-video-explainer-promkes-v4-1-12-video-explainer-promkes",

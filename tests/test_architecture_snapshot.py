@@ -26,8 +26,8 @@ class ArchitectureSnapshotTests(unittest.TestCase):
             node for node in self.graph["nodes"]
             if node["id"].startswith("contract-int-")
         ]
-        self.assertEqual(len(plugin_nodes), 26)
-        self.assertEqual(len(repository_nodes), 10)
+        self.assertEqual(len(plugin_nodes), 28)
+        self.assertEqual(len(repository_nodes), 11)
         self.assertEqual(len(integration_nodes), 15)
 
     def test_source_snapshot_never_claims_runtime_health(self) -> None:
