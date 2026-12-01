@@ -266,7 +266,7 @@ def evaluate_static_package(api: GitHubAPI, entry: dict[str, Any], source: dict[
             "success_count": success_count
         }
         record = _evidence_record(
-            source, entry, result, "unit_test", outcome, now,
+            source, entry, result, "package_integrity_test", outcome, now,
             int(manifest["policy"].get("performance_evidence_ttl_days", 30)),
             key_id, trusted_keys,
             {

@@ -187,7 +187,8 @@
             "integration_test",
             "host_invocation",
             "benchmark",
-            "expert_review"
+            "expert_review",
+            "package_integrity_test"
           ]
         },
         "outcome": {
