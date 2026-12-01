@@ -23,3 +23,11 @@
 ## Governance state
 
 PR #78 must remain Draft pending exact-head tests and GOV-01 review. No merge, deployment, ruleset change, credential activation or autonomy increase is authorized by this record.
+
+## CI remediation note
+
+The preceding run #517 on `16cf0a30dcf453bee319b572f1fdd7581f4b445b` reported two test failures:
+- The partial-performance fixture removed an evaluation record but left its evidence reference dangling. The fixture now removes both, preserving the intended `CAPABILITY_EVIDENCE_VERIFIED` test.
+- The audit-append rollback test expected the incumbent to appear among current-task eligible team members even though that incumbent did not meet the new task capability. The assertion now checks that the incumbent remains the leadership record and the proposed leader is not assigned `lead_orchestrator`.
+
+The signed full-receipt ledger payload and the fixture corrections are later than that run. No exact-head Actions result is claimed until the current branch head has its own run.
