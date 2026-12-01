@@ -232,7 +232,13 @@ def _verify_previous_context(previous, previous_context, current_graph, schema, 
         return False, "PREVIOUS_RECEIPT_OR_CONTEXT_SCHEMA_INVALID", None
 
 
-def handoff_is_complete(previous, task, handoff):
+def handoff_is_complete(previous, task, handoff, schema):
+    if not isinstance(handoff, dict):
+        return False
+    try:
+        validate(handoff, "leadership_handoff", schema)
+    except SomError:
+        return False
     required = {
         "previous_decision_id", "task_scope_digest", "context_revision", "transfer_reason",
         "completed_work_refs", "pending_work_refs", "open_risk_refs", "decision_refs",
@@ -360,7 +366,7 @@ def resolve(
                 else "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED"
             )
             active = None
-        elif not handoff_is_complete(previous, task, handoff):
+        elif not handoff_is_complete(previous, task, handoff, schema):
             transfer_state = "TRANSFER_BLOCKED_CONTEXT_GAP"
             active = retained_previous
         else:
@@ -393,19 +399,6 @@ def resolve(
     co_leads = [
         c for c in eligible[1:] if proposed and proposed["score"] - c["score"] <= margin
     ] if proposed and not is_blocked else []
-    lead_id = active["component_id"] if active else None
-    co_ids = {c["component_id"] for c in co_leads}
-    team = []
-    for candidate in eligible:
-        cid, roles = candidate["component_id"], []
-        roles.append("lead_orchestrator" if cid == lead_id
-                     else "co_orchestrator" if cid in co_ids else "domain_specialist")
-        roles.extend(
-            role for role in task.get("desired_roles", [])
-            if role in components[cid]["supported_roles"] and role not in roles
-        )
-        team.append({**candidate, "assigned_roles": roles})
-
     graph_hash, task_hash = digest(graph), digest(task)
     handoff_hash = digest(handoff) if handoff is not None else None
     assurance_hash = digest(assurance["profiles"])
@@ -427,6 +420,21 @@ def resolve(
         status = state if state.startswith("TRANSFER_BLOCKED_") else (
             missing_status if leader else "NO_ELIGIBLE_LEAD"
         )
+        leader_id = leader["component_id"] if leader else None
+        co_ids = set(co_ids_for_receipt)
+        team_for_receipt = []
+        for candidate in eligible:
+            component_id = candidate["component_id"]
+            roles = [
+                "lead_orchestrator" if component_id == leader_id
+                else "co_orchestrator" if component_id in co_ids
+                else "domain_specialist"
+            ]
+            roles.extend(
+                role for role in task.get("desired_roles", [])
+                if role in components[component_id]["supported_roles"] and role not in roles
+            )
+            team_for_receipt.append({**candidate, "assigned_roles": roles})
         return {
             "schema_version": "1.1.0",
             "decision_id": _decision_id(material),
@@ -449,7 +457,7 @@ def resolve(
                 "transfer_state": state,
                 "transfer_record": transfer,
             },
-            "team_members": team,
+            "team_members": team_for_receipt,
             "collaboration_relationships": collaboration,
             "team_capability_coverage": round(len(team_caps & set(required_ids)) / len(required_ids), 6),
             "missing_capabilities": missing,
