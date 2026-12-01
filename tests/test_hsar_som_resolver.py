@@ -1,10 +1,16 @@
 import hashlib
 import hmac
 import unittest
+import tempfile
+from pathlib import Path
 from datetime import datetime, timezone
 
 from tools import hsar_som_resolver as som
 from tools.hsar_som_assurance import canonical, digest, wilson_lower_bound
+from tools.hsar_som_audit import record_context_reference
+
+AUDIT_DIR = tempfile.TemporaryDirectory(prefix="hsar-som-audit-tests-")
+AUDIT_PATH = Path(AUDIT_DIR.name) / "hso-audit.jsonl"
 
 KEYS = {
     "ci-source-verifier": {
@@ -82,7 +88,7 @@ def graph():
             source_id = f"source:{component_id}:{capability_id}"
             component["capabilities"].append({
                 "capability_id": capability_id, "proficiency": proficiency,
-                "claim_state": "CLAIMED", "source_binding": binding,
+                "claim_state": "CAPABILITY_CLAIMED", "source_binding": binding,
                 "evidence_refs": [source_id, f"eval1:{component_id}:{capability_id}",
                                   f"eval2:{component_id}:{capability_id}"]
             })
@@ -125,10 +131,28 @@ def task(capability="statistics", domain="data", risk="low", priority="normal"):
         "evaluation_profile": PROFILE, "governance_policy_ref": "GOV-REF-1"
     }
 
-def resolve(data, task_data, previous=None, handoff_data=None):
-    return som.resolve(data, task_data, previous, handoff_data, trusted_keys=KEYS, now=NOW)
+def resolve(data, task_data, previous=None, handoff_data=None, previous_context=None, audit_path=None):
+    return som.resolve(
+        data, task_data, previous, handoff_data,
+        trusted_keys=KEYS, now=NOW,
+        previous_context=previous_context, audit_ledger_path=audit_path
+    )
 
 def handoff(previous, task_data):
+    refs = [
+        ("work:done", "work"), ("work:pending", "work"),
+        ("risk:1", "risk"), ("decision:1", "decision"),
+        ("artifact:1", "artifact"), ("approval:unchanged", "approval_state")
+    ]
+    manifest = []
+    for reference_id, reference_type in refs:
+        payload = {
+            "reference_id": reference_id,
+            "reference_type": reference_type,
+            "state": "RECONCILED",
+            "revision": "r1"
+        }
+        manifest.append(record_context_reference(AUDIT_PATH, reference_id, reference_type, payload))
     return {
         "previous_decision_id": previous["decision_id"],
         "task_scope_digest": task_data["scope_digest"],
@@ -136,7 +160,8 @@ def handoff(previous, task_data):
         "transfer_reason": "Engineering phase requires API design",
         "completed_work_refs": ["work:done"], "pending_work_refs": ["work:pending"],
         "open_risk_refs": ["risk:1"], "decision_refs": ["decision:1"],
-        "artifact_refs": ["artifact:1"], "approval_state_refs": ["approval:unchanged"]
+        "artifact_refs": ["artifact:1"], "approval_state_refs": ["approval:unchanged"],
+        "reference_manifest": manifest
     }
 
 class HsarSomResolverTests(unittest.TestCase):
@@ -183,7 +208,7 @@ class HsarSomResolverTests(unittest.TestCase):
         self.assertEqual(
             next(x for x in out["capability_assurance"] if x["component_id"] == "A"
                  and x["capability_id"] == "statistics")["assurance_state"],
-            "CLAIMED"
+            "CAPABILITY_CLAIMED"
         )
         self.assertNotEqual(out["leadership"]["lead_coordinator"]["component_id"], "A")
 
@@ -196,7 +221,7 @@ class HsarSomResolverTests(unittest.TestCase):
         self.assertEqual(
             next(x for x in out["capability_assurance"] if x["component_id"] == "A"
                  and x["capability_id"] == "statistics")["assurance_state"],
-            "CLAIMED"
+            "CAPABILITY_CLAIMED"
         )
         self.assertNotEqual(out["leadership"]["lead_coordinator"]["component_id"], "A")
 
@@ -213,7 +238,7 @@ class HsarSomResolverTests(unittest.TestCase):
         data["evidence_records"] = [x for x in data["evidence_records"] if not x["evidence_id"].startswith("eval2:")]
         profiles = resolve(data, task("statistics", "data", risk="low"), previous=None)["capability_assurance"]
         a = next(x for x in profiles if x["component_id"] == "A" and x["capability_id"] == "statistics")
-        self.assertEqual(a["assurance_state"], "SOURCE_VERIFIED")
+        self.assertEqual(a["assurance_state"], "CAPABILITY_EVIDENCE_VERIFIED")
         self.assertEqual(a["performance"]["independent_run_count"], 1)
 
     def test_performance_profile_must_match_task(self):
@@ -228,7 +253,7 @@ class HsarSomResolverTests(unittest.TestCase):
         out = resolve(data, task())
         profile = next(x for x in out["capability_assurance"]
                        if x["component_id"] == "A" and x["capability_id"] == "statistics")
-        self.assertEqual(profile["assurance_state"], "CLAIMED")
+        self.assertEqual(profile["assurance_state"], "CAPABILITY_CLAIMED")
         self.assertIn("VERIFIER_KEY_SCOPE_MISMATCH", profile["failure_reasons"])
 
     def test_same_evaluator_identity_cannot_validate_performance(self):
@@ -240,7 +265,7 @@ class HsarSomResolverTests(unittest.TestCase):
         out = resolve(data, task())
         profile = next(x for x in out["capability_assurance"]
                        if x["component_id"] == "A" and x["capability_id"] == "statistics")
-        self.assertEqual(profile["assurance_state"], "SOURCE_VERIFIED")
+        self.assertEqual(profile["assurance_state"], "CAPABILITY_EVIDENCE_VERIFIED")
         self.assertEqual(profile["performance"]["independent_evaluator_count"], 1)
 
     def test_same_evaluator_key_cannot_validate_performance(self):
@@ -251,7 +276,7 @@ class HsarSomResolverTests(unittest.TestCase):
         out = resolve(data, task())
         profile = next(x for x in out["capability_assurance"]
                        if x["component_id"] == "A" and x["capability_id"] == "statistics")
-        self.assertEqual(profile["assurance_state"], "SOURCE_VERIFIED")
+        self.assertEqual(profile["assurance_state"], "CAPABILITY_EVIDENCE_VERIFIED")
         self.assertEqual(profile["performance"]["independent_evaluator_key_count"], 1)
 
     def test_wilson_bound_is_conservative(self):
@@ -278,45 +303,67 @@ class HsarSomResolverTests(unittest.TestCase):
         self.assertGreater(high["selection_weights"]["reliability"], low["selection_weights"]["reliability"])
 
     def test_incomplete_handoff_blocks_transfer_and_retains_verified_lead(self):
-        previous = resolve(graph(), task())
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
         next_task = task("api_design", "engineering")
-        out = resolve(graph(), next_task, previous, {"previous_decision_id": previous["decision_id"]})
+        out = resolve(
+            graph(), next_task, previous, {"previous_decision_id": previous["decision_id"]},
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
         self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_CONTEXT_GAP")
         self.assertEqual(out["leadership"]["lead_coordinator"]["component_id"], "A")
 
     def test_scope_mismatched_handoff_blocks_transfer(self):
-        previous = resolve(graph(), task())
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
         next_task = task("api_design", "engineering")
         broken = handoff(previous, next_task)
         broken["task_scope_digest"] = "b" * 64
-        out = resolve(graph(), next_task, previous, broken)
+        out = resolve(
+            graph(), next_task, previous, broken,
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
         self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_CONTEXT_GAP")
 
     def test_complete_handoff_transfers_and_preserves_approval_refs(self):
-        previous = resolve(graph(), task())
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
         next_task = task("api_design", "engineering")
-        out = resolve(graph(), next_task, previous, handoff(previous, next_task))
+        out = resolve(
+            graph(), next_task, previous, handoff(previous, next_task),
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
         self.assertEqual(out["leadership"]["transfer_state"], "TRANSFER_VERIFIED")
         self.assertEqual(out["leadership"]["lead_coordinator"]["component_id"], "B")
         self.assertIn("approval_state_refs", out["leadership"]["transfer_record"]["carried_forward"])
+        self.assertIsNotNone(out["audit_anchor"])
+        self.assertEqual(out["audit_anchor"]["ledger_path"], str(AUDIT_PATH.resolve()))
 
     def test_previous_lead_must_still_have_current_performance_evidence(self):
-        previous = resolve(graph(), task())
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
         data = graph()
         for item in data["evidence_records"]:
             if item["component_id"] == "A":
                 item["expires_at"] = "2026-11-30T00:00:00Z"
                 reseal(item)
         next_task = task("api_design", "engineering")
-        out = resolve(data, next_task, previous, handoff(previous, next_task))
+        out = resolve(
+            data, next_task, previous, handoff(previous, next_task),
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
         self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN")
         self.assertIsNone(out["leadership"]["lead_coordinator"])
 
     def test_tampered_previous_receipt_cannot_authorize_handoff(self):
-        previous = resolve(graph(), task())
+        previous_graph, previous_task = graph(), task()
+        previous = resolve(previous_graph, previous_task, audit_path=AUDIT_PATH)
         previous["decision_status"] = "NO_ELIGIBLE_LEAD"
         next_task = task("api_design", "engineering")
-        out = resolve(graph(), next_task, previous, handoff(previous, next_task))
+        out = resolve(
+            graph(), next_task, previous, handoff(previous, next_task),
+            previous_context={"graph": previous_graph, "task": previous_task}, audit_path=AUDIT_PATH
+        )
         self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED")
         self.assertIsNone(out["leadership"]["lead_coordinator"])
 
