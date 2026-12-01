@@ -1,0 +1,14 @@
+{
+  "name": "hso-ecosystem-marketplace",
+  "description": "Native Claude Code skills for auditing and adapting the governed Hypersystem Orchestrator ecosystem.",
+  "owner": {
+    "name": "hsaidno-cpu"
+  },
+  "plugins": [
+    {
+      "name": "hso-ecosystem",
+      "source": "./integrations/claude-code/plugins/hso-ecosystem",
+      "description": "HSO repository architecture audit and host-specific plugin adapter design."
+    }
+  ]
+}

@@ -80,7 +80,7 @@ The current change adds:
 - [Cross-platform adapter matrix](docs/PLATFORM-ADAPTER-MATRIX.md)
 - [Package and installation contracts](contracts/)
 
-**Implementation status:** this is a versioned architecture, schema, static eligibility registry and dry-run resolver baseline. No production installer, remote MCP gateway or platform adapter is implemented by this change. At the initial baseline, zero plugin packages are marked installable. The resolver returns blockers rather than pretending that registered identities or instruction snapshots are ready for installation.
+**Implementation status:** this is a versioned architecture, schema, static eligibility registry and dry-run resolver baseline. No general-purpose child-plugin production installer or remote MCP gateway is implemented. A narrow native Claude Code marketplace/skills adapter is provided separately; its host activation and runtime evidence remain NOT_RUN. At the initial baseline, zero child plugin portfolio packages are marked installable. The separate HSO Claude Code adapter is an ecosystem integration package and does not promote any child catalog record to installable. The resolver returns blockers rather than pretending that registered identities or instruction snapshots are ready for installation.
 
 Run:
 
@@ -90,6 +90,34 @@ python tools/resolve_distribution.py --manifest distribution/manifests/manifest.
 ~~~
 
 The resolver is plan-only. It does not download, install, enable, authorize or execute plugins. See [distribution/README.md](distribution/README.md) for the operational boundary.
+
+## Claude Code marketplace
+
+This repository exposes a native Claude Code marketplace at .claude-plugin/marketplace.json. It lists one HSO-authored integration package at integrations/claude-code/plugins/hso-ecosystem.
+
+Install from a terminal:
+
+~~~bash
+claude plugin marketplace add hsaidno-cpu/Hypersystem-Orchestrator
+claude plugin install hso-ecosystem@hso-ecosystem-marketplace
+claude plugin list
+~~~
+
+The package currently provides two skills:
+
+- /hso-ecosystem:ecosystem-audit — inspect a repository's architecture, source authority, governance and evidence state.
+- /hso-ecosystem:plugin-adapter-design — design a host-specific plugin adapter without flattening HSO's multi-repository ownership model.
+
+Validate the marketplace and plugin with the Claude Code CLI:
+
+~~~bash
+claude plugin validate .
+claude plugin validate ./integrations/claude-code/plugins/hso-ecosystem
+~~~
+
+The repository CI runs an additional standard-library structural validator. That check is not a substitute for Claude Code's own validator or a real host installation/invocation test. The adapter contains skills only: it does not ship the 26 child-plugin packages, private instruction snapshots, an MCP server, or a live HSO runtime. Those child packages retain their separate source, license and distribution gates.
+
+See [Claude Code Adapter](docs/CLAUDE-CODE-ADAPTER.md) for architecture, security boundaries and acceptance evidence.
 
 ## Ponytail Engineering System
 

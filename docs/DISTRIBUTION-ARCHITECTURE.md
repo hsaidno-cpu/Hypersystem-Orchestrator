@@ -116,7 +116,7 @@ Eligibility states:
 
 ## Platform adapter strategy
 
-Targets recorded in the platform registry: ChatGPT, Claude, Gemini CLI, VS Code/GitHub Copilot and generic MCP hosts. All are currently PLANNED; host activation and runtime execution are NOT_RUN.
+Targets recorded in the platform registry: ChatGPT, Claude Code, Gemini CLI, VS Code/GitHub Copilot and generic MCP hosts. The Claude Code native marketplace/skills adapter is ADAPTER_IMPLEMENTED, while host activation and runtime execution remain NOT_RUN. ChatGPT, Gemini CLI, VS Code/GitHub Copilot and generic MCP adapters remain PLANNED. See docs/CLAUDE-CODE-ADAPTER.md.
 
 The compatibility matrix records 15 plugin handoff edges as of this snapshot. Current C2 schema and C3 mock receiver tests pass for all 15 edges in catalog validation run 45699714030; C4 host activation and C5 runtime remain NOT_RUN. This matrix does not include EWO as a plugin-to-plugin handoff; EWO has a separate private routing-contract catalogue.
 

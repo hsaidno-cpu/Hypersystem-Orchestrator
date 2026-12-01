@@ -94,11 +94,36 @@ class DistributionValidationTests(unittest.TestCase):
         self.assertEqual(item["distribution_status"],"legacy_redirect")
 
     def test_host_adapter_states_are_not_overclaimed(self):
-        platforms=self.load(PLATFORMS)
+        platforms = self.load(PLATFORMS)
+        allowed_statuses = {"planned", "adapter_implemented", "host_tested", "runtime_verified"}
         for adapter in platforms["adapters"]:
-            self.assertEqual(adapter["adapter_status"],"planned")
-            self.assertEqual(adapter["host_activation_test"],"NOT_RUN")
-            self.assertEqual(adapter["runtime_execution_test"],"NOT_RUN")
+            status = adapter["adapter_status"]
+            self.assertIn(status, allowed_statuses, msg=adapter["target_id"])
+            activation = adapter["host_activation_test"]
+            runtime = adapter["runtime_execution_test"]
+
+            if status in {"planned", "adapter_implemented"}:
+                self.assertEqual(activation, "NOT_RUN", msg=adapter["target_id"])
+                self.assertEqual(runtime, "NOT_RUN", msg=adapter["target_id"])
+            elif status == "host_tested":
+                self.assertEqual(activation, "PASS", msg=adapter["target_id"])
+                self.assertEqual(runtime, "NOT_RUN", msg=adapter["target_id"])
+            elif status == "runtime_verified":
+                self.assertEqual(activation, "PASS", msg=adapter["target_id"])
+                self.assertEqual(runtime, "PASS", msg=adapter["target_id"])
+
+            if status == "adapter_implemented":
+                self.assertTrue(adapter.get("implementation_scope"), msg=adapter["target_id"])
+                evidence = adapter.get("implementation_evidence")
+                self.assertIsInstance(evidence, list, msg=adapter["target_id"])
+                self.assertTrue(evidence, msg=adapter["target_id"])
+                for relative_path in evidence:
+                    path = Path(relative_path)
+                    self.assertFalse(path.is_absolute(), msg=relative_path)
+                    self.assertNotIn("..", path.parts, msg=relative_path)
+                    self.assertTrue((ROOT / path).is_file(), msg=relative_path)
+            else:
+                self.assertNotIn("implementation_evidence", adapter, msg=adapter["target_id"])
 
 
     def test_pre_source_is_registered_but_distribution_remains_restricted(self):
