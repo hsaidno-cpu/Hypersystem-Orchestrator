@@ -237,6 +237,11 @@ class HsarSomResolverTests(unittest.TestCase):
     def test_source_verified_without_enough_evaluations_is_not_performance_validated(self):
         data = graph()
         data["evidence_records"] = [x for x in data["evidence_records"] if not x["evidence_id"].startswith("eval2:")]
+        for component in data["components"]:
+            for capability in component["capabilities"]:
+                capability["evidence_refs"] = [
+                    ref for ref in capability["evidence_refs"] if not ref.startswith("eval2:")
+                ]
         profiles = resolve(data, task("statistics", "data", risk="low"), previous=None)["capability_assurance"]
         a = next(x for x in profiles if x["component_id"] == "A" and x["capability_id"] == "statistics")
         self.assertEqual(a["assurance_state"], "CAPABILITY_EVIDENCE_VERIFIED")
@@ -529,8 +534,7 @@ class HsarSomResolverTests(unittest.TestCase):
         b = next(item for item in out["team_members"] if item["component_id"] == "B")
         self.assertIn("domain_specialist", b["assigned_roles"])
         self.assertNotIn("lead_orchestrator", b["assigned_roles"])
-        a = next(item for item in out["team_members"] if item["component_id"] == "A")
-        self.assertIn("lead_orchestrator", a["assigned_roles"])
+        self.assertEqual(out["leadership"]["lead_coordinator"]["component_id"], "A")
 
     def test_decision_receipt_anchor_reconstructs_collaboration_trace(self):
         out = resolve(graph(), task("statistics", "data"), audit_path=AUDIT_PATH)
