@@ -40,7 +40,8 @@ def load_policy() -> dict[str, Any]:
         value = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise AssuranceError(f"cannot load assurance policy: {exc}") from exc
-    required = {"minimum_independent_runs", "minimum_evaluation_samples",
+    required = {"minimum_independent_runs", "minimum_independent_evaluators",
+                "minimum_independent_evaluator_keys", "minimum_evaluation_samples",
                 "minimum_wilson_lower_bound", "performance_evidence_types",
                 "source_evidence_type", "maximum_future_clock_skew_seconds"}
     if not required.issubset(value):
@@ -57,9 +58,17 @@ def load_trusted_keys() -> dict[str, str]:
         value = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise AssuranceError("HSAR_EVIDENCE_HMAC_KEYS_JSON is not valid JSON") from exc
-    if not isinstance(value, dict) or any(not isinstance(k, str) or not isinstance(v, str) or not v
-                                          for k, v in value.items()):
-        raise AssuranceError("trusted evidence keys must be a non-empty string map")
+    required_fields = {"secret", "allowed_evidence_types"}
+    if not isinstance(value, dict) or not value:
+        raise AssuranceError("trusted evidence keys must be a non-empty role-scoped key map")
+    for key_id, config in value.items():
+        if (not isinstance(key_id, str) or not isinstance(config, dict)
+                or not required_fields.issubset(config)
+                or not isinstance(config["secret"], str) or not config["secret"]
+                or not isinstance(config["allowed_evidence_types"], list)
+                or not config["allowed_evidence_types"]
+                or any(not isinstance(item, str) for item in config["allowed_evidence_types"])):
+            raise AssuranceError("each trusted key must define a secret and non-empty allowed_evidence_types")
     return value
 
 
@@ -71,9 +80,13 @@ def _signed_payload(record: dict[str, Any]) -> dict[str, Any]:
 def verify_attestation(record: dict[str, Any], trusted_keys: dict[str, str],
                        now: datetime, policy: dict[str, Any]) -> tuple[bool, str]:
     key_id = record.get("key_id")
-    secret = trusted_keys.get(key_id) if isinstance(key_id, str) else None
-    if not secret:
+    key_config = trusted_keys.get(key_id) if isinstance(key_id, str) else None
+    if not isinstance(key_config, dict) or not key_config.get("secret"):
         return False, "UNTRUSTED_VERIFIER_KEY"
+    allowed_types = key_config.get("allowed_evidence_types", [])
+    if record.get("evidence_type") not in allowed_types:
+        return False, "VERIFIER_KEY_SCOPE_MISMATCH"
+    secret = key_config["secret"]
     try:
         observed = parse_time(record["observed_at"])
         expires = parse_time(record["expires_at"])
@@ -181,13 +194,18 @@ def assess_graph(graph: dict[str, Any], evaluation_profile: str,
             successes = sum(int(item["evaluation"]["success_count"]) for item in performance_records)
             lower_bound = wilson_lower_bound(successes, samples)
             required_runs = int(policy["minimum_independent_runs"])
+            evaluator_ids = {item["evaluation"]["evaluator_id"] for item in performance_records}
+            evaluator_key_ids = {item["key_id"] for item in performance_records}
+            required_evaluators = int(policy["minimum_independent_evaluators"])
+            required_evaluator_keys = int(policy["minimum_independent_evaluator_keys"])
             required_samples = int(policy["minimum_evaluation_samples"])
             minimum_lcb = float(policy["minimum_wilson_lower_bound"])
             if not latest_source:
                 state = "CLAIMED"
                 reasons = ["NO_CURRENT_VERIFIED_SOURCE_ATTESTATION"]
-            elif (len(runs) >= required_runs and samples >= required_samples
-                  and lower_bound >= minimum_lcb):
+            elif (len(runs) >= required_runs and len(evaluator_ids) >= required_evaluators
+                  and len(evaluator_key_ids) >= required_evaluator_keys
+                  and samples >= required_samples and lower_bound >= minimum_lcb):
                 state = "PERFORMANCE_VALIDATED"
                 reasons = []
             else:
@@ -217,10 +235,14 @@ def assess_graph(graph: dict[str, Any], evaluation_profile: str,
                     "sample_count": samples,
                     "success_count": successes,
                     "independent_run_count": len(runs),
+                    "independent_evaluator_count": len(evaluator_ids),
+                    "independent_evaluator_key_count": len(evaluator_key_ids),
                     "success_rate": round(successes / samples, 6) if samples else None,
                     "wilson_lower_bound_95": round(lower_bound, 6) if samples else None,
                     "minimum_samples": required_samples,
                     "minimum_runs": required_runs,
+                    "minimum_evaluators": required_evaluators,
+                    "minimum_evaluator_keys": required_evaluator_keys,
                     "minimum_wilson_lower_bound": minimum_lcb
                 },
                 "source_freshness": round(source_freshness, 6),

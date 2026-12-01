@@ -21,7 +21,7 @@
 
 ## Runtime key contract
 
-Set HSAR_EVIDENCE_HMAC_KEYS_JSON in the trusted runtime only, as a JSON object mapping key IDs to high-entropy secret strings. Example shape only: {"verifier-key-id":"secret injected by secret manager"}. Never store real keys in the repository or commit history.
+Set HSAR_EVIDENCE_HMAC_KEYS_JSON in the trusted runtime only, as a JSON object mapping key IDs to role-scoped key configurations. Example shape only: {"source-key-id":{"secret":"injected-secret","allowed_evidence_types":["source_snapshot"]},"evaluation-key-id-1":{"secret":"injected-secret","allowed_evidence_types":["benchmark","unit_test","integration_test","host_invocation"]}}. Use separate independently controlled evaluation keys and evaluator identities for each independent evaluation authority. Never store real keys in the repository or commit history.
 
 ## What passing CI can prove
 

@@ -31,7 +31,7 @@ A passing source snapshot is not an invocation receipt. Static inspection, unit 
 
 ## 3. Signed evidence and trust keys
 
-Each evidence record is bound to component ID, capability ID, source-binding digest, evidence type, outcome, observation time, expiry, evidence digest and verifier key ID. The current v1 contract uses HMAC-SHA256 attestations. The verifier key map is supplied only through the runtime environment variable HSAR_EVIDENCE_HMAC_KEYS_JSON. Keys must never be committed to the repository, examples, logs or decision receipts.
+Each evidence record is bound to component ID, capability ID, source-binding digest, evidence type, outcome, observation time, expiry, evidence digest and verifier key ID. The current v1 contract uses HMAC-SHA256 attestations. The verifier key map is supplied only through the runtime environment variable HSAR_EVIDENCE_HMAC_KEYS_JSON. Each key declares its allowed evidence types: source-collector keys may sign source snapshots only, while performance-attestor keys may sign evaluation evidence only. The same key cannot certify both the source identity and its performance. Keys must never be committed to the repository, examples, logs or decision receipts.
 
 The signature covers a canonical JSON representation of the evidence payload and its evidence digest. Unknown keys, altered payloads, malformed timestamps, future-dated evidence, expired evidence, unresolved references and source-binding mismatches fail closed.
 
@@ -46,7 +46,7 @@ Performance records must reference the same source binding and declare:
 - Sample count and successful count.
 - Observation and expiry timestamps.
 
-Only verified evidence matching the task's declared evaluation profile is comparable. The current policy requires at least two distinct runs, ten total samples and a 95% Wilson lower confidence bound of at least 0.60. The resolver uses the lower bound, not a self-reported reliability score or a raw average, so small samples cannot masquerade as certainty.
+Only verified evidence matching the task's declared evaluation profile is comparable. The current policy requires at least two distinct runs, two evaluator identities, two distinct performance-verifier key IDs, ten total samples and a 95% Wilson lower confidence bound of at least 0.60. The resolver uses the lower bound, not a self-reported reliability score or a raw average, so small samples cannot masquerade as certainty.
 
 These are initial conservative policy defaults, not empirically calibrated thresholds. They must be benchmarked against representative historical outcomes before operational adoption. Failed evaluations remain evidence and reduce measured reliability; they are not silently discarded.
 

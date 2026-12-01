@@ -6,10 +6,39 @@ from datetime import datetime, timezone
 from tools import hsar_som_resolver as som
 from tools.hsar_som_assurance import canonical, digest, wilson_lower_bound
 
-KEY = "test-only-key-not-for-runtime"
-KEYS = {"ci-test-verifier": KEY}
+KEYS = {
+    "ci-source-verifier": {
+        "secret": "source-test-key-not-for-runtime",
+        "allowed_evidence_types": ["source_snapshot"]
+    },
+    "ci-performance-verifier-1": {
+        "secret": "performance-test-key-one-not-for-runtime",
+        "allowed_evidence_types": ["benchmark", "unit_test", "integration_test", "host_invocation"]
+    },
+    "ci-performance-verifier-2": {
+        "secret": "performance-test-key-two-not-for-runtime",
+        "allowed_evidence_types": ["benchmark", "unit_test", "integration_test", "host_invocation"]
+    }
+}
 NOW = datetime(2026, 12, 1, 6, 0, tzinfo=timezone.utc)
 PROFILE = "general-profile-v1"
+
+def reseal(item):
+    if item["evidence_type"] == "source_snapshot":
+        key_id = "ci-source-verifier"
+    else:
+        run_id = item.get("evaluation", {}).get("run_id")
+        key_id = "ci-performance-verifier-1" if run_id == "run-1" else "ci-performance-verifier-2"
+    item["key_id"] = key_id
+    payload = {k: v for k, v in item.items() if k not in {"evidence_digest", "signature"}}
+    secret = KEYS[key_id]["secret"]
+    item["evidence_digest"] = digest(payload)
+    item["signature"] = hmac.new(
+        secret.encode(),
+        canonical({**payload, "evidence_digest": item["evidence_digest"]}).encode(),
+        hashlib.sha256
+    ).hexdigest()
+    return item
 
 def source_binding(component_id):
     suffix = hashlib.sha256(component_id.encode()).hexdigest()
@@ -23,15 +52,7 @@ def source_binding(component_id):
     }
 
 def signed(item):
-    payload = dict(item)
-    payload["key_id"] = "ci-test-verifier"
-    evidence_digest = digest(payload)
-    signature = hmac.new(
-        KEY.encode(),
-        canonical({**payload, "evidence_digest": evidence_digest}).encode(),
-        hashlib.sha256
-    ).hexdigest()
-    return {**payload, "evidence_digest": evidence_digest, "signature": signature}
+    return reseal(dict(item))
 
 def graph():
     components = [
@@ -77,7 +98,7 @@ def graph():
                     "source_binding_digest": source_digest,
                     "evaluation": {
                         "run_id": f"run-{run_index}", "suite_id": "suite-v1",
-                        "evaluator_id": "independent-evaluator", "evaluator_version": "2.0.0",
+                        "evaluator_id": f"evaluator-{run_index}", "evaluator_version": "2.0.0",
                         "evaluation_profile": PROFILE, "dataset_digest": hashlib.sha256(b"dataset-v1").hexdigest(),
                         "sample_size": 10, "success_count": 10
                     }
@@ -134,9 +155,7 @@ class HsarSomResolverTests(unittest.TestCase):
             if item["component_id"] == "A" and item.get("evaluation"):
                 item["evaluation"]["success_count"] = 7
                 item["outcome"] = "PASS"
-                payload = {k: v for k, v in item.items() if k not in {"evidence_digest", "signature"}}
-                item["evidence_digest"] = digest(payload)
-                item["signature"] = hmac.new(KEY.encode(), canonical({**payload, "evidence_digest": item["evidence_digest"]}).encode(), hashlib.sha256).hexdigest()
+                reseal(item)
         out = resolve(data, task())
         self.assertEqual(out["leadership"]["lead_coordinator"]["component_id"], "C")
 
@@ -167,9 +186,7 @@ class HsarSomResolverTests(unittest.TestCase):
         data = graph()
         source = data["evidence_records"][0]
         source["source_binding"]["package_version"] = "9.9.9"
-        payload = {k: v for k, v in source.items() if k not in {"evidence_digest", "signature"}}
-        source["evidence_digest"] = digest(payload)
-        source["signature"] = hmac.new(KEY.encode(), canonical({**payload, "evidence_digest": source["evidence_digest"]}).encode(), hashlib.sha256).hexdigest()
+        reseal(source)
         out = resolve(data, task())
         self.assertEqual(
             next(x for x in out["capability_assurance"] if x["component_id"] == "A"
@@ -182,9 +199,7 @@ class HsarSomResolverTests(unittest.TestCase):
         data = graph()
         for item in data["evidence_records"]:
             item["expires_at"] = "2026-11-30T00:00:00Z"
-            payload = {k: v for k, v in item.items() if k not in {"evidence_digest", "signature"}}
-            item["evidence_digest"] = digest(payload)
-            item["signature"] = hmac.new(KEY.encode(), canonical({**payload, "evidence_digest": item["evidence_digest"]}).encode(), hashlib.sha256).hexdigest()
+            reseal(item)
         out = resolve(data, task())
         self.assertEqual(out["decision_status"], "NO_ELIGIBLE_LEAD")
 
@@ -200,6 +215,41 @@ class HsarSomResolverTests(unittest.TestCase):
         data = graph()
         out = resolve(data, {**task(), "evaluation_profile": "different-profile"})
         self.assertEqual(out["decision_status"], "NO_ELIGIBLE_LEAD")
+
+    def test_source_attestation_cannot_use_performance_signing_key(self):
+        data = graph()
+        source = next(x for x in data["evidence_records"] if x["evidence_type"] == "source_snapshot")
+        source["key_id"] = "ci-performance-verifier-1"
+        reseal(source)
+        out = resolve(data, task())
+        profile = next(x for x in out["capability_assurance"]
+                       if x["component_id"] == "A" and x["capability_id"] == "statistics")
+        self.assertEqual(profile["assurance_state"], "CLAIMED")
+        self.assertIn("VERIFIER_KEY_SCOPE_MISMATCH", profile["failure_reasons"])
+
+    def test_same_evaluator_identity_cannot_validate_performance(self):
+        data = graph()
+        for item in data["evidence_records"]:
+            if item.get("evaluation"):
+                item["evaluation"]["evaluator_id"] = "single-evaluator"
+                reseal(item)
+        out = resolve(data, task())
+        profile = next(x for x in out["capability_assurance"]
+                       if x["component_id"] == "A" and x["capability_id"] == "statistics")
+        self.assertEqual(profile["assurance_state"], "SOURCE_VERIFIED")
+        self.assertEqual(profile["performance"]["independent_evaluator_count"], 1)
+
+    def test_same_evaluator_key_cannot_validate_performance(self):
+        data = graph()
+        for item in data["evidence_records"]:
+            if item.get("evaluation"):
+                item["key_id"] = "ci-performance-verifier-1"
+                reseal(item)
+        out = resolve(data, task())
+        profile = next(x for x in out["capability_assurance"]
+                       if x["component_id"] == "A" and x["capability_id"] == "statistics")
+        self.assertEqual(profile["assurance_state"], "SOURCE_VERIFIED")
+        self.assertEqual(profile["performance"]["independent_evaluator_key_count"], 1)
 
     def test_wilson_bound_is_conservative(self):
         self.assertLess(wilson_lower_bound(10, 10), 1.0)
@@ -253,9 +303,7 @@ class HsarSomResolverTests(unittest.TestCase):
         for item in data["evidence_records"]:
             if item["component_id"] == "A":
                 item["expires_at"] = "2026-11-30T00:00:00Z"
-                payload = {k: v for k, v in item.items() if k not in {"evidence_digest", "signature"}}
-                item["evidence_digest"] = digest(payload)
-                item["signature"] = hmac.new(KEY.encode(), canonical({**payload, "evidence_digest": item["evidence_digest"]}).encode(), hashlib.sha256).hexdigest()
+                reseal(item)
         next_task = task("api_design", "engineering")
         out = resolve(data, next_task, previous, handoff(previous, next_task))
         self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN")
