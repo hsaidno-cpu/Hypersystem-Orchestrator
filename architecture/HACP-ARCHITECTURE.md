@@ -1,7 +1,7 @@
 # HSO Autonomous Control Plane (HACP)
 
 **Document ID:** HSO-ARCH-HACP-001  
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Status:** PROPOSED / ARCHITECTURE-ONLY / NOT-IMPLEMENTED  
 **Owner:** HSMART–HSO Architecture  
 **Human authority:** GOV-01  

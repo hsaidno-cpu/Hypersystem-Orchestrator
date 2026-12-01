@@ -495,3 +495,32 @@ The full CI set must be tied to the eventual exact PR #70 head after its final u
 ### Current disposition
 
 P0.1 technical baseline remains RECONCILED; P0.1 acceptance remains BLOCKED. P0.2 and P1–P6 remain NOT STARTED. The next decision is to establish complete exact-head acceptance for the refreshed PR #70 and resolve the Mission Control browser acceptance issue, then obtain the required technical review and GOV-01 decision. No merge, deployment, credential, migration or autonomy operation is authorized.
+
+
+## 24. Dependency-branch CI constraint and roadmap read-back correction — 1 December 2026
+
+The previous documentation refresh commit `66d4b95ba9a51260a445eed36a8578b4d89544b4` was created from an earlier tree and reintroduced stale roadmap/data-authority/architecture blobs. This append-only correction restores the intended P1–P6 phase map, the strengthened cutover record, and the latest HACP architecture version. This is a source-history reconciliation, not an acceptance transition.
+
+### PR #70 validation trigger boundary
+
+The current workflow definitions in main establish:
+- Catalog/distribution validation is configured for pull requests whose **base branch is main**.
+- HSAR-SOM source attestation/contract workflow is also configured for pull requests whose **base branch is main**.
+- Mission Control app CI is path-filtered to the Mission Control/architecture graph paths.
+- Mission Control event synchronization runs for pull-request opened/synchronize/reopened events regardless of base branch.
+
+PR #70 is intentionally stacked on PR #69, so its base branch is not main. The absence of Catalog and SOM workflow runs for the stacked PR #70 is therefore a workflow-trigger limitation, not a passing result and not evidence of a test failure. PR #69's exact-head catalog/sandbox run and Mission Control app CI remain the evidence for the dependency-base changes. The latest PR #70 event-ingestion runs only prove webhook event ingestion.
+
+A complete PR #70 acceptance set must be captured once its dependency is integrated into main and PR #70 is rebased/retargeted onto that exact main SHA. Do not bypass the sequence by merging PR #70 first or by reusing results from an older head.
+
+### Restored file-version integrity
+
+The latest architecture and roadmap source files are now:
+- HACP architecture v1.2.0: Hyperloop as HACP operating mode, one P0.1/P0.2 gate pair, then P1–P6.
+- HACP implementation roadmap v1.4.0: same phase numbering, responsibility boundaries and durable recovery requirements.
+- HACP data-authority decision v1.0.1: explicit cutover ID/authority epoch/phase, frozen Notion re-export and per-record reconciliation, durable nonce wording.
+- HACP P0 reconciliation v1.0.4: exact branch/CI evidence, Notion read-back and current blockers.
+
+The canonical source for these files is the PR #70 branch. Their prior Git blob versions are preserved in Git history; no historical checkpoint is deleted or rewritten.
+
+**Disposition remains unchanged:** P0.1 technical baseline reconciled; P0.1 acceptance BLOCKED; P0.2 and P1–P6 NOT STARTED. Both PRs remain Draft and unmerged.
