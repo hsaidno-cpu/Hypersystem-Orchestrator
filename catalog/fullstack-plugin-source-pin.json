@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "plugin": {
+    "plugin_id": "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c",
+    "plugin_key": "multifunctional-fullstack-developer-orchestrator",
+    "version": "0.1.0",
+    "release_id": "pluginrel_6b0d6893f67081919ef28ba9773b62b9",
+    "source_repository": "hsaidno-cpu/multifunctional-fullstack-developer-orchestrator",
+    "source_repository_visibility": "private",
+    "source_commit": "28aae5b621bb7aa70965e5aff5f9efb1817ebeb0",
+    "source_scope_digest_sha256": "5bbdebfe136cdada85fb709250ba651cc07d59f28adff02d6f24fbbf06cc4cce"
+  },
+  "hso_contract": {
+    "action_id": "plugin.skill.invoke.fullstack-it-ai-engineering",
+    "mcp_server_label": "fullstack_engineering_internal",
+    "mcp_tool_name": "invoke_fullstack_engineering_skill",
+    "oauth_grant_type": "client_credentials",
+    "oauth_scope": "fullstack:invoke",
+    "audience_rule": "EXACT_MCP_SERVER_URL_WITH_MCP_PATH",
+    "environment": "NON_PRODUCTION_ONLY"
+  },
+  "skills": [
+    {
+      "skill_id": "ai-ml-engineering",
+      "skill_sha256": "2295ac649820fba542a1c4579eced60cef5763cade3f3242e996646c77ac9e1b"
+    },
+    {
+      "skill_id": "application-security-engineering",
+      "skill_sha256": "9fb4beb2393184579ca608335d3b3d88d075f60a222f47d62722b155abf3d070"
+    },
+    {
+      "skill_id": "backend-api-engineering",
+      "skill_sha256": "fa0e8d4bd4921d6efd5fde86212a0fc632d5385360263f56d27bfa92dd2a83a7"
+    },
+    {
+      "skill_id": "cloud-devops-platform-engineering",
+      "skill_sha256": "99b2b4b4923aca2fc08cf9cac928430bd112dbc528e3bf986604146ea21cd84a"
+    },
+    {
+      "skill_id": "data-mlops-evaluation-engineering",
+      "skill_sha256": "3a228523d36e73caf81a45cdeeb1412b0f8ea0b5bfe96755c0ed13a9146e179f"
+    },
+    {
+      "skill_id": "database-data-engineering",
+      "skill_sha256": "91171ab02a6b94cded6a2fe16fbcdf1184024267ceef2c7355dd61c7a0d59ba9"
+    },
+    {
+      "skill_id": "developer-experience-tooling",
+      "skill_sha256": "3f00b95dfe4fe2c6dbaa63b6b86173a0cf211b575f70348b4e0aefbcc34c076b"
+    },
+    {
+      "skill_id": "frontend-engineering",
+      "skill_sha256": "19ed9ebe45f5f7c8f5b35c34a74eda680747c1546f212ef42376e866bc2ff5d0"
+    },
+    {
+      "skill_id": "integration-distributed-systems",
+      "skill_sha256": "ea4a9b139b5ede1ba050ac3fb4961b8bba794c8971990cc6e02b75388258182a"
+    },
+    {
+      "skill_id": "it-systems-network-engineering",
+      "skill_sha256": "b8f3fac8629d7014e0cbed9d45642432d30e3ebd3fd43b6fd90cab6a2297ae11"
+    },
+    {
+      "skill_id": "llm-generative-ai-engineering",
+      "skill_sha256": "c6c822cc4927579969f9e5375c4f90d2888cb2eda47224db2907a72394489a10"
+    },
+    {
+      "skill_id": "multifunctional-fullstack-developer-orchestrator",
+      "skill_sha256": "4d660b17bea4d2d405641a290420615caf04e211d68d14ad1d2f9aaa59f83970"
+    },
+    {
+      "skill_id": "quality-test-automation-engineering",
+      "skill_sha256": "51ba7a16f6febdd17624e89c34c0feb982633002da2992f2bf71cff8601ea95f"
+    },
+    {
+      "skill_id": "release-change-incident-engineering",
+      "skill_sha256": "2e2e6f47a21c6cfc95e3b4b68c786752499f43c46b8d8fff66f3e179f2bdd55f6"
+    },
+    {
+      "skill_id": "requirements-product-engineering",
+      "skill_sha256": "d3966f137c6f90de193e5d057f41ed0e4b641b47d14065245b4dd70503867a84"
+    },
+    {
+      "skill_id": "software-modernization-code-quality",
+      "skill_sha256": "e708a534697a5da488eac97a8f9c5864646d84b327400266ee95c6f2df9f6a43"
+    },
+    {
+      "skill_id": "sre-reliability-performance",
+      "skill_sha256": "8c2ceff5ef9301208ed3cea5752aa7c760b0f5b8f9619e1802ae7a9c29e5c948"
+    },
+    {
+      "skill_id": "system-architecture-design",
+      "skill_sha256": "7e77974a057b70aed462a82f81e888f185db3cabc7eb76e03a17112485ee9f73"
+    },
+    {
+      "skill_id": "technical-documentation-governance",
+      "skill_sha256": "28408bb41db39eebc07eb253199ccfd2ef4280dd2b6ddef146dbd419d51fbe3f"
+    }
+  ]
+}
