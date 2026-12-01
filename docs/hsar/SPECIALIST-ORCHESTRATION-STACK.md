@@ -51,3 +51,14 @@ Recommended identifiers: `MTH-###`, `FND-###`, `RSK-###`, `OCTA-###`, `ART-###`,
 - HSAR internal skills remain responsible for fullscan, anatomy/physiology, source forensics, controlled reconstruction, Trilogy Analysis, improvement adoption, documentation sync, and evidence assurance.
 
 Stop with `BLOCKED` or `HOLD` when an essential specialist and valid fallback are unavailable, source rights are uncertain, critical evidence is contradictory, or implementation crosses an unapproved authority boundary.
+
+
+## 5. Additional domain engineering superhead
+
+HSAR adds **Multifunctional Fullstack Developer Orchestrator** as an engineering domain superhead, not as a seventh forensic spearhead and not as a replacement for the six-role forensic sequence above.
+
+**Package:** Plugin Creator USER/PRIVATE v0.1.0; one master orchestrator and eighteen specialist skills; release `pluginrel_6b0d6893f6708191aba0f770cade7f68`. See [Fullstack, IT & AI Engineering Superhead](FULLSTACK-IT-AI-ENGINEERING-SUPERHEAD.md).
+
+**Domain:** requirements/product, system architecture, frontend, backend/API, database/data, distributed integrations, cloud/DevOps, authorized IT/network systems, SRE/performance, defensive security, QA, modernization, developer tooling, AI/ML, LLM, MLOps, release/incident, and technical documentation/governance.
+
+HSO remains the ecosystem control plane. SKILL ANALYZER, A.S.F.R.E.E, SDO, Evaluator Team and HSAR Data Analytics keep their existing ownership. The HSO route is declarative only; no authenticated host adapter/action capability or host-native invocation receipt exists. Execution must remain `BLOCKED_CAPABILITY`.

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "capture_date": "2026-11-28",
-  "total_skill_records": 331,
+  "capture_date": "2026-11-30",
+  "total_skill_records": 350,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1686,6 +1686,18 @@
       "package_version": "0.6.1",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY",
       "snapshot_note": "Private USER/PRIVATE package. Forty skill definitions are counted from the exact Plugin Creator release, but individual instruction bodies and private skill metadata are not mirrored in this public HSO repository. Use authorized Plugin Creator access for source inspection."
+    },
+    {
+      "plugin_key": "multifunctional-fullstack-developer-orchestrator",
+      "instruction_path": "plugin-instructions/multifunctional-fullstack-developer-orchestrator/PRIVATE-PACKAGE-REFERENCE.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 19,
+      "skills": [],
+      "plugin_creator_id": "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c",
+      "plugin_creator_release_id": "pluginrel_6b0d6893f6708191aba0f770cade7f68",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Exact-ID readback confirms nineteen skill files. HSO stores package identity/version/release and filename-level count only; private skill bodies are not mirrored. No canonical source repository, parity or host runtime invocation is established."
     }
   ]
 }

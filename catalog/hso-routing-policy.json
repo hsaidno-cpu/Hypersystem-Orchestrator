@@ -104,6 +104,16 @@
         "plugin.skill.invoke.remote-mcp.hsar-data-analytics"
       ],
       "decision_rationale": "HSAR Data Intelligence & Analytics is the single primary owner for dataset/KPI/statistical/experiment/forecast/BI analysis. Supporting plugins are conditional and require a distinct artifact or control. This is a declarative route only: the exact authenticated HSAR host adapter is not registered in hso-runtime-capabilities.json, so execution must return BLOCKED_CAPABILITY until host provisioning, authorization and a host-native invocation receipt are verified."
+    },
+    "plugin.fullstack_it_ai_engineering": {
+      "rule_id": "ROUTE-FULLSTACK-IT-AI-ENGINEERING-001",
+      "primary_owner": "multifunctional-fullstack-developer-orchestrator",
+      "supporting_specialists": [],
+      "action_id": "plugin.skill.invoke.fullstack-it-ai-engineering",
+      "required_capabilities": [
+        "plugin.skill.invoke.fullstack-it-ai-engineering"
+      ],
+      "decision_rationale": "Single primary owner for fullstack software, IT/platform, cloud/reliability/security and AI engineering. Declarative route only: package is USER/PRIVATE, there is no authenticated HSO host adapter or invocation receipt, and this exact capability is intentionally absent from hso-runtime-capabilities.json. HSO must return BLOCKED_CAPABILITY until host indexing, auth scope, exact-version invocation and a host-native receipt are verified. Delegate distinct artifacts to SDO, SKILL ANALYZER, A.S.F.R.E.E, Evaluator Team or HSAR Data Analytics."
     }
   }
 }

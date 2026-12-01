@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-11-28",
-  "expected_plugin_count": 26,
+  "catalog_revision": "2026-11-30",
+  "expected_plugin_count": 27,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1275,6 +1275,62 @@
       "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
       "source_instruction_parity_status": "NOT_COMPARED",
       "source_instruction_parity_note": "HSO receives metadata only. The private package's 40 skill instructions are not copied into this public HSO repository. No source/package parity comparison is possible until an authorized canonical HSAR repository is registered."
+    },
+    {
+      "plugin_key": "multifunctional-fullstack-developer-orchestrator",
+      "display_name": "Multifunctional Fullstack Developer Orchestrator",
+      "plugin_creator_id": "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c",
+      "primary_domain": "fullstack-it-platform-and-ai-engineering",
+      "purpose": "A modular engineering team orchestrator for software product/fullstack, IT systems, cloud/platform, reliability, defensive security and AI/ML/LLM engineering, coordinated through one master orchestrator and eighteen focused specialist skills.",
+      "responsibility_owner": "Owns the engineering design and bounded implementation workflow for software, IT, platform and AI systems; HSO retains ecosystem routing/governance and HSAR retains system anatomy/evidence.",
+      "boundary": "Does not own HSO ecosystem arbitration; HSAR forensic registry; SKILL ANALYZER general methodology; A.S.F.R.E.E technical plugin forensics; SDO AI skill/plugin source lifecycle; Evaluator Team independent acceptance; or HSAR Data Analytics KPI/statistical interpretation. Production deployment, irreversible migration, credential/permission change, public release and autonomy increase require explicit authorization and applicable GOV-01 approval. Security work is limited to owned or explicitly authorized assets.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": "0.1.0",
+      "version_evidence": "Plugin Creator exact-ID create/readback on 2026-11-30 confirms USER/PRIVATE v0.1.0, release pluginrel_6b0d6893f6708191aba0f770cade7f68, and 19 skills. This proves package creation/readback only. No dedicated canonical GitHub source repository is identified.",
+      "related_plugins": [
+        "hsar",
+        "skill-developer-orchestrator",
+        "skill-analyzer",
+        "asfree-canonical",
+        "evaluator-team",
+        "workflow-systems-orchestrator"
+      ],
+      "source_classification": "NOT_IDENTIFIED",
+      "primary_triggers": [
+        "Design/build/refactor a fullstack application or software product",
+        "Engineer backend/API, databases, data pipelines or distributed integrations",
+        "Design authorized cloud, DevOps, IT/network and platform operations",
+        "Solve SRE, performance, application security, QA or reliability engineering work",
+        "Engineer AI/ML, LLM, RAG, agents, model serving or MLOps",
+        "Prepare engineering changes, documentation, release, rollback or incident artifacts"
+      ],
+      "negative_triggers": [
+        "General methodology without engineering artifact: SKILL ANALYZER",
+        "Technical plugin/skill anatomy or reconstruction: A.S.F.R.E.E",
+        "AI skill/plugin source lifecycle and package release: SDO",
+        "Independent quality judgement and acceptance: Evaluator Team",
+        "Ecosystem routing/control plane: HSO",
+        "Dataset KPI/statistical/experiment/BI conclusions: HSAR Data Analytics",
+        "Generic SOP/workflow architecture without software/IT/AI output: AI Workflow Systems Orchestrator"
+      ],
+      "instruction_snapshot_path": "plugin-instructions/multifunctional-fullstack-developer-orchestrator/PRIVATE-PACKAGE-REFERENCE.md",
+      "instruction_skill_count": 19,
+      "instruction_capture_date": "2026-11-30",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "platform_package_version": "0.1.0",
+      "platform_current_release_id": "pluginrel_6b0d6893f6708191aba0f770cade7f68",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "Plugin Creator USER/PRIVATE v0.1.0 is verified. No canonical GitHub source repository is registered, so source/package parity cannot yet be compared.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "source_sync_status": "GITHUB_SOURCE_NOT_IDENTIFIED",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "Private skill bodies remain in Plugin Creator and are not mirrored. No canonical Git repository exists for source/package parity comparison."
     }
   ]
 }

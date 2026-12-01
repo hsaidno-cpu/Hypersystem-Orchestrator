@@ -157,3 +157,12 @@ A source may move from NOT_IDENTIFIED/CANDIDATE to OFFICIAL_SOURCE only after:
 - positive, negative and contract compatibility checks pass or have explicit NOT_RUN states.
 
 Do not infer a source version from a product label or README heading. Do not convert a minimal repository into an official source merely because a manifest points to it. No plugin source code is copied into the parent; official implementations remain independent submodules.
+
+
+## 7. Current registry delta — 2026-11-30
+
+The current HSO catalog supersedes earlier dated counts above: **27 plugin identities**, **5 pinned official source repositories**, **2 candidate/incomplete repositories**, **2 separately verified private repository sources**, **17 pending canonical Git repositories / NOT_IDENTIFIED**, **1 legacy redirect**, and **350 indexed skill records**.
+
+The additional `multifunctional-fullstack-developer-orchestrator` identity is a Plugin Creator USER/PRIVATE v0.1.0 package with 19 skill files. Its package ID is `plugins_6b0d6890c7648191a6e5c6dd3ea03c3c`, current release `pluginrel_6b0d6893f6708191aba0f770cade7f68`. It is registered as `pending_repository / NOT_IDENTIFIED`; no canonical child Git repository, immutable commit or source/package parity is claimed. Public HSO stores metadata and a pointer only. Private instruction bodies remain outside the public repository.
+
+The HSO route `plugin.fullstack_it_ai_engineering` is declarative only. Its exact action capability remains absent from `catalog/hso-runtime-capabilities.json`, so requests must return `BLOCKED_CAPABILITY` until a verified authenticated host adapter and invocation receipt exist.
