@@ -71,7 +71,7 @@ The initial 2-run / 2-evaluator / 2-key / 10-sample / Wilson-lower-bound policy 
 ## 5. Runtime secrets and read-only access
 
 The trusted runtime must supply:
-- `HSAR_SOURCE_GITHUB_TOKEN`: fine-grained token with read-only Contents and Actions access to the pinned repositories, including the private Anatomi Prompt, Vibe Coding Mentor and PRE source repos.
+- `HSAR_SOURCE_GITHUB_TOKEN`: required fine-grained token with read-only Contents and Actions access to all seven pinned repositories, including the private Anatomi Prompt, Vibe Coding Mentor and PRE source repos. The workflow fails before collection if this token is missing; the HSO repository's default `GITHUB_TOKEN` is not treated as cross-repository private-source access.
 - `HSAR_EVIDENCE_HMAC_KEYS_JSON`: role-scoped keys with unique high-entropy secrets:
   - `hsar-source-collector` -> `source_snapshot` only.
   - `hsar-static-package-evaluator` -> `package_integrity_test` only.

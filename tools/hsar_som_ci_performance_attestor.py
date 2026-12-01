@@ -136,7 +136,8 @@ def parse_test_results(log_text: str, job_conclusion: str) -> dict[str, Any] | N
     return None
 
 
-def _fetch_tree_snapshot(api: GitHubAPI, entry: dict[str, Any], binding: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def _fetch_tree_snapshot(api: GitHubAPI, entry: dict[str, Any], binding: dict[str, Any],
+                         maximum_files: int = 20000) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     repo = entry["canonical_repository"]
     remote = api.get_json(f"/repos/{repo}")
     if (remote.get("full_name", "").casefold() != repo.casefold()
@@ -151,7 +152,7 @@ def _fetch_tree_snapshot(api: GitHubAPI, entry: dict[str, Any], binding: dict[st
     if tree_sha != binding["commit_tree_sha"]:
         raise PerformanceEvaluationError("STATIC_EVALUATOR_TREE_SHA_MISMATCH")
     tree = api.get_json(f"/repos/{repo}/git/trees/{tree_sha}?recursive=1")
-    entries = git_tree_entries(tree, int(20000))
+    entries = git_tree_entries(tree, int(maximum_files))
     if package_tree_digest(entries) != binding["package_digest"]:
         raise PerformanceEvaluationError("STATIC_EVALUATOR_PACKAGE_DIGEST_MISMATCH")
     return commit, entries
@@ -208,7 +209,10 @@ def evaluate_static_package(api: GitHubAPI, entry: dict[str, Any], source: dict[
     if not valid:
         return None, {"status": "SOURCE_ATTESTATION_NOT_VERIFIABLE", "reason": reason}
     try:
-        _, entries = _fetch_tree_snapshot(api, entry, source["source_binding"])
+        _, entries = _fetch_tree_snapshot(
+            api, entry, source["source_binding"],
+            int(manifest["policy"].get("maximum_source_files", 20000))
+        )
         repo = entry["canonical_repository"]
         by_path = {item["path"]: item for item in entries}
         checks: list[tuple[str, bool, str]] = []

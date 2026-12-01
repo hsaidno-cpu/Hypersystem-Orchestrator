@@ -88,8 +88,10 @@ jobs:
               config = keys.get(key_id)
               if not isinstance(config, dict) or not required_scope.issubset(set(config.get("allowed_evidence_types", []))):
                   raise SystemExit(f"missing role-scoped signing key: {key_id}")
-          if not (os.environ.get("HSAR_SOURCE_GITHUB_TOKEN") or os.environ.get("GITHUB_TOKEN")):
-              raise SystemExit("a read-only GitHub token is required")
+          if not os.environ.get("HSAR_SOURCE_GITHUB_TOKEN"):
+              raise SystemExit("HSAR_SOURCE_GITHUB_TOKEN is required for the private canonical source repositories")
+          if not os.environ.get("GITHUB_TOKEN"):
+              raise SystemExit("GITHUB_TOKEN is required for the HSO workflow's own metadata access")
           print("Read-only source access and required signing key scopes are present.")
           PY
       - name: Collect exact pinned canonical source attestations
