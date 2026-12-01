@@ -127,8 +127,12 @@ def resolve(graph, task, previous=None, handoff=None, schema=None, trusted_keys=
     schema = schema or load(SCHEMA_PATH)
     validate(graph, "capability_graph", schema)
     validate(task, "task_context", schema)
+    handoff_schema_valid = True
     if handoff is not None:
-        validate(handoff, "leadership_handoff", schema)
+        try:
+            validate(handoff, "leadership_handoff", schema)
+        except SomError:
+            handoff_schema_valid = False
     components = {c["component_id"]: c for c in graph["components"]}
     if len(components) != len(graph["components"]):
         raise SomError("duplicate component_id in capability graph")
@@ -204,7 +208,7 @@ def resolve(graph, task, previous=None, handoff=None, schema=None, trusted_keys=
             )
             if previous_component is None or not prior_proof:
                 transfer_state, blocked_next, active = "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN", proposed, None
-            elif handoff_is_complete(previous, task, handoff):
+            elif handoff_schema_valid and handoff_is_complete(previous, task, handoff):
                 transfer_state = "TRANSFER_VERIFIED"
                 transfer_record = {
                     "from_component_id": previous_id,

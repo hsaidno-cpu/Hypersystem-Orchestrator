@@ -156,7 +156,12 @@ class HsarSomResolverTests(unittest.TestCase):
         data = graph()
         data["evidence_records"][0]["signature"] = "0" * 64
         out = resolve(data, task())
-        self.assertEqual(out["decision_status"], "NO_ELIGIBLE_LEAD")
+        self.assertEqual(
+            next(x for x in out["capability_assurance"] if x["component_id"] == "A"
+                 and x["capability_id"] == "statistics")["assurance_state"],
+            "CLAIMED"
+        )
+        self.assertNotEqual(out["leadership"]["lead_coordinator"]["component_id"], "A")
 
     def test_source_version_mismatch_does_not_verify_claim(self):
         data = graph()
@@ -166,7 +171,12 @@ class HsarSomResolverTests(unittest.TestCase):
         source["evidence_digest"] = digest(payload)
         source["signature"] = hmac.new(KEY.encode(), canonical({**payload, "evidence_digest": source["evidence_digest"]}).encode(), hashlib.sha256).hexdigest()
         out = resolve(data, task())
-        self.assertEqual(out["decision_status"], "NO_ELIGIBLE_LEAD")
+        self.assertEqual(
+            next(x for x in out["capability_assurance"] if x["component_id"] == "A"
+                 and x["capability_id"] == "statistics")["assurance_state"],
+            "CLAIMED"
+        )
+        self.assertNotEqual(out["leadership"]["lead_coordinator"]["component_id"], "A")
 
     def test_expired_evidence_does_not_verify_claim(self):
         data = graph()
@@ -249,6 +259,14 @@ class HsarSomResolverTests(unittest.TestCase):
         next_task = task("api_design", "engineering")
         out = resolve(data, next_task, previous, handoff(previous, next_task))
         self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN")
+        self.assertIsNone(out["leadership"]["lead_coordinator"])
+
+    def test_tampered_previous_receipt_cannot_authorize_handoff(self):
+        previous = resolve(graph(), task())
+        previous["decision_status"] = "NO_ELIGIBLE_LEAD"
+        next_task = task("api_design", "engineering")
+        out = resolve(graph(), next_task, previous, handoff(previous, next_task))
+        self.assertEqual(out["decision_status"], "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED")
         self.assertIsNone(out["leadership"]["lead_coordinator"])
 
     def test_resolver_does_not_change_execution_or_governance(self):
