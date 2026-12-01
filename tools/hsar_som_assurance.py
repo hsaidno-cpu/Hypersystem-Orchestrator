@@ -185,11 +185,17 @@ def assess_graph(graph: dict[str, Any], evaluation_profile: str,
             performance_records = [
                 item for item in matching
                 if item.get("evidence_type") in policy["performance_evidence_types"]
+                and item.get("outcome") in {"PASS", "FAIL"}
                 and item.get("source_binding_digest") == source_digest
-                and item.get("evaluation", {}).get("evaluation_profile") == evaluation_profile
                 and isinstance(item.get("evaluation"), dict)
+                and item["evaluation"].get("evaluation_profile") == evaluation_profile
+                and item["evaluation"].get("sample_size", 0) > 0
+                and 0 <= item["evaluation"].get("success_count", -1) <= item["evaluation"].get("sample_size", 0)
             ] if latest_source else []
-            runs = {item["evaluation"]["run_id"] for item in performance_records}
+            run_ids = [item["evaluation"]["run_id"] for item in performance_records]
+            if len(run_ids) != len(set(run_ids)):
+                invalid_reasons.append("DUPLICATE_PERFORMANCE_RUN_ID")
+            runs = set(run_ids)
             samples = sum(int(item["evaluation"]["sample_size"]) for item in performance_records)
             successes = sum(int(item["evaluation"]["success_count"]) for item in performance_records)
             lower_bound = wilson_lower_bound(successes, samples)
@@ -201,20 +207,24 @@ def assess_graph(graph: dict[str, Any], evaluation_profile: str,
             required_samples = int(policy["minimum_evaluation_samples"])
             minimum_lcb = float(policy["minimum_wilson_lower_bound"])
             if not latest_source:
-                state = "CLAIMED"
+                state = "CAPABILITY_CLAIMED"
                 reasons = ["NO_CURRENT_VERIFIED_SOURCE_ATTESTATION"]
             elif (len(runs) >= required_runs and len(evaluator_ids) >= required_evaluators
                   and len(evaluator_key_ids) >= required_evaluator_keys
                   and samples >= required_samples and lower_bound >= minimum_lcb):
-                state = "PERFORMANCE_VALIDATED"
+                state = "CAPABILITY_PERFORMANCE_VALIDATED"
                 reasons = []
             else:
-                state = "SOURCE_VERIFIED"
+                state = "CAPABILITY_EVIDENCE_VERIFIED"
                 reasons = ["PERFORMANCE_EVIDENCE_BELOW_VALIDATION_THRESHOLD"]
             if reference_gaps:
                 reasons.append("UNRESOLVED_EVIDENCE_REFERENCES")
             if invalid_reasons:
                 reasons.extend(sorted(set(invalid_reasons)))
+            # Any dangling, mismatched, invalid or duplicate evidence reference taints the
+            # whole capability assertion. A valid record must not mask a bad reference.
+            if reference_gaps or invalid_reasons:
+                state = "CAPABILITY_CLAIMED"
             source_freshness = _freshness(latest_source, now) if latest_source else 0.0
             evaluation_freshness = min(
                 (_freshness(item, now) for item in performance_records), default=0.0)
