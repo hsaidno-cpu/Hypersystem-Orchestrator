@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
 
 type BrowserReport = {
   workload: { nodes: number; edges: number; levels: Record<string, number>; sourceBackedNodes: number; sourceBackedEdges: number; syntheticExtensionNodes: number; syntheticExtensionEdges: number };
@@ -173,7 +174,7 @@ test("500-node / 850-edge render benchmark: runner baseline and low-end emulatio
   await testInfo.attach("hso-360-500-node-benchmark", { path: outputPath, contentType: "application/json" });
 
   const sourceGraph = JSON.parse(
-    await readFile(new URL("../../src/lib/architecture/source-graph.json", import.meta.url), "utf8"),
+    await readFile(resolve(process.cwd(), "src/lib/architecture/source-graph.json"), "utf8"),
   ) as { nodes: unknown[]; edges: unknown[] };
 
   expect(baseline.workload.nodes).toBe(500);
