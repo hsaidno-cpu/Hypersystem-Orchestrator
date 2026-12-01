@@ -176,7 +176,7 @@
       "properties": {
         "schema_version": {"const": "1.1.0"},
         "decision_id": {"type": "string"},
-        "decision_status": {"enum": ["READY", "READY_WITH_COVERAGE_GAPS", "NO_ELIGIBLE_LEAD", "TRANSFER_BLOCKED_CONTEXT_GAP", "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN"]},
+        "decision_status": {"enum": ["READY", "READY_WITH_COVERAGE_GAPS", "NO_ELIGIBLE_LEAD", "TRANSFER_BLOCKED_CONTEXT_GAP", "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN", "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED"]},
         "task_id": {"type": "string"},
         "task_revision": {"type": "string"},
         "task_scope_digest": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},

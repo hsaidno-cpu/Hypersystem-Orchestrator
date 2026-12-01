@@ -80,7 +80,7 @@ def verify_attestation(record: dict[str, Any], trusted_keys: dict[str, str],
         current = now.astimezone(timezone.utc)
     except (KeyError, TypeError, ValueError):
         return False, "INVALID_EVIDENCE_TIMESTAMP"
-    if observed > current.timestamp() * 0 + current:
+    if observed > current:
         skew = (observed - current).total_seconds()
         if skew > int(policy["maximum_future_clock_skew_seconds"]):
             return False, "EVIDENCE_FROM_FUTURE"

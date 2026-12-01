@@ -117,6 +117,12 @@ def handoff_is_complete(previous, task, handoff):
         and all(isinstance(handoff[k], list) for k in list_fields)
     )
 
+def previous_receipt_integrity_valid(previous):
+    if not isinstance(previous, dict) or not isinstance(previous.get("receipt_digest"), str):
+        return False
+    payload = {key: value for key, value in previous.items() if key != "receipt_digest"}
+    return digest(payload) == previous["receipt_digest"]
+
 def resolve(graph, task, previous=None, handoff=None, schema=None, trusted_keys=None, now=None):
     schema = schema or load(SCHEMA_PATH)
     validate(graph, "capability_graph", schema)
@@ -185,24 +191,37 @@ def resolve(graph, task, previous=None, handoff=None, schema=None, trusted_keys=
     active, blocked_next = proposed, None
     transfer_state, transfer_record = "NOT_REQUIRED", None
     if previous_lead and proposed and previous_lead.get("component_id") != proposed["component_id"]:
-        previous_current = next((c for c in eligible if c["component_id"] == previous_lead.get("component_id")), None)
-        if previous_current is None:
-            transfer_state, blocked_next, active = "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN", proposed, None
-        elif handoff_is_complete(previous, task, handoff):
-            transfer_state = "TRANSFER_VERIFIED"
-            transfer_record = {
-                "from_component_id": previous_lead["component_id"],
-                "to_component_id": proposed["component_id"],
-                "previous_decision_id": previous["decision_id"],
-                "transfer_reason": handoff["transfer_reason"],
-                "task_scope_digest": handoff["task_scope_digest"],
-                "context_revision": handoff["context_revision"],
-                "carried_forward": {k: handoff[k] for k in (
-                    "completed_work_refs", "pending_work_refs", "open_risk_refs",
-                    "decision_refs", "artifact_refs", "approval_state_refs")}
-            }
+        previous_id = previous_lead.get("component_id")
+        previous_component = components.get(previous_id)
+        if not previous_receipt_integrity_valid(previous):
+            transfer_state, blocked_next, active = "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED", proposed, None
         else:
-            transfer_state, blocked_next, active = "TRANSFER_BLOCKED_CONTEXT_GAP", proposed, previous_current
+            prior_capabilities = previous_component.get("capabilities", []) if previous_component else []
+            prior_proof = any(
+                assurance_index.get((previous_id, cap["capability_id"]), {}).get("assurance_state")
+                == "PERFORMANCE_VALIDATED"
+                for cap in prior_capabilities
+            )
+            if previous_component is None or not prior_proof:
+                transfer_state, blocked_next, active = "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN", proposed, None
+            elif handoff_is_complete(previous, task, handoff):
+                transfer_state = "TRANSFER_VERIFIED"
+                transfer_record = {
+                    "from_component_id": previous_id,
+                    "to_component_id": proposed["component_id"],
+                    "previous_decision_id": previous["decision_id"],
+                    "transfer_reason": handoff["transfer_reason"],
+                    "task_scope_digest": handoff["task_scope_digest"],
+                    "context_revision": handoff["context_revision"],
+                    "carried_forward": {k: handoff[k] for k in (
+                        "completed_work_refs", "pending_work_refs", "open_risk_refs",
+                        "decision_refs", "artifact_refs", "approval_state_refs")}
+                }
+            else:
+                retained = dict(previous_lead)
+                retained["retained_pending_handoff"] = True
+                active = retained
+                transfer_state, blocked_next = "TRANSFER_BLOCKED_CONTEXT_GAP", proposed
     missing_status = "READY_WITH_COVERAGE_GAPS" if missing else "READY"
     decision_status = (
         transfer_state if transfer_state.startswith("TRANSFER_BLOCKED_")
@@ -212,7 +231,7 @@ def resolve(graph, task, previous=None, handoff=None, schema=None, trusted_keys=
     co_leads = [
         c for c in eligible[1:] if proposed and proposed["score"] - c["score"] <= margin
     ] if proposed and decision_status not in {
-        "TRANSFER_BLOCKED_CONTEXT_GAP", "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN"
+        "TRANSFER_BLOCKED_CONTEXT_GAP", "TRANSFER_BLOCKED_PREVIOUS_LEAD_UNPROVEN", "TRANSFER_BLOCKED_PREVIOUS_RECEIPT_UNVERIFIED"
     } else []
     lead_id = active["component_id"] if active else None
     co_ids = {c["component_id"] for c in co_leads}
