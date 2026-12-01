@@ -58,6 +58,8 @@ def parse_test_results(log_text: str, job_conclusion: str) -> dict[str, Any] | N
         errors = 0
         skipped = 0
         failed_summaries = re.findall(r"FAILED\s*\(([^)]*)\)", log_text, flags=re.IGNORECASE)
+        passed_skips = re.findall(r"OK\s*\(skipped=(\d+)\)", log_text, flags=re.IGNORECASE)
+        skipped += sum(int(value) for value in passed_skips)
         for summary in failed_summaries:
             failures += sum(int(x) for x in re.findall(r"failures=(\d+)", summary))
             errors += sum(int(x) for x in re.findall(r"errors=(\d+)", summary))

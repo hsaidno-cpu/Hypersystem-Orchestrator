@@ -185,7 +185,10 @@ class SourceAttestationCollectorTests(unittest.TestCase):
         self.assertEqual(binding["package_version"], "1.2.3")
         self.assertEqual(binding["source_path"], "plugin.json")
         self.assertEqual(binding["blob_sha"], git_blob_sha(api.manifest_bytes))
-        self.assertEqual(binding["package_digest"], package_tree_digest(api.entries))
+        self.assertEqual(
+            binding["package_digest"],
+            package_tree_digest(git_tree_entries(api.tree_payload, 20000))
+        )
         self.assertEqual(binding["package_digest_algorithm"], "HSAR-GIT-TREE-SHA256-V1")
         valid, reason = verify_attestation(
             row["evidence_record"], KEYS, NOW, load_policy()
@@ -260,6 +263,7 @@ class IndependentPerformanceAttestorTests(unittest.TestCase):
         static_record, static_result = evaluate_static_package(
             api, manifest["sources"][0], source, manifest, KEYS, NOW
         )
+        self.assertEqual(static_result.get("status"), "EVALUATED", static_result)
         self.assertEqual(static_result["outcome"], "PASS")
         self.assertEqual(static_result["sample_size"], 8)
         self.assertEqual(static_record["evidence_type"], "package_integrity_test")
