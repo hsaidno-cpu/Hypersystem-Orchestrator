@@ -56,4 +56,5 @@ class EngineeringComponentRegistryTests(unittest.TestCase):
         self.assertEqual(item["acceptance"][4]["status"], "PARTIAL")
         self.assertEqual(item["acceptance"][5]["status"], "BLOCKED")
         self.assertEqual(item["acceptance"][6]["status"], "BLOCKED")
-        self.assertFalse(any(item["prohibited_actions"] == "shell" for _ in [0]))
+        self.assertIn("arbitrary shell or process execution", item["prohibited_actions"])
+        self.assertIn("self-approval or inference of GOV-01 authority", item["prohibited_actions"])
