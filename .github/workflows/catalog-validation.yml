@@ -78,6 +78,63 @@ jobs:
             /tmp/hso-recovery-receipt.json
           retention-days: 30
 
+  decision-reconciliation:
+    name: HSMART-HSO decision reconciliation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact HSO PR revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned JSON Schema test dependencies
+        run: python -m pip install -r requirements-test.txt
+
+      - name: Clone public HSMART main read-only
+        run: |
+          git clone --no-tags --depth 1 --branch main \
+            https://github.com/hsaidno-cpu/HSMART.git "$RUNNER_TEMP/HSMART"
+          git -C "$RUNNER_TEMP/HSMART" rev-parse HEAD
+
+      - name: Test reconciliation behavior
+        run: python -m unittest discover -s tests -p 'test_decision_reconciliation.py' -v
+
+      - name: Run strict cross-repository reconciliation
+        id: reconcile
+        run: |
+          set +e
+          python tools/reconcile_decision_registry.py \
+            --hsmart-root "$RUNNER_TEMP/HSMART" \
+            --hso-root "$GITHUB_WORKSPACE" \
+            --report-dir "reports/decision-reconciliation"
+          status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          if [ -f "reports/decision-reconciliation/decision-reconciliation.md" ]; then
+            cat "reports/decision-reconciliation/decision-reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
+
+      - name: Upload reconciliation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hso-decision-reconciliation-pr
+          path: reports/decision-reconciliation/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Fail gate when source snapshots do not match
+        if: steps.reconcile.outputs.exit_code != '0'
+        run: |
+          echo "DRIFT/CONFLICT/MISSING_SOURCE: see decision-reconciliation artifact."
+          exit 1
+
   p0-remote-mcp-skill-invocation:
     if: >-
       ${{ github.event_name == 'workflow_dispatch' &&
