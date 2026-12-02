@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/decision-registry.schema.json",
+  "title": "HSO Cross-Ecosystem Decision Registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "registry_version",
+    "authority",
+    "sources",
+    "hsmart_architectural_decisions",
+    "hso_governance_decisions",
+    "identifier_contract",
+    "reconciliation_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "registry_id": {
+      "const": "HSO-GOVERNANCE-DECISION-REGISTRY"
+    },
+    "registry_version": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "authority": {
+      "type": "object"
+    },
+    "sources": {
+      "type": "object"
+    },
+    "hsmart_architectural_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adr_id",
+          "title",
+          "expected_status",
+          "status_authority",
+          "source_path"
+        ],
+        "properties": {
+          "adr_id": {
+            "type": "string",
+            "pattern": "^ADR-[0-9]{3}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_status": {
+            "enum": [
+              "DRAFT",
+              "PROPOSED",
+              "ACCEPTED",
+              "REJECTED",
+              "SUPERSEDED",
+              "WITHDRAWN",
+              "CONFLICTED"
+            ]
+          },
+          "status_authority": {
+            "type": "string"
+          },
+          "source_path": {
+            "type": "string"
+          },
+          "source_version": {
+            "type": "string"
+          },
+          "approval_record_id": {
+            "type": "string"
+          },
+          "approval_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "approval_authority": {
+            "type": "string"
+          },
+          "acceptance_scope": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "hso_governance_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "record_id",
+          "title",
+          "decision_status",
+          "decision_type",
+          "source_kind",
+          "notion_page_url"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "pattern": "^HSO-DC-[0-9]{4}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision_status": {
+            "enum": [
+              "DRAFT",
+              "PROPOSED",
+              "UNDER_REVIEW",
+              "PENDING_APPROVAL",
+              "ACCEPTED",
+              "REJECTED",
+              "SUPERSEDED",
+              "WITHDRAWN",
+              "CONFLICTED"
+            ]
+          },
+          "decision_type": {
+            "type": "string"
+          },
+          "decision_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "source_kind": {
+            "const": "NOTION_DECISION_LOG_SNAPSHOT"
+          },
+          "notion_page_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "rationale_summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "identifier_contract": {
+      "type": "object"
+    },
+    "reconciliation_policy": {
+      "type": "object"
+    }
+  }
+}
