@@ -1,0 +1,25 @@
+# OpenTofu/Terraform local files
+**/.terraform/*
+**/.terraform.lock.hcl
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/crash.log
+**/crash.*.log
+**/override.tf
+**/override.tf.json
+**/*_override.tf
+**/*_override.tf.json
+
+# Real variable files and provider credentials
+**/terraform.tfvars
+**/terraform.tfvars.json
+**/*.auto.tfvars
+**/*.auto.tfvars.json
+**/*.pem
+**/*.key
+**/oci.config
+**/.oci/
+
+# Keep the safe template
+!**/terraform.tfvars.example
