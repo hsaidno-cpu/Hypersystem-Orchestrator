@@ -3,14 +3,14 @@
 **Status:** PROPOSED_IN_PARENT_CATALOG_DRAFT_PR  
 **Canonical child:** `hsaidno-cpu/hso-openclaw-bridge` (PRIVATE)  
 **Child PR:** #1 DRAFT  
-**Source head:** `3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa`  
-**Exact-head CI:** run 46789734665 PASS
+**Source head:** `88a90cd2437b22cea5bc1fe70c1412902d9e6191`  
+**Exact-head CI:** run 46792462161 PASS
 
 ## Source and identity
 - [x] Dedicated private child repository created under `hsaidno-cpu`.
 - [x] Child source identity, branch and exact head pinned in the proposal registry.
 - [x] Initial source architecture, MCP baseline, security policy, setup guide and acceptance matrix added.
-- [x] Exact-head CI passed on Node 24.22.1 and 26.12.1.
+- [x] Exact-head CI passed on Node 24.22.1 and 26.12.1, including two real MCP stdio client/server integration tests and npm audit with zero vulnerabilities.
 - [ ] Child implementation PR reviewed and merged by separate GOV-01 decision.
 - [ ] Release tag and immutable release attestation created after source acceptance.
 
