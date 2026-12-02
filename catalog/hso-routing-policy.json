@@ -114,6 +114,18 @@
         "plugin.skill.invoke.fullstack-it-ai-engineering"
       ],
       "decision_rationale": "Single primary owner for fullstack software, IT/platform, cloud/reliability/security and AI engineering. Declarative route only: package is USER/PRIVATE, there is no authenticated HSO host adapter or invocation receipt, and this exact capability is intentionally absent from hso-runtime-capabilities.json. HSO must return BLOCKED_CAPABILITY until host indexing, auth scope, exact-version invocation and a host-native receipt are verified. Delegate distinct artifacts to SDO, SKILL ANALYZER, A.S.F.R.E.E, Evaluator Team or HSAR Data Analytics."
+    },
+    "security.external_assessment": {
+      "rule_id": "ROUTE-SECURITY-EXTERNAL-001",
+      "primary_owner": "external-security-research-orchestrator",
+      "supporting_specialists": [
+        "evaluator-team"
+      ],
+      "action_id": "plugin.skill.invoke",
+      "required_capabilities": [
+        "plugin.skill.invoke"
+      ],
+      "decision_rationale": "ESRO owns the external security assessment workflow and findings. Evaluator Team may provide a distinct independent quality judgement on the final report. Routing is declarative only: HSO must fail closed until an authenticated host adapter, exact invocation capability and receipt are verified. ESRO must run the written authorization/scope gate before active testing; no generic scanner or privilege fallback is implied."
     }
   }
 }

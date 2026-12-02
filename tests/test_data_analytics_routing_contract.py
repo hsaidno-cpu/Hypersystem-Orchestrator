@@ -22,7 +22,7 @@ class DataAnalyticsRoutingContractTests(unittest.TestCase):
     def test_hsar_catalog_identity_and_expected_count(self):
         rows = self.catalog["plugins"]
         self.assertEqual(self.catalog["expected_plugin_count"], len(rows))
-        self.assertEqual(self.catalog["expected_plugin_count"], 27)
+        self.assertEqual(self.catalog["expected_plugin_count"], 28)
         row = next(x for x in rows if x["plugin_key"] == "hsar")
         self.assertEqual(row["plugin_creator_id"], "plugins_6b07184f648081918f51a8495b59deac")
         self.assertEqual(row["platform_package_version"], "0.6.1")

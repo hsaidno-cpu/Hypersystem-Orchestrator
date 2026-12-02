@@ -5,7 +5,7 @@ test("WebGL workspace supports LOD, inspection, snap editing, local links and ex
   await page.goto("/");
 
   await expect(page.getByRole("heading", { name: "Lightweight 3D Rendering Core" })).toBeVisible();
-  await expect(page.getByText("54/69 objek")).toBeVisible();
+  await expect(page.getByText("57/72 objek")).toBeVisible();
 
   const hasWebGL = await page.locator("canvas").evaluate((canvas) => {
     const element = canvas as HTMLCanvasElement;
@@ -14,7 +14,7 @@ test("WebGL workspace supports LOD, inspection, snap editing, local links and ex
   expect(hasWebGL).toBe(true);
 
   await page.getByRole("button", { name: "L3" }).click();
-  await expect(page.getByText("69/69 objek")).toBeVisible();
+  await expect(page.getByText("72/72 objek")).toBeVisible();
 
   await page.getByRole("button", { name: /SKILL ANALYZER/ }).click();
   await expect(page.locator(".arch-inspector-title h3")).toHaveText("SKILL ANALYZER");
@@ -40,7 +40,7 @@ test("WebGL workspace supports LOD, inspection, snap editing, local links and ex
   const filePath = testInfo.outputPath("hso-local-draft.json");
   await download.saveAs(filePath);
   const graph = JSON.parse(await readFile(filePath, "utf8")) as { nodes: unknown[]; edges: unknown[] };
-  expect(graph.nodes).toHaveLength(70);
-  expect(graph.edges).toHaveLength(95);
+  expect(graph.nodes).toHaveLength(73);
+  expect(graph.edges).toHaveLength(98);
   await testInfo.attach("local-draft-export", { path: filePath, contentType: "application/json" });
 });

@@ -17,9 +17,11 @@ The renderer consumes a deterministic, read-only projection generated from:
 - \`catalog/compatibility-matrix.json\` — declared cross-plugin handoffs.
 - \`catalog/distribution-registry.json\` — package status, version metadata and dependency-assessment state.
 
-The generated snapshot currently includes 26 plugin identities, 10 external repository records, 6 governance/catalog objects, 7 Mission Control/Observatory components and 15 integration connector blocks. The HSO parent repository itself is the root platform node.
+The generated snapshot at the ESRO registry baseline includes 28 plugin identities, 11 external repository records, 6 governance/catalog objects, 7 Mission Control/Observatory components and 15 integration connector blocks: 72 nodes and 96 edges including the HSO root and four containers. The HSO parent repository itself is the root platform node.
 
 This is a **source snapshot**, not a live database or runtime graph. All node runtime statuses remain \`UNKNOWN\`. A repository pin is evidence of a recorded source reference, not proof that the remote source is current, package bytes match, a host has installed the plugin, or a call can execute. Registry integration edges represent declared mappings and handoffs only.
+
+Each snapshot pins registry evidence to an immutable parent commit that actually contains the referenced catalog rows. For the current ESRO baseline, the pin is `a4bd20b39fd17bba90ae65b680879fb5f22d7292`. A source pin is a reproducible content reference, not proof of runtime invocation.
 
 Run the generator and check for deterministic drift:
 
@@ -89,7 +91,7 @@ Automated browser coverage:
 - WebGL disabled: verify that the 2D object stack and inspector remain usable through the Canvas fallback.
 - Responsive: narrow 390×844 viewport, no horizontal page overflow, object-stack navigation and L3 visibility.
 - Server route: unauthenticated request to `/architecture` must redirect to `/login`; the test uses a local mock Supabase Auth endpoint that returns 401 and does not use production credentials.
-- Representative source-anchored render workload: preserve the 69-node / 93-edge HSO source snapshot, then add 431 deterministic synthetic extension nodes and 757 synthetic edges for exactly 500 nodes / 850 edges (L0=1, L1=4, L2=360, L3=135). The full graph remains `DEMO_FIXTURE` / non-authoritative, and node runtime status remains `UNKNOWN`. The benchmark records the runner baseline and a separately labelled low-end approximation.
+- Representative source-anchored render workload: preserve the 72-node / 96-edge HSO source snapshot, then add 428 deterministic synthetic extension nodes and 754 synthetic edges for exactly 500 nodes / 850 edges (L0=1, L1=4, L2=360, L3=135). The full graph remains `DEMO_FIXTURE` / non-authoritative, and node runtime status remains `UNKNOWN`. The benchmark records the runner baseline and a separately labelled low-end approximation.
 
 Benchmark fields include R3F `useFrame` inter-callback intervals during scripted pointer/orbit movement (including scheduling gaps, therefore not a sustained FPS measure), synchronous `WebGLRenderer.render` submission duration, renderer draw calls, renderer geometry/texture counters, first sampled interaction-frame time, JavaScript resource transfer bytes with browser cache disabled, and click-to-inspector latency over a 500-row object stack.
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from build_architecture_snapshot import build_graph  # noqa: E402
+from build_architecture_snapshot import DEFAULT_SOURCE_COMMIT, build_graph  # noqa: E402
 from validate_architecture_graph import validate_graph_document  # noqa: E402
 
 
@@ -26,9 +26,17 @@ class ArchitectureSnapshotTests(unittest.TestCase):
             node for node in self.graph["nodes"]
             if node["id"].startswith("contract-int-")
         ]
-        self.assertEqual(len(plugin_nodes), 26)
-        self.assertEqual(len(repository_nodes), 10)
+        self.assertEqual(len(plugin_nodes), 28)
+        self.assertEqual(len(repository_nodes), 11)
         self.assertEqual(len(integration_nodes), 15)
+
+    def test_registry_evidence_uses_a_commit_that_contains_the_registry_records(self) -> None:
+        self.assertEqual(self.graph["snapshot"]["source_commit"], DEFAULT_SOURCE_COMMIT)
+        esro_edge = next(
+            edge for edge in self.graph["edges"]
+            if edge["id"] == "contains-plugin-external-security-research-orchestrator"
+        )
+        self.assertIn(f"/blob/{DEFAULT_SOURCE_COMMIT}/catalog/plugins.json", esro_edge["evidence_ref"])
 
     def test_source_snapshot_never_claims_runtime_health(self) -> None:
         self.assertEqual(self.graph["snapshot"]["mode"], "SOURCE_SNAPSHOT")
