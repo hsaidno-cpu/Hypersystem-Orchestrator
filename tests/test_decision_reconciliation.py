@@ -35,8 +35,14 @@ class DecisionReconciliationTests(unittest.TestCase):
             encoding="utf-8",
         )
         registry = {
+            "schema_version": "1.0.0",
             "registry_id": "HSO-GOVERNANCE-DECISION-REGISTRY",
             "registry_version": "0.1.0",
+            "purpose": "Test-only fixture for deterministic reconciliation tests.",
+            "authority": {},
+            "sources": {},
+            "identifier_contract": {},
+            "reconciliation_policy": {},
             "hsmart_architectural_decisions": [
                 {
                     "adr_id": "ADR-001",
