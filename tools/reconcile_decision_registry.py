@@ -111,15 +111,37 @@ def parse_adr_detail(path: Path) -> dict[str, Any]:
     }
 
 
-def load_registry(path: Path) -> dict[str, Any]:
+def load_registry(path: Path, schema_path: Path) -> dict[str, Any]:
     if not path.is_file():
         raise ReconciliationError(f"Missing HSO decision registry: {path}")
+    if not schema_path.is_file():
+        raise ReconciliationError(f"Missing HSO decision registry schema: {schema_path}")
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
-        raise ReconciliationError(f"Invalid decision registry JSON: {exc}") from exc
-    if payload.get("registry_id") != "HSO-GOVERNANCE-DECISION-REGISTRY":
-        raise ReconciliationError("Unexpected HSO registry_id")
+        raise ReconciliationError(f"Invalid registry/schema JSON: {exc}") from exc
+    try:
+        from jsonschema import Draft202012Validator
+    except ImportError as exc:
+        raise ReconciliationError(
+            "jsonschema is required; install the pinned requirements-test.txt dependencies"
+        ) from exc
+    try:
+        Draft202012Validator.check_schema(schema)
+    except Exception as exc:
+        raise ReconciliationError(f"Invalid decision registry JSON Schema: {exc}") from exc
+    validator = Draft202012Validator(schema)
+    errors = sorted(
+        validator.iter_errors(payload),
+        key=lambda error: tuple(str(part) for part in error.absolute_path),
+    )
+    if errors:
+        error = errors[0]
+        pointer = "/" + "/".join(str(part) for part in error.absolute_path)
+        raise ReconciliationError(
+            f"Decision registry schema validation failed at {pointer or '/'}: {error.message}"
+        )
     return payload
 
 
@@ -135,7 +157,8 @@ def check_unique(items: list[dict[str, Any]], key: str, label: str) -> None:
 
 
 def reconcile(hsmart_root: Path, registry_path: Path, hso_root: Path) -> dict[str, Any]:
-    registry = load_registry(registry_path)
+    schema_path = hso_root / "contracts/decision-registry.schema.json"
+    registry = load_registry(registry_path, schema_path)
     index_path = hsmart_root / "docs/architecture/DECISION-LOG.md"
     detail_path = hsmart_root / "docs/architecture/adr/ADR-011-implementation-stack-and-infrastructure.md"
     index = parse_decision_log(index_path)
