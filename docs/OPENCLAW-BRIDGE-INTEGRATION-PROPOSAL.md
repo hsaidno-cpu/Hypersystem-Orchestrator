@@ -4,8 +4,8 @@
 **Canonical child repository:** [hsaidno-cpu/hso-openclaw-bridge](https://github.com/hsaidno-cpu/hso-openclaw-bridge) (PRIVATE)  
 **Child implementation PR:** [#1](https://github.com/hsaidno-cpu/hso-openclaw-bridge/pull/1) (DRAFT)  
 **Pinned source branch:** `feat/openclaw-mcp-stdio-baseline`  
-**Pinned source head:** `3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa`  
-**Exact-head CI:** [run 46789734665](https://github.com/hsaidno-cpu/hso-openclaw-bridge/actions/runs/46789734665) — PASS  
+**Pinned source head:** `88a90cd2437b22cea5bc1fe70c1412902d9e6191`  
+**Exact-head CI:** [run 46792462161](https://github.com/hsaidno-cpu/hso-openclaw-bridge/actions/runs/46792462161) — PASS  
 **Lifecycle:** IMPLEMENTATION_BASELINE  
 **Acceptance:** PARTIAL  
 **Runtime:** NOT_CONNECTED  
@@ -143,7 +143,9 @@ Passing G1 or G2 does not imply G3-G5. No production dispatch is part of this pr
 
 ## 8. Exact-head evidence and open blockers
 
-The child PR exact head `3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa` passed CI run 46789734665 on both Node 24.22.1 and Node 26.12.1. Dependency installation, source syntax checks and the five unit tests passed.
+The child PR exact head `88a90cd2437b22cea5bc1fe70c1412902d9e6191` passed CI run 46792462161 on both Node 24.22.1 and Node 26.12.1. Seven tests passed, including two real MCP stdio client/server integration cases that launched the child process, completed the protocol handshake, listed the exact two tools, invoked status and synthetic preview, rejected a production target and an undeclared extra field, and shut the child process down cleanly. `npm audit --audit-level=high` reported zero vulnerabilities.
+
+The HSO runtime currently executes through a Python engine in GitHub Actions. Mission Control/Supabase endpoints are synchronization and read-model surfaces, not a general-purpose remote task-dispatch API. No accepted HSO command endpoint is available for the bridge to call. A separately governed HSO API service, principal mapping and approval verification are required before remote task submission can be enabled.
 
 Still NOT_RUN or BLOCKED:
 - actual OpenClaw installation and host MCP probe;
