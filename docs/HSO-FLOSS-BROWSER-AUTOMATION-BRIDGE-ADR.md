@@ -12,7 +12,7 @@
 Adopt a HSO-operated, FLOSS-first browser automation stack:
 
 1. **Browser Use OSS 1.0.9 (MIT)** as the primary natural-language browser-agent library.
-2. **Playwright (Apache-2.0)** as the deterministic browser automation and test substrate.
+2. **Playwright 1.65.2 (Apache-2.0)** as the deterministic browser automation and test substrate.
 3. **HSO-owned Browser Automation MCP/API adapter** as the only browser-control interface exposed to HSO agents and HACP.
 4. **Self-managed Chromium** running in an isolated worker container.
 5. **HSO Browser Profile Manager** for encrypted, scoped, revocable and expiring authenticated browser sessions.
@@ -37,7 +37,7 @@ The 1.0.9 release was published on 26 November 2026 with PyPI provenance pointin
 
 ### Playwright — deterministic execution layer
 
-Use Playwright under Apache-2.0 for deterministic page inspection, navigation, locators, screenshots, downloads, and fixture acceptance. Pin an exact stable release together with its browser build. The browser image and Playwright package must be version-matched.
+Use Playwright under Apache-2.0 for deterministic page inspection, navigation, locators, screenshots, downloads, and fixture acceptance. Pin exactly `playwright==1.65.2` together with its matching browser build. This stable release was published by the official Playwright project on 1 December 2026; do not use the 1.66.0 alpha line in production.
 
 Do not adopt the current `@playwright/mcp` package as the baseline without a separate compatibility review: its package metadata currently pins a Playwright prerelease build. HSO should own a narrow MCP/API adapter implemented against a stable Playwright release. That avoids making an upstream prerelease MCP package a core runtime dependency.
 
@@ -150,7 +150,7 @@ These are initial engineering ceilings, not measured safe limits. Benchmark them
 | Component | Selected line | License | Verification |
 | --- | --- | --- | --- |
 | Browser Use | 1.0.9 | MIT | PyPI release and provenance |
-| Playwright | Exact stable release to be pinned in implementation | Apache-2.0 | Official repository |
+| Playwright | 1.65.2 | Apache-2.0 | Official release v1.65.2, 1 Dec 2026 |
 | HSO adapter | To be implemented | HSO-selected FLOSS license | Own source and SBOM |
 | Chromium | Exact distro/browser build to be pinned | BSD-style and third-party notices | Upstream Chromium notices |
 | Model provider | Optional | Separate per-model review | HSAR model license record |
