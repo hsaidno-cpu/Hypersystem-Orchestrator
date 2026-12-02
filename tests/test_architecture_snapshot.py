@@ -45,7 +45,7 @@ class ArchitectureSnapshotTests(unittest.TestCase):
         self.assertEqual(component["attributes"]["runtime_state"], "NOT_CONNECTED")
         self.assertEqual(
             component["attributes"]["source_head_sha"],
-            "3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa",
+            "88a90cd2437b22cea5bc1fe70c1412902d9e6191",
         )
         self.assertIn(
             f"/blob/{DEFAULT_SOURCE_COMMIT}/catalog/engineering-components.json",
