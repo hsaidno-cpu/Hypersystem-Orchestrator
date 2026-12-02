@@ -47,7 +47,7 @@ class EngineeringComponentRegistryTests(unittest.TestCase):
         self.assertEqual(repo["status"], "implementation_baseline_pending_acceptance")
         self.assertEqual(item["canonical_repository"], "hsaidno-cpu/hso-openclaw-bridge")
         self.assertEqual(item["repository_visibility"], "private")
-        self.assertEqual(item["source_head_sha"], "3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa")
+        self.assertEqual(item["source_head_sha"], "88a90cd2437b22cea5bc1fe70c1412902d9e6191")
         self.assertEqual(item["runtime_state"], "NOT_CONNECTED")
         self.assertEqual(item["registration_state"], "PROPOSED_IN_PARENT_CATALOG_DRAFT_PR")
         self.assertTrue(item["pull_request"]["draft"])
