@@ -12,6 +12,11 @@ class DecisionReconciliationTests(unittest.TestCase):
         hso = root / "hso"
         (hsmart / "docs/architecture/adr").mkdir(parents=True)
         (hso / "docs/governance").mkdir(parents=True)
+        (hso / "contracts").mkdir(parents=True)
+        schema_source = Path(__file__).resolve().parents[1] / "contracts/decision-registry.schema.json"
+        (hso / "contracts/decision-registry.schema.json").write_text(
+            schema_source.read_text(encoding="utf-8"), encoding="utf-8"
+        )
 
         (hsmart / "docs/architecture/DECISION-LOG.md").write_text(
             "| ADR | Decision | Status |\n"
@@ -37,12 +42,14 @@ class DecisionReconciliationTests(unittest.TestCase):
                     "adr_id": "ADR-001",
                     "title": "Modular monolith first; extract services by evidence",
                     "expected_status": "ACCEPTED",
+                    "status_authority": "HSMART_DECISION_LOG_SUMMARY",
                     "source_path": "docs/architecture/DECISION-LOG.md",
                 },
                 {
                     "adr_id": "ADR-011",
                     "title": "MVP application stack and infrastructure direction",
                     "expected_status": "ACCEPTED",
+                    "status_authority": "HSMART_ADR_DETAIL_AND_GOV01_APPROVAL_RECORD",
                     "source_path": "docs/architecture/adr/ADR-011-implementation-stack-and-infrastructure.md",
                     "source_version": "1.2.0",
                     "approval_record_id": "HSMART-GOV-DEC-2026-11-22-002",
@@ -105,6 +112,19 @@ class DecisionReconciliationTests(unittest.TestCase):
                 reconcile(
                     hsmart, hso / "docs/governance/decision-registry.json", hso
                 )
+
+    def test_invalid_registry_schema_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            hsmart, hso = self.build_fixture(
+                root, "Accepted by GOV-01 — internal KM1 technical baseline"
+            )
+            registry_path = hso / "docs/governance/decision-registry.json"
+            payload = json.loads(registry_path.read_text(encoding="utf-8"))
+            payload["hsmart_architectural_decisions"][0].pop("status_authority")
+            registry_path.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaises(ReconciliationError):
+                reconcile(hsmart, registry_path, hso)
 
 
 if __name__ == "__main__":
