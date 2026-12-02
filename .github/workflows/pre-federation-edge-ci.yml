@@ -5,12 +5,24 @@ on:
     paths:
       - "supabase/functions/pre-core-federation/**"
       - "supabase/migrations/*pre_release_private_artifact_bucket*"
+      - "supabase/migrations/*pre_rpeds_package_runtime_acceptance*"
+      - "supabase/migrations/*pre_host_runtime_attestation*"
+      - "supabase/rollback/**"
+      - "supabase/diagnostics/pre_rpeds_migration_rollback_*.sql"
+      - "tools/test_pre_rpeds_migration_rollback.sh"
+      - "supabase/diagnostics/pre_rpeds_package_runtime_acceptance_preflight.sql"
       - ".github/workflows/pre-federation-edge-ci.yml"
   push:
     branches: [main]
     paths:
       - "supabase/functions/pre-core-federation/**"
       - "supabase/migrations/*pre_release_private_artifact_bucket*"
+      - "supabase/migrations/*pre_rpeds_package_runtime_acceptance*"
+      - "supabase/migrations/*pre_host_runtime_attestation*"
+      - "supabase/rollback/**"
+      - "supabase/diagnostics/pre_rpeds_migration_rollback_*.sql"
+      - "tools/test_pre_rpeds_migration_rollback.sh"
+      - "supabase/diagnostics/pre_rpeds_package_runtime_acceptance_preflight.sql"
       - ".github/workflows/pre-federation-edge-ci.yml"
 
 permissions:
@@ -19,6 +31,17 @@ permissions:
 jobs:
   deno-check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Check out HSO
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -26,5 +49,13 @@ jobs:
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed
         with:
           deno-version: v2.x
-      - name: Type-check federation Edge Function
-        run: deno check supabase/functions/pre-core-federation/index.ts
+      - name: Type-check federation Edge Function and runtime verifier
+        run: deno check supabase/functions/pre-core-federation/index.ts supabase/functions/pre-core-federation/contract.ts supabase/functions/pre-core-federation/runtime-attestation.ts
+      - name: Run Deno contract, cryptographic and HTTP integration tests
+        run: deno test --allow-net --allow-env supabase/functions/pre-core-federation/contract.test.ts supabase/functions/pre-core-federation/runtime-attestation.test.ts supabase/functions/pre-core-federation/index.integration.test.ts
+      - name: Run federation Python client tests
+        run: python -m unittest discover -s tests -p "test_pre_rpeds_*.py"
+      - name: Rehearse V2/V3 and rollback on disposable PostgreSQL 16
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        run: bash tools/test_pre_rpeds_migration_rollback.sh
