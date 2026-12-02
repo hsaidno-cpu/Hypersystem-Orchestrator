@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_inventory_date": "2026-11-27",
+  "last_inventory_date": "2026-12-02",
   "repositories": [
     {
       "repository_id": "hypersystem-orchestrator",
@@ -220,6 +220,23 @@
       ],
       "verified_artifact": "Private standalone TypeScript engineering component. Exact feature branch head de70b0042c4147e86c60e1e8a4563d06e47cfafb passed GitHub Actions typecheck, 6 test files / 24 tests, and build on 2026-12-01. PR #1 is draft. Live Obsidian vault connectivity, host acceptance, Supabase provisioning, canonical HSAR API conformance and release status remain unverified.",
       "notes": "Platform integration component, not a ChatGPT plugin identity. Not added to catalog/plugins.json, not a submodule, and not distributable. Promote registration only after GOV-01 approves the parent PR and host acceptance evidence."
+    },
+    {
+      "repository_id": "hso-openclaw-bridge",
+      "full_name": "hsaidno-cpu/hso-openclaw-bridge",
+      "url": "https://github.com/hsaidno-cpu/hso-openclaw-bridge",
+      "visibility": "private",
+      "default_branch": "main",
+      "role": "ecosystem_integration_component_source",
+      "status": "implementation_baseline_pending_acceptance",
+      "reviewed_branch": "feat/openclaw-mcp-stdio-baseline",
+      "reviewed_branch_head": "3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa",
+      "draft_pull_request": "https://github.com/hsaidno-cpu/hso-openclaw-bridge/pull/1",
+      "exact_head_ci": [
+        "https://github.com/hsaidno-cpu/hso-openclaw-bridge/actions/runs/46789734665"
+      ],
+      "verified_artifact": "Private standalone MCP stdio engineering component. Exact feature branch head 3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa passed GitHub Actions CI run 46789734665 on Node 24.22.1 and 26.12.1, including dependency install, syntax checks and five unit tests. Child PR #1 remains draft. OpenClaw host invocation, HSO API authentication, GOV-01 permit integration, signed host receipt and target read-back remain unverified.",
+      "notes": "External agent-runtime integration component, not a ChatGPT plugin identity, not a Git submodule and not installable/distributable. Runtime remains disconnected. Promote registration only through separate GOV-01 decisions after host and security acceptance."
     }
   ],
   "search_scope": {
