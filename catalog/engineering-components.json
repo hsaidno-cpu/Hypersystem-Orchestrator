@@ -155,7 +155,7 @@
       "canonical_repository": "hsaidno-cpu/hso-openclaw-bridge",
       "repository_visibility": "private",
       "source_branch": "feat/openclaw-mcp-stdio-baseline",
-      "source_head_sha": "3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa",
+      "source_head_sha": "88a90cd2437b22cea5bc1fe70c1412902d9e6191",
       "pull_request": {
         "number": 1,
         "url": "https://github.com/hsaidno-cpu/hso-openclaw-bridge/pull/1",
@@ -168,12 +168,12 @@
       "ci_evidence": [
         {
           "workflow": "CI",
-          "run_id": 46789734665,
+          "run_id": 46792462161,
           "event": "pull_request",
           "conclusion": "success",
-          "exact_head_sha": "3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa",
-          "evidence_url": "https://github.com/hsaidno-cpu/hso-openclaw-bridge/actions/runs/46789734665",
-          "test_summary": "Node 24.22.1 and 26.12.1 matrix passed; dependency installation, syntax checks and all 5 Node.js unit tests succeeded."
+          "exact_head_sha": "88a90cd2437b22cea5bc1fe70c1412902d9e6191",
+          "evidence_url": "https://github.com/hsaidno-cpu/hso-openclaw-bridge/actions/runs/46792462161",
+          "test_summary": "Node 24.22.1 and 26.12.1 passed; 7 tests total including 2 live MCP stdio client/server integration cases covering initialize, tools/list, status/preview tools/call, strict schema rejection and clean shutdown; npm audit found 0 vulnerabilities."
         }
       ],
       "intended_systems": [
@@ -207,17 +207,17 @@
         {
           "id": "AC-02",
           "status": "PARTIAL",
-          "evidence": "Local MCP stdio server and two bounded tools are implemented; MCP Inspector and OpenClaw host acceptance have not been run."
+          "evidence": "Official MCP SDK client integration tests passed against the real child-process stdio server: initialize, tools/list, tools/call and clean shutdown. The OpenClaw Gateway host probe and MCP Inspector acceptance are still NOT_RUN."
         },
         {
           "id": "AC-03",
           "status": "PASS",
-          "evidence": "Closed Zod schemas, synthetic-only SANDBOX target restriction, and negative input cases are covered by 5 passing Node.js unit tests."
+          "evidence": "Five policy unit tests plus real MCP calls reject extra undeclared properties and a production target/environment; both Node runtime CI jobs passed."
         },
         {
           "id": "AC-04",
           "status": "PASS",
-          "evidence": "Exact-head CI run 46789734665 passed on Node 24.22.1 and 26.12.1, including dependency install, syntax checks and tests."
+          "evidence": "The live MCP server child process completed initialize, tools/list and tool calls on Node 24.22.1 and 26.12.1 in exact-head CI run 46792462161; npm audit reports 0 vulnerabilities."
         },
         {
           "id": "AC-05",
@@ -251,7 +251,7 @@
         }
       ],
       "blockers": [
-        "OpenClaw installation and host-level MCP acceptance have not been executed against a named OpenClaw version and dedicated HSO agent.",
+        "OpenClaw Gateway installation and host-level MCP acceptance have not been run against a named OpenClaw release and dedicated HSO agent; the current proof is SDK-client-to-server protocol acceptance only.",
         "HSO authenticated control-plane API endpoint and versioned request/response contract are not configured for this component.",
         "Dedicated service identity, exact OAuth issuer/audience/subject/client, least-privilege scope and secret-manager references are not provisioned.",
         "GOV-01 authorization verifier and durable one-time nonce/lease service are not integrated.",
@@ -271,7 +271,7 @@
         "automatic retries after ambiguous non-idempotent dispatch",
         "increase of runtime autonomy"
       ],
-      "last_verified": "2026-12-02T01:47:20.537Z",
+      "last_verified": "2026-12-02T02:06:45.359Z",
       "registration_state": "PROPOSED_IN_PARENT_CATALOG_DRAFT_PR"
     }
   ]
