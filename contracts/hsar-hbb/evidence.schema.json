@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hsar-hbb/evidence.schema.json",
+  "title": "HSAR-HBB Evidence Manifest",
+  "description": "Provenance-aware evidence registry. Traceability and coverage do not by themselves prove truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "captured_at",
+    "scope",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    }
+  },
+  "$defs": {
+    "claim_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "stance"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "pattern": "^HBB-CLM-[A-Z0-9-]{1,64}$"
+        },
+        "stance": {
+          "enum": [
+            "SUPPORTS",
+            "CONTRADICTS",
+            "CONTEXT"
+          ]
+        },
+        "locator_within_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_locator",
+        "source_type",
+        "source_authority",
+        "source_family_id",
+        "captured_at",
+        "provenance_status",
+        "integrity_status",
+        "signature_status",
+        "collector_identity",
+        "retrieval_method",
+        "claim_links",
+        "limitations"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^HBB-EVD-[A-Z0-9-]{1,64}$"
+        },
+        "source_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "OFFICIAL_DOCUMENTATION",
+            "PRIMARY_DATA",
+            "SOURCE_CODE",
+            "GIT_COMMIT",
+            "CI_TEST_OUTPUT",
+            "HOST_RUNTIME_RECEIPT",
+            "API_RESPONSE",
+            "PEER_REVIEW",
+            "SECONDARY_PUBLICATION",
+            "USER_SUPPLIED_FILE",
+            "INTERNAL_SUMMARY",
+            "DERIVED_ARTIFACT",
+            "OTHER"
+          ]
+        },
+        "source_authority": {
+          "enum": [
+            "PRIMARY_OFFICIAL",
+            "PRIMARY_RUNTIME",
+            "PRIMARY_DATA",
+            "INDEPENDENT_SECONDARY",
+            "SECONDARY",
+            "USER_SUPPLIED",
+            "INTERNAL_DERIVED",
+            "UNKNOWN"
+          ]
+        },
+        "source_owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_family_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "content_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^([A-Fa-f0-9]{64})?$"
+        },
+        "provenance_status": {
+          "enum": [
+            "VERIFIED_PRIMARY",
+            "VERIFIED_SECONDARY",
+            "USER_SUPPLIED_UNVERIFIED",
+            "INTERNAL_DERIVED",
+            "UNRESOLVED"
+          ]
+        },
+        "integrity_status": {
+          "enum": [
+            "MATCH",
+            "MISMATCH",
+            "NOT_CHECKED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "signature_status": {
+          "enum": [
+            "VALID",
+            "INVALID",
+            "NOT_PRESENT",
+            "NOT_APPLICABLE",
+            "NOT_CHECKED"
+          ]
+        },
+        "collector_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieval_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim_link"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sensitivity": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "RESTRICTED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    }
+  }
+}

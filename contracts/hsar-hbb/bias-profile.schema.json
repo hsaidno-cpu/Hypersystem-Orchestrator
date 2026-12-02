@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hsar-hbb/bias-profile.schema.json",
+  "title": "HSAR-HBB Bias Exposure Profile",
+  "description": "Dimension-level bias exposure observations. Not a calibrated probability and not proof of bias absence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "assessed_at",
+    "scope",
+    "dimensions",
+    "aggregate_max_observed_exposure"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/dimension"
+      }
+    },
+    "aggregate_max_observed_exposure": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+    },
+    "aggregate_semantics": {
+      "const": "MAX_OBSERVED_SEVERITY_NOT_PROBABILITY"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bias_type",
+        "test_status",
+        "severity",
+        "affected_claim_ids",
+        "evidence_ids",
+        "rationale"
+      ],
+      "properties": {
+        "bias_type": {
+          "enum": [
+            "CONFIRMATION",
+            "SELECTION",
+            "SURVIVORSHIP",
+            "SOURCE_CONCENTRATION",
+            "CITATION_ECHO",
+            "ANCHORING",
+            "FRAMING",
+            "ORDER_EFFECT",
+            "OMISSION",
+            "MEASUREMENT",
+            "LABEL",
+            "TEMPORAL_OR_LOOKAHEAD",
+            "BENCHMARK_LEAKAGE",
+            "EVALUATOR_COMMON_MODE",
+            "BASE_RATE_NEGLECT",
+            "FALSE_EQUIVALENCE",
+            "SIMPSONS_PARADOX",
+            "OTHER"
+          ]
+        },
+        "test_status": {
+          "enum": [
+            "TESTED_DETECTED",
+            "TESTED_NOT_DETECTED_IN_SCOPE",
+            "NOT_TESTED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "severity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 4
+        },
+        "affected_claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^HBB-CLM-[A-Z0-9-]{1,64}$"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mechanism_or_direction": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mitigation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

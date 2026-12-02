@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hsar-hbb/claim.schema.json",
+  "title": "HSAR-HBB Frozen Analysis and Claim Register",
+  "description": "Frozen producer output plus complete material-claim inventory. Extraction is not adjudication.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "analysis_run",
+    "frozen_report",
+    "extracted_at",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]{2,127}$"
+    },
+    "analysis_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer_id",
+        "host_id",
+        "run_id"
+      ],
+      "properties": {
+        "producer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plugin_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_or_skill_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^([A-Fa-f0-9]{64})?$"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "frozen_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_ref",
+        "sha256",
+        "frozen_at",
+        "scope"
+      ],
+      "properties": {
+        "artifact_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "frozen_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision_context": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "extracted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    }
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "statement",
+        "claim_type",
+        "origin_type",
+        "materiality",
+        "decision_critical",
+        "output_locator",
+        "evidence_ids",
+        "expected_evidence_standard"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "pattern": "^HBB-CLM-[A-Z0-9-]{1,64}$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_type": {
+          "enum": [
+            "FACTUAL",
+            "QUANTITATIVE",
+            "CAUSAL",
+            "PREDICTIVE",
+            "INTERPRETIVE",
+            "RECOMMENDATION",
+            "EXECUTION_STATUS",
+            "SECURITY_STATUS",
+            "CONFIGURATION_STATUS"
+          ]
+        },
+        "origin_type": {
+          "enum": [
+            "OBSERVED",
+            "SOURCE_QUOTE",
+            "DERIVED_CALCULATION",
+            "INFERENCE",
+            "PREDICTION",
+            "RECOMMENDATION",
+            "EXECUTION_ASSERTION"
+          ]
+        },
+        "materiality": {
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "decision_critical": {
+          "type": "boolean"
+        },
+        "output_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_scope": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "time_scope": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "valid_from",
+            "valid_until"
+          ],
+          "properties": {
+            "valid_from": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "valid_until": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          }
+        },
+        "reported_confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidence_label": {
+          "enum": [
+            "NOT_REPORTED",
+            "UNCALIBRATED",
+            "CALIBRATED"
+          ]
+        },
+        "confidence_calibration_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "expected_evidence_standard": {
+          "enum": [
+            "PRIMARY_REQUIRED",
+            "PRIMARY_OR_RELIABLE_SECONDARY",
+            "DATASET_OR_RUNTIME_RECEIPT",
+            "REASONED_NONFACTUAL",
+            "NOT_APPLICABLE_WITH_REASON"
+          ]
+        },
+        "verification_question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "confidence_label": {
+                "const": "CALIBRATED"
+              }
+            },
+            "required": [
+              "confidence_label"
+            ]
+          },
+          "then": {
+            "required": [
+              "reported_confidence",
+              "confidence_calibration_ref"
+            ],
+            "properties": {
+              "confidence_calibration_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reported_confidence": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

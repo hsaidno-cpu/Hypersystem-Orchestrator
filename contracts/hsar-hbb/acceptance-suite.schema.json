@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hsar-hbb/acceptance-suite.schema.json",
+  "title": "HSAR-HBB Contract Acceptance Suite",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "suite_id",
+    "execution_class",
+    "runtime_status",
+    "note",
+    "verdict_signal_precedence",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "suite_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_class": {
+      "const": "STATIC_CONTRACT_ONLY"
+    },
+    "runtime_status": {
+      "const": "NOT_RUN"
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verdict_signal_precedence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hard_block",
+        "insufficient_evidence",
+        "conditional",
+        "no_signals"
+      ],
+      "properties": {
+        "hard_block": {
+          "const": "BLOCK"
+        },
+        "insufficient_evidence": {
+          "const": "INCONCLUSIVE"
+        },
+        "conditional": {
+          "const": "CONDITIONAL"
+        },
+        "no_signals": {
+          "const": "PASS"
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "name",
+          "category",
+          "signals",
+          "expected_verdict",
+          "pass_requirements_satisfied"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "pattern": "^HBB-AC-[0-9]{3}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "signals": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "advisory_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "expected_verdict": {
+            "enum": [
+              "PASS",
+              "CONDITIONAL",
+              "BLOCK",
+              "INCONCLUSIVE"
+            ]
+          },
+          "pass_requirements_satisfied": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
