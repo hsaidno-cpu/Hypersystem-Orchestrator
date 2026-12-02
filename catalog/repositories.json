@@ -230,13 +230,13 @@
       "role": "ecosystem_integration_component_source",
       "status": "implementation_baseline_pending_acceptance",
       "reviewed_branch": "feat/openclaw-mcp-stdio-baseline",
-      "reviewed_branch_head": "3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa",
+      "reviewed_branch_head": "88a90cd2437b22cea5bc1fe70c1412902d9e6191",
       "draft_pull_request": "https://github.com/hsaidno-cpu/hso-openclaw-bridge/pull/1",
       "exact_head_ci": [
-        "https://github.com/hsaidno-cpu/hso-openclaw-bridge/actions/runs/46789734665"
+        "https://github.com/hsaidno-cpu/hso-openclaw-bridge/actions/runs/46792462161"
       ],
-      "verified_artifact": "Private standalone MCP stdio engineering component. Exact feature branch head 3717b2a8b24cfa0f9c9cd3e5f14bc3debdf569fa passed GitHub Actions CI run 46789734665 on Node 24.22.1 and 26.12.1, including dependency install, syntax checks and five unit tests. Child PR #1 remains draft. OpenClaw host invocation, HSO API authentication, GOV-01 permit integration, signed host receipt and target read-back remain unverified.",
-      "notes": "External agent-runtime integration component, not a ChatGPT plugin identity, not a Git submodule and not installable/distributable. Runtime remains disconnected. Promote registration only through separate GOV-01 decisions after host and security acceptance."
+      "verified_artifact": "Private standalone MCP stdio engineering component. Exact feature branch head 88a90cd2437b22cea5bc1fe70c1412902d9e6191 passed GitHub Actions CI run 46792462161 on Node 24.22.1 and 26.12.1. Seven tests passed, including real MCP client/server stdio integration tests for initialize, tools/list, status/preview calls, rejection of production targets and extra fields, and clean shutdown. npm audit reports 0 vulnerabilities. Child PR #1 remains draft. OpenClaw Gateway host invocation, HSO API authentication, GOV-01 permit integration, signed host receipt and target read-back remain unverified.",
+      "notes": "External agent-runtime integration component, not a ChatGPT plugin identity, not a Git submodule and not installable/distributable. Runtime remains disconnected. Promote registration only through separate GOV-01 decisions after OpenClaw host and security acceptance."
     }
   ],
   "search_scope": {
