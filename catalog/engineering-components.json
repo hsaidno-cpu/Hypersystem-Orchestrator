@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-12-01",
+  "catalog_revision": "2026-12-02",
   "components": [
     {
       "component_id": "hso-obsidian-knowledge-bridge",
@@ -141,6 +141,137 @@
         "increase autonomy policy"
       ],
       "last_verified": "2026-12-01T01:24:12Z",
+      "registration_state": "PROPOSED_IN_PARENT_CATALOG_DRAFT_PR"
+    },
+    {
+      "component_id": "hso-openclaw-bridge",
+      "display_name": "HSO OpenClaw Bridge",
+      "component_class": "agent-runtime-integration-bridge",
+      "repository_id": "hso-openclaw-bridge",
+      "version": "0.1.0",
+      "lifecycle_state": "IMPLEMENTATION_BASELINE",
+      "acceptance_state": "PARTIAL",
+      "runtime_state": "NOT_CONNECTED",
+      "canonical_repository": "hsaidno-cpu/hso-openclaw-bridge",
+      "repository_visibility": "private",
+      "source_branch": "feat/openclaw-mcp-stdio-baseline",
+      "source_head_sha": "88a90cd2437b22cea5bc1fe70c1412902d9e6191",
+      "pull_request": {
+        "number": 1,
+        "url": "https://github.com/hsaidno-cpu/hso-openclaw-bridge/pull/1",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "base_branch": "main",
+        "head_branch": "feat/openclaw-mcp-stdio-baseline"
+      },
+      "ci_evidence": [
+        {
+          "workflow": "CI",
+          "run_id": 46792462161,
+          "event": "pull_request",
+          "conclusion": "success",
+          "exact_head_sha": "88a90cd2437b22cea5bc1fe70c1412902d9e6191",
+          "evidence_url": "https://github.com/hsaidno-cpu/hso-openclaw-bridge/actions/runs/46792462161",
+          "test_summary": "Node 24.22.1 and 26.12.1 passed; 7 tests total including 2 live MCP stdio client/server integration cases covering initialize, tools/list, status/preview tools/call, strict schema rejection and clean shutdown; npm audit found 0 vulnerabilities."
+        }
+      ],
+      "intended_systems": [
+        "HSO",
+        "HSAR",
+        "OpenClaw",
+        "MCP",
+        "GitHub"
+      ],
+      "implementation_capabilities": [
+        "local MCP stdio server exposing only hso_bridge_status and hso_plan_preview",
+        "read-only bridge readiness reporting with explicit NOT_CONFIGURED and NOT_VERIFIED states",
+        "deterministic plan-only preview restricted to a synthetic SANDBOX target",
+        "strict Zod schemas and fail-closed input validation",
+        "OpenClaw MCP host setup, security and acceptance specifications",
+        "Node 24.22.1 and 26.12.1 CI matrix with unit tests"
+      ],
+      "authority_boundaries": {
+        "obsidian": "Not connected and not used by this component; no vault content or credential is read.",
+        "hsar": "HSAR remains authoritative for ecosystem identity, component anatomy, capability provenance and lifecycle evidence. This component proposes no shadow registry.",
+        "github": "The private child repository is the canonical source for implementation, tests, version and releases. The HSO parent stores identity, source pin, CI evidence and acceptance status only.",
+        "supabase": "Not connected. No operational data, secrets, session history or channel content is projected to Supabase by this baseline.",
+        "gov01": "GOV-01 remains the sole human authority for consequential changes. OpenClaw and the bridge cannot issue, infer, or self-approve GOV-01 authorization."
+      },
+      "acceptance": [
+        {
+          "id": "AC-01",
+          "status": "PASS",
+          "evidence": "Private canonical repository owner/name, source branch, exact source head, and draft child PR #1 verified."
+        },
+        {
+          "id": "AC-02",
+          "status": "PARTIAL",
+          "evidence": "Official MCP SDK client integration tests passed against the real child-process stdio server: initialize, tools/list, tools/call and clean shutdown. The OpenClaw Gateway host probe and MCP Inspector acceptance are still NOT_RUN."
+        },
+        {
+          "id": "AC-03",
+          "status": "PASS",
+          "evidence": "Five policy unit tests plus real MCP calls reject extra undeclared properties and a production target/environment; both Node runtime CI jobs passed."
+        },
+        {
+          "id": "AC-04",
+          "status": "PASS",
+          "evidence": "The live MCP server child process completed initialize, tools/list and tool calls on Node 24.22.1 and 26.12.1 in exact-head CI run 46792462161; npm audit reports 0 vulnerabilities."
+        },
+        {
+          "id": "AC-05",
+          "status": "PARTIAL",
+          "evidence": "OpenClaw configuration and probe procedure are documented; no live OpenClaw installation, MCP probe or native tool invocation receipt is recorded."
+        },
+        {
+          "id": "AC-06",
+          "status": "BLOCKED",
+          "evidence": "No accepted/deployed general HSO control-plane API endpoint or component-specific OAuth identity is configured for this bridge."
+        },
+        {
+          "id": "AC-07",
+          "status": "BLOCKED",
+          "evidence": "GOV-01 permit verification and replay-resistant nonce consumption are not connected to the bridge; all consequential dispatch remains disabled."
+        },
+        {
+          "id": "AC-08",
+          "status": "BLOCKED",
+          "evidence": "No OpenClaw host-native signed invocation receipt or source/runtime attestation exists."
+        },
+        {
+          "id": "AC-09",
+          "status": "BLOCKED",
+          "evidence": "No task is dispatched and no external target is mutated; independent target read-back is therefore not run."
+        },
+        {
+          "id": "AC-10",
+          "status": "PARTIAL",
+          "evidence": "Unit-level fail-closed cases pass; sender authentication, prompt-injection, replay, timeout ambiguity, host policy and live security regression tests remain NOT_RUN."
+        }
+      ],
+      "blockers": [
+        "OpenClaw Gateway installation and host-level MCP acceptance have not been run against a named OpenClaw release and dedicated HSO agent; the current proof is SDK-client-to-server protocol acceptance only.",
+        "HSO authenticated control-plane API endpoint and versioned request/response contract are not configured for this component.",
+        "Dedicated service identity, exact OAuth issuer/audience/subject/client, least-privilege scope and secret-manager references are not provisioned.",
+        "GOV-01 authorization verifier and durable one-time nonce/lease service are not integrated.",
+        "Host-native signed invocation receipt, independent target read-back and externally anchored audit are not implemented.",
+        "Sender identity mapping, prompt-injection, replay, timeout/OUTCOME_UNKNOWN, revocation and channel isolation tests are not run.",
+        "Child PR #1 and this parent registration proposal remain draft and unmerged."
+      ],
+      "prohibited_actions": [
+        "arbitrary shell or process execution",
+        "arbitrary filesystem mutation",
+        "repository write or pull request merge",
+        "deployment or release publication",
+        "credential provisioning or rotation",
+        "repository permission or ruleset changes",
+        "production mutations",
+        "self-approval or inference of GOV-01 authority",
+        "automatic retries after ambiguous non-idempotent dispatch",
+        "increase of runtime autonomy"
+      ],
+      "last_verified": "2026-12-02T02:06:45.359Z",
       "registration_state": "PROPOSED_IN_PARENT_CATALOG_DRAFT_PR"
     }
   ]

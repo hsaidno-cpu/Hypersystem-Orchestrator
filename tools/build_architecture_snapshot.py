@@ -13,7 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER_REPO = "hsaidno-cpu/Hypersystem-Orchestrator"
-DEFAULT_SOURCE_COMMIT = "a4bd20b39fd17bba90ae65b680879fb5f22d7292"
+DEFAULT_SOURCE_COMMIT = "a44e2522bb7e1714dae21d511f0f912b62637744"
 
 def read_json(root: Path, relative: str) -> dict[str, Any]:
     path = root / relative
@@ -53,11 +53,13 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
     repositories_doc = read_json(root, "catalog/repositories.json")
     compatibility_doc = read_json(root, "catalog/compatibility-matrix.json")
     distribution_doc = read_json(root, "catalog/distribution-registry.json")
+    engineering_components_doc = read_json(root, "catalog/engineering-components.json")
 
     plugins = plugins_doc.get("plugins", [])
     repositories = repositories_doc.get("repositories", [])
     integrations = compatibility_doc.get("integrations", [])
     distribution = distribution_doc.get("plugins", [])
+    engineering_components = engineering_components_doc.get("components", [])
 
     plugin_by_key = {item.get("plugin_key"): item for item in plugins}
     repository_by_id = {item.get("repository_id"): item for item in repositories}
@@ -68,6 +70,12 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         raise ValueError("Repository registry has duplicate or missing repository_id values")
     if len(distribution_by_key) != len(distribution) or None in distribution_by_key:
         raise ValueError("Distribution registry has duplicate or missing plugin_key values")
+    component_by_id = {item.get("component_id"): item for item in engineering_components}
+    if len(component_by_id) != len(engineering_components) or None in component_by_id:
+        raise ValueError("Engineering component registry has duplicate or missing component_id values")
+    for component in engineering_components:
+        if component.get("repository_id") not in repository_by_id:
+            raise ValueError(f"Unknown engineering component repository: {component.get('component_id')}")
     if set(plugin_by_key) != set(distribution_by_key):
         raise ValueError("Plugin and distribution registries do not have matching identities")
 
@@ -130,6 +138,7 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         ("source-repositories", "Source Repositories", "DATA", 24, 0, "catalog/repositories.json"),
         ("governance-contracts", "Catalog & Governance", "POLICY", 0, 22, "catalog/compatibility-matrix.json"),
         ("mission-control-observatory", "Mission Control & Observatory", "SERVICE", 0, -22, "docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"),
+        ("engineering-component-portfolio", "Engineering Components", "DOMAIN", 0, 44, "catalog/engineering-components.json"),
     ]
     for node_id, label, kind, x, z, source_path in containers:
         add_node(
@@ -206,6 +215,54 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         add_edge(
             f"contains-repo-{repository_id}", "source-repositories", f"repo-{repository_id}",
             "CONTAINS", file_ref("catalog/repositories.json", source_commit, f"repository_id={repository_id}"),
+        )
+
+    # Engineering components are independent implementation units, not plugin identities.
+    for index, component in enumerate(engineering_components):
+        component_id = component["component_id"]
+        repository_id = component["repository_id"]
+        repository = repository_by_id[repository_id]
+        component_node_id = f"component-{component_id}"
+        ci_evidence = component.get("ci_evidence", [])
+        latest_ci = ci_evidence[-1] if ci_evidence else {}
+        pull_request = component.get("pull_request", {})
+        capabilities = component.get("implementation_capabilities", [])
+        attributes = {
+            "component_id": component_id,
+            "component_class": component.get("component_class"),
+            "version": component.get("version"),
+            "lifecycle_state": component.get("lifecycle_state"),
+            "acceptance_state": component.get("acceptance_state"),
+            "runtime_state": component.get("runtime_state"),
+            "repository_id": repository_id,
+            "repository_visibility": component.get("repository_visibility"),
+            "source_branch": component.get("source_branch"),
+            "source_head_sha": component.get("source_head_sha"),
+            "child_pr_number": pull_request.get("number"),
+            "child_pr_draft": pull_request.get("draft"),
+            "ci_run_id": latest_ci.get("run_id"),
+            "ci_conclusion": latest_ci.get("conclusion"),
+            "registration_state": component.get("registration_state"),
+        }
+        add_node(
+            component_node_id, component.get("display_name") or component_id,
+            "COMPONENT", 2, "engineering-component-portfolio",
+            grid_position(0, 44, index, 3, 7, 2, len(engineering_components)),
+            ("; ".join(capabilities) or "Engineering component from the HSO registry.")[:320],
+            "VERIFIED_SOURCE",
+            file_ref("catalog/engineering-components.json", source_commit, f"component_id={component_id}"),
+            attributes,
+        )
+        add_edge(
+            f"contains-{component_node_id}", "engineering-component-portfolio",
+            component_node_id, "CONTAINS",
+            file_ref("catalog/engineering-components.json", source_commit, f"component_id={component_id}"),
+        )
+        add_edge(
+            f"maps-{component_node_id}-{repository_id}", component_node_id,
+            f"repo-{repository_id}", "RELATED_TO",
+            file_ref("catalog/engineering-components.json", source_commit, f"component_id={component_id}")
+            + " | " + file_ref("catalog/repositories.json", source_commit, f"repository_id={repository_id}"),
         )
 
     # Connect a plugin identity to its declared source repository. This is a registry mapping, not runtime use.

@@ -138,6 +138,8 @@ The initial HSO Obsidian Knowledge Bridge record is a **private implementation b
 
 See [Engineering Component Registry](docs/ENGINEERING-COMPONENT-REGISTRY.md) and [its schema](contracts/engineering-component-catalog.schema.json).
 
+The **HSO OpenClaw Bridge** is proposed as a separate private engineering component at [hso-openclaw-bridge](https://github.com/hsaidno-cpu/hso-openclaw-bridge). Its local MCP stdio baseline and Node 24/26 CI passed, but its child PR remains draft, OpenClaw host acceptance is NOT_RUN, and the HSO runtime remains NOT_CONNECTED. See the [integration proposal](docs/OPENCLAW-BRIDGE-INTEGRATION-PROPOSAL.md) and [registration checklist](docs/OPENCLAW-BRIDGE-REGISTRATION-CHECKLIST.md).
+
 ## Repository map
 
 - catalog/ — plugin identity, source inventory, compatibility, distribution eligibility and platform adapter registry.

@@ -17,11 +17,11 @@ The renderer consumes a deterministic, read-only projection generated from:
 - \`catalog/compatibility-matrix.json\` — declared cross-plugin handoffs.
 - \`catalog/distribution-registry.json\` — package status, version metadata and dependency-assessment state.
 
-The generated snapshot at the ESRO registry baseline includes 28 plugin identities, 11 external repository records, 6 governance/catalog objects, 7 Mission Control/Observatory components and 15 integration connector blocks: 72 nodes and 96 edges including the HSO root and four containers. The HSO parent repository itself is the root platform node.
+The generated snapshot at the current engineering-component registry baseline includes 28 plugin identities, 12 external repository records, 6 governance/catalog objects, 7 Mission Control/Observatory components, 2 engineering components and 15 integration connector blocks: 76 nodes and 102 edges including the HSO root and five navigational containers. The HSO parent repository itself is the root platform node.
 
 This is a **source snapshot**, not a live database or runtime graph. All node runtime statuses remain \`UNKNOWN\`. A repository pin is evidence of a recorded source reference, not proof that the remote source is current, package bytes match, a host has installed the plugin, or a call can execute. Registry integration edges represent declared mappings and handoffs only.
 
-Each snapshot pins registry evidence to an immutable parent commit that actually contains the referenced catalog rows. For the current ESRO baseline, the pin is `a4bd20b39fd17bba90ae65b680879fb5f22d7292`. A source pin is a reproducible content reference, not proof of runtime invocation.
+Each snapshot pins registry evidence to an immutable parent commit that actually contains the referenced catalog rows. For the current OpenClaw Bridge registration baseline, the pin is `a44e2522bb7e1714dae21d511f0f912b62637744`. A source pin is a reproducible content reference, not proof of runtime invocation.
 
 Run the generator and check for deterministic drift:
 

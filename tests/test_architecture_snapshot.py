@@ -27,8 +27,35 @@ class ArchitectureSnapshotTests(unittest.TestCase):
             if node["id"].startswith("contract-int-")
         ]
         self.assertEqual(len(plugin_nodes), 28)
-        self.assertEqual(len(repository_nodes), 11)
+        self.assertEqual(len(repository_nodes), 12)
         self.assertEqual(len(integration_nodes), 15)
+        component_nodes = [
+            node for node in self.graph["nodes"]
+            if node["attributes"].get("component_id")
+        ]
+        self.assertEqual(len(component_nodes), 2)
+
+    def test_engineering_components_have_source_and_repository_lineage(self) -> None:
+        component = next(
+            node for node in self.graph["nodes"]
+            if node["id"] == "component-hso-openclaw-bridge"
+        )
+        self.assertEqual(component["kind"], "COMPONENT")
+        self.assertEqual(component["parent_id"], "engineering-component-portfolio")
+        self.assertEqual(component["attributes"]["runtime_state"], "NOT_CONNECTED")
+        self.assertEqual(
+            component["attributes"]["source_head_sha"],
+            "88a90cd2437b22cea5bc1fe70c1412902d9e6191",
+        )
+        self.assertIn(
+            f"/blob/{DEFAULT_SOURCE_COMMIT}/catalog/engineering-components.json",
+            component["source"]["ref"],
+        )
+        source_edge = next(
+            edge for edge in self.graph["edges"]
+            if edge["id"] == "maps-component-hso-openclaw-bridge-hso-openclaw-bridge"
+        )
+        self.assertEqual(source_edge["to"], "repo-hso-openclaw-bridge")
 
     def test_registry_evidence_uses_a_commit_that_contains_the_registry_records(self) -> None:
         self.assertEqual(self.graph["snapshot"]["source_commit"], DEFAULT_SOURCE_COMMIT)
