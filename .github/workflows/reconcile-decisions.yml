@@ -44,6 +44,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install pinned JSON Schema test dependencies
+        run: python -m pip install -r requirements-test.txt
+
       - name: Check out public HSMART main as read-only source
         env:
           HSMART_REF: main
