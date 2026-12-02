@@ -58,8 +58,11 @@ class DecisionReconciliationTests(unittest.TestCase):
             "hso_governance_decisions": [
                 {
                     "record_id": "HSO-DC-0001",
-                    "notion_page_url": "https://example.org/decision/1",
+                    "title": "Test governance decision",
                     "decision_status": "ACCEPTED",
+                    "decision_type": "Architecture",
+                    "source_kind": "NOTION_DECISION_LOG_SNAPSHOT",
+                    "notion_page_url": "https://example.org/decision/1",
                     "rationale_summary": "Test",
                 }
             ],
