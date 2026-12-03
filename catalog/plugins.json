@@ -1230,7 +1230,7 @@
       "source_repository_id": null,
       "source_state": "pending_repository",
       "release_version": "0.6.8",
-      "version_evidence": "Plugin Creator exact-ID metadata and current release list read back on 2026-12-03 confirm USER/PRIVATE package hsar version 0.6.8, release pluginrel_6b10bdef60a481918a1444d79dfed51d. Readback inventory contains 173 entries totalling 741824 bytes; all 173 file contents were read and UTF-8 byte counts matched; package inventory manifest SHA-256 7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c. This is package-side inventory evidence only. No canonical GitHub source repository, release-producing commit, archive SHA-256, source/package parity or license clearance is established.",
+      "version_evidence": "Plugin Creator exact-ID metadata and current release list read back on 2026-12-03 confirm USER/PRIVATE package hsar version 0.6.8, release pluginrel_6b10bdef60a481918a1444d79dfed51d. Readback inventory contains 173 entries totalling 741824 bytes; all 173 file contents were read and UTF-8 byte counts matched; package inventory manifest SHA-256 a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1. This is package-side inventory evidence only. No canonical GitHub source repository, release-producing commit, archive SHA-256, source/package parity or license clearance is established.",
       "related_plugins": [
         "skill-analyzer",
         "asfree-canonical",
@@ -1269,12 +1269,12 @@
       "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
       "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
       "repository_version": null,
-      "version_alignment_note": "Plugin Creator platform release 0.6.8 is verified. The package inventory is 173 files / 741824 bytes with 54 skill instruction files; readback manifest digest 7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c. No canonical source repository or immutable release-producing source commit has been identified, therefore source version alignment and source/package parity remain unverified.",
+      "version_alignment_note": "Plugin Creator platform release 0.6.8 is verified. The package inventory is 173 files / 741824 bytes with 54 skill instruction files; readback manifest digest a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1. No canonical source repository or immutable release-producing source commit has been identified, therefore source version alignment and source/package parity remain unverified.",
       "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
       "version_reconciliation_status": "NOT_VERIFIED",
       "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
       "source_instruction_parity_status": "NOT_COMPARED",
-      "source_instruction_parity_note": "Exact package readback inventory manifest: evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json (SHA-256 7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c); 173/173 paths readable and declared byte lengths match. No source repository/commit available for one-to-one comparison; archive SHA-256 remains pending exact archive bytes. Keep NOT_COMPARED, not MATCH.",
+      "source_instruction_parity_note": "Exact package readback inventory manifest: evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json (SHA-256 a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1); 173/173 paths readable and declared byte lengths match. No source repository/commit available for one-to-one comparison; archive SHA-256 remains pending exact archive bytes. Keep NOT_COMPARED, not MATCH.",
       "current_installed_skill_count": 54
     },
     {
