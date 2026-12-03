@@ -1259,8 +1259,8 @@
         "Make business strategy claims without a defined data/metric evidence requirement; use GrowthForge for business-domain ownership"
       ],
       "instruction_snapshot_path": "plugin-instructions/hsar/PRIVATE-PACKAGE-REFERENCE.md",
-      "instruction_skill_count": 54,
-      "instruction_capture_date": "2026-12-03",
+      "instruction_skill_count": 40,
+      "instruction_capture_date": "2026-11-28",
       "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
       "platform_package_version": "0.6.8",
       "platform_current_release_id": "pluginrel_6b10bdef60a481918a1444d79dfed51d",
@@ -1274,7 +1274,8 @@
       "version_reconciliation_status": "NOT_VERIFIED",
       "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
       "source_instruction_parity_status": "NOT_COMPARED",
-      "source_instruction_parity_note": "Exact package readback inventory manifest: evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json (SHA-256 7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c); 173/173 paths readable and declared byte lengths match. No source repository/commit available for one-to-one comparison; archive SHA-256 remains pending exact archive bytes. Keep NOT_COMPARED, not MATCH."
+      "source_instruction_parity_note": "Exact package readback inventory manifest: evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json (SHA-256 7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c); 173/173 paths readable and declared byte lengths match. No source repository/commit available for one-to-one comparison; archive SHA-256 remains pending exact archive bytes. Keep NOT_COMPARED, not MATCH.",
+      "current_installed_skill_count": 54
     },
     {
       "plugin_key": "multifunctional-fullstack-developer-orchestrator",
