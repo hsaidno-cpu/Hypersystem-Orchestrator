@@ -47,6 +47,29 @@ class ArchitectureSnapshotTests(unittest.TestCase):
         self.assertFalse(self.graph["snapshot"]["authoritative"])
         self.assertTrue(all(node["status"] == "UNKNOWN" for node in self.graph["nodes"]))
 
+    def test_logo_analyzer_package_evidence_does_not_claim_canonical_source(self) -> None:
+        logo = next(node for node in self.graph["nodes"] if node["id"] == "logo-analyzer")
+        catalog_logo = next(item for item in self.catalog["plugins"] if item["plugin_key"] == "logo-analyzer")
+        self.assertEqual(logo["status"], "UNKNOWN")
+        self.assertEqual(logo["source"]["state"], "NOT_LINKED")
+        self.assertIsNone(logo["attributes"]["source_repository_id"])
+        self.assertEqual(logo["attributes"]["source_state"], "pending_repository")
+        self.assertEqual(
+            logo["source"]["ref"],
+            f"https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/{DEFAULT_SOURCE_COMMIT}/catalog/plugins.json#plugin_key=logo-analyzer",
+        )
+        self.assertEqual(
+            logo["evidence_ref"],
+            f"https://chatgpt.com/plugins/{catalog_logo['plugin_creator_id']}",
+        )
+        self.assertEqual(
+            logo["attributes"]["platform_current_release_id"],
+            "pluginrel_6b110156330c81918301a916a6c0ed16",
+        )
+        self.assertEqual(logo["attributes"]["platform_package_version"], "0.1.1")
+        self.assertEqual(logo["attributes"]["platform_scope"], "USER")
+        self.assertEqual(logo["attributes"]["platform_discoverability"], "PRIVATE")
+
     def test_unknown_dependency_metadata_is_not_reported_as_zero(self) -> None:
         plugin = next(node for node in self.graph["nodes"] if node["id"] == "skill-analyzer")
         self.assertEqual(plugin["attributes"]["dependency_metadata_status"], "not_assessed")
