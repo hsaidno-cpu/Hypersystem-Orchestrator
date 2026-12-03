@@ -30,8 +30,8 @@
     "byte_count_mismatches": 0,
     "unreadable_files": 0,
     "algorithm": "SHA-256 over UTF-8 content returned by Plugin Creator readback",
-    "manifest_digest_algorithm": "SHA-256 over sorted UTF-8 lines path<TAB>size_bytes<TAB>file_sha256<LF>",
-    "manifest_sha256": "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c",
+    "manifest_digest_algorithm": "SHA-256 over UTF-8 lines sorted by ascending path code-point order: path<TAB>size_bytes<TAB>file_sha256<LF>",
+    "manifest_sha256": "a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1",
     "files": [
       {
         "path": ".app.json",
@@ -42,6 +42,11 @@
         "path": ".codex-plugin/plugin.json",
         "size_bytes": 4524,
         "sha256": "4100e2741e54338e9707e54bd87a64453de0b2fc8930516ce89f9b8780a1cf10"
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 4001,
+        "sha256": "6180e54645140f6bdbab01cc7cb70a5abfced43eb2e977df89ab8757c877ee17"
       },
       {
         "path": "agents/openai.yaml",
@@ -82,11 +87,6 @@
         "path": "plugin.json",
         "size_bytes": 4735,
         "sha256": "bb3f3d8025d19f185e55ba88f279cb4410cea3fdd54a43cfe959294b1cbc9f9a"
-      },
-      {
-        "path": "README.md",
-        "size_bytes": 4001,
-        "sha256": "6180e54645140f6bdbab01cc7cb70a5abfced43eb2e977df89ab8757c877ee17"
       },
       {
         "path": "references/3e-execution-architecture.md",
@@ -279,6 +279,21 @@
         "sha256": "f373fcd1d6970338a2020f8b227702293ea707616246a21bebbdf29f089cdc3e"
       },
       {
+        "path": "runtime/README-analytics-runtime.md",
+        "size_bytes": 4050,
+        "sha256": "e3e8f32c483179e626134119172b54822c029891929aee4021dfcd88932ebbca"
+      },
+      {
+        "path": "runtime/README-comparative-assurance.md",
+        "size_bytes": 4310,
+        "sha256": "41e0a58e7e8b121f73a328d6ff05e0da83b83d4a1c671b013ecae578477f3adf"
+      },
+      {
+        "path": "runtime/README.md",
+        "size_bytes": 776,
+        "sha256": "222967a635748212963b5d05ea56588f517f3ae718fa74babf5f1b7bf4e1efd6"
+      },
+      {
         "path": "runtime/analytics-requirements.lock",
         "size_bytes": 229,
         "sha256": "f110662eb050c4a8dde12d336b343c1ee2c6f7fea2daa84aa53dfec817f671b3"
@@ -467,21 +482,6 @@
         "path": "runtime/hsar_webhook_receiver.py",
         "size_bytes": 3534,
         "sha256": "d1f26356211d328699094dab8f226f1cbbc7fda168fa2f11b44420b5e80cdf9b"
-      },
-      {
-        "path": "runtime/README-analytics-runtime.md",
-        "size_bytes": 4050,
-        "sha256": "e3e8f32c483179e626134119172b54822c029891929aee4021dfcd88932ebbca"
-      },
-      {
-        "path": "runtime/README-comparative-assurance.md",
-        "size_bytes": 4310,
-        "sha256": "41e0a58e7e8b121f73a328d6ff05e0da83b83d4a1c671b013ecae578477f3adf"
-      },
-      {
-        "path": "runtime/README.md",
-        "size_bytes": 776,
-        "sha256": "222967a635748212963b5d05ea56588f517f3ae718fa74babf5f1b7bf4e1efd6"
       },
       {
         "path": "runtime/schemas/forensic-event.schema.json",
@@ -819,14 +819,19 @@
         "sha256": "479770ba08a30ec7a3fd6581110662dc9748af56bd677d770b1523b878d697ca"
       },
       {
-        "path": "tests/acceptance_cases_0.5.0.json",
-        "size_bytes": 7019,
-        "sha256": "93cd48dd83643cf90a5b1261b893555686ce027675140ffe3097033fd4ad6e81"
+        "path": "tests/README.md",
+        "size_bytes": 1027,
+        "sha256": "6a0c9e97d04e188d758f8432fb37752c0c35a1fc5901d4d5b4956ceb9e8544ce"
       },
       {
         "path": "tests/acceptance_cases.json",
         "size_bytes": 12461,
         "sha256": "96cbbfd8c0873ee8f4e682d81232a2f5daebc4c356957db66c545a9303559d51"
+      },
+      {
+        "path": "tests/acceptance_cases_0.5.0.json",
+        "size_bytes": 7019,
+        "sha256": "93cd48dd83643cf90a5b1261b893555686ce027675140ffe3097033fd4ad6e81"
       },
       {
         "path": "tests/cpca-acceptance-cases.json",
@@ -837,11 +842,6 @@
         "path": "tests/data-analytics-acceptance-cases.json",
         "size_bytes": 10003,
         "sha256": "d73c88656148d5c2833737cd78490b21721fcdb753f31d6dd875e30d434cf1ea"
-      },
-      {
-        "path": "tests/README.md",
-        "size_bytes": 1027,
-        "sha256": "6a0c9e97d04e188d758f8432fb37752c0c35a1fc5901d4d5b4956ceb9e8544ce"
       },
       {
         "path": "tests/results/hsar-0.5.0-static-contract.json",
