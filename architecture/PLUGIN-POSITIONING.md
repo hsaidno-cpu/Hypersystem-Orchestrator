@@ -245,3 +245,24 @@ It does not own generic analytical methodology (SKILL ANALYZER), independent qua
 **Hard boundary:** no internal Active Directory, lateral movement, persistence, stealth/evasion, malware, C2, phishing, social engineering, credential stuffing, password spraying, MFA fatigue, DoS, destructive changes, bulk extraction or testing third parties without written inclusion. A public endpoint, discovered credential, CNAME, CDN or provider-owned address is not automatically in scope. The scope gate must return `SCOPE_VALIDATED` before any active test.
 
 **Runtime status:** the private Plugin Creator package has 13 skills at version 0.1.1 (Plugin Creator release metadata). HSO routing is declarative; no HSO host adapter, scanner execution capability, live invocation or production runtime is claimed. A skill package is not a network scanner and does not itself confer authorization.
+
+
+## Hyper-Orchestrator — HSAR-delegated forensic execution arm
+
+**Philosophy:** turn an HSAR forensic mandate into a recursively decomposed, adversarially challenged, evidence-bound execution packet. Hyper-Orchestrator executes the delegated analysis; HSAR remains the case owner, registry authority, routing arbiter and closure owner.
+
+It owns:
+- scope-frozen L0-L4 forensic execution packets;
+- recursive anatomy/physiology decomposition to the smallest independently locatable and verifiable unit;
+- typed hierarchy, interface, dependency, data/control-flow, state-transition and failure-path maps;
+- adversarial falsification, root-cause hypotheses, counterevidence and negative-to-positive conversion;
+- 9E evidence assurance and HSAR-compatible four-table / conditional 4+2 synthesis;
+- role-specific specialist task packets and truthful invocation-state reporting.
+
+It does **not** own HSAR's primary six-spearhead architecture, HSAR's 9E governance contract, the canonical component/evidence registries, HSO's global routing, independent acceptance, source engineering, or human approval. It is not a seventh primary spearhead, not a new superhead above HSAR, and not an unrestricted "invoke every plugin" dispatcher.
+
+**Mandatory routing:** for hyperdeep modes, preserve SKILL ANALYZER → ANATOMI PROMPT v3.0/OCTA-PROMPT → A.S.F.R.E.E → AI Workflow Systems Orchestrator → Evaluator Team → Skill Developer Orchestrator. Route the 24-skill HSAR Data Intelligence & Analytics domain only when the case materially requires dataset/KPI/statistical/experiment/forecast/BI evidence. Conditional HSO specialists are engaged only for a separately owned artifact or hard control.
+
+**Truth boundary:** INVOKED requires a distinct host-native call receipt. Otherwise use PROCEDURE_APPLIED, UNAVAILABLE or NOT_USED with rationale. Package creation, a skill listing, app mention or routing plan is not proof of host indexing, tool callability, live execution or independent review.
+
+**Package:** Plugin Creator USER/PRIVATE v0.1.0; six skills; release pluginrel_6b10e9d1908481918a1d90a0e7c11c99. Canonical child Git repository and source/package parity remain NOT_IDENTIFIED / NOT_COMPARED. HSO stores a metadata-only pointer.

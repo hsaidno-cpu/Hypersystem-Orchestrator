@@ -64,3 +64,12 @@ For USER/PRIVATE Plugin Creator packages without a canonical Git source, the pub
 - **Multifunctional Fullstack Developer Orchestrator** — Plugin Creator USER/PRIVATE v0.1.0, nineteen packaged skills (one master plus eighteen specialists), release `pluginrel_6b0d6893f6708191aba0f770cade7f68`.
 - Pointer: `plugin-instructions/multifunctional-fullstack-developer-orchestrator/PRIVATE-PACKAGE-REFERENCE.md`.
 - Canonical child Git repository is not identified. Private instruction bodies remain in Plugin Creator and are not copied into this public repository. HSO route is declarative and blocked until a verified host adapter/capability exists.
+
+
+## New private package pointer — 2026-12-03
+
+- **Hyper-Orchestrator** — Plugin Creator USER/PRIVATE v0.1.0, six packaged skills, release pluginrel_6b10e9d1908481918a1d90a0e7c11c99.
+- Plugin Creator ID: plugins_6b10e9ce438c8191a12adcb7f25c20a6.
+- Pointer: plugin-instructions/hyper-orchestrator/PRIVATE-PACKAGE-REFERENCE.md.
+- Position: delegated forensic execution arm under HSAR; explicitly not an HSAR superhead or replacement.
+- Canonical child Git source is not identified. The public HSO repository stores metadata only; private skill bodies remain in Plugin Creator. Host indexing, callability, live invocation and independent acceptance remain NOT_VERIFIED / NOT_RUN.

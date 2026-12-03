@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-12-01",
-  "expected_plugin_count": 28,
+  "catalog_revision": "2026-12-03",
+  "expected_plugin_count": 29,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1388,6 +1388,63 @@
       "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
       "source_instruction_parity_status": "NOT_COMPARED",
       "source_instruction_parity_note": "The 13 private SKILL.md files are part of the Plugin Creator release and are not copied into this public HSO repository. No canonical child source is registered for file-level comparison. Host indexing and invocation receipts remain NOT_RUN."
+    },
+    {
+      "plugin_key": "hyper-orchestrator",
+      "display_name": "Hyper-Orchestrator",
+      "plugin_creator_id": "plugins_6b10e9ce438c8191a12adcb7f25c20a6",
+      "primary_domain": "hsar-delegated-hyperdeep-forensic-execution",
+      "purpose": "HSAR-delegated forensic execution arm for recursive system decomposition, adversarial root-cause analysis, 9E evidence assurance, conditional specialist routing and evidence-linked synthesis across authorized HSO ecosystem targets.",
+      "responsibility_owner": "HSAR retains forensic case ownership, arbitration, canonical evidence registries, operating contract and closure. Hyper-Orchestrator owns only the scoped execution packet delegated by HSAR and returns findings, evidence, limitations and testable remedies. GOV-01 and source owners retain human and source authority.",
+      "boundary": "Does not outrank, replace or modify HSAR; does not become a seventh primary spearhead or a new HSAR superhead; does not own the HSAR registry, change accepted 9E rules, independently approve its own work, impersonate specialists, infer invocation from a skill listing, bypass permissions, or merge, release, deploy, provision credentials, change access or increase autonomy. The package is USER/PRIVATE; HSO stores metadata and a pointer only.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": "0.1.0",
+      "version_evidence": "Plugin Creator exact-ID metadata and source-file read-back on 2026-12-03 confirm USER/PRIVATE package plugins_6b10e9ce438c8191a12adcb7f25c20a6, version 0.1.0, release pluginrel_6b10e9d1908481918a1d90a0e7c11c99, with six SKILL.md files. Local package archive SHA-256 68b1effe0da915f5f4d560565d4ffb3bb2282f65992dbe2f0835d8d6cac633bd; package structural contract test PASS. This does not establish a canonical GitHub child source repository, source/package parity, HSAR registration, host indexing, callability, live invocation or independent acceptance.",
+      "related_plugins": [
+        "hsar",
+        "skill-analyzer",
+        "anatomi-prompt-v3-octa-prompt",
+        "asfree-canonical",
+        "workflow-systems-orchestrator",
+        "evaluator-team",
+        "skill-developer-orchestrator",
+        "plugin-agent-orchestrator",
+        "progressive-roadmap-evaluator",
+        "multifunctional-fullstack-developer-orchestrator"
+      ],
+      "source_classification": "NOT_IDENTIFIED",
+      "primary_triggers": [
+        "HSAR delegates a HYPERDEEP_FORENSIC or EXTREME_HYPERDEEP execution packet for an explicitly authorized target",
+        "Recursively map a system, plugin, agent, orchestrator, skill, subskill, module, script, function, interface, state transition or dependency to its smallest independently locatable and verifiable unit",
+        "Challenge material claims with counterevidence, falsification tests, causal/root-cause analysis and a separate 9E assurance vector",
+        "Return HSAR-ready anatomy/physiology maps, evidence registers, four-table analysis and bounded improvement acceptance tests"
+      ],
+      "negative_triggers": [
+        "HSO ecosystem arbitration, global routing, source registry ownership or governance policy changes remain with HSO and HSAR",
+        "General cross-domain methodology without a technical forensic deliverable remains with SKILL ANALYZER",
+        "Independent final quality judgement and acceptance remain with Evaluator Team",
+        "Controlled source implementation, regression, packaging and release lifecycle remain with Skill Developer Orchestrator",
+        "Dataset/KPI/statistical/experiment/forecast/BI execution is conditionally routed to hsar-data-analytics-orchestrator and relevant subskills",
+        "No authorization, ambiguous target ownership, inaccessible evidence or unsafe execution is not an invitation to guess or bypass controls"
+      ],
+      "instruction_snapshot_path": "plugin-instructions/hyper-orchestrator/PRIVATE-PACKAGE-REFERENCE.md",
+      "instruction_skill_count": 6,
+      "instruction_capture_date": "2026-12-03",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "platform_package_version": "0.1.0",
+      "platform_current_release_id": "pluginrel_6b10e9d1908481918a1d90a0e7c11c99",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "Plugin Creator USER/PRIVATE v0.1.0 is verified. No canonical GitHub child repository is identified; the public HSO parent keeps metadata only and source/package parity is NOT_COMPARED.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "The six private skill bodies remain in the Plugin Creator package. HSO stores only the source pointer and metadata. No Git source tree exists for file-level parity comparison; host indexing and invocation are NOT_VERIFIED."
     }
   ]
 }

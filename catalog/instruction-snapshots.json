@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "capture_date": "2026-12-01",
-  "total_skill_records": 363,
+  "capture_date": "2026-12-03",
+  "total_skill_records": 369,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1710,6 +1710,18 @@
       "package_version": "0.1.1",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY",
       "snapshot_note": "Private USER/PRIVATE package. Thirteen skill definitions are counted from the exact Plugin Creator release, but individual instruction bodies and private skill metadata are not mirrored in this public HSO repository. The pointer records identity and inventory count only; use authorized Plugin Creator access for source inspection."
+    },
+    {
+      "plugin_key": "hyper-orchestrator",
+      "instruction_path": "plugin-instructions/hyper-orchestrator/PRIVATE-PACKAGE-REFERENCE.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 6,
+      "skills": [],
+      "plugin_creator_id": "plugins_6b10e9ce438c8191a12adcb7f25c20a6",
+      "plugin_creator_release_id": "pluginrel_6b10e9d1908481918a1d90a0e7c11c99",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Six skill definitions are verified in the exact Plugin Creator release, but private instruction bodies are not mirrored into this public HSO repository. This pointer does not prove host indexing, callability, live invocation or independent acceptance."
     }
   ]
 }

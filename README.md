@@ -18,7 +18,7 @@ This is a hybrid multi-repository architecture. It is not a monorepo, does not s
 
 ## What is included now
 
-The registry contains **28 plugin identities** supplied for this ecosystem.
+The registry contains **29 plugin identities** supplied for this ecosystem, including one proposed HSAR-delegated private forensic execution package.
 
 Five verified official plugin source repositories are pinned as Git submodules:
 
@@ -32,7 +32,7 @@ Five verified official plugin source repositories are pinned as Git submodules:
 
 The other plugin identities remain recorded with explicit source states. Instruction snapshots and candidate repositories are not treated as canonical distributable source packages.
 
-## The 28 registered plugins
+## The 29 registered plugin identities
 
 1. Video Explainer Promkes V4.1.12
 2. Skill Developer Orchestrator
@@ -62,6 +62,7 @@ The other plugin identities remain recorded with explicit source states. Instruc
 26. HSAR — HSO System Anatomy & Architecture Registry
 27. Multifunctional Fullstack Developer Orchestrator
 28. External Security Research Orchestrator (ESRO)
+29. Hyper-Orchestrator (HSAR-delegated private forensic execution arm; canonical source and host acceptance pending)
 
 The machine-readable identities and statuses are in [catalog/plugins.json](catalog/plugins.json).
 
