@@ -11,6 +11,7 @@ from tools import hso_super_orchestrator as hso
 ROOT = Path(__file__).resolve().parents[1]
 ROUTE_ACTION = "plugin.skill.invoke.remote-mcp.hsar-data-analytics"
 MANIFEST_PATH = ROOT / "evidence" / "hsar" / "hsar-0.6.8-plugin-creator-inventory-manifest.json"
+SOURCE_RECOVERY_PATH = ROOT / "evidence" / "hsar" / "hsar-source-identity-recovery-2026-12-03.json"
 
 
 class DataAnalyticsRoutingContractTests(unittest.TestCase):
@@ -25,6 +26,7 @@ class DataAnalyticsRoutingContractTests(unittest.TestCase):
         cls.descriptors = json.loads((ROOT / "catalog/plugin-descriptor-registry.json").read_text(encoding="utf-8"))
         cls.distribution = json.loads((ROOT / "catalog/distribution-registry.json").read_text(encoding="utf-8"))
         cls.manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        cls.source_recovery = json.loads(SOURCE_RECOVERY_PATH.read_text(encoding="utf-8"))
 
     def test_hsar_catalog_identity_and_expected_count(self):
         rows = self.catalog["plugins"]
@@ -88,6 +90,24 @@ class DataAnalyticsRoutingContractTests(unittest.TestCase):
         self.assertIsNone(dist["package_artifact"])
         self.assertEqual(dist["license_status"], "not_assessed")
         self.assertIn("RELEASE_PRODUCING_SOURCE_COMMIT_NOT_IDENTIFIED", dist["blockers"])
+
+    def test_source_identity_recovery_report_is_bounded_and_does_not_invent_a_source(self):
+        report = self.source_recovery
+        self.assertEqual(report["schema_version"], "HSAR-SOURCE-IDENTITY-RECOVERY-REPORT/1.0.0")
+        self.assertEqual(report["target"]["package_version"], "0.6.8")
+        self.assertEqual(report["target"]["release_id"], "pluginrel_6b10bdef60a481918a1444d79dfed51d")
+        self.assertEqual(report["conclusion"]["canonical_source_repository"], "NOT_IDENTIFIED")
+        self.assertEqual(report["conclusion"]["exact_release_producing_commit"], "NOT_IDENTIFIED")
+        self.assertTrue(report["conclusion"]["no_claim_of_global_absence"])
+        hsaidno = next(x for x in report["github_access_checks"]["installations"] if x["account"] == "hsaidno-cpu")
+        self.assertEqual(hsaidno["repository_selection"], "all")
+        self.assertEqual(hsaidno["accessible_repository_count"], 17)
+        self.assertEqual(hsaidno["matching_hsar_repository_count"], 0)
+        self.assertEqual(report["package_scan"]["files_read_for_pointer_scan"], 173)
+        self.assertEqual(report["package_scan"]["files_containing_github_urls"], 0)
+        self.assertEqual(report["package_scan"]["files_containing_40_hex_commit_candidates"], 1)
+        self.assertEqual(report["constraints"]["remote_capability"], "BLOCKED_CAPABILITY")
+        self.assertEqual(report["constraints"]["capability_activation"], "NOT_PERFORMED")
 
     def test_data_analytics_route_has_exactly_one_primary_owner(self):
         route = self.routes["task_types"]["plugin.data_analytics"]
