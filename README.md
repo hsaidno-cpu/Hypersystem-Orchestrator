@@ -160,7 +160,7 @@ See [Engineering Component Registry](docs/ENGINEERING-COMPONENT-REGISTRY.md) and
 
 ## Plugin instruction registry
 
-The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The public instruction index contains 291 enumerated skill metadata records. The machine-readable `total_skill_records` count is 375, including private skill definitions represented by metadata-only pointers. ESRO contributes 13 private skill definitions; their instruction bodies and per-skill metadata are not mirrored into this public repository. Private Plugin Creator packages remain private; this repository stores only package pointers and available metadata, not private instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
+The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The public instruction index contains 291 enumerated skill metadata records. The machine-readable `total_skill_records` count is 376, including private skill definitions represented by metadata-only pointers. ESRO contributes 13 private skill definitions; their instruction bodies and per-skill metadata are not mirrored into this public repository. Private Plugin Creator packages remain private; this repository stores only package pointers and available metadata, not private instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
 
 ## Distinct plugin positioning
 
