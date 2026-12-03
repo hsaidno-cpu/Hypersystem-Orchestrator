@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "capture_date": "2026-12-03",
-  "total_skill_records": 369,
+  "total_skill_records": 375,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1722,6 +1722,18 @@
       "package_version": "0.1.0",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY",
       "snapshot_note": "Private USER/PRIVATE package. Six skill definitions are verified in the exact Plugin Creator release, but private instruction bodies are not mirrored into this public HSO repository. This pointer does not prove host indexing, callability, live invocation or independent acceptance."
+    },
+    {
+      "plugin_key": "logo-analyzer",
+      "instruction_path": "plugin-instructions/logo-analyzer/PRIVATE-PACKAGE-REFERENCE.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 6,
+      "skills": [],
+      "plugin_creator_id": "plugins_6b10f92461e881919ec0336fb2a267a4",
+      "plugin_creator_release_id": "pluginrel_6b10f926fa988191941fa37434847f64",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Six skill definitions are verified in the exact Plugin Creator release, but private instruction bodies and supporting references are not mirrored into this public HSO repository. This pointer does not prove canonical source parity, redistribution rights, host indexing, callability, live invocation or independent acceptance."
     }
   ]
 }
