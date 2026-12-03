@@ -1,9 +1,9 @@
 # Logo Analyzer — HSO Integration Contract
 
 **Document status:** proposed integration on a stacked feature branch  
-**Plugin version:** 0.1.0  
+**Plugin version:** 0.1.1  
 **Plugin Creator ID:** `plugins_6b10f92461e881919ec0336fb2a267a4`  
-**Release ID:** `pluginrel_6b10f926fa988191941fa37434847f64`  
+**Release ID:** `pluginrel_6b110156330c81918301a916a6c0ed16`  
 **HSO route key:** `plugin.logo_analysis`  
 **Required capability:** `plugin.skill.invoke.logo-analyzer`
 
@@ -106,7 +106,7 @@ It must not claim to recover the original designer's undocumented workflow. Rast
 | Independent quality judgement | Evaluator Team | Can independently review a completed report; Logo Analyzer does not certify itself |
 | Technical anatomy of AI plugins | A.S.F.R.E.E | Owns plugin/skill/package technical forensics, not brand-mark interpretation |
 | Controlled engineering lifecycle | Skill Developer Orchestrator | Owns implementation, tests, repository changes, and release preparation |
-| Logo-domain audit | Logo Analyzer | Primary owner for visual, semiotic, geometric, similarity, and brand-fit analysis |
+| Logo-domain audit | Logo Analyzer | Primary owner for visual, semiotic, geometric, similarity, brand-fit, and REA reconstruction analysis |
 
 Logo Analyzer does not create or modify image assets, provide deterministic vector/CAD path inspection without suitable source data, or issue legal conclusions. REA distinguishes SOURCE-VERIFIED, VECTOR-OBSERVED, RASTER-MEASURED, VISUAL-INFERRED and INSUFFICIENT evidence tiers; READY / PARTIAL / NOT READY are reconstruction-readiness states, not quality grades.
 
@@ -160,7 +160,7 @@ HSO therefore registers the identity as a private metadata-only pointer and mark
 | Canonical Git source | Child repository and immutable commit | NOT_IDENTIFIED |
 | Source/package parity | Per-file comparison | NOT_COMPARED |
 | Rights | License and redistribution decision | NOT_ASSESSED |
-| HSO catalog | Identity, snapshot pointer, count reconciliation | PROPOSED ON FEATURE BRANCH |
+| HSO catalog | Identity, snapshot pointer, count reconciliation | PROPOSED — PR #88 OPEN / DRAFT |
 | HSO route | Declarative owner and required capability | DEFINED |
 | Host capability | Authenticated adapter and exact scope | NOT_CONFIGURED |
 | Live invocation | Exact-version host receipt | NOT_RUN |
@@ -168,6 +168,8 @@ HSO therefore registers the identity as a private metadata-only pointer and mark
 | Distribution | Cleared package and host-tested adapter | BLOCKED / SNAPSHOT_ONLY |
 
 ## 12. Repository integration
+
+Current PR state at this documentation revision: PR #88 is OPEN / DRAFT and depends on PR #87, which is also OPEN / DRAFT and not merged. PR #88 must not be retargeted to `main` until PR #87 is resolved. The canonical Logo Analyzer child source repository remains NOT_IDENTIFIED; the parent-catalog reference is metadata evidence only and does not represent a linked canonical source.
 
 This integration is proposed on branch `feat/logo-analyzer-hso-integration-20261203`, stacked on the Hyper-Orchestrator proposal branch because both proposals update the same catalog denominator and instruction snapshot counters.
 
