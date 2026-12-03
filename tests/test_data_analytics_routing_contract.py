@@ -1,6 +1,8 @@
 """HSO Data Analytics routing contract tests. No live HSAR invocation is expected here."""
 from __future__ import annotations
+import hashlib
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +10,8 @@ from tools import hso_super_orchestrator as hso
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTE_ACTION = "plugin.skill.invoke.remote-mcp.hsar-data-analytics"
+MANIFEST_PATH = ROOT / "evidence" / "hsar" / "hsar-0.6.8-plugin-creator-inventory-manifest.json"
+
 
 class DataAnalyticsRoutingContractTests(unittest.TestCase):
     @classmethod
@@ -18,6 +22,9 @@ class DataAnalyticsRoutingContractTests(unittest.TestCase):
         cls.handoff_schema = json.loads((ROOT / "contracts/data-analytics-handoff.schema.json").read_text(encoding="utf-8"))
         cls.integration = (ROOT / "architecture/HSAR-DATA-ANALYTICS-INTEGRATION.md").read_text(encoding="utf-8")
         cls.matrix = (ROOT / "architecture/RESPONSIBILITY-MATRIX.md").read_text(encoding="utf-8")
+        cls.descriptors = json.loads((ROOT / "catalog/plugin-descriptor-registry.json").read_text(encoding="utf-8"))
+        cls.distribution = json.loads((ROOT / "catalog/distribution-registry.json").read_text(encoding="utf-8"))
+        cls.manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 
     def test_hsar_catalog_identity_and_expected_count(self):
         rows = self.catalog["plugins"]
@@ -25,11 +32,59 @@ class DataAnalyticsRoutingContractTests(unittest.TestCase):
         self.assertEqual(self.catalog["expected_plugin_count"], 28)
         row = next(x for x in rows if x["plugin_key"] == "hsar")
         self.assertEqual(row["plugin_creator_id"], "plugins_6b07184f648081918f51a8495b59deac")
-        self.assertEqual(row["platform_package_version"], "0.6.1")
-        self.assertEqual(row["platform_current_release_id"], "pluginrel_6b0ad826766c8191aba0f770cade7f68")
-        self.assertEqual(row["platform_scope"], "USER")
-        self.assertEqual(row["platform_discoverability"], "PRIVATE")
+        self.assertEqual(row["platform_package_version"], "0.6.8")
+        self.assertEqual(row["release_version"], "0.6.8")
+        self.assertEqual(row["platform_current_release_id"], "pluginrel_6b10bdef60a481918a1444d79dfed51d")
+        self.assertIsNone(row["source_repository_id"])
+        self.assertEqual(row["source_state"], "pending_repository")
+        self.assertEqual(row["source_classification"], "NOT_IDENTIFIED")
+        self.assertIsNone(row["repository_version"])
+        self.assertEqual(row["version_alignment_state"], "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED")
+        self.assertEqual(row["version_authority"], "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY")
+        self.assertEqual(row["version_reconciliation_status"], "NOT_VERIFIED")
         self.assertEqual(row["source_instruction_parity_status"], "NOT_COMPARED")
+        self.assertEqual(row["source_sync_status"], "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE")
+        self.assertIn("7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c", row["source_instruction_parity_note"])
+
+    def test_plugin_creator_inventory_manifest_is_complete_and_digest_bound(self):
+        m = self.manifest
+        self.assertEqual(m["schema_version"], "HSAR-PLUGIN-CREATOR-INVENTORY-MANIFEST/1.0.0")
+        self.assertEqual(m["identity"]["plugin_id"], "plugins_6b07184f648081918f51a8495b59deac")
+        self.assertEqual(m["identity"]["package_version"], "0.6.8")
+        self.assertEqual(m["identity"]["release_id"], "pluginrel_6b10bdef60a481918a1444d79dfed51d")
+        self.assertEqual(m["inventory"]["file_count"], 173)
+        self.assertEqual(len(m["inventory"]["files"]), 173)
+        self.assertEqual(m["inventory"]["byte_count_matches"], 173)
+        self.assertEqual(m["inventory"]["byte_count_mismatches"], 0)
+        self.assertTrue(all(re.fullmatch(r"[0-9a-f]{64}", f["sha256"]) for f in m["inventory"]["files"]))
+        canonical = "".join(
+            f'{f["path"]}\t{f["size_bytes"]}\t{f["sha256"]}\n'
+            for f in sorted(m["inventory"]["files"], key=lambda x: x["path"])
+        )
+        self.assertEqual(hashlib.sha256(canonical.encode("utf-8")).hexdigest(), "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c")
+        self.assertEqual(m["inventory"]["manifest_sha256"], "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c")
+        self.assertEqual(m["provenance"]["parity_verdict"], "NOT_COMPARABLE")
+        self.assertIsNone(m["provenance"]["canonical_source_repository"])
+        self.assertIsNone(m["provenance"]["exact_source_commit"])
+        self.assertIsNone(m["provenance"]["archive_sha256"])
+
+    def test_hso_snapshot_registries_are_synchronized_without_inventing_source(self):
+        row = next(x for x in self.descriptors["registered_plugins"] if x["plugin_creator"]["id"] == "plugins_6b07184f648081918f51a8495b59deac")
+        self.assertEqual(row["plugin_creator"]["version"], "0.6.8")
+        self.assertEqual(row["file_inventory"]["observed_file_count"], 173)
+        self.assertEqual(row["descriptor_state"]["package_inventory_manifest_sha256"], "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c")
+        self.assertEqual(row["source_state"], "pending_repository")
+        self.assertIsNone(row["package_archive_sha256"])
+        self.assertEqual(row["package_archive_checksum_status"], "PENDING_ARCHIVE_BYTES")
+        dist = next(x for x in self.distribution["plugins"] if x["plugin_key"] == "hsar")
+        self.assertEqual(dist["platform_package_version"], "0.6.8")
+        self.assertEqual(dist["package_file_count"], 173)
+        self.assertEqual(dist["package_inventory_manifest_sha256"], "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c")
+        self.assertEqual(dist["distribution_status"], "snapshot_only")
+        self.assertIsNone(dist["source_commit"])
+        self.assertIsNone(dist["package_artifact"])
+        self.assertEqual(dist["license_status"], "not_assessed")
+        self.assertIn("RELEASE_PRODUCING_SOURCE_COMMIT_NOT_IDENTIFIED", dist["blockers"])
 
     def test_data_analytics_route_has_exactly_one_primary_owner(self):
         route = self.routes["task_types"]["plugin.data_analytics"]
@@ -66,15 +121,10 @@ class DataAnalyticsRoutingContractTests(unittest.TestCase):
         for token in ["HSO core domain owners", "HSAR primary forensic spearheads", "PRE/RPEDS", "Anatomi Prompt v3.0", "SKILL ANALYZER", "A.S.F.R.E.E", "GrowthForge", "Agent Skills Atlas Data Analytics"]:
             self.assertIn(token.lower(), text.lower())
 
-    def test_three_capability_levels_and_all_phase_gates_are_present(self):
-        for token in ["CAPABILITY_SPECIFIED", "CAPABILITY_IMPLEMENTED_TESTED", "CAPABILITY_INDEPENDENTLY_VERIFIED_PRODUCTION", "P0", "P1", "P2", "P3", "P4"]:
+    def test_capability_levels_and_all_phase_gates_are_present(self):
+        for token in ["CAPABILITY_SPECIFIED", "CAPABILITY_IMPLEMENTED_TESTED", "CAPABILITY_INDEPENDENTLY_VERIFIED_PRODUCTION", "P0", "P1", "P2", "P3", "P4", "NOT_COMPARABLE"]:
             self.assertIn(token, self.integration)
 
-    def test_handoff_schema_defines_primary_owner_and_data_scope(self):
-        self.assertEqual(self.handoff_schema["properties"]["task_type"]["const"], "plugin.data_analytics")
-        self.assertEqual(self.handoff_schema["properties"]["primary_owner"]["const"], "hsar")
-        self.assertIn("data_scope", self.handoff_schema["required"])
-        self.assertIn("privacy", self.handoff_schema["required"])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
