@@ -181,3 +181,35 @@ The Plugin Creator package is 0.6.8, while the read-back package still contains 
 The package proves that implementation files and a local reference runtime are present. The historical 10/10 local expansion receipt is for 0.6.7 compatibility harness scope, not a fresh 0.6.8 acceptance run. DA-001–DA-020 remain `NOT_RUN`. No named HSO host, authenticated remote endpoint, host invocation receipt, production data connection or production deployment is evidenced.
 
 Therefore `plugin.skill.invoke.remote-mcp.hsar-data-analytics` remains absent from `catalog/hso-runtime-capabilities.json`; `plugin.data_analytics` must continue to return `BLOCKED_CAPABILITY`. This is intentional fail-closed behavior, not an implementation failure.
+
+
+## 10. Canonical HSAR source identity recovery (2026-12-03)
+
+A dedicated source-resolution pass was completed against the connected GitHub installations, global repository search results, historical HSAR change records, and all 173 files in the current Plugin Creator package. The machine-readable discovery record is `evidence/hsar/hsar-source-identity-recovery-2026-12-03.json`.
+
+### Findings
+
+- The GitHub App installation for `hsaidno-cpu` is configured for `all` repositories. Its complete accessible repository listing contains 17 repositories and no HSAR repository.
+- Direct GitHub repository lookup for both `hsaidno-cpu/hsar` and `hsaidno-cpu/HSAR` returns HTTP 404. This proves no repository is currently resolvable at those exact owner/name locations through this installation; it does not prove a repository was never created or was not transferred.
+- A second connected installation (`promkespkmbinuang-coder`) exposes only the Video Explainer repository; no HSAR source candidate is present.
+- Global repository searches for HSAR name and unique HSAR README terms returned no matching source owned by `hsaidno-cpu`. Other same-name HSAR projects are unrelated and explicitly rejected.
+- A pointer scan read all 173 package files and found zero GitHub URLs. The only 40-character commit candidates are in `references/ecosystem-baseline.json`: one HSO baseline and one HSMART baseline. Neither is an HSAR commit.
+- Historical HSAR 0.6.5 and 0.6.7 change records explicitly state `GitHub Sync Status: Not Configured` and have empty Branch, Head SHA, PR URL and CI URL fields. Their overlay archive hashes are not Git commit identifiers or complete Plugin Creator release digests.
+- The HSO canonical catalog keeps HSAR `pending_repository`, `source_repository_id=null`, `repository_version=null`, `NOT_IDENTIFIED` and `NOT_COMPARED`.
+
+### Recovery conclusion
+
+No canonical HSAR Git repository or exact Git commit/tag that produced Plugin Creator release 0.6.8 can be restored from the currently connected GitHub installations, package contents, or historical HSAR change records.
+
+The direct `hsaidno-cpu/hsar` 404 plus the complete `hsaidno-cpu` installation listing make “private repository under this same GitHub account but merely omitted from the app installation” unlikely: the installation is configured for all repositories. The remaining plausible paths are a repository transferred/renamed under an unknown owner, a repository under an unconnected account/organization, or a package release assembled through uploaded overlay archives without a Git source repository.
+
+This is a bounded finding, not a global proof of nonexistence. Do not fabricate a new canonical URL or retroactively assign the HSO/HSMART commit SHAs to HSAR.
+
+### Exact next requirement
+
+Full G0 recovery now requires one of:
+1. The exact current owner/repository URL if HSAR source was transferred or renamed; or
+2. A connected GitHub App installation/read grant for the private repository under its actual owner; or
+3. A source-owner attestation of the immutable tag/commit that produced release 0.6.8, with read access to that revision.
+
+Until one of those source anchors is available, exact source tree hash, source/package file parity and a release-producing commit cannot be computed. The remote HSAR capability remains unregistered and fail-closed.
