@@ -18,7 +18,7 @@ This is a hybrid multi-repository architecture. It is not a monorepo, does not s
 
 ## What is included now
 
-The registry contains **29 plugin identities** supplied for this ecosystem, including one proposed HSAR-delegated private forensic execution package.
+The registry contains **30 plugin identities** supplied for this ecosystem, including one proposed HSAR-delegated private forensic execution package.
 
 Five verified official plugin source repositories are pinned as Git submodules:
 
@@ -32,7 +32,7 @@ Five verified official plugin source repositories are pinned as Git submodules:
 
 The other plugin identities remain recorded with explicit source states. Instruction snapshots and candidate repositories are not treated as canonical distributable source packages.
 
-## The 29 registered plugin identities
+## The 30 registered plugin identities
 
 1. Video Explainer Promkes V4.1.12
 2. Skill Developer Orchestrator
@@ -63,12 +63,17 @@ The other plugin identities remain recorded with explicit source states. Instruc
 27. Multifunctional Fullstack Developer Orchestrator
 28. External Security Research Orchestrator (ESRO)
 29. Hyper-Orchestrator (HSAR-delegated private forensic execution arm; canonical source and host acceptance pending)
+30. Logo Analyzer (private logo-domain analysis package; canonical source and host acceptance pending)
 
 The machine-readable identities and statuses are in [catalog/plugins.json](catalog/plugins.json).
 
 ## External Security Research Orchestrator (ESRO)
 
 ESRO is a private ChatGPT Plugin Creator package for authorized external bug bounty and third-party red-team engagements. The parent repository stores metadata only; private skill bodies are not copied here. It uses a mandatory written authorization/scope gate, non-destructive validation, evidence redaction, program-first severity triage and reproducible reporting. Internal Active Directory, persistence, evasion, malware, C2, phishing, credential attacks, DoS and out-of-scope third-party testing are excluded. See [ESRO integration and operating contract](docs/EXTERNAL-SECURITY-RESEARCH-ORCHESTRATOR.md) and the [metadata-only private source pointer](plugin-instructions/external-security-research-orchestrator/SOURCE-POINTER.md).
+
+## Logo Analyzer
+
+[Logo Analyzer integration and operating contract](docs/LOGO-ANALYZER-INTEGRATION.md). Logo Analyzer audits visual anatomy, semiotics, geometry and golden-ratio hypotheses, bounded similarity/originality risk, and fit against a supplied brand brief. It is a private Plugin Creator USER/PRIVATE package; the public parent stores metadata and a pointer only. The HSO route is declarative and fail-closed until an authenticated host adapter, skill indexing and exact-version invocation evidence are verified. Similarity screening is not a legal plagiarism verdict or proof of uniqueness.
 
 ## Distribution and cross-platform installation
 
@@ -133,7 +138,7 @@ See [Claude Code Adapter](docs/CLAUDE-CODE-ADAPTER.md) for architecture, securit
 
 ## Engineering components
 
-Platform-level infrastructure and integration components are tracked separately from the 28 ChatGPT plugin identities in [catalog/engineering-components.json](catalog/engineering-components.json). The registry records component ownership, source repository, exact source head, CI provenance, authority boundaries and host-acceptance state. A registry entry does not imply deployment or runtime readiness.
+Platform-level infrastructure and integration components are tracked separately from the 30 ChatGPT plugin identities in [catalog/engineering-components.json](catalog/engineering-components.json). The registry records component ownership, source repository, exact source head, CI provenance, authority boundaries and host-acceptance state. A registry entry does not imply deployment or runtime readiness.
 
 The initial HSO Obsidian Knowledge Bridge record is a **private implementation baseline** with a draft child PR. Exact-head CI has passed, but its runtime remains `NOT_CONNECTED` and all ten host acceptance criteria remain `PARTIAL` until a real Obsidian vault, Local REST API with MCP endpoint, credentials and live security tests are verified. It is an engineering component, not a plugin catalog identity or a Git submodule.
 
@@ -155,7 +160,7 @@ See [Engineering Component Registry](docs/ENGINEERING-COMPONENT-REGISTRY.md) and
 
 ## Plugin instruction registry
 
-The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The public instruction index contains 291 enumerated skill metadata records. The machine-readable `total_skill_records` count is 363, including private skill definitions represented by metadata-only pointers. ESRO contributes 13 private skill definitions; their instruction bodies and per-skill metadata are not mirrored into this public repository. Private Plugin Creator packages remain private; this repository stores only package pointers and available metadata, not private instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
+The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The public instruction index contains 291 enumerated skill metadata records. The machine-readable `total_skill_records` count is 375, including private skill definitions represented by metadata-only pointers. ESRO contributes 13 private skill definitions; their instruction bodies and per-skill metadata are not mirrored into this public repository. Private Plugin Creator packages remain private; this repository stores only package pointers and available metadata, not private instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
 
 ## Distinct plugin positioning
 
@@ -167,6 +172,7 @@ The normative responsibility boundaries are in [PLUGIN-POSITIONING.md](architect
 - Anatomi Prompt audits/designs prompts using eight Octa-Prompt pillars; AI Prompt Finder & Creator analyzes source content and turns it into a prompt.
 - Executive Workday Orchestrator owns workday-level task, project, meeting, communication, focus and review coordination; it delegates generic workflow architecture to WSO, agent-product lifecycle to Plugin Agent Orchestrator, source engineering to SDO, independent judgement to Evaluator Team and universal prompt architecture to Anatomi Prompt.
 - Vibe Coding Mentor owns non-IT software-product discovery, PRD/MVP specification and PRD-to-AI-builder prompt compilation; its canonical source is private and HSO route selection remains blocked until a dedicated plugin host adapter is verified.
+- Logo Analyzer owns logo-specific visual, semiotic, geometric/golden-ratio, bounded similarity and brand-fit analysis; its private USER/PRIVATE package is registered as a metadata-only pointer and the HSO route remains `BLOCKED_CAPABILITY` until host invocation is verified.
 - Photo Fixer owns general photo editing; Master Photo Restoration is reserved for restoration of old/damaged photographs.
 - GODEX owns audio/voice-over truth and post; Motion Graphic owns general visual-first animation; PVEE owns health communication truth/governance; Video Explainer owns the technical production engine after PVEE approval.
 
