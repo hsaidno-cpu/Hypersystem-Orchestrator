@@ -949,16 +949,16 @@
       "hso_catalog_status": "REGISTERED",
       "plugin_creator": {
         "id": "plugins_6b07184f648081918f51a8495b59deac",
-        "version": "0.6.7",
+        "version": "0.6.8",
         "scope": "USER",
         "discoverability": "PRIVATE"
       },
       "file_inventory": {
-        "observed_file_count": 100,
+        "observed_file_count": 173,
         "root_readme": true,
         "platform_manifest": true,
         "test_files_present": true,
-        "test_file_count": 3,
+        "test_file_count": 10,
         "cli_mcp_evidence": "PRESENT_LOCAL_CLI_REFERENCES",
         "verification_document": false,
         "license_file": false
@@ -969,7 +969,13 @@
         "hsar_superhead_architecture": "GENERATED_AS_PROPOSAL_ONLY",
         "orchestrator_manifest": "GENERATED",
         "verification_status": "GENERATED_AS_AUDIT_SNAPSHOT",
-        "package_sha256": "PENDING_ARCHIVE_BYTES"
+        "package_sha256": "PENDING_ARCHIVE_BYTES",
+        "package_inventory_manifest_path": "evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json",
+        "package_inventory_manifest_sha256": "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c",
+        "package_inventory_total_bytes": 741824,
+        "package_inventory_readback": "173_OF_173_READABLE_BYTE_COUNTS_MATCH",
+        "source_commit": "NOT_IDENTIFIED",
+        "parity_verdict": "NOT_COMPARABLE"
       },
       "hsar": {
         "proposed_superhead_id": "hso-hsar",
