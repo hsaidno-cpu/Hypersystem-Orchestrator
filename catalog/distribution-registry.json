@@ -621,7 +621,7 @@
       "source_repository_id": null,
       "source_commit": null,
       "source_version": null,
-      "platform_package_version": "0.1.0",
+      "platform_package_version": "0.1.1",
       "distribution_status": "snapshot_only",
       "license_status": "not_assessed",
       "package_artifact": null,
@@ -637,7 +637,7 @@
         "SOURCE_PACKAGE_PARITY_NOT_COMPARED",
         "LIVE_INVOCATION_AND_INDEPENDENT_ACCEPTANCE_NOT_RUN"
       ],
-      "eligibility_note": "Plugin Creator USER/PRIVATE v0.1.0 is verified (plugin plugins_6b10f92461e881919ec0336fb2a267a4, release pluginrel_6b10f926fa988191941fa37434847f64). Six skill definitions and the exact package inventory are read back. No canonical child Git source, license/redistribution clearance, public package artifact, host-tested adapter, host skill indexing or invocation receipt is evidenced. The public HSO parent stores metadata and a private-package pointer only. Keep snapshot_only and non-installable."
+      "eligibility_note": "Plugin Creator USER/PRIVATE v0.1.1 is verified (plugin plugins_6b10f92461e881919ec0336fb2a267a4, release pluginrel_6b110156330c81918301a916a6c0ed16). Seven skill definitions and the 13-file package inventory are read back. The 0.1.1 update-overlay ZIP SHA-256 is 93c322fb35c72330ef49487d5eb74e378f605762388851339d3dfb48ba15ac9c (14508 bytes); this is an overlay digest, not a standalone full package archive. No canonical child Git source, license/redistribution clearance, public package artifact, host-tested adapter, host skill indexing or invocation receipt is evidenced. The public HSO parent stores metadata and a private-package pointer only. Keep snapshot_only and non-installable."
     }
   ]
 }
