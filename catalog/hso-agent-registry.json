@@ -1,0 +1,1713 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "hso-agent-registry",
+  "contract_binding": {
+    "contract_id": "HSO-AVO-CC-001",
+    "adr_id": "HSO-ADR-AVO-001",
+    "version": "1.0.0",
+    "approved_sha256": "982993bf1048adee582d796d989f1d040be94e051994681d78264d609da713b7"
+  },
+  "generation_mode": "DERIVED_READ_ONLY_PROJECTION",
+  "sources": {
+    "plugin_catalog": "catalog/plugins.json",
+    "repository_registry": "catalog/repositories.json",
+    "descriptor_registry": "catalog/plugin-descriptor-registry.json",
+    "runtime_capability_registry": "catalog/hso-runtime-capabilities.json",
+    "execution_policy": "governance/hso-execution-policy.json"
+  },
+  "source_baseline": {
+    "plugin_catalog_revision": "2026-12-01",
+    "expected_plugin_count": 28,
+    "descriptor_registry_baseline": "2026-11-28",
+    "descriptor_registered_count": 26,
+    "descriptor_pending_count": 2,
+    "runtime_capability_schema_version": "1.0.0",
+    "repository_inventory_date": "2026-11-27"
+  },
+  "counts": {
+    "plugin_subjects": 28,
+    "execution_adapters": 4,
+    "orchestrator_runtimes": 1,
+    "human_authorities": 1,
+    "runtime_capabilities": 4,
+    "pending_subjects": 2
+  },
+  "subjects": [
+    {
+      "subject_id": "plugin:video-explainer-promkes-v4-1-12",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Video Explainer Promkes V4.1.12",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "video-explainer-promkes-v4-1-12",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "integrated_submodule",
+      "catalog_source_repository_id": "video-explainer-promkes",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "video-explainer-promkes",
+        "full_name": "promkespkmbinuang-coder/VIDEO-ANIMATION-EXPLAINER-PROMKES-PROMPT-CREATOR",
+        "visibility": "public",
+        "status": "integrated_submodule",
+        "pinned_commit": "f8f8c0f29ff9d851fa75eba764978c24bdd79416",
+        "submodule_path": "plugins/video-explainer-promkes",
+        "package_version": "4.1.9"
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-video-explainer-promkes-v4-1-12"
+      },
+      "version_reconciliation": {
+        "status": "DRIFT_DETECTED",
+        "catalog_release_version": "4.1.12",
+        "descriptor_plugin_creator_version": "4.1.12",
+        "repository_package_version": "4.1.9",
+        "version_authority": "SOURCE_MANIFEST_AND_PLUGIN_CREATOR_RELEASE_COMPARISON"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:skill-developer-orchestrator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Skill Developer Orchestrator",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "skill-developer-orchestrator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "integrated_submodule",
+      "catalog_source_repository_id": "skill-developer-orchestrator",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "skill-developer-orchestrator",
+        "full_name": "promkespkmbinuang-coder/SPDO",
+        "visibility": "public",
+        "status": "integrated_submodule",
+        "pinned_commit": "9d3c4bc09179ff857df4f3819be83e1847571add",
+        "submodule_path": "plugins/skill-developer-orchestrator",
+        "package_version": "0.1.0"
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-skill-developer-orchestrator"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "0.1.0",
+        "descriptor_plugin_creator_version": "0.1.0",
+        "repository_package_version": "0.1.0",
+        "version_authority": "SOURCE_MANIFEST_AND_PLUGIN_CREATOR_RELEASE_COMPARISON"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:evaluator-team",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Evaluator Team",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "evaluator-team",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-evaluator-team"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "1.0.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:master-photo-restoration",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Master Photo Restoration",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "master-photo-restoration",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-master-photo-restoration"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "1.0.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:anatomi-prompt-v3-octa-prompt",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Anatomi Prompt V3.0 — Octa-Prompt",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "anatomi-prompt-v3-octa-prompt",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "integrated_submodule",
+      "catalog_source_repository_id": "anatomi-prompt-strategis",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "anatomi-prompt-strategis",
+        "full_name": "hsaidno-cpu/anatomi-prompt-strategis",
+        "visibility": "private",
+        "status": "integrated_submodule_private",
+        "pinned_commit": "06b46b88ed7eddc437792fae715f255cbe4eb13d",
+        "submodule_path": "plugins/anatomi-prompt-strategis",
+        "package_version": "3.0.0"
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-anatomi-prompt-v3-octa-prompt"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "3.0.0",
+        "descriptor_plugin_creator_version": "3.0.0",
+        "repository_package_version": "3.0.0",
+        "version_authority": "SOURCE_MANIFEST_AND_PLUGIN_CREATOR_RELEASE_COMPARISON"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:skill-analyzer",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "SKILL ANALYZER",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "skill-analyzer",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "integrated_submodule",
+      "catalog_source_repository_id": "skill-analyzer",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "skill-analyzer",
+        "full_name": "hsaidno-cpu/skill-analyzer",
+        "visibility": "public",
+        "status": "integrated_submodule",
+        "pinned_commit": "c469af7977c9bf6dcb3f5ab7b085a6de20d87004",
+        "submodule_path": "plugins/skill-analyzer",
+        "package_version": "1.3.0"
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-skill-analyzer"
+      },
+      "version_reconciliation": {
+        "status": "DRIFT_DETECTED",
+        "catalog_release_version": "1.3.0",
+        "descriptor_plugin_creator_version": "1.0.0",
+        "repository_package_version": "1.3.0",
+        "version_authority": "SOURCE_MANIFEST_AND_PLUGIN_CREATOR_RELEASE_COMPARISON"
+      },
+      "capability_refs": [
+        "plugin.skill.invoke.remote-mcp.skill-analyzer"
+      ],
+      "execution_profile": {
+        "dispatch_eligibility": "REQUIRES_RUNTIME_PROBE",
+        "qualification_status": "NOT_QUALIFIED",
+        "capability_probe_required": true,
+        "reason": "A capability binding exists, but exact-host qualification and a current invocation receipt are absent.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "POLICY_BOUND",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [
+          "plugin.skill.invoke.remote-mcp.skill-analyzer"
+        ],
+        "minimum_authority_levels": [
+          "S4"
+        ],
+        "approval_required": true,
+        "allowed_environments": [
+          "SANDBOX"
+        ]
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:godex-motion-audio",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "GODEX Motion Audio",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "godex-motion-audio",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-godex-motion-audio"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "2.0.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:ai-prompt-finder-creator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "AI Prompt Finder & Creator",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "ai-prompt-finder-creator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-ai-prompt-finder-creator"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "1.1.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:agent-jailbreak-skill-ds",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Agent Jailbreak Skill DS",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "agent-jailbreak-skill-ds",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-agent-jailbreak-skill-ds"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "0.2.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:motion-graphic-arifanara-v-01",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Motion Graphic by arifanara V.01",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "motion-graphic-arifanara-v-01",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-motion-graphic-arifanara-v-01"
+      },
+      "version_reconciliation": {
+        "status": "DRIFT_DETECTED",
+        "catalog_release_version": "V.01",
+        "descriptor_plugin_creator_version": "0.2.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:plugin-agent-orchestrator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Plugin Agent Orchestrator",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "plugin-agent-orchestrator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-plugin-agent-orchestrator"
+      },
+      "version_reconciliation": {
+        "status": "DRIFT_DETECTED",
+        "catalog_release_version": "2.0",
+        "descriptor_plugin_creator_version": "2.0.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:photo-fixer",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Photo Fixer",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "photo-fixer",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "candidate_repository",
+      "catalog_source_repository_id": "photo-fixer-candidate",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "photo-fixer-candidate",
+        "full_name": "hsaidno-cpu/Photo-Fixer",
+        "visibility": "public",
+        "status": "candidate_not_integrated",
+        "pinned_commit": null,
+        "submodule_path": null,
+        "package_version": null
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-photo-fixer"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "1.0.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:asfree-canonical",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "A.S.F.R.E.E",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "asfree-canonical",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "integrated_submodule",
+      "catalog_source_repository_id": "asfree",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "asfree",
+        "full_name": "hsaidno-cpu/A.S.F.R.E.E",
+        "visibility": "public",
+        "status": "integrated_submodule",
+        "pinned_commit": "f814cff8e800136a6e3a1f664b41085076f19ac8",
+        "submodule_path": "plugins/asfree",
+        "package_version": "0.5.0-rc.2"
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-asfree-canonical"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "0.5.0-rc.2",
+        "descriptor_plugin_creator_version": "0.5.0-rc.2",
+        "repository_package_version": "0.5.0-rc.2",
+        "version_authority": "SOURCE_MANIFEST_AND_PLUGIN_CREATOR_RELEASE_COMPARISON"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:asfree-legacy",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "A.S.F.R.E.E Legacy",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "asfree-legacy",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "canonical_redirect",
+      "catalog_source_repository_id": "asfree",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "asfree",
+        "full_name": "hsaidno-cpu/A.S.F.R.E.E",
+        "visibility": "public",
+        "status": "integrated_submodule",
+        "pinned_commit": "f814cff8e800136a6e3a1f664b41085076f19ac8",
+        "submodule_path": "plugins/asfree",
+        "package_version": "0.5.0-rc.2"
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_APPLICABLE_LEGACY_REDIRECT",
+        "proposed_superhead_id": null
+      },
+      "version_reconciliation": {
+        "status": "DRIFT_DETECTED",
+        "catalog_release_version": "1.0.4",
+        "descriptor_plugin_creator_version": "1.0.4",
+        "repository_package_version": "0.5.0-rc.2",
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:cortex-workbench",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Cortex Workbench",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "cortex-workbench",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-cortex-workbench"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "1.0.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:commandcraft-56",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "CommandCraft 56",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "commandcraft-56",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-commandcraft-56"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "0.1.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:agent-skills-atlas",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Agent Skills Atlas",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "agent-skills-atlas",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-agent-skills-atlas"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "0.3.1",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:people-business-competency-academy",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "People & Business Competency Academy",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "people-business-competency-academy",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-people-business-competency-academy"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "0.1.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:workflow-systems-orchestrator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "AI Workflow Systems Orchestrator",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "workflow-systems-orchestrator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-workflow-systems-orchestrator"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "0.2.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:growthforge-business-os",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "GrowthForge Business OS",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "growthforge-business-os",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-growthforge-business-os"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "1.3.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:pvee-promkes-super-orchestrator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "PVEE Promkes Super Orchestrator",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "pvee-promkes-super-orchestrator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "candidate_repository",
+      "catalog_source_repository_id": "pvee-promkes-candidate",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "pvee-promkes-candidate",
+        "full_name": "promkespkmbinuang-coder/CL-VAEPPC",
+        "visibility": "public",
+        "status": "candidate_not_integrated",
+        "pinned_commit": null,
+        "submodule_path": null,
+        "package_version": null
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-pvee-promkes-super-orchestrator"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "2.0.2",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:progressive-roadmap-evaluator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "PRE–RPEDS Shared Roadmap DNA",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "progressive-roadmap-evaluator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "private_repository_source",
+      "catalog_source_repository_id": "pre-rpeds-shared-roadmap-dna",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "pre-rpeds-shared-roadmap-dna",
+        "full_name": "hsaidno-cpu/pre-rpeds-shared-roadmap-dna",
+        "visibility": "private",
+        "status": "private_source_verified",
+        "pinned_commit": "98008cdf3e082fd4cc8de03e51b2863fbae8cf11",
+        "submodule_path": null,
+        "package_version": "0.1.6"
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-progressive-roadmap-evaluator"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "0.1.6",
+        "descriptor_plugin_creator_version": "0.1.6",
+        "repository_package_version": "0.1.6",
+        "version_authority": "SOURCE_MANIFEST_AND_PLUGIN_CREATOR_RELEASE_COMPARISON"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:ponytail-engineering-optimizer",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Ponytail Engineering System",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "ponytail-engineering-optimizer",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-ponytail-engineering-optimizer"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "0.1.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:executive-workday-orchestrator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Executive Workday Orchestrator",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "executive-workday-orchestrator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-executive-workday-orchestrator"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "0.1.0",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:vibe-coding-mentor",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Vibe Coding Mentor",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "vibe-coding-mentor",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "private_repository_source",
+      "catalog_source_repository_id": "vibe-coding-mentor",
+      "distribution_status": null,
+      "source_binding": {
+        "repository_id": "vibe-coding-mentor",
+        "full_name": "hsaidno-cpu/vibe-coding-mentor",
+        "visibility": "private",
+        "status": "private_source_verified",
+        "pinned_commit": "84214752bb298002b96f9ff1c60e16b7a09e99d7",
+        "submodule_path": null,
+        "package_version": "0.1.0"
+      },
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-vibe-coding-mentor"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "0.1.0",
+        "descriptor_plugin_creator_version": "0.1.0",
+        "repository_package_version": "0.1.0",
+        "version_authority": "SOURCE_MANIFEST_AND_PLUGIN_CREATOR_RELEASE_COMPARISON"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:hsar",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "HSAR — Hyperdeep Forensic System Anatomy & Architecture Registry",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "hsar",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "NOT_REGISTERED_OR_NOT_VERIFIED",
+        "proposed_superhead_id": "hso-hsar"
+      },
+      "version_reconciliation": {
+        "status": "DRIFT_DETECTED",
+        "catalog_release_version": "0.6.1",
+        "descriptor_plugin_creator_version": "0.6.7",
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:multifunctional-fullstack-developer-orchestrator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Multifunctional Fullstack Developer Orchestrator",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "multifunctional-fullstack-developer-orchestrator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": false,
+        "identity_match_status": "NO_DESCRIPTOR_RECORD",
+        "hsar_registration_status": "NO_DESCRIPTOR_RECORD",
+        "proposed_superhead_id": null
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "0.1.0",
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:external-security-research-orchestrator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "External Security Research Orchestrator (ESRO)",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "external-security-research-orchestrator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": false,
+        "identity_match_status": "NO_DESCRIPTOR_RECORD",
+        "hsar_registration_status": "NO_DESCRIPTOR_RECORD",
+        "proposed_superhead_id": null
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "0.1.1",
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "adapter:builtin.openai.responses-remote-mcp",
+      "subject_kind": "EXECUTION_ADAPTER",
+      "display_name": "builtin.openai.responses-remote-mcp",
+      "identity_status": "REGISTERED_RUNTIME_ADAPTER",
+      "identity_source": {
+        "source_file": "catalog/hso-runtime-capabilities.json",
+        "source_key": "adapter_id",
+        "source_value": "builtin.openai.responses-remote-mcp",
+        "authority": "HSO_RUNTIME_CAPABILITY_REGISTRY"
+      },
+      "catalog_source_state": null,
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": null,
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "ADAPTER_VERSION_NOT_DECLARED_IN_RUNTIME_CAPABILITY_REGISTRY"
+      },
+      "capability_refs": [
+        "plugin.skill.invoke.remote-mcp.skill-analyzer"
+      ],
+      "execution_profile": {
+        "dispatch_eligibility": "REQUIRES_RUNTIME_PROBE",
+        "qualification_status": "NOT_QUALIFIED",
+        "capability_probe_required": true,
+        "reason": "A capability binding exists, but exact-host qualification and a current invocation receipt are absent.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "POLICY_BOUND",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [
+          "plugin.skill.invoke.remote-mcp.skill-analyzer"
+        ],
+        "minimum_authority_levels": [
+          "S4"
+        ],
+        "approval_required": true,
+        "allowed_environments": [
+          "SANDBOX"
+        ]
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "adapter:builtin.python.sandbox",
+      "subject_kind": "EXECUTION_ADAPTER",
+      "display_name": "builtin.python.sandbox",
+      "identity_status": "REGISTERED_RUNTIME_ADAPTER",
+      "identity_source": {
+        "source_file": "catalog/hso-runtime-capabilities.json",
+        "source_key": "adapter_id",
+        "source_value": "builtin.python.sandbox",
+        "authority": "HSO_RUNTIME_CAPABILITY_REGISTRY"
+      },
+      "catalog_source_state": null,
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": null,
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "ADAPTER_VERSION_NOT_DECLARED_IN_RUNTIME_CAPABILITY_REGISTRY"
+      },
+      "capability_refs": [
+        "sandbox.write_text"
+      ],
+      "execution_profile": {
+        "dispatch_eligibility": "REQUIRES_RUNTIME_PROBE",
+        "qualification_status": "NOT_QUALIFIED",
+        "capability_probe_required": true,
+        "reason": "A capability binding exists, but exact-host qualification and a current invocation receipt are absent.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "POLICY_BOUND",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [
+          "sandbox.write_text"
+        ],
+        "minimum_authority_levels": [
+          "S3"
+        ],
+        "approval_required": false,
+        "allowed_environments": [
+          "SANDBOX"
+        ]
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "adapter:builtin.python.test-fault-injector",
+      "subject_kind": "EXECUTION_ADAPTER",
+      "display_name": "builtin.python.test-fault-injector",
+      "identity_status": "REGISTERED_RUNTIME_ADAPTER",
+      "identity_source": {
+        "source_file": "catalog/hso-runtime-capabilities.json",
+        "source_key": "adapter_id",
+        "source_value": "builtin.python.test-fault-injector",
+        "authority": "HSO_RUNTIME_CAPABILITY_REGISTRY"
+      },
+      "catalog_source_state": null,
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": null,
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "ADAPTER_VERSION_NOT_DECLARED_IN_RUNTIME_CAPABILITY_REGISTRY"
+      },
+      "capability_refs": [
+        "test.flaky_write_text"
+      ],
+      "execution_profile": {
+        "dispatch_eligibility": "TEST_ONLY",
+        "qualification_status": "TEST_ONLY",
+        "capability_probe_required": false,
+        "reason": "All linked capabilities are explicitly test-only.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "TEST_ONLY",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [
+          "test.flaky_write_text"
+        ],
+        "minimum_authority_levels": [
+          "S3"
+        ],
+        "approval_required": false,
+        "allowed_environments": [
+          "SANDBOX"
+        ]
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "adapter:builtin.python.verifier",
+      "subject_kind": "EXECUTION_ADAPTER",
+      "display_name": "builtin.python.verifier",
+      "identity_status": "REGISTERED_RUNTIME_ADAPTER",
+      "identity_source": {
+        "source_file": "catalog/hso-runtime-capabilities.json",
+        "source_key": "adapter_id",
+        "source_value": "builtin.python.verifier",
+        "authority": "HSO_RUNTIME_CAPABILITY_REGISTRY"
+      },
+      "catalog_source_state": null,
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": null,
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "ADAPTER_VERSION_NOT_DECLARED_IN_RUNTIME_CAPABILITY_REGISTRY"
+      },
+      "capability_refs": [
+        "sandbox.verify_sha256"
+      ],
+      "execution_profile": {
+        "dispatch_eligibility": "REQUIRES_RUNTIME_PROBE",
+        "qualification_status": "NOT_QUALIFIED",
+        "capability_probe_required": true,
+        "reason": "A capability binding exists, but exact-host qualification and a current invocation receipt are absent.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "POLICY_BOUND",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [
+          "sandbox.verify_sha256"
+        ],
+        "minimum_authority_levels": [
+          "S0"
+        ],
+        "approval_required": false,
+        "allowed_environments": [
+          "SANDBOX"
+        ]
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "engine:hso-super-orchestrator",
+      "subject_kind": "ORCHESTRATOR_RUNTIME",
+      "display_name": "HSO Super-Orchestrator Runtime",
+      "identity_status": "REGISTERED_RUNTIME_ENGINE",
+      "identity_source": {
+        "source_file": "tools/hso_super_orchestrator.py",
+        "source_key": "runtime_component",
+        "source_value": "hso-super-orchestrator",
+        "authority": "HSO_PARENT_REPOSITORY"
+      },
+      "catalog_source_state": null,
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": null,
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "ENGINE_BUILD_VERSION_NOT_DECLARED"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_APPLICABLE",
+        "qualification_status": "NOT_APPLICABLE",
+        "capability_probe_required": false,
+        "reason": "This is a human authority or control-plane component, not an invokable specialist.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "NOT_APPLICABLE",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "authority:GOV-01",
+      "subject_kind": "HUMAN_AUTHORITY",
+      "display_name": "GOV-01 — Sole Human Approval Authority",
+      "identity_status": "DECLARED_GOVERNANCE_ROLE",
+      "identity_source": {
+        "source_file": "Notion/HSO Decision & Change Log",
+        "source_key": "Canonical Record ID",
+        "source_value": "HSO-DC-0004",
+        "authority": "HSO_GOVERNANCE_REGISTRY"
+      },
+      "catalog_source_state": null,
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": null,
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "HUMAN_GOVERNANCE_ROLE_NOT_VERSIONED"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_APPLICABLE",
+        "qualification_status": "NOT_APPLICABLE",
+        "capability_probe_required": false,
+        "reason": "This is a human authority or control-plane component, not an invokable specialist.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "HUMAN_GOVERNANCE_AUTHORITY",
+        "policy_path": null,
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_APPLICABLE"
+    }
+  ],
+  "pending_subjects": [
+    {
+      "subject_id": "pending-plugin:hso-rea-defense-orchestrator",
+      "plugin_key": "hso-rea-defense-orchestrator",
+      "display_name": "HSO REA Defense Orchestrator",
+      "hso_catalog_status": "NOT_IN_26_ENTRY_CATALOG",
+      "plugin_creator_id": "plugins_6b0d5d7addcc8191ad746776d2550e91",
+      "plugin_creator_version": "0.1.0",
+      "hsar_registration_status": "PROPOSED_NOT_REGISTERED",
+      "execution_eligibility": "NOT_CONFIGURED"
+    },
+    {
+      "subject_id": "pending-plugin:multifunctional-fullstack-developer-orchestrator",
+      "plugin_key": "multifunctional-fullstack-developer-orchestrator",
+      "display_name": "Multifunctional Fullstack Developer Orchestrator",
+      "hso_catalog_status": "NOT_IN_26_ENTRY_CATALOG",
+      "plugin_creator_id": "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c",
+      "plugin_creator_version": "0.1.0",
+      "hsar_registration_status": "DESCRIPTOR_PROPOSED_NOT_REGISTERED",
+      "execution_eligibility": "NOT_CONFIGURED"
+    }
+  ]
+}
