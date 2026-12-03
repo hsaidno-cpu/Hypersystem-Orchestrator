@@ -273,7 +273,7 @@ class CatalogValidationTests(unittest.TestCase):
         item = next(p for p in catalog["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
         source = next(r for r in repositories["repositories"] if r["repository_id"] == "vibe-coding-mentor")
         indexed = next(p for p in snapshots["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
-        self.assertEqual(catalog["expected_plugin_count"], 28)
+        self.assertEqual(catalog["expected_plugin_count"], len(catalog["plugins"]))
         self.assertEqual(item["source_state"], "private_repository_source")
         self.assertEqual(item["source_repository_id"], "vibe-coding-mentor")
         self.assertEqual(item["source_classification"], "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED")
@@ -293,8 +293,40 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertEqual(source["license_status"], "NOT_ASSESSED")
         self.assertEqual(indexed["skill_count"], 10)
         self.assertEqual(indexed["source_commit"], source["pinned_commit"])
-        self.assertEqual(snapshots["total_skill_records"], 363)
+        self.assertEqual(
+            snapshots["total_skill_records"],
+            sum(plugin["instruction_skill_count"] for plugin in catalog["plugins"]),
+        )
         self.assertTrue((ROOT / item["instruction_snapshot_path"]).is_file())
+
+    def test_hyper_orchestrator_is_subordinate_private_pointer_only(self):
+        catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        snapshots = json.loads((ROOT / "catalog" / "instruction-snapshots.json").read_text(encoding="utf-8"))
+        distribution = json.loads((ROOT / "catalog" / "distribution-registry.json").read_text(encoding="utf-8"))
+        item = next(plugin for plugin in catalog["plugins"] if plugin["plugin_key"] == "hyper-orchestrator")
+        indexed = next(plugin for plugin in snapshots["plugins"] if plugin["plugin_key"] == "hyper-orchestrator")
+        distributed = next(plugin for plugin in distribution["plugins"] if plugin["plugin_key"] == "hyper-orchestrator")
+
+        self.assertEqual(item["plugin_creator_id"], "plugins_6b10e9ce438c8191a12adcb7f25c20a6")
+        self.assertEqual(item["release_version"], "0.1.0")
+        self.assertEqual(item["platform_scope"], "USER")
+        self.assertEqual(item["platform_discoverability"], "PRIVATE")
+        self.assertEqual(item["source_state"], "pending_repository")
+        self.assertEqual(item["source_classification"], "NOT_IDENTIFIED")
+        self.assertEqual(item["instruction_skill_count"], 6)
+        self.assertEqual(item["source_instruction_parity_status"], "NOT_COMPARED")
+        self.assertIn("HSAR retains forensic case ownership", item["responsibility_owner"])
+        self.assertIn("Does not outrank, replace or modify HSAR", item["boundary"])
+
+        pointer = ROOT / item["instruction_snapshot_path"]
+        self.assertTrue(pointer.is_file())
+        self.assertIn("private skill bodies", pointer.read_text(encoding="utf-8").lower())
+        self.assertEqual(indexed["plugin_creator_release_id"], "pluginrel_6b10e9d1908481918a1d90a0e7c11c99")
+        self.assertEqual(indexed["skill_count"], 6)
+        self.assertEqual(distributed["distribution_status"], "snapshot_only")
+        self.assertIsNone(distributed["package_artifact"])
+        self.assertIn("PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_DISTRIBUTABLE", distributed["blockers"])
+        self.assertEqual(distribution["plugin_count"], len(distribution["plugins"]))
 
 if __name__ == "__main__":
     unittest.main()

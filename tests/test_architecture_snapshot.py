@@ -16,6 +16,7 @@ class ArchitectureSnapshotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.graph = build_graph(ROOT)
+        cls.catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
         fixture = ROOT / "apps/mission-control/src/lib/architecture/example-graph.json"
         cls.fixture = json.loads(fixture.read_text(encoding="utf-8"))
 
@@ -26,7 +27,10 @@ class ArchitectureSnapshotTests(unittest.TestCase):
             node for node in self.graph["nodes"]
             if node["id"].startswith("contract-int-")
         ]
-        self.assertEqual(len(plugin_nodes), 28)
+        catalog_keys = {plugin["plugin_key"] for plugin in self.catalog["plugins"]}
+        graph_plugin_keys = {node["id"] for node in plugin_nodes}
+        self.assertEqual(len(plugin_nodes), self.catalog["expected_plugin_count"])
+        self.assertEqual(graph_plugin_keys, catalog_keys)
         self.assertEqual(len(repository_nodes), 11)
         self.assertEqual(len(integration_nodes), 15)
 
