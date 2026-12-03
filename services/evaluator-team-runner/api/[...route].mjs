@@ -3,7 +3,10 @@ const require = createRequire(import.meta.url);
 const legacyHandler = require("../handler.cjs");
 
 export default async function handler(request) {
-  const url = new URL(request.url);
+  const url = new URL(
+    request.url,
+    process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : "https://vercel.local"
+  );
   const headers = Object.fromEntries(request.headers.entries());
   let body;
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -18,22 +21,17 @@ export default async function handler(request) {
       }
     }
   }
-  const req = {
-    method: request.method,
-    url: url.pathname + url.search,
-    headers,
-    body
-  };
+  const req = { method:request.method, url:url.pathname+url.search, headers, body };
   const responseHeaders = new Headers();
-  const state = { statusCode: 200, body: "" };
+  const state = {statusCode:200,body:""};
   const res = {
-    get statusCode() { return state.statusCode; },
-    set statusCode(value) { state.statusCode = value; },
-    setHeader(name, value) { responseHeaders.set(name, String(value)); },
-    end(value = "") { state.body = value == null ? "" : String(value); }
+    get statusCode(){return state.statusCode;},
+    set statusCode(v){state.statusCode=v;},
+    setHeader(k,v){responseHeaders.set(k,String(v));},
+    end(v=""){state.body=v==null?"":String(v);}
   };
-  await legacyHandler(req, res);
-  if (!responseHeaders.has("content-type")) responseHeaders.set("content-type", "application/json; charset=utf-8");
-  if (!responseHeaders.has("cache-control")) responseHeaders.set("cache-control", "no-store");
-  return new Response(state.body || null, {status: state.statusCode, headers: responseHeaders});
+  await legacyHandler(req,res);
+  if(!responseHeaders.has("content-type")) responseHeaders.set("content-type","application/json; charset=utf-8");
+  if(!responseHeaders.has("cache-control")) responseHeaders.set("cache-control","no-store");
+  return new Response(state.body || null,{status:state.statusCode,headers:responseHeaders});
 }
