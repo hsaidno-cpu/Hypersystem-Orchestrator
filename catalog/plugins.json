@@ -1274,8 +1274,7 @@
       "version_reconciliation_status": "NOT_VERIFIED",
       "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
       "source_instruction_parity_status": "NOT_COMPARED",
-      "source_instruction_parity_note": "Exact package readback inventory manifest: evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json (SHA-256 a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1); 173/173 paths readable and declared byte lengths match. No source repository/commit available for one-to-one comparison; archive SHA-256 remains pending exact archive bytes. Keep NOT_COMPARED, not MATCH.",
-      "current_installed_skill_count": 54
+      "source_instruction_parity_note": "Exact package readback inventory manifest: evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json (SHA-256 a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1); 173/173 paths readable and declared byte lengths match. No source repository/commit available for one-to-one comparison; archive SHA-256 remains pending exact archive bytes. Keep NOT_COMPARED, not MATCH."
     },
     {
       "plugin_key": "multifunctional-fullstack-developer-orchestrator",
