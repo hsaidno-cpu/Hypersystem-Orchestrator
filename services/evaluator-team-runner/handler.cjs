@@ -65,7 +65,7 @@ module.exports=async function handler(req,res){
  try{
   const p=new URL(req.url,"http://local").pathname.replace(/^\/api/,"")||"/";
   if(p==="/healthz"&&req.method==="GET")return json(res,200,{status:"READY",service:"evaluator-team-runner",version:"1.0.0",independent_principal:"evaluator-team-runner",signing_kid:process.env.EVAL_REPORT_KID,expected_target_sha:BASELINE,mode:"deterministic_blind_evidence_audit"});
-  if(p==="/.well-known/jwks.json"&&req.method==="GET"){const a=crypto.createPublicKey(process.env.EVAL_JWT_PUBLIC_KEY).export({format:"jwk"}),b=crypto.createPublicKey(process.env.EVAL_REPORT_PUBLIC_KEY).export({format:"jwk"});return json(res,200,{keys:[{...a,kid:process.env.EVAL_JWT_KID,alg:"RS256",use:"sig"},{...b,kid:process.env.EVAL_REPORT_KID,alg:"RS256",use:"sig"}]});}
+  if((p==="/.well-known/jwks.json"||p==="/jwks")&&req.method==="GET"){const a=crypto.createPublicKey(process.env.EVAL_JWT_PUBLIC_KEY).export({format:"jwk"}),b=crypto.createPublicKey(process.env.EVAL_REPORT_PUBLIC_KEY).export({format:"jwk"});return json(res,200,{keys:[{...a,kid:process.env.EVAL_JWT_KID,alg:"RS256",use:"sig"},{...b,kid:process.env.EVAL_REPORT_KID,alg:"RS256",use:"sig"}]});}
   if(p==="/oauth/token"&&req.method==="POST")return await oauth(req,res);
   if(p==="/evaluate"&&req.method==="POST"){verifyToken(req);return await evaluate(req,res);}
   return json(res,404,{error:"not_found"});

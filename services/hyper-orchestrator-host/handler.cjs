@@ -72,7 +72,7 @@ module.exports=async function handler(req,res){
  try{
   const p=new URL(req.url,"http://local").pathname.replace(/^\/api/,"")||"/";
   if(p==="/healthz"&&req.method==="GET")return json(res,200,{status:"READY",host_id:HOST_ID,baseline_sha:BASELINE,plugin_id:manifest.plugin_id,release_id:manifest.release_id,version:manifest.version,package_sha256:manifest.package_sha256,skill_count:manifest.skills.length,capability:"authenticated_remote_mcp_skill_context_dispatch"});
-  if(p==="/.well-known/jwks.json"&&req.method==="GET")return json(res,200,{keys:[publicJwk(process.env.HSO_JWT_PUBLIC_KEY,process.env.HSO_JWT_KID),publicJwk(process.env.HSO_RECEIPT_PUBLIC_KEY,process.env.HSO_RECEIPT_KID)]});
+  if((p==="/.well-known/jwks.json"||p==="/jwks")&&req.method==="GET")return json(res,200,{keys:[publicJwk(process.env.HSO_JWT_PUBLIC_KEY,process.env.HSO_JWT_KID),publicJwk(process.env.HSO_RECEIPT_PUBLIC_KEY,process.env.HSO_RECEIPT_KID)]});
   if(p==="/oauth/token"&&req.method==="POST")return await oauth(req,res);
   if(p==="/mcp"&&req.method==="POST")return await handleMcp(req,res);
   return json(res,404,{error:"not_found"});
