@@ -2,7 +2,8 @@ name: Catalog and distribution validation
 
 on:
   push:
-    branches: [main]
+    # Permit exact-head catalog validation while Logo Analyzer remains stacked on PR #87.
+    branches: [main, feat/logo-analyzer-hso-integration-20261203]
   pull_request:
     branches: [main]
   workflow_dispatch:
