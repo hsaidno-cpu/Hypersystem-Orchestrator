@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "descriptorStandard": "HSO-PDS-1.0.0",
+  "id": "hso-hyper-orchestrator",
+  "name": "Hyper-Orchestrator",
+  "pluginKey": "hyper-orchestrator",
+  "descriptorScope": "PENDING_HSO_REGISTRATION_SNAPSHOT",
+  "package": {
+    "pluginCreatorId": "plugins_6b10e9ce438c8191a12adcb7f25c20a6",
+    "version": "0.1.0",
+    "releaseId": "pluginrel_6b10e9d1908481918a1d90a0e7c11c99",
+    "scope": "USER",
+    "discoverability": "PRIVATE"
+  },
+  "hsoRegistration": {
+    "status": "PROPOSED",
+    "catalogRevision": "2026-12-03",
+    "proposalRef": "branch:feat/hyper-orchestrator-hsar-forensic-spearhead-20261203"
+  },
+  "hsarRegistration": {
+    "status": "PROPOSED_NOT_REGISTERED",
+    "proposedSuperheadId": null,
+    "acceptedSuperheadId": null
+  },
+  "purpose": "A subordinate forensic execution arm that accepts a bounded HSAR delegation and returns recursively decomposed, adversarially challenged, 9E-assured and evidence-linked outputs.",
+  "capabilities": [
+    "hsar-delegated-case-execution",
+    "recursive-l0-l4-decomposition",
+    "anatomy-physiology-and-dependency-mapping",
+    "adversarial-falsification-and-root-cause-analysis",
+    "hsar-six-spearhead-handoff-coordination",
+    "conditional-24-skill-data-analytics-routing",
+    "nine-dimensional-evidence-assurance",
+    "trilogy-four-table-and-conditional-4plus2-synthesis",
+    "checkpoint-recovery-and-reproducible-evidence-handoff"
+  ],
+  "interfaces": {
+    "parentAuthority": "HSAR",
+    "hsoAuthority": "HSO governance and GOV-01",
+    "invocationModel": "Private plugin skills; host invocation must be separately verified.",
+    "mcpServer": null,
+    "appBinding": null,
+    "hostAdapter": "NOT_REGISTERED",
+    "runtimeState": "NOT_VERIFIED",
+    "hsarOperatingContract": "docs/hsar/HSAR-REGISTRY-AND-OPERATING-CONTRACT.md",
+    "companionOperatingContract": "docs/hsar/HYPER-ORCHESTRATOR-OPERATING-CONTRACT.md"
+  },
+  "source": {
+    "state": "PLUGIN_CREATOR_PRIVATE_PACKAGE_ONLY_NO_CANONICAL_GITHUB_CHILD_SOURCE",
+    "canonicalCommit": null,
+    "sourcePackageParity": "NOT_VERIFIED"
+  },
+  "distribution": {
+    "status": "PRIVATE_NOT_DISTRIBUTION_READY",
+    "authority": "Plugin Creator USER/PRIVATE package; HSO proposal remains pending review and human disposition."
+  },
+  "verification": {
+    "testFilesPresent": true,
+    "testFileCount": 1,
+    "testExecution": "PASS",
+    "hostIndexing": "NOT_VERIFIED",
+    "callability": "NOT_VERIFIED",
+    "liveInvocation": "NOT_RUN",
+    "independentAcceptance": "NOT_RUN"
+  },
+  "implementationLimits": [
+    "No canonical child Git repository is identified; source/package parity has not been compared.",
+    "No MCP server, remote endpoint, credentials, host adapter, background daemon or scheduler is bundled.",
+    "Package save/read-back and local structural tests do not prove host indexing, live invocation, runtime integration or production readiness.",
+    "The component is subordinate to HSAR and may not alter HSAR governance, registry authority, source ownership or GOV-01 controls."
+  ],
+  "integrity": {
+    "packageArchiveSha256": "68b1effe0da915f5f4d560565d4ffb3bb2282f65992dbe2f0835d8d6cac633bd",
+    "packageArchiveChecksumStatus": "VERIFIED",
+    "descriptorFileChecksums": null
+  },
+  "governance": {
+    "humanApprover": "GOV-01",
+    "autonomousMerge": false,
+    "autonomousDeployment": false,
+    "autonomousCredentialProvisioning": false
+  }
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "registry_revision": "2026-12-01",
+  "registry_revision": "2026-12-03",
   "authority": "Hypersystem-Orchestrator parent registry",
-  "plugin_count": 28,
+  "plugin_count": 29,
   "installability_rule": "Eligible only when status is installable_public or installable_private, license_status is cleared, package_artifact exists, source_commit is pinned, and target adapter has host_tested or runtime_verified evidence.",
   "selection_modes": {
     "single": "Exactly one eligible plugin.",
@@ -588,6 +588,31 @@
         "PRIVATE_SKILL_BODIES_NOT_MIRRORED"
       ],
       "eligibility_note": "Plugin Creator USER/PRIVATE package 0.1.1 is verified (plugin plugins_6b0cd9f7ef1481918289d2f5376ca942, release pluginrel_6b0cdb1690c4819195b4b2fefd8a90cb). The HSO public parent stores metadata only; it does not mirror the 13 private skill bodies. No canonical child Git source, license/redistribution clearance, public package artifact, host-tested adapter or skill invocation receipt is evidenced. Keep snapshot_only and non-installable."
+    },
+    {
+      "plugin_key": "hyper-orchestrator",
+      "display_name": "Hyper-Orchestrator",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.1.0",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_DISTRIBUTABLE",
+        "PACKAGE_LICENSE_AND_REDISTRIBUTION_RIGHTS_NOT_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "PLATFORM_ADAPTER_NOT_HOST_TESTED",
+        "HOST_SKILL_INDEXING_AND_INVOCATION_NOT_VERIFIED",
+        "SOURCE_PACKAGE_PARITY_NOT_COMPARED",
+        "LIVE_INVOCATION_AND_INDEPENDENT_ACCEPTANCE_NOT_RUN"
+      ],
+      "eligibility_note": "Plugin Creator USER/PRIVATE v0.1.0 is verified, but no canonical child Git source, independent license/redistribution clearance, public distribution artifact, host-tested platform adapter, host skill indexing or invocation receipt exists. The public HSO parent stores metadata and a private package pointer only. Keep snapshot_only and non-installable."
     }
   ]
 }

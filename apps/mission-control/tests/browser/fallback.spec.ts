@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { sourceGraphCounts } from "./source-graph-counts";
 
 test("2D object stack and inspector remain usable when WebGL is unavailable", async ({ page }) => {
   await page.goto("/");
@@ -11,7 +12,7 @@ test("2D object stack and inspector remain usable when WebGL is unavailable", as
 
   await expect(page.getByText("WebGL tidak tersedia. Object stack dan inspector 2D tetap dapat digunakan.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Object stack" })).toBeVisible();
-  await expect(page.getByText("57/72 objek")).toBeVisible();
+  await expect(page.getByText(`${sourceGraphCounts.level2Visible}/${sourceGraphCounts.totalNodes} objek`)).toBeVisible();
 
   await page.getByRole("button", { name: /SKILL ANALYZER/ }).click();
   await expect(page.locator(".arch-inspector-title h3")).toHaveText("SKILL ANALYZER");

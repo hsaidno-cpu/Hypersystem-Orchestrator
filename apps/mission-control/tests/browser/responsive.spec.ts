@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { sourceGraphCounts } from "./source-graph-counts";
 
 test("workspace remains navigable at a narrow mobile viewport", async ({ page }) => {
   await page.goto("/");
@@ -15,5 +16,5 @@ test("workspace remains navigable at a narrow mobile viewport", async ({ page })
   expect(layout.sceneWidth).toBeGreaterThan(300);
 
   await page.getByRole("button", { name: "L3" }).click();
-  await expect(page.getByText("72/72 objek")).toBeVisible();
+  await expect(page.getByText(`${sourceGraphCounts.totalNodes}/${sourceGraphCounts.totalNodes} objek`)).toBeVisible();
 });

@@ -24,7 +24,7 @@ class FullstackEngineeringRoutingContractTests(unittest.TestCase):
     def test_private_package_pointer_and_skill_count(self):
         row = next(x for x in self.catalog["plugins"] if x["plugin_key"] == PLUGIN_KEY)
         index = next(x for x in self.snapshots["plugins"] if x["plugin_key"] == PLUGIN_KEY)
-        self.assertEqual(self.catalog["expected_plugin_count"], 28)
+        self.assertEqual(self.catalog["expected_plugin_count"], len(self.catalog["plugins"]))
         self.assertEqual(row["plugin_creator_id"], "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c")
         self.assertEqual(row["platform_package_version"], "0.1.0")
         self.assertEqual(row["platform_current_release_id"], "pluginrel_6b0d6893f6708191aba0f770cade7f68")
@@ -44,7 +44,7 @@ class FullstackEngineeringRoutingContractTests(unittest.TestCase):
     def test_distribution_stays_snapshot_only_and_non_installable(self):
         record = next(x for x in self.distribution["plugins"] if x["plugin_key"] == PLUGIN_KEY)
         self.assertEqual(self.distribution["plugin_count"], len(self.distribution["plugins"]))
-        self.assertEqual(self.distribution["plugin_count"], 28)
+        self.assertEqual(self.distribution["plugin_count"], self.catalog["expected_plugin_count"])
         self.assertEqual(record["distribution_status"], "snapshot_only")
         self.assertEqual(record["source_state"], "pending_repository")
         self.assertIsNone(record["package_artifact"])
