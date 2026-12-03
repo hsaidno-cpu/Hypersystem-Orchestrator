@@ -152,7 +152,7 @@ This contract is a roadmap and routing artifact, not an assertion that all phase
 - Plugin Creator file inventory: 173 paths, 741824 declared bytes, including 54 skill instruction files and 10 Python test files.
 - All 173 file contents were read back; every UTF-8 byte length equals its declared inventory size. No missing or size-limited files were reported.
 - Per-file SHA-256 values and deterministic package inventory manifest: [`evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json`](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/reconcile/hsar-0.6.8-source-release-inventory-20261203/evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json).
-- Manifest digest: `7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c`.
+- Manifest digest: `a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1`.
 
 ### Provenance verdict
 
@@ -163,7 +163,7 @@ This contract is a roadmap and routing artifact, not an assertion that all phase
 | Plugin Creator package | HSAR `0.6.8`, release `pluginrel_6b10bdef60a481918a1444d79dfed51d` | `OBSERVED` |
 | Package inventory | 173 files / 741824 bytes | `READBACK_VERIFIED` |
 | Per-file package hashes | 173/173 hashes computed; all declared byte lengths matched | `READBACK_VERIFIED` |
-| Package inventory manifest | SHA-256 `7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c` | `DIGEST_VERIFIED` |
+| Package inventory manifest | SHA-256 `a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1` | `DIGEST_VERIFIED` |
 | Exact package archive SHA-256 | Archive bytes not retrievable in this evidence pass | `PENDING_ARCHIVE_BYTES` |
 | Source/package parity | No canonical source tree and pinned commit to compare | `NOT_COMPARABLE` |
 | License / redistribution rights | Not independently assessed | `NOT_ASSESSED` |
