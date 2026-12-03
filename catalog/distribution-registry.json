@@ -542,10 +542,10 @@
         "HOST_SKILL_INDEXING_AND_INVOCATION_NOT_VERIFIED",
         "DATA_ANALYTICS_ACCEPTANCE_DA_001_DA_020_NOT_RUN"
       ],
-      "eligibility_note": "Plugin Creator exact-ID readback verifies USER/PRIVATE HSAR 0.6.8 release pluginrel_6b10bdef60a481918a1444d79dfed51d. Package inventory manifest records 173 readable files (741824 bytes) and SHA-256 7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c; per-file readback byte lengths match. This is not source/package parity or archive integrity. Canonical source repository, exact source commit, archive bytes/digest, license/redistribution rights, authenticated HSO host adapter and host-native invocation evidence remain unresolved. Keep snapshot_only and non-installable.",
+      "eligibility_note": "Plugin Creator exact-ID readback verifies USER/PRIVATE HSAR 0.6.8 release pluginrel_6b10bdef60a481918a1444d79dfed51d. Package inventory manifest records 173 readable files (741824 bytes) and SHA-256 a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1; per-file readback byte lengths match. This is not source/package parity or archive integrity. Canonical source repository, exact source commit, archive bytes/digest, license/redistribution rights, authenticated HSO host adapter and host-native invocation evidence remain unresolved. Keep snapshot_only and non-installable.",
       "package_file_count": 173,
       "package_inventory_manifest_path": "evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json",
-      "package_inventory_manifest_sha256": "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c",
+      "package_inventory_manifest_sha256": "a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1",
       "package_archive_sha256": null,
       "package_archive_sha256_status": "PENDING_ARCHIVE_BYTES"
     },
