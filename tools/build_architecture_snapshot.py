@@ -13,7 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER_REPO = "hsaidno-cpu/Hypersystem-Orchestrator"
-DEFAULT_SOURCE_COMMIT = "a4bd20b39fd17bba90ae65b680879fb5f22d7292"
+DEFAULT_SOURCE_COMMIT = "2ac810a5d91f471d350d31d7bb33c86b4b2962f0"
 
 def read_json(root: Path, relative: str) -> dict[str, Any]:
     path = root / relative
