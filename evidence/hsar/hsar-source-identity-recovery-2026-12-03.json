@@ -1,0 +1,155 @@
+{
+  "schema_version": "HSAR-SOURCE-IDENTITY-RECOVERY-REPORT/1.0.0",
+  "observed_at": "2026-12-03",
+  "target": {
+    "plugin_name": "hsar",
+    "plugin_id": "plugins_6b07184f648081918f51a8495b59deac",
+    "package_version": "0.6.8",
+    "release_id": "pluginrel_6b10bdef60a481918a1444d79dfed51d",
+    "package_scope": "USER",
+    "package_discoverability": "PRIVATE"
+  },
+  "conclusion": {
+    "canonical_source_repository": "NOT_IDENTIFIED",
+    "repository_access_state": "NOT_FOUND_IN_CONNECTED_HSAIDNO_CPU_GITHUB_INSTALLATION",
+    "exact_release_producing_commit": "NOT_IDENTIFIED",
+    "exact_release_producing_tag": "NOT_IDENTIFIED",
+    "source_package_parity": "NOT_COMPARABLE",
+    "release_lineage_assessment": "NO_GIT_SOURCE_BINDING_OR_RELEASE_PROVENANCE_FOUND_IN_PACKAGE_OR_CONNECTED_GITHUB/NOTION RECORDS",
+    "no_claim_of_global_absence": true
+  },
+  "github_access_checks": {
+    "installations": [
+      {
+        "account": "hsaidno-cpu",
+        "installation_id": 179827578,
+        "repository_selection": "all",
+        "accessible_repository_count": 17,
+        "matching_hsar_repository_count": 0,
+        "note": "Full repository listing for this installation contains 17 repositories, including private repositories, and no repository named HSAR or an identifiable HSAR source repository."
+      },
+      {
+        "account": "promkespkmbinuang-coder",
+        "installation_id": 180732505,
+        "repository_selection": "all",
+        "accessible_repository_count": 1,
+        "matching_hsar_repository_count": 0,
+        "note": "The only accessible repository is the Video Explainer source repository; no HSAR source candidate."
+      }
+    ],
+    "direct_repository_lookup": [
+      {
+        "repository_full_name": "hsaidno-cpu/hsar",
+        "result": "HTTP_404_NOT_FOUND"
+      },
+      {
+        "repository_full_name": "hsaidno-cpu/HSAR",
+        "result": "HTTP_404_NOT_FOUND"
+      }
+    ],
+    "global_repository_search": {
+      "search_terms": [
+        "hsar",
+        "HSAR Hyperdeep Forensic",
+        "hsar-data-analytics-orchestrator in:readme",
+        "Hyperdeep Forensic System Anatomy in:readme",
+        "hsar-source-forensics in:readme"
+      ],
+      "matching_hsaidno_cpu_source_found": false,
+      "other_hsar_name_matches": "UNRELATED_REPOSITORIES_ONLY"
+    },
+    "connected_code_search": {
+      "package_id_search_matches": [
+        "hsaidno-cpu/Hypersystem-Orchestrator/plugin-instructions/hsar/PRIVATE-PACKAGE-REFERENCE.md",
+        "hsaidno-cpu/Hypersystem-Orchestrator/architecture/HSAR-DATA-ANALYTICS-INTEGRATION.md",
+        "hsaidno-cpu/Hypersystem-Orchestrator/catalog/plugins.json",
+        "hsaidno-cpu/Hypersystem-Orchestrator/catalog/plugin-descriptor-registry.json",
+        "hsaidno-cpu/Hypersystem-Orchestrator/tests/test_data_analytics_routing_contract.py",
+        "hsaidno-cpu/Hypersystem-Orchestrator/catalog/instruction-snapshots.json"
+      ],
+      "release_id_commit_matches": 0
+    }
+  },
+  "package_scan": {
+    "inventory_file_count": 173,
+    "files_read_for_pointer_scan": 173,
+    "files_containing_github_urls": 0,
+    "files_containing_40_hex_commit_candidates": 1,
+    "only_commit_candidate_file": "references/ecosystem-baseline.json",
+    "commit_candidates": [
+      {
+        "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+        "sha": "46b79287bd75146f3fed14e1f622265c996a6d06",
+        "role": "Canonical HSO ecosystem control-plane repository"
+      },
+      {
+        "repository": "hsaidno-cpu/HSMART",
+        "sha": "ce0e83b864f5fe6e958c978080cbbfcf7a813e72",
+        "role": "Separate HSMART platform repository"
+      }
+    ],
+    "interpretation": "Neither commit candidate is an HSAR source commit. No repository URL, branch, tag, source commit, Git remote, or source-tree manifest for HSAR was found in the package files."
+  },
+  "historical_lineage": {
+    "notion_records": [
+      {
+        "title": "HSAR 0.6.7 — Data Analytics Capability Expansion",
+        "url": "https://app.notion.com/p/42799868397f811eaf9dc0df149b02ca",
+        "change_id": "HSAR-CHG-11",
+        "package_release_id": "pluginrel_6b0b92883ac48191998d4926f3d4a0f7",
+        "github_sync_status": "Not Configured",
+        "branch": "",
+        "head_sha": "",
+        "pr_url": "",
+        "ci_url": "",
+        "noted_overlay_archive_sha256": "e5c5f01459baa5d94f8aaa55ad9f604d6fdfb0cdd6c75669662a3b878d48ce95",
+        "overlay_hash_scope_note": "Recorded as a local source overlay archive hash, explicitly not a full Plugin Creator release digest."
+      },
+      {
+        "title": "HSAR 0.6.5 — Add AMDACI Comparative Intelligence",
+        "url": "https://app.notion.com/p/42799868397f819ebb3ed9d8a13335bd",
+        "change_id": "HSAR-CHG-9",
+        "package_release_id": "pluginrel_6b0b8462dd18819194b2bd5feef314cb",
+        "github_sync_status": "Not Configured",
+        "branch": "",
+        "head_sha": "",
+        "pr_url": "",
+        "ci_url": "",
+        "noted_overlay_archive_sha256": "42226ed8ad7ad69827e0a1172ec0c6116957eadec5a3a1344391e63cfb2a9f85",
+        "overlay_hash_scope_note": "Recorded as an uploaded source overlay archive hash, explicitly not a Plugin Creator release digest."
+      }
+    ],
+    "interpretation": "Historical HSAR package changes were recorded as Plugin Creator overlay/package updates with GitHub source sync not configured. Those records do not bind the release to an immutable Git commit."
+  },
+  "hso_baseline": {
+    "canonical_catalog_path": "catalog/plugins.json",
+    "catalog_blob_sha": "6383f69cfa464c15e33276877f03ceddff4243c0",
+    "observed_hsar_fields": {
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_classification": "NOT_IDENTIFIED",
+      "repository_version": null,
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE"
+    },
+    "source_repository_inventory_path": "catalog/repositories.json",
+    "repository_inventory_blob_sha": "7407548df8573016e215a70ab6f1c636d5611b13",
+    "inventory_contains_hsar_repository": false,
+    "source_status_document_path": "docs/SOURCE-REPOSITORY-STATUS.md",
+    "source_status_document_blob_sha": "456b8ed273f58eb0a618c5d4c70207151abeb6e7",
+    "note": "The status document is an ecosystem-wide source inventory and does not identify an HSAR source repository; the catalog's explicit HSAR record remains the controlling row."
+  },
+  "constraints": {
+    "archive_sha256": "NOT_COMPUTED",
+    "reason": "Plugin Creator archive URL could not be downloaded into the execution environment: signed storage hostname DNS resolution failed. The inventory manifest digest is not a compressed archive digest.",
+    "current_package_manifest_sha256": "a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1",
+    "licensing_and_redistribution_rights": "NOT_ASSESSED",
+    "remote_capability": "BLOCKED_CAPABILITY",
+    "capability_activation": "NOT_PERFORMED"
+  },
+  "next_required_evidence": [
+    "If the repository was transferred or renamed, provide the exact current owner/repository URL.",
+    "If it is private under another account or organization, grant read access to the connected GitHub App installation or provide a repository URL and accessible installation.",
+    "Provide an immutable tag or commit that the source owner can attest produced Plugin Creator release 0.6.8; a current main HEAD is not sufficient."
+  ]
+}
