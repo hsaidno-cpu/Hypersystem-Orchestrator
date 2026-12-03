@@ -1451,13 +1451,13 @@
       "display_name": "Logo Analyzer",
       "plugin_creator_id": "plugins_6b10f92461e881919ec0336fb2a267a4",
       "primary_domain": "logo-identity-analysis-and-brand-mark-forensics",
-      "purpose": "A specialist forensic evaluation workflow for brand marks. Examines visual anatomy (color, shape, typography, composition, layout and reproduction), semiotic meaning, geometric construction, measured golden-ratio hypotheses, source-backed visual similarity, and fit with a supplied brand vision and brief. Produces evidence-labelled findings and prioritized design recommendations.",
-      "responsibility_owner": "Logo Analyzer owns logo-domain evaluation: visual craft, semiotic interpretation, geometry and proportional hypotheses, bounded originality/similarity screening, and evidence-based strategic fit against an explicit brand brief.",
-      "boundary": "Does not create or edit logo artwork, provide deterministic vector/CAD measurement, operate a trademark database, provide legal advice, prove uniqueness, or determine plagiarism/infringement. It does not own general cross-domain methodology (SKILL ANALYZER), independent final quality judgement (Evaluator Team), technical plugin/package anatomy (A.S.F.R.E.E), or engineering implementation and release lifecycle (SDO). Raster measurements are estimates unless suitable vector/source geometry exists. The package is USER/PRIVATE; HSO stores metadata and a private-package pointer only.",
+      "purpose": "A specialist forensic evaluation workflow for brand marks. Examines visual anatomy (color, shape, typography, composition, layout and reproduction), semiotic meaning, geometric construction, measured golden-ratio hypotheses, source-backed visual similarity, reverse-engineering decomposition and reconstruction specifications, and fit with a supplied brand vision and brief. Produces evidence-labelled findings and prioritized design recommendations.",
+      "responsibility_owner": "Logo Analyzer owns logo-domain evaluation: visual craft, semiotic interpretation, geometry and proportional hypotheses, bounded originality/similarity screening, evidence-based strategic fit, and reverse-engineering decomposition into confidence-labelled reconstruction specifications.",
+      "boundary": "Does not create or edit logo artwork, provide deterministic vector/CAD measurement, operate a trademark database, provide legal advice, prove uniqueness, or determine plagiarism/infringement. REA proposes the most defensible reconstruction model from available evidence; it does not recover undocumented original designer workflow or exact editable source paths from a flattened raster. It does not own general cross-domain methodology (SKILL ANALYZER), independent final quality judgement (Evaluator Team), technical plugin/package anatomy (A.S.F.R.E.E), or engineering implementation and release lifecycle (SDO). Raster measurements are estimates unless suitable vector/source geometry exists. The package is USER/PRIVATE; HSO stores metadata and a private-package pointer only.",
       "source_repository_id": null,
       "source_state": "pending_repository",
-      "release_version": "0.1.0",
-      "version_evidence": "Plugin Creator exact-ID metadata and source-file read-back on 2026-12-03 confirm USER/PRIVATE package plugins_6b10f92461e881919ec0336fb2a267a4, version 0.1.0, current release pluginrel_6b10f926fa988191941fa37434847f64. The exact package inventory contains 12 files including six SKILL.md files; local ZIP SHA-256 is 9eaf6117683851b51dc29dd7a6cfea49dd224c5506445745383a439092d1b6a1 (20,081 bytes). This confirms package identity/inventory only. It does not establish a canonical child Git repository, source/package parity, redistribution rights, host indexing, host invocation, or independent acceptance.",
+      "release_version": "0.1.1",
+      "version_evidence": "Plugin Creator exact-ID metadata and source-file read-back on 2026-12-03 confirm USER/PRIVATE package plugins_6b10f92461e881919ec0336fb2a267a4, version 0.1.1, current release pluginrel_6b110156330c81918301a916a6c0ed16. The exact Plugin Creator inventory contains 13 files including seven SKILL.md files and three supporting references, with no missing paths. Local 0.1.1 update-overlay ZIP SHA-256 is 93c322fb35c72330ef49487d5eb74e378f605762388851339d3dfb48ba15ac9c (14508 bytes); this digest covers the seven-file update overlay, not a standalone full package archive. This confirms package identity, release and inventory only. It does not establish a canonical child Git repository, source/package parity, redistribution rights, host indexing, host invocation, or independent acceptance.",
       "related_plugins": [
         "skill-analyzer",
         "evaluator-team",
@@ -1469,7 +1469,8 @@
         "Interpret the symbolism, semiotics, philosophy, narrative and potential audience readings of a brand mark.",
         "Measure or test geometric construction, symmetry, grids, proportions, curves or golden-ratio claims in a logo.",
         "Screen a logo for potentially close visual matches using accessible image/search sources and traceable evidence.",
-        "Evaluate whether a logo supports an explicitly supplied brand vision, mission, purpose, positioning, audience, values and use cases."
+        "Evaluate whether a logo supports an explicitly supplied brand vision, mission, purpose, positioning, audience, values and use cases.",
+        "Reverse-engineer an existing logo into a component/layer map, primitive and path hypotheses, normalized geometry, construction graph, plausible build sequence, reusable style specification, and validation dossier."
       ],
       "negative_triggers": [
         "Create, redraw, edit, retouch or generate a new logo asset; Logo Analyzer is an analysis workflow, not an image-editing or image-generation engine.",
@@ -1480,22 +1481,22 @@
         "Implement accepted logo-system changes in repositories or manage plugin releases; SDO owns the engineering lifecycle."
       ],
       "instruction_snapshot_path": "plugin-instructions/logo-analyzer/PRIVATE-PACKAGE-REFERENCE.md",
-      "instruction_skill_count": 6,
+      "instruction_skill_count": 7,
       "instruction_capture_date": "2026-12-03",
       "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
-      "platform_package_version": "0.1.0",
-      "platform_current_release_id": "pluginrel_6b10f926fa988191941fa37434847f64",
+      "platform_package_version": "0.1.1",
+      "platform_current_release_id": "pluginrel_6b110156330c81918301a916a6c0ed16",
       "platform_scope": "USER",
       "platform_discoverability": "PRIVATE",
       "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
       "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
       "repository_version": null,
-      "version_alignment_note": "Plugin Creator USER/PRIVATE v0.1.0 is verified. No canonical child GitHub source repository is registered; the public HSO parent stores metadata and a private-package pointer only. Source/package parity and redistribution rights remain unassessed.",
+      "version_alignment_note": "Plugin Creator USER/PRIVATE v0.1.1 is verified. No canonical child GitHub source repository is registered; the public HSO parent stores metadata and a private-package pointer only. Source/package parity and redistribution rights remain unassessed.",
       "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
       "version_reconciliation_status": "NOT_VERIFIED",
       "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
       "source_instruction_parity_status": "NOT_COMPARED",
-      "source_instruction_parity_note": "The six private skill bodies and three analysis references remain in the Plugin Creator USER/PRIVATE package. HSO stores only the pointer and inventory metadata. No canonical child Git source exists for per-file parity comparison; host indexing, callability, live invocation and independent acceptance remain NOT_VERIFIED / NOT_RUN."
+      "source_instruction_parity_note": "The seven private skill bodies and three supporting references remain in the Plugin Creator USER/PRIVATE package. HSO stores only the pointer and inventory metadata. No canonical child Git source exists for per-file parity comparison; host indexing, callability, live invocation and independent acceptance remain NOT_VERIFIED / NOT_RUN."
     }
   ]
 }
