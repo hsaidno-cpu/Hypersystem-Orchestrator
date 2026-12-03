@@ -1,15 +1,15 @@
 # HSAR Data Intelligence & Analytics — HSO Integration Contract
 
-**Date:** 2026-11-28  
-**HSAR package:** 0.6.1 (Plugin Creator USER/PRIVATE)  
+**Date:** 2026-12-03  
+**HSAR package:** 0.6.8 (Plugin Creator USER/PRIVATE)  
 **Plugin ID:** `plugins_6b07184f648081918f51a8495b59deac`  
-**Current release:** `pluginrel_6b0ad826766c8191aba0f770cade7f68`  
-**HSO repository baseline:** `bee743a3ba7c6e533b9600b5eaa8935ed8ff45c2`  
+**Current release:** `pluginrel_6b10bdef60a481918a1444d79dfed51d`  
+**HSO repository base for this reconciliation PR:** `bab0665e817487f68274cb6dc93b15be6bef9440`  
 **Integration state:** `DECLARATIVE_ROUTE_BLOCKED_CAPABILITY`
 
 ## 1. Purpose and parent/child responsibility
 
-HSAR Data Intelligence & Analytics converts approved raw/structured data into validated, reproducible and decision-useful insight. Its master skill is `hsar-data-analytics-orchestrator`; it owns dataset analysis and statistical interpretation through twelve specialist subskills.
+HSAR Data Intelligence & Analytics converts approved raw/structured data into validated, reproducible and decision-useful insight. Its master skill is `hsar-data-analytics-orchestrator`; it owns dataset analysis and statistical interpretation through twenty-four specialist subskills.
 
 HSO is the ecosystem control plane. It selects one primary owner, validates authority and compatibility, records source/provenance, orders handoffs, aggregates evidence and connects work to the roadmap. HSO does not execute dataset calculations or redefine statistical conclusions.
 
@@ -110,7 +110,7 @@ Never infer a higher state from a lower one. Track the detailed sub-states separ
 
 ## 6. Acceptance suite and benchmark
 
-The HSAR 0.6.1 package defines twenty acceptance cases; all remain `NOT_RUN` until a real harness emits evidence. The mandatory cases include duplicate join, missing values, wrong denominator, wrong time window, Simpson's paradox, survivorship bias, data leakage, confounding, multiple testing, forecasting drift, reproducibility and unauthorized write. Additional cases cover power/SRM, outlier handling, lineage, PII, dashboard reconciliation, causal assumptions, freshness drift and forecast baselines.
+The HSAR 0.6.8 package contains twenty Data Analytics acceptance cases DA-001–DA-020; all remain `NOT_RUN` until a real harness emits evidence bound to the exact package artifact and named runner. The mandatory cases include duplicate join, missing values, wrong denominator, wrong time window, Simpson's paradox, survivorship bias, data leakage, confounding, multiple testing, forecasting drift, reproducibility and unauthorized write. Additional cases cover power/SRM, outlier handling, lineage, PII, dashboard reconciliation, causal assumptions, freshness drift and forecast baselines.
 
 The benchmark protocol requires independently labelled/adjudicated ground truth, blind holdout, transparent baselines, frozen source/revision/environment and a separate evaluator. Measure:
 - precision, recall, F1, false-negative count/rate;
@@ -137,7 +137,79 @@ Before enabling that action, require: named endpoint and transport; OIDC/service
 - **Specified:** yes. P0–P4, ownership boundaries, data case/metric/lineage schemas and benchmark contract are in the HSAR package.
 - **Implemented and tested:** package and static contract suite only. This is not evidence that the P0 analytics runtimes are provisioned or that analysis executes on live data.
 - **Independently verified in production:** no. No dedicated HSO-to-HSAR host invocation or production analytics receipt exists.
-- Five P0 dependencies (read-only SQL connector, file reader, Python analytics runtime, profiling engine, reproducible runner) remain `NOT_PROVISIONED`.
-- P1/P2/P3/P4 services remain `NOT_PROVISIONED` until individually evidenced.
+- The package contains local implementations for read-only SQL query handling, file readers, Python analytics runtime, profiling and reproducible local runs. These are package/readback observations; no fresh exact-0.6.8 execution suite has been run in this integration record.
+- External PostgreSQL/API credentials, named HSO host adapter, Docker daemon/approved image, BI tenant, hosted collaboration, distributed catalog/scheduler, independent runner and production operations remain separately provisioned gates. A local module or successful local test does not establish any of those host capabilities.
 
 This contract is a roadmap and routing artifact, not an assertion that all phases are complete.
+
+
+## 9. HSAR 0.6.8 source, release and inventory reconciliation (2026-12-03)
+
+### Package-side evidence observed
+
+- Plugin Creator exact ID: `plugins_6b07184f648081918f51a8495b59deac`.
+- Current release: `0.6.8`, ID `pluginrel_6b10bdef60a481918a1444d79dfed51d`, USER/PRIVATE.
+- Plugin Creator file inventory: 173 paths, 741824 declared bytes, including 54 skill instruction files and 10 Python test files.
+- All 173 file contents were read back; every UTF-8 byte length equals its declared inventory size. No missing or size-limited files were reported.
+- Per-file SHA-256 values and deterministic package inventory manifest: [`evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json`](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/reconcile/hsar-0.6.8-source-release-inventory-20261203/evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json).
+- Manifest digest: `a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1`.
+
+### Provenance verdict
+
+| Link in the release chain | Evidence / value | Disposition |
+|---|---|---|
+| Canonical source | Not identified in the connected GitHub account; no source URL or verified source registry pointer in the package manifests | `BLOCKED` |
+| Release-producing commit | Not identified | `BLOCKED` |
+| Plugin Creator package | HSAR `0.6.8`, release `pluginrel_6b10bdef60a481918a1444d79dfed51d` | `OBSERVED` |
+| Package inventory | 173 files / 741824 bytes | `READBACK_VERIFIED` |
+| Per-file package hashes | 173/173 hashes computed; all declared byte lengths matched | `READBACK_VERIFIED` |
+| Package inventory manifest | SHA-256 `a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1` | `DIGEST_VERIFIED` |
+| Exact package archive SHA-256 | Archive bytes not retrievable in this evidence pass | `PENDING_ARCHIVE_BYTES` |
+| Source/package parity | No canonical source tree and pinned commit to compare | `NOT_COMPARABLE` |
+| License / redistribution rights | Not independently assessed | `NOT_ASSESSED` |
+
+The package inventory digest is **not** the compressed archive digest and is **not** a Git source-tree digest. Do not use it as either.
+
+The previous HSO descriptor's observed count of 100 is a stale snapshot; the current Plugin Creator inventory has 173 entries, a delta of 73 inventory records. This does not prove that 73 files are absent from any source repository because no canonical source tree has been identified.
+
+### Version-plane drift within the current package
+
+The Plugin Creator package is 0.6.8, while the read-back package still contains version labels such as analytics runtime README 0.6.6, data analytics contract 0.6.7, and acceptance metadata 0.6.1. These are recorded as internal documentation/metadata drift; do not silently rewrite them or use them as source version evidence before source ownership and release-producing revision are recovered.
+
+### Capability claim boundary
+
+The package proves that implementation files and a local reference runtime are present. The historical 10/10 local expansion receipt is for 0.6.7 compatibility harness scope, not a fresh 0.6.8 acceptance run. DA-001–DA-020 remain `NOT_RUN`. No named HSO host, authenticated remote endpoint, host invocation receipt, production data connection or production deployment is evidenced.
+
+Therefore `plugin.skill.invoke.remote-mcp.hsar-data-analytics` remains absent from `catalog/hso-runtime-capabilities.json`; `plugin.data_analytics` must continue to return `BLOCKED_CAPABILITY`. This is intentional fail-closed behavior, not an implementation failure.
+
+
+## 10. Canonical HSAR source identity recovery (2026-12-03)
+
+A dedicated source-resolution pass was completed against the connected GitHub installations, global repository search results, historical HSAR change records, and all 173 files in the current Plugin Creator package. The machine-readable discovery record is `evidence/hsar/hsar-source-identity-recovery-2026-12-03.json`.
+
+### Findings
+
+- The GitHub App installation for `hsaidno-cpu` is configured for `all` repositories. Its complete accessible repository listing contains 17 repositories and no HSAR repository.
+- Direct GitHub repository lookup for both `hsaidno-cpu/hsar` and `hsaidno-cpu/HSAR` returns HTTP 404. This proves no repository is currently resolvable at those exact owner/name locations through this installation; it does not prove a repository was never created or was not transferred.
+- A second connected installation (`promkespkmbinuang-coder`) exposes only the Video Explainer repository; no HSAR source candidate is present.
+- Global repository searches for HSAR name and unique HSAR README terms returned no matching source owned by `hsaidno-cpu`. Other same-name HSAR projects are unrelated and explicitly rejected.
+- A pointer scan read all 173 package files and found zero GitHub URLs. The only 40-character commit candidates are in `references/ecosystem-baseline.json`: one HSO baseline and one HSMART baseline. Neither is an HSAR commit.
+- Historical HSAR 0.6.5 and 0.6.7 change records explicitly state `GitHub Sync Status: Not Configured` and have empty Branch, Head SHA, PR URL and CI URL fields. Their overlay archive hashes are not Git commit identifiers or complete Plugin Creator release digests.
+- The HSO canonical catalog keeps HSAR `pending_repository`, `source_repository_id=null`, `repository_version=null`, `NOT_IDENTIFIED` and `NOT_COMPARED`.
+
+### Recovery conclusion
+
+No canonical HSAR Git repository or exact Git commit/tag that produced Plugin Creator release 0.6.8 can be restored from the currently connected GitHub installations, package contents, or historical HSAR change records.
+
+The direct `hsaidno-cpu/hsar` 404 plus the complete `hsaidno-cpu` installation listing make “private repository under this same GitHub account but merely omitted from the app installation” unlikely: the installation is configured for all repositories. The remaining plausible paths are a repository transferred/renamed under an unknown owner, a repository under an unconnected account/organization, or a package release assembled through uploaded overlay archives without a Git source repository.
+
+This is a bounded finding, not a global proof of nonexistence. Do not fabricate a new canonical URL or retroactively assign the HSO/HSMART commit SHAs to HSAR.
+
+### Exact next requirement
+
+Full G0 recovery now requires one of:
+1. The exact current owner/repository URL if HSAR source was transferred or renamed; or
+2. A connected GitHub App installation/read grant for the private repository under its actual owner; or
+3. A source-owner attestation of the immutable tag/commit that produced release 0.6.8, with read access to that revision.
+
+Until one of those source anchors is available, exact source tree hash, source/package file parity and a release-producing commit cannot be computed. The remote HSAR capability remains unregistered and fail-closed.
