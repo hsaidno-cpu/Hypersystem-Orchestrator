@@ -525,7 +525,7 @@
       "source_repository_id": null,
       "source_commit": null,
       "source_version": null,
-      "platform_package_version": "0.6.1",
+      "platform_package_version": "0.6.8",
       "distribution_status": "snapshot_only",
       "license_status": "not_assessed",
       "package_artifact": null,
@@ -533,14 +533,21 @@
       "dependency_metadata_status": "not_assessed",
       "blockers": [
         "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
-        "PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE",
-        "PACKAGE_LICENSE_NOT_INDEPENDENTLY_ASSESSED",
-        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
-        "HOST_ADAPTER_NOT_CONFIGURED",
-        "FIVE_P0_ANALYTICS_DEPENDENCIES_NOT_PROVISIONED",
-        "INDEPENDENT_RELEASE_ACCEPTANCE_NOT_COMPLETED"
+        "RELEASE_PRODUCING_SOURCE_COMMIT_NOT_IDENTIFIED",
+        "SOURCE_PACKAGE_PARITY_NOT_COMPARABLE",
+        "PACKAGE_ARCHIVE_SHA256_PENDING_EXACT_ARCHIVE_BYTES",
+        "PACKAGE_LICENSE_AND_REDISTRIBUTION_RIGHTS_NOT_ASSESSED",
+        "PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_INSTALLABLE",
+        "HSO_AUTHENTICATED_HOST_ADAPTER_NOT_CONFIGURED",
+        "HOST_SKILL_INDEXING_AND_INVOCATION_NOT_VERIFIED",
+        "DATA_ANALYTICS_ACCEPTANCE_DA_001_DA_020_NOT_RUN"
       ],
-      "eligibility_note": "Plugin Creator exact-ID read-back confirms HSAR 0.6.1 as USER/PRIVATE. The HSO public repository contains metadata-only catalog and instruction pointers; it does not mirror private instructions or establish redistribution rights. No canonical HSAR Git source repository, public install artifact, independent license clearance, authenticated HSO host adapter or provisioned P0 analytics runtime is evidenced. Keep snapshot_only and non-installable."
+      "eligibility_note": "Plugin Creator exact-ID readback verifies USER/PRIVATE HSAR 0.6.8 release pluginrel_6b10bdef60a481918a1444d79dfed51d. Package inventory manifest records 173 readable files (741824 bytes) and SHA-256 7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c; per-file readback byte lengths match. This is not source/package parity or archive integrity. Canonical source repository, exact source commit, archive bytes/digest, license/redistribution rights, authenticated HSO host adapter and host-native invocation evidence remain unresolved. Keep snapshot_only and non-installable.",
+      "package_file_count": 173,
+      "package_inventory_manifest_path": "evidence/hsar/hsar-0.6.8-plugin-creator-inventory-manifest.json",
+      "package_inventory_manifest_sha256": "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c",
+      "package_archive_sha256": null,
+      "package_archive_sha256_status": "PENDING_ARCHIVE_BYTES"
     },
     {
       "plugin_key": "multifunctional-fullstack-developer-orchestrator",
