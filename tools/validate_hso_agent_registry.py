@@ -89,7 +89,7 @@ def validate_registry_data(registry: dict[str, Any], *, root: Path = ROOT, compa
         "plugin_subjects": len(plugin_subjects),
         "execution_adapters": len(adapters),
         "runtime_capabilities": len(known),
-        "pending_subjects": len(registry["pending_subjects"]),
+        "pending_descriptor_records": len(registry["pending_descriptor_records"]),
     }
 
 
@@ -108,7 +108,7 @@ def main() -> int:
         f"{counts['plugin_subjects']} plugin identities; "
         f"{counts['execution_adapters']} adapters; "
         f"{counts['runtime_capabilities']} runtime capabilities; "
-        f"{counts['pending_subjects']} pending identities. "
+        f"{counts['pending_descriptor_records']} pending identities. "
         "No capability qualification or permission grant was created."
     )
     return 0

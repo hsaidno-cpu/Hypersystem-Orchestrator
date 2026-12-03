@@ -27,7 +27,7 @@ The registry is a **derived, read-only projection**. It does not replace or sile
 | Allowed actions, authority floor, approval requirement and environment | governance/hso-execution-policy.json | Projects exact action-policy references; no permission is granted here |
 | Human approval authority | HSO governance decision registry, including HSO-DC-0004 | Records GOV-01 as a human authority, never as an AI worker |
 
-The generated registry is not a second plugin catalog. A missing descriptor remains missing. A pending Plugin Creator package remains in pending_subjects, not the registered subject list. An absent runtime binding remains NOT_CONFIGURED.
+The generated registry is not a second plugin catalog. A missing descriptor remains missing. Pending descriptor records are kept separately in pending_descriptor_records; a pending descriptor key can overlap an existing plugin-catalog identity. The overlap is explicitly marked and is not treated as a second agent identity. An absent runtime binding remains NOT_CONFIGURED.
 
 ## Subject kinds
 
@@ -66,7 +66,7 @@ From the repository root:
     python tools/validate_hso_agent_registry.py
     python -m unittest tests.test_hso_agent_registry -v
 
-The generated file is catalog/hso-agent-registry.json. The validator checks the JSON Schema, source coverage, adapter/capability mapping, deny-by-default policy references, pending-versus-registered separation, and deterministic equivalence with canonical source inputs.
+The generated file is catalog/hso-agent-registry.json. The validator checks the JSON Schema, source coverage, adapter/capability mapping, deny-by-default policy references, pending descriptor overlap semantics, and deterministic equivalence with canonical source inputs.
 
 ## G1 acceptance boundary
 

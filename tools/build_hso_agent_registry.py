@@ -346,22 +346,20 @@ def build_registry(root: Path = ROOT) -> dict[str, Any]:
         "health_state": "NOT_APPLICABLE",
     })
 
-    pending_subjects = []
+    pending_descriptor_records = []
     for pending in pending_list:
         creator = pending.get("plugin_creator", {})
         hsar = pending.get("hsar", {})
         plugin_key = pending["plugin_key"]
-        if plugin_key in set(plugin_keys):
-            raise ValueError(f"Pending descriptor subject also appears in plugin catalog: {plugin_key}")
-        pending_subjects.append({
-            "subject_id": "pending-plugin:" + plugin_key,
+        pending_descriptor_records.append({
+            "subject_id": "pending-descriptor:" + plugin_key,
             "plugin_key": plugin_key,
             "display_name": pending["display_name"],
             "hso_catalog_status": pending.get("hso_catalog_status", "NOT_REGISTERED"),
             "plugin_creator_id": creator["id"],
             "plugin_creator_version": creator["version"],
             "hsar_registration_status": hsar.get("registration_status", "NOT_RECORDED"),
-            "execution_eligibility": "NOT_CONFIGURED",
+            "plugin_catalog_overlap_status": "MATCHES_CATALOG_IDENTITY" if plugin_key in set(plugin_keys) else "NOT_IN_PLUGIN_CATALOG",
         })
 
     return {
@@ -396,10 +394,10 @@ def build_registry(root: Path = ROOT) -> dict[str, Any]:
             "orchestrator_runtimes": 1,
             "human_authorities": 1,
             "runtime_capabilities": len(capabilities),
-            "pending_subjects": len(pending_subjects),
+            "pending_descriptor_records": len(pending_descriptor_records),
         },
         "subjects": subjects,
-        "pending_subjects": pending_subjects,
+        "pending_descriptor_records": pending_descriptor_records,
     }
 
 
@@ -420,7 +418,7 @@ def main() -> int:
                 "HSO Agent Registry projection is current: "
                 f"{registry['counts']['plugin_subjects']} plugin identities, "
                 f"{registry['counts']['execution_adapters']} adapters, "
-                f"{registry['counts']['pending_subjects']} pending identities."
+                f"{registry['counts']['pending_descriptor_records']} pending descriptor records."
             )
             return 0
         OUTPUT.write_text(rendered, encoding="utf-8")

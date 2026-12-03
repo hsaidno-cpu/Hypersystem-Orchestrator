@@ -25,7 +25,7 @@ class HSOAgentRegistryFoundationTests(unittest.TestCase):
         summary = validate_registry_data(self.registry)
         self.assertEqual(summary["plugin_subjects"], self.registry["counts"]["plugin_subjects"])
         self.assertEqual(summary["execution_adapters"], self.registry["counts"]["execution_adapters"])
-        self.assertEqual(summary["pending_subjects"], self.registry["counts"]["pending_subjects"])
+        self.assertEqual(summary["pending_descriptor_records"], self.registry["counts"]["pending_subjects"])
 
     def test_all_hso_catalog_plugin_identities_are_present_once(self):
         catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
@@ -83,15 +83,26 @@ class HSOAgentRegistryFoundationTests(unittest.TestCase):
             if len(versions) > 1:
                 self.assertEqual(subject["version_reconciliation"]["status"], "DRIFT_DETECTED")
 
-    def test_pending_plugin_creator_packages_are_not_registered_subjects(self):
-        registered = {
+    def test_pending_descriptor_records_preserve_catalog_overlap_without_duplicate_subject(self):
+        catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        catalog_keys = {item["plugin_key"] for item in catalog["plugins"]}
+        plugin_subject_keys = {
             item["identity_source"]["source_value"]
             for item in self.registry["subjects"]
             if item["subject_kind"] == "PLUGIN_SPECIALIST"
         }
-        pending = {item["plugin_key"] for item in self.registry["pending_subjects"]}
-        self.assertTrue(pending)
-        self.assertTrue(registered.isdisjoint(pending))
+        pending = self.registry["pending_descriptor_records"]
+        self.assertEqual(len(pending), self.registry["source_baseline"]["descriptor_pending_count"])
+        for item in pending:
+            key = item["plugin_key"]
+            if key in catalog_keys:
+                self.assertEqual(item["plugin_catalog_overlap_status"], "MATCHES_CATALOG_IDENTITY")
+                self.assertIn(key, plugin_subject_keys)
+            else:
+                self.assertEqual(item["plugin_catalog_overlap_status"], "NOT_IN_PLUGIN_CATALOG")
+                self.assertNotIn(key, plugin_subject_keys)
+            self.assertTrue(item["subject_id"].startswith("pending-descriptor:"))
+        self.assertEqual(len({item["subject_id"] for item in pending}), len(pending))
 
     def test_adapter_capability_coverage_is_exact(self):
         source = json.loads((ROOT / "catalog" / "hso-runtime-capabilities.json").read_text(encoding="utf-8"))

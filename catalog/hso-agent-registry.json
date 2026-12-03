@@ -30,7 +30,7 @@
     "orchestrator_runtimes": 1,
     "human_authorities": 1,
     "runtime_capabilities": 4,
-    "pending_subjects": 2
+    "pending_descriptor_records": 2
   },
   "subjects": [
     {
@@ -1688,26 +1688,26 @@
       "health_state": "NOT_APPLICABLE"
     }
   ],
-  "pending_subjects": [
+  "pending_descriptor_records": [
     {
-      "subject_id": "pending-plugin:hso-rea-defense-orchestrator",
+      "subject_id": "pending-descriptor:hso-rea-defense-orchestrator",
       "plugin_key": "hso-rea-defense-orchestrator",
       "display_name": "HSO REA Defense Orchestrator",
       "hso_catalog_status": "NOT_IN_26_ENTRY_CATALOG",
       "plugin_creator_id": "plugins_6b0d5d7addcc8191ad746776d2550e91",
       "plugin_creator_version": "0.1.0",
       "hsar_registration_status": "PROPOSED_NOT_REGISTERED",
-      "execution_eligibility": "NOT_CONFIGURED"
+      "plugin_catalog_overlap_status": "NOT_IN_PLUGIN_CATALOG"
     },
     {
-      "subject_id": "pending-plugin:multifunctional-fullstack-developer-orchestrator",
+      "subject_id": "pending-descriptor:multifunctional-fullstack-developer-orchestrator",
       "plugin_key": "multifunctional-fullstack-developer-orchestrator",
       "display_name": "Multifunctional Fullstack Developer Orchestrator",
       "hso_catalog_status": "NOT_IN_26_ENTRY_CATALOG",
       "plugin_creator_id": "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c",
       "plugin_creator_version": "0.1.0",
       "hsar_registration_status": "DESCRIPTOR_PROPOSED_NOT_REGISTERED",
-      "execution_eligibility": "NOT_CONFIGURED"
+      "plugin_catalog_overlap_status": "MATCHES_CATALOG_IDENTITY"
     }
   ]
 }
