@@ -108,7 +108,7 @@ def main() -> int:
         f"{counts['plugin_subjects']} plugin identities; "
         f"{counts['execution_adapters']} adapters; "
         f"{counts['runtime_capabilities']} runtime capabilities; "
-        f"{counts['pending_descriptor_records']} pending identities. "
+        f"{counts['pending_descriptor_records']} pending descriptor records. "
         "No capability qualification or permission grant was created."
     )
     return 0

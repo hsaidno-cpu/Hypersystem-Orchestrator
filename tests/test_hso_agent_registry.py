@@ -25,7 +25,7 @@ class HSOAgentRegistryFoundationTests(unittest.TestCase):
         summary = validate_registry_data(self.registry)
         self.assertEqual(summary["plugin_subjects"], self.registry["counts"]["plugin_subjects"])
         self.assertEqual(summary["execution_adapters"], self.registry["counts"]["execution_adapters"])
-        self.assertEqual(summary["pending_descriptor_records"], self.registry["counts"]["pending_subjects"])
+        self.assertEqual(summary["pending_descriptor_records"], self.registry["counts"]["pending_descriptor_records"])
 
     def test_all_hso_catalog_plugin_identities_are_present_once(self):
         catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
