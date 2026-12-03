@@ -47,7 +47,7 @@ class DataAnalyticsRoutingContractTests(unittest.TestCase):
         self.assertEqual(row["version_reconciliation_status"], "NOT_VERIFIED")
         self.assertEqual(row["source_instruction_parity_status"], "NOT_COMPARED")
         self.assertEqual(row["source_sync_status"], "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE")
-        self.assertIn("7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c", row["source_instruction_parity_note"])
+        self.assertIn("a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1", row["source_instruction_parity_note"])
 
     def test_plugin_creator_inventory_manifest_is_complete_and_digest_bound(self):
         m = self.manifest
@@ -64,8 +64,8 @@ class DataAnalyticsRoutingContractTests(unittest.TestCase):
             f'{f["path"]}\t{f["size_bytes"]}\t{f["sha256"]}\n'
             for f in sorted(m["inventory"]["files"], key=lambda x: x["path"])
         )
-        self.assertEqual(hashlib.sha256(canonical.encode("utf-8")).hexdigest(), "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c")
-        self.assertEqual(m["inventory"]["manifest_sha256"], "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c")
+        self.assertEqual(hashlib.sha256(canonical.encode("utf-8")).hexdigest(), "a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1")
+        self.assertEqual(m["inventory"]["manifest_sha256"], "a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1")
         self.assertEqual(m["provenance"]["parity_verdict"], "NOT_COMPARABLE")
         self.assertIsNone(m["provenance"]["canonical_source_repository"])
         self.assertIsNone(m["provenance"]["exact_source_commit"])
@@ -75,14 +75,14 @@ class DataAnalyticsRoutingContractTests(unittest.TestCase):
         row = next(x for x in self.descriptors["registered_plugins"] if x["plugin_creator"]["id"] == "plugins_6b07184f648081918f51a8495b59deac")
         self.assertEqual(row["plugin_creator"]["version"], "0.6.8")
         self.assertEqual(row["file_inventory"]["observed_file_count"], 173)
-        self.assertEqual(row["descriptor_state"]["package_inventory_manifest_sha256"], "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c")
+        self.assertEqual(row["descriptor_state"]["package_inventory_manifest_sha256"], "a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1")
         self.assertEqual(row["source_state"], "pending_repository")
         self.assertIsNone(row["package_archive_sha256"])
         self.assertEqual(row["package_archive_checksum_status"], "PENDING_ARCHIVE_BYTES")
         dist = next(x for x in self.distribution["plugins"] if x["plugin_key"] == "hsar")
         self.assertEqual(dist["platform_package_version"], "0.6.8")
         self.assertEqual(dist["package_file_count"], 173)
-        self.assertEqual(dist["package_inventory_manifest_sha256"], "7155245a0a93a52cdb9be90d1f2e5761c958774826184ac39fafb20e297dd05c")
+        self.assertEqual(dist["package_inventory_manifest_sha256"], "a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1")
         self.assertEqual(dist["distribution_status"], "snapshot_only")
         self.assertIsNone(dist["source_commit"])
         self.assertIsNone(dist["package_artifact"])
