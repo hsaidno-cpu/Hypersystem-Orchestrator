@@ -9,7 +9,7 @@
 
 ## 1. Purpose and responsibility
 
-Logo Analyzer is the logo-domain evaluation specialist in HSO. It examines a brand mark as a visual artifact and a strategic communication instrument. It can produce a structured audit across six dimensions:
+Logo Analyzer is the logo-domain evaluation specialist in HSO. It examines a brand mark as a visual artifact and a strategic communication instrument. It can produce a structured audit across seven dimensions:
 
 1. Visual anatomy: color, shape, typography, silhouette, alignment, balance, hierarchy, composition, layout, negative space, contrast, placement, and reproduction.
 2. Meaning and semiotics: denotation, connotation, signifier/signified, icon/index/symbol, narrative, audience decoding, cultural context, and alternative readings.
@@ -17,6 +17,8 @@ Logo Analyzer is the logo-domain evaluation specialist in HSO. It examines a bra
 4. Golden-ratio hypotheses: explicitly defined candidate relationships measured against φ = 1.618033988749895, with relative deviation, uncertainty, and alternative explanations.
 5. Originality/similarity screening: bounded searches of accessible sources, feature-by-feature comparison, provenance/date tracking, and qualitative risk classification.
 6. Strategic fit: scored alignment against a supplied vision, mission, promise, audience, positioning, values, personality, markets, and use cases.
+
+7. **Reverse Engineering Analysis (REA):** decompose an existing mark into visible layers, primitives, paths, negative spaces, spatial relationships, grid, construction order, style tokens and validation criteria. It is distinct from geometric measurement: geometry measures the observed mark; REA infers the simplest defensible construction model. It does not recover undocumented source history or promise pixel-perfect editable source from a flattened raster.
 
 The plugin is an analysis workflow, not a logo editor or image-generation tool.
 
@@ -30,6 +32,7 @@ The plugin is an analysis workflow, not a logo editor or image-generation tool.
 | `logo-geometry-golden-ratio` | Geometric measurement and φ hypothesis testing | Geometry map and ratio verdict |
 | `logo-originality-screening` | Accessible-source similarity and provenance screen | Coverage statement, candidate comparisons, risk class |
 | `logo-strategic-fit` | Alignment against confirmed brand brief | Weighted fit score with assessed-weight denominator |
+| `logo-reverse-engineering-analysis` | Layer/primitive decomposition and reconstruction model | Component inventory, construction graph, normalized dimensions, build sequence, readiness and validation dossier |
 
 Supporting references define evidence labels, scoring criteria, methodology, and the report schema. Full private skill bodies remain in Plugin Creator and are not mirrored into this public repository.
 
@@ -89,7 +92,13 @@ Similarity screening is not a legal plagiarism verdict, trademark clearance, cop
 
 Never fabricate a plagiarism probability or originality percentage. Empty search results do not mean a mark is 100% original. High-risk cases should be referred for qualified, jurisdiction-specific intellectual-property review.
 
-## 7. HSO role boundaries
+## 7. Reverse Engineering Analysis (REA)
+
+REA uses the supplied logo to infer a plausible, reproducible construction system. Its dossier records source qualification, component/layer inventory, construction graph, normalized coordinate system, primitive/path hypotheses, dimension and style schedules, plausible build sequence, reconstruction readiness, validation plan, and unrecoverable unknowns.
+
+It must not claim to recover the original designer's undocumented workflow. Raster-derived paths and coordinates are inferences or estimates; only source/vector evidence can support exact path-level claims. REA complements the geometry skill rather than duplicating the golden-ratio test.
+
+## 8. HSO role boundaries
 
 | Adjacent capability | Owner | Boundary |
 | --- | --- | --- |
@@ -99,9 +108,9 @@ Never fabricate a plagiarism probability or originality percentage. Empty search
 | Controlled engineering lifecycle | Skill Developer Orchestrator | Owns implementation, tests, repository changes, and release preparation |
 | Logo-domain audit | Logo Analyzer | Primary owner for visual, semiotic, geometric, similarity, and brand-fit analysis |
 
-Logo Analyzer does not create or modify image assets, provide deterministic vector/CAD path inspection without suitable source data, or issue legal conclusions.
+Logo Analyzer does not create or modify image assets, provide deterministic vector/CAD path inspection without suitable source data, or issue legal conclusions. REA distinguishes SOURCE-VERIFIED, VECTOR-OBSERVED, RASTER-MEASURED, VISUAL-INFERRED and INSUFFICIENT evidence tiers; READY / PARTIAL / NOT READY are reconstruction-readiness states, not quality grades.
 
-## 8. HSO routing contract
+## 9. HSO routing contract
 
 The current declarative route is:
 
@@ -125,15 +134,15 @@ This route is not executable yet. The exact capability is intentionally absent f
 
 No generic plugin-dispatch permission, MCP endpoint, credentials, or runtime capability is inferred from catalog registration.
 
-## 9. Package and provenance record
+## 10. Package and provenance record
 
 - Plugin Creator URL: https://chatgpt.com/plugins/plugins_6b10f92461e881919ec0336fb2a267a4
 - Plugin Creator ID: `plugins_6b10f92461e881919ec0336fb2a267a4`
-- Version: `0.1.0`
-- Current release: `pluginrel_6b10f926fa988191941fa37434847f64`
-- Package inventory: 12 files, including six skills and three support references.
-- Local package archive SHA-256: `9eaf6117683851b51dc29dd7a6cfea49dd224c5506445745383a439092d1b6a1`
-- Archive size: 20,081 bytes.
+- Version: `0.1.1`
+- Current release: `pluginrel_6b110156330c81918301a916a6c0ed16`
+- Package inventory: 13 files, including seven skills and three support references.
+- 0.1.1 update-overlay ZIP SHA-256: `93c322fb35c72330ef49487d5eb74e378f605762388851339d3dfb48ba15ac9c` (seven-file overlay, not a full-package archive).
+- Update-overlay ZIP size: 14508 bytes.
 - Canonical child Git repository: NOT_IDENTIFIED.
 - Source/package parity: NOT_COMPARED.
 - Redistribution/license clearance: NOT_ASSESSED.
@@ -142,12 +151,12 @@ No generic plugin-dispatch permission, MCP endpoint, credentials, or runtime cap
 
 HSO therefore registers the identity as a private metadata-only pointer and marks it `snapshot_only`, not installable.
 
-## 10. Acceptance gates
+## 11. Acceptance gates
 
 | Gate | Acceptance evidence | Current status |
 | --- | --- | --- |
 | Package identity | Plugin Creator exact ID/version/release readback | PASS |
-| Package inventory | All six skill files and three references listed | PASS |
+| Package inventory | All seven skill files and three references listed | PASS |
 | Canonical Git source | Child repository and immutable commit | NOT_IDENTIFIED |
 | Source/package parity | Per-file comparison | NOT_COMPARED |
 | Rights | License and redistribution decision | NOT_ASSESSED |
@@ -158,7 +167,7 @@ HSO therefore registers the identity as a private metadata-only pointer and mark
 | Independent evaluation | Separate review and acceptance record | NOT_RUN |
 | Distribution | Cleared package and host-tested adapter | BLOCKED / SNAPSHOT_ONLY |
 
-## 11. Repository integration
+## 12. Repository integration
 
 This integration is proposed on branch `feat/logo-analyzer-hso-integration-20261203`, stacked on the Hyper-Orchestrator proposal branch because both proposals update the same catalog denominator and instruction snapshot counters.
 
