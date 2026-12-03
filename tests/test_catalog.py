@@ -328,6 +328,45 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertIn("PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_DISTRIBUTABLE", distributed["blockers"])
         self.assertEqual(distribution["plugin_count"], len(distribution["plugins"]))
 
+
+    def test_logo_analyzer_is_private_pointer_only(self):
+        catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        snapshots = json.loads((ROOT / "catalog" / "instruction-snapshots.json").read_text(encoding="utf-8"))
+        distribution = json.loads((ROOT / "catalog" / "distribution-registry.json").read_text(encoding="utf-8"))
+        routing = json.loads((ROOT / "catalog" / "hso-routing-policy.json").read_text(encoding="utf-8"))
+        capabilities = json.loads((ROOT / "catalog" / "hso-runtime-capabilities.json").read_text(encoding="utf-8"))
+
+        item = next(plugin for plugin in catalog["plugins"] if plugin["plugin_key"] == "logo-analyzer")
+        indexed = next(plugin for plugin in snapshots["plugins"] if plugin["plugin_key"] == "logo-analyzer")
+        distributed = next(plugin for plugin in distribution["plugins"] if plugin["plugin_key"] == "logo-analyzer")
+        route = routing["task_types"]["plugin.logo_analysis"]
+
+        self.assertEqual(item["plugin_creator_id"], "plugins_6b10f92461e881919ec0336fb2a267a4")
+        self.assertEqual(item["release_version"], "0.1.0")
+        self.assertEqual(item["platform_current_release_id"], "pluginrel_6b10f926fa988191941fa37434847f64")
+        self.assertEqual(item["platform_scope"], "USER")
+        self.assertEqual(item["platform_discoverability"], "PRIVATE")
+        self.assertEqual(item["source_state"], "pending_repository")
+        self.assertEqual(item["source_classification"], "NOT_IDENTIFIED")
+        self.assertEqual(item["instruction_skill_count"], 6)
+        self.assertEqual(item["source_instruction_parity_status"], "NOT_COMPARED")
+        self.assertEqual(indexed["skill_count"], 6)
+        self.assertEqual(indexed["plugin_creator_release_id"], item["platform_current_release_id"])
+        self.assertEqual(indexed["public_mirror_status"], "POINTER_AND_METADATA_ONLY")
+        self.assertEqual(distributed["distribution_status"], "snapshot_only")
+        self.assertIsNone(distributed["package_artifact"])
+        self.assertIn("PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_DISTRIBUTABLE", distributed["blockers"])
+        self.assertEqual(route["primary_owner"], "logo-analyzer")
+        self.assertEqual(route["action_id"], "plugin.skill.invoke.logo-analyzer")
+        registered = {entry["capability_id"] for entry in capabilities["capabilities"]}
+        self.assertNotIn(route["action_id"], registered)
+        self.assertEqual(catalog["expected_plugin_count"], len(catalog["plugins"]))
+        self.assertEqual(distribution["plugin_count"], len(distribution["plugins"]))
+        self.assertEqual(
+            snapshots["total_skill_records"],
+            sum(plugin.get("skill_count", 0) for plugin in snapshots["plugins"]),
+        )
+
 if __name__ == "__main__":
     unittest.main()
 
