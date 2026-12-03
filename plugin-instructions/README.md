@@ -73,3 +73,12 @@ For USER/PRIVATE Plugin Creator packages without a canonical Git source, the pub
 - Pointer: plugin-instructions/hyper-orchestrator/PRIVATE-PACKAGE-REFERENCE.md.
 - Position: delegated forensic execution arm under HSAR; explicitly not an HSAR superhead or replacement.
 - Canonical child Git source is not identified. The public HSO repository stores metadata only; private skill bodies remain in Plugin Creator. Host indexing, callability, live invocation and independent acceptance remain NOT_VERIFIED / NOT_RUN.
+
+
+## New private package pointer — 2026-12-03
+
+- **Logo Analyzer** — Plugin Creator USER/PRIVATE v0.1.0, six packaged skills and three supporting analysis references, release `pluginrel_6b10f926fa988191941fa37434847f64`.
+- Plugin Creator ID: `plugins_6b10f92461e881919ec0336fb2a267a4`.
+- Pointer: `plugin-instructions/logo-analyzer/PRIVATE-PACKAGE-REFERENCE.md`.
+- Domain: logo visual anatomy, semiotics, geometry/golden-ratio testing, bounded similarity screening, and brand-strategy fit.
+- Canonical child Git source is not identified. The public HSO repository stores metadata only; private skill and reference bodies remain in Plugin Creator. Rights review, host indexing, callability, live invocation and independent acceptance remain NOT_VERIFIED / NOT_RUN.
