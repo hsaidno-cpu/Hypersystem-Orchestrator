@@ -933,7 +933,7 @@
         "z": 12
       },
       "status": "UNKNOWN",
-      "summary": "Private HSAR 0.6.1 package for governed system/plugin forensics, evidence assurance and a distinct Data Intelligence & Analytics domain that owns dataset analysis and statistical interpretation.",
+      "summary": "Private HSAR 0.6.8 package for governed system/plugin forensics, 9E capability assurance and a distinct Data Intelligence & Analytics domain that owns dataset analysis and statistical interpretation.",
       "source": {
         "state": "NOT_LINKED",
         "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=hsar"
@@ -944,11 +944,11 @@
         "responsibility_owner": "HSAR owns its forensic knowledge/evidence and Data Intelligence & Analytics domain execution. Within analytics cases, hsar-data-analytics-orchestrator owns dataset analysis and statistical interpretation; HSO owns ecosystem routing and handoff governance.",
         "source_repository_id": null,
         "source_state": "pending_repository",
-        "release_version": "0.6.1",
+        "release_version": "0.6.8",
         "source_classification": "NOT_IDENTIFIED",
         "distribution_status": "snapshot_only",
         "source_version": null,
-        "platform_package_version": "0.6.1",
+        "platform_package_version": "0.6.8",
         "dependency_metadata_status": "not_assessed",
         "hard_dependency_count": null
       }
