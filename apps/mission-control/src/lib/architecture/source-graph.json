@@ -1050,6 +1050,38 @@
       }
     },
     {
+      "id": "logo-analyzer",
+      "label": "Logo Analyzer",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -9,
+        "y": 2.5,
+        "z": 12
+      },
+      "status": "UNKNOWN",
+      "summary": "A specialist forensic evaluation workflow for brand marks. Examines visual anatomy (color, shape, typography, composition, layout and reproduction), semiotic meaning, geometric construction, measured golden-ratio hypotheses, source-backed visual similarity, and fit with a supplied brand vision and brief. Produces evide",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/2ac810a5d91f471d350d31d7bb33c86b4b2962f0/catalog/plugins.json#plugin_key=logo-analyzer"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "logo-identity-analysis-and-brand-mark-forensics",
+        "responsibility_owner": "Logo Analyzer owns logo-domain evaluation: visual craft, semiotic interpretation, geometry and proportional hypotheses, bounded originality/similarity screening, and evidence-based strategic fit against an explicit brand brief.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "0.1.0",
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
       "id": "repo-skill-analyzer",
       "label": "hsaidno-cpu/skill-analyzer",
       "kind": "REPOSITORY",
@@ -2391,6 +2423,14 @@
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
       "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/2ac810a5d91f471d350d31d7bb33c86b4b2962f0/catalog/plugins.json#plugin_key=hyper-orchestrator"
+    },
+    {
+      "id": "contains-plugin-logo-analyzer",
+      "from": "plugin-portfolio",
+      "to": "logo-analyzer",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/2ac810a5d91f471d350d31d7bb33c86b4b2962f0/catalog/plugins.json#plugin_key=logo-analyzer"
     },
     {
       "id": "contains-repo-skill-analyzer",
