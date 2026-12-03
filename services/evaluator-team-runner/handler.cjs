@@ -1,6 +1,6 @@
 "use strict";
 const crypto=require("node:crypto");
-const policy=require("../evaluator.json");
+const policy=require("./evaluator.json");
 const BASELINE=process.env.EXPECTED_BASELINE_SHA;
 const ISSUER=process.env.EVAL_ISSUER||"urn:hso:evaluator-team-runner:v1";
 const AUDIENCE=process.env.EVAL_AUDIENCE||"urn:hso:independent-acceptance:v1";

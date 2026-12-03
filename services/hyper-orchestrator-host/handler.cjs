@@ -1,6 +1,6 @@
 "use strict";
 const crypto = require("node:crypto");
-const manifest = require("../skills.json");
+const manifest = require("./skills.json");
 const BASELINE = process.env.HSO_BASELINE_SHA;
 const AUDIENCE = process.env.HSO_AUDIENCE || "urn:hso:hyper-orchestrator:mcp:v1";
 const ISSUER = process.env.HSO_ISSUER || "urn:hso:hyper-orchestrator-host:v1";
