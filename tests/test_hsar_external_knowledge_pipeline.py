@@ -5,10 +5,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from tools.hsar_external_knowledge_pipeline import (
-    GENESIS, PipelineError, build_mappings, audit_chain, check_execution_registry,
-    git_blob_sha, normalize_url, parse_readme, quality_report, validate_manifest,
+    GENESIS,
+    PipelineError,
+    audit_chain,
+    build_mappings,
+    check_execution_registry,
+    git_blob_sha,
+    make_receipt,
+    normalize_url,
+    parse_readme,
+    quality_report,
+    validate_manifest,
     verify_audit,
 )
+from tools.hsar_som_assurance import verify_attestation
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((ROOT / "catalog/hsar-external-knowledge-source-manifest.json").read_text())
@@ -113,6 +123,37 @@ class ExternalKnowledgePipelineTests(unittest.TestCase):
         self.assertTrue(all(row["mapping_status"] == "PROPOSED_CANDIDATE_MAPPING" for row in rows))
         self.assertTrue(all(row["invocation_state"] == "NOT_VERIFIED" for row in rows))
         self.assertTrue(all(row["execution_authorized"] is False for row in rows))
+
+    def test_hso_hmac_receipt_is_signed_with_role_scoped_source_key(self):
+        keys = {
+            "hsar-source-collector": {
+                "secret": "unit-test-secret-only",
+                "allowed_evidence_types": ["source_snapshot"],
+            }
+        }
+        payload = {
+            "receipt_type": "TEST_RECEIPT",
+            "source_digest_sha256": "a" * 64,
+            "evidence_outcome": "PASS",
+        }
+        result = make_receipt(payload, MANIFEST, keys, NOW, "TEST")
+        self.assertEqual(result["signature_status"], "SIGNED_HMAC_SHA256")
+        self.assertEqual(result["evidence_authenticity"], "HSO_ROLE_SCOPED_ATTESTATION")
+        self.assertIsNotNone(result["evidence_record"]["signature"])
+        policy = {"maximum_future_clock_skew_seconds": 120}
+        valid, reason = verify_attestation(result["evidence_record"], keys, NOW, policy)
+        self.assertTrue(valid, reason)
+
+    def test_receipt_without_signing_key_is_explicitly_unsigned(self):
+        payload = {
+            "receipt_type": "TEST_RECEIPT",
+            "source_digest_sha256": "b" * 64,
+            "evidence_outcome": "PARTIAL",
+        }
+        result = make_receipt(payload, MANIFEST, {}, NOW, "TEST")
+        self.assertEqual(result["signature_status"], "NOT_SIGNED_TRUSTED_KEY_UNAVAILABLE")
+        self.assertEqual(result["evidence_authenticity"], "CONTENT_INTEGRITY_ONLY")
+        self.assertIsNone(result["evidence_record"])
 
     def test_audit_chain_verifies_and_detects_tampering(self):
         events = audit_chain(

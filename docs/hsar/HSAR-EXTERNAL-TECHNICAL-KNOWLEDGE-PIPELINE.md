@@ -66,6 +66,8 @@ The execution registry starts empty by design. This pilot rejects any non-empty 
 
 The pipeline has no promotion command and cannot create approvals. This preserves the existing HSO default-deny policy and GOV-01 authority boundary.
 
+The implementation reuses HSO's existing read-only `GitHubAPI`, `hsar_som_assurance` role-scoped HMAC functions and `AuditLog` implementation. It does not introduce a second GitHub client or a second persistent audit-log format. `--audit-log` is optional and appends through `tools.hso_super_orchestrator.AuditLog`; without that path, only the per-run evidence export is written.
+
 ## 7. Run the pipeline
 
 Fixture-only parser/test run:
@@ -110,7 +112,7 @@ Stars are recorded only as an adoption signal, never as trust or quality scores.
 - G4: metadata validation is implemented for ten priority candidates; functional/security validation is not claimed.
 - G5: candidate relationships are schema-checked against current plugin IDs; invocation is not claimed.
 - G6: default-deny registry and fail-closed non-empty-registry rejection are implemented.
-- G7: receipts and hash-chain verification are implemented; trusted signing and remote immutable retention are not implemented here.
+- G7: receipts and hash-chain verification are implemented. HMAC signing uses `HSAR_EVIDENCE_HMAC_KEYS_JSON` with the existing `hsar-source-collector` role key when available; otherwise receipts are unsigned and marked `CONTENT_INTEGRITY_ONLY`. Shared HSO AuditLog append requires an explicit `--audit-log` path. WORM retention is not implemented.
 
 A CI pass proves contract/tests in the HSO branch. It does not prove live ingestion, tool functionality, host invocation or production deployment.
 

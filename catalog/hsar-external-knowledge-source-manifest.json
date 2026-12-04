@@ -41,7 +41,8 @@
   "freshness_policy": {
     "source_snapshot_stale_after_days": 365,
     "upstream_stale_after_days": 365,
-    "stale_means": "No upstream push within the configured interval or repository archived; this is a freshness signal, not a vulnerability or safety verdict."
+    "stale_means": "No upstream push within the configured interval or repository archived; this is a freshness signal, not a vulnerability or safety verdict.",
+    "evidence_ttl_days": 30
   },
   "priority_resources": [
     {
@@ -113,5 +114,7 @@
     "exact_blob_sha_required": true,
     "no_floating_branch_ingestion": true,
     "no_installation_or_execution": true
-  }
+  },
+  "evidence_signing_key_id": "hsar-source-collector",
+  "maximum_source_files": 5000
 }
