@@ -15,12 +15,16 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from tools.hsar_som_assurance import AssuranceError, digest as hso_digest, load_trusted_keys, sign_attestation
 from tools.hsar_som_github_api import GitHubAPI, GitHubAPIError
 from tools.hsar_som_source_attestation_collector import git_tree_entries, package_tree_digest
 
-ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "catalog" / "hsar-external-knowledge-source-manifest.json"
 DEFAULT_MAPPING = ROOT / "catalog" / "hsar-external-knowledge-capability-mapping.json"
 DEFAULT_EXECUTION = ROOT / "catalog" / "hsar-external-knowledge-execution-registry.json"
