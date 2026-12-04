@@ -68,38 +68,29 @@ jobs:
           retention-days: 7
 
   live-pilot:
-    if: >-
-      ${{
-        github.event_name == 'workflow_dispatch' &&
-        github.ref == 'refs/heads/main' &&
-        github.actor == 'hsaidno-cpu' &&
-        inputs.run_live_ingestion == true
-      }}
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'hsaidno-cpu' && inputs.run_live_ingestion == true) }}
     needs: [contract-tests]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
     steps:
-      - name: Checkout trusted main
+      - name: Checkout the reviewed pipeline revision
         uses: actions/checkout@v4
         with:
-          ref: main
           persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run exact-pinned source ingestion and validation
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run exact-pinned source ingestion
         shell: bash
         run: |
           ARGS=(--live --out "$RUNNER_TEMP/hsar-external-knowledge-live")
-          if [[ "${{ inputs.verify_priority_resources }}" == "true" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" || "${{ inputs.verify_priority_resources }}" == "true" ]]; then
             ARGS+=(--verify-priority)
           fi
-          if [[ "${{ inputs.check_external_links }}" == "true" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "${{ inputs.check_external_links }}" == "true" ]]; then
             ARGS+=(--check-links --link-limit 1200)
           fi
           python tools/hsar_external_knowledge_pipeline.py "${ARGS[@]}"
