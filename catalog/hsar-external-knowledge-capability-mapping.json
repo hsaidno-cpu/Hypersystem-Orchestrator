@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "mapping_revision": "2026-12-05",
+  "description": "Candidate taxonomy links from TBSK resources to existing HSO plugin identities. Discovery and analysis relations only; not invocation or capability attestations.",
+  "mappings": [
+    {
+      "mapping_id": "HSAR-MAP-TBSK-001",
+      "capability_domain": "infrastructure.container_operations_and_security",
+      "source_categories": [
+        "Containers/Orchestration",
+        "Systems/Services"
+      ],
+      "title_keywords": [
+        "docker",
+        "container",
+        "gvisor",
+        "trivy",
+        "portainer",
+        "rancher",
+        "moby"
+      ],
+      "related_hso_plugin_keys": [
+        "hsar",
+        "skill-analyzer",
+        "evaluator-team",
+        "skill-developer-orchestrator"
+      ],
+      "mapping_relation": "ANALYSIS_AND_INTEGRATION_CANDIDATE"
+    },
+    {
+      "mapping_id": "HSAR-MAP-TBSK-002",
+      "capability_domain": "network.diagnostics_and_discovery",
+      "source_categories": [
+        "Networks"
+      ],
+      "title_keywords": [
+        "nmap",
+        "masscan",
+        "tcpdump",
+        "wireshark",
+        "scapy",
+        "dns"
+      ],
+      "related_hso_plugin_keys": [
+        "hsar",
+        "skill-analyzer",
+        "evaluator-team"
+      ],
+      "mapping_relation": "KNOWLEDGE_AND_EVALUATION_CANDIDATE"
+    },
+    {
+      "mapping_id": "HSAR-MAP-TBSK-003",
+      "capability_domain": "security.assessment_and_research",
+      "source_categories": [
+        "Hacking/Penetration Testing"
+      ],
+      "title_keywords": [
+        "owasp",
+        "zap",
+        "metasploit",
+        "burp",
+        "trivy"
+      ],
+      "related_hso_plugin_keys": [
+        "external-security-research-orchestrator",
+        "asfree-canonical",
+        "evaluator-team",
+        "hsar"
+      ],
+      "mapping_relation": "AUTHORIZED_SECURITY_RESEARCH_CANDIDATE"
+    },
+    {
+      "mapping_id": "HSAR-MAP-TBSK-004",
+      "capability_domain": "web_edge_tls_and_service_operations",
+      "source_categories": [
+        "Web Tools",
+        "Systems/Services"
+      ],
+      "title_keywords": [
+        "nginx",
+        "traefik",
+        "tls",
+        "ssl",
+        "http",
+        "apache"
+      ],
+      "related_hso_plugin_keys": [
+        "hsar",
+        "skill-analyzer",
+        "workflow-systems-orchestrator",
+        "evaluator-team"
+      ],
+      "mapping_relation": "ARCHITECTURE_AND_OPERATIONS_REFERENCE"
+    },
+    {
+      "mapping_id": "HSAR-MAP-TBSK-005",
+      "capability_domain": "developer_shell_and_command_automation",
+      "source_categories": [
+        "Shell One-liners",
+        "Shell Tricks",
+        "Shell Functions"
+      ],
+      "title_keywords": [
+        "bash",
+        "zsh",
+        "shell",
+        "terminal"
+      ],
+      "related_hso_plugin_keys": [
+        "commandcraft-56",
+        "workflow-systems-orchestrator",
+        "skill-developer-orchestrator"
+      ],
+      "mapping_relation": "WORKFLOW_DESIGN_CANDIDATE"
+    },
+    {
+      "mapping_id": "HSAR-MAP-TBSK-006",
+      "capability_domain": "technical_learning_and_resource_discovery",
+      "source_categories": [
+        "Manuals/Howtos/Tutorials",
+        "Inspiring Lists",
+        "Blogs/Podcasts/Videos",
+        "Your daily knowledge and news",
+        "Other Cheat Sheets"
+      ],
+      "title_keywords": [],
+      "related_hso_plugin_keys": [
+        "agent-skills-atlas",
+        "skill-analyzer",
+        "hsar"
+      ],
+      "mapping_relation": "KNOWLEDGE_DISCOVERY_REFERENCE"
+    },
+    {
+      "mapping_id": "HSAR-MAP-TBSK-007",
+      "capability_domain": "source_integrity_and_capability_evaluation",
+      "source_categories": [
+        "CLI Tools",
+        "GUI Tools",
+        "Web Tools",
+        "Systems/Services",
+        "Networks",
+        "Containers/Orchestration",
+        "Manuals/Howtos/Tutorials",
+        "Inspiring Lists",
+        "Blogs/Podcasts/Videos",
+        "Hacking/Penetration Testing",
+        "Your daily knowledge and news",
+        "Other Cheat Sheets",
+        "Shell One-liners",
+        "Shell Tricks",
+        "Shell Functions"
+      ],
+      "title_keywords": [],
+      "related_hso_plugin_keys": [
+        "hsar",
+        "asfree-canonical",
+        "skill-analyzer",
+        "evaluator-team",
+        "skill-developer-orchestrator"
+      ],
+      "mapping_relation": "SOURCE_FORENSICS_AND_EVALUATION_CANDIDATE"
+    }
+  ]
+}

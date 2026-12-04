@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hsar-external-knowledge-resource.schema.json",
+  "title": "HSAR External Technical Knowledge Resource",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "resource_id",
+    "source_id",
+    "record_type",
+    "title",
+    "canonical_url",
+    "category",
+    "source_ref",
+    "trust_status",
+    "technical_validation_status",
+    "rights_status",
+    "security_review_status",
+    "execution_eligibility",
+    "execution_blockers"
+  ],
+  "properties": {
+    "resource_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "const": "HSAR-EXTSRC-TBSK-001"
+    },
+    "record_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "normalized_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "CLI Tools",
+        "GUI Tools",
+        "Web Tools",
+        "Systems/Services",
+        "Networks",
+        "Containers/Orchestration",
+        "Manuals/Howtos/Tutorials",
+        "Inspiring Lists",
+        "Blogs/Podcasts/Videos",
+        "Hacking/Penetration Testing",
+        "Your daily knowledge and news",
+        "Other Cheat Sheets",
+        "Shell One-liners",
+        "Shell Tricks",
+        "Shell Functions"
+      ]
+    },
+    "subcategory": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_ref": {
+      "type": "object",
+      "required": [
+        "repository",
+        "commit",
+        "path",
+        "line_start",
+        "line_end"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "path": {
+          "type": "string"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "trust_status": {
+      "const": "UNVERIFIED_EXTERNAL_REFERENCE"
+    },
+    "technical_validation_status": {
+      "type": "string"
+    },
+    "rights_status": {
+      "type": "string"
+    },
+    "security_review_status": {
+      "type": "string"
+    },
+    "execution_eligibility": {
+      "const": "DENIED"
+    },
+    "execution_blockers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_class": {
+      "type": "string"
+    }
+  }
+}
