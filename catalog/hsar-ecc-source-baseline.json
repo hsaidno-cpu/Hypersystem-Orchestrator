@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "repository": "https://github.com/affaan-m/ECC",
+    "pinned_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "root_tree_sha": "d5f5b0b85a365444c6aa33d257af13a7dd89135b",
+    "recursive_tree_entries": 6756,
+    "blob_count": 4951,
+    "tree_truncated": false,
+    "signature_status": "VALID (verified in prior source-integrity intake)",
+    "release_tag": "v2.2.3",
+    "release_date": "2026-10-01",
+    "package": "ecc-universal@2.2.3",
+    "root_license": "MIT",
+    "node_engine": ">=18",
+    "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+  },
+  "canonical_surface": {
+    "skills": 328,
+    "agents": 72,
+    "commands": 99,
+    "total": 499
+  },
+  "current_intake": {
+    "previously_deep_reviewed": 15,
+    "remaining_identity_only": 484,
+    "extracted_unique": 484,
+    "missing": 0,
+    "duplicate_fetch_rows": 10,
+    "by_type": {
+      "skills": 315,
+      "agents": 71,
+      "commands": 98
+    }
+  },
+  "dependencies": {
+    "runtime": {
+      "@iarna/toml": "2.2.5",
+      "ajv": "8.20.0",
+      "js-yaml": "5.5.0",
+      "sql.js": "1.16.0",
+      "zod": "4.6.7"
+    },
+    "development": {
+      "@eslint/js": "9.39.2",
+      "@opencode-ai/plugin": "1.4.3",
+      "@types/node": "26.6.6",
+      "@x402/core": "2.31.0",
+      "@x402/evm": "2.31.0",
+      "@x402/express": "2.31.0",
+      "c8": "11.0.0",
+      "eslint": "10.15.0",
+      "express": "4.22.3",
+      "globals": "17.14.0",
+      "jsonc-parser": "3.3.1",
+      "markdownlint-cli": "0.50.0",
+      "typescript": "6.0.3"
+    }
+  },
+  "caveats": [
+    "Root MIT metadata is not a substitute for item-level provenance and third-party license review.",
+    "18 canonical capability files have no YAML frontmatter; raw source content and Git blob identity are preserved.",
+    "YAML frontmatter is retained verbatim and extracted with a shallow top-level metadata parser, not a full YAML AST parser.",
+    "The signature result validates the pinned source commit, not the safety of every file or dependency."
+  ]
+}
