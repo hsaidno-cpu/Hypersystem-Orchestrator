@@ -205,3 +205,15 @@ Only catalog/documentation/evidence artifacts are proposed for this feature bran
 - `catalog/hsar-ecc-host-compatibility.json` — 17 ECC host surfaces and per-record portability mapping.
 - `catalog/hsar-ecc-static-benchmark.json` — manually scored 12-candidate documentary benchmark.
 - `catalog/hsar-ecc-adoption-decisions.json` — 484 retained dispositions and recommended next treatment.
+
+## 13. Pull request CI evidence
+
+The first PR validation commit (`168a22383ab9f29166221c78709146cc626ad3c5`) completed the following checks successfully:
+
+- `Catalog and distribution validation` run #607: `validate` completed successfully. The custom `test_artifacts_reconcile_and_activation_remains_disabled` test was discovered and passed. The job also ran the repository's existing unit/resolver and isolated HSO sandbox/recovery tests in temporary `/tmp` workspaces.
+- `HSAR-SOM source attestation and performance evidence` run #67: `validate-contracts` succeeded; `collect-signed-evidence` was skipped.
+- `Claude Code marketplace validation` run #72: succeeded.
+- `HSO Mission Control synchronization` run #2035: `event-ingestion` job succeeded, but its log states that the HSO publisher was **not invoked for a non-main validation event**; scheduled reconciliation was skipped.
+- `P0 remote MCP skill invocation` and `Supabase Preview` were skipped.
+
+These CI tests exercise existing HSO code in isolated test workspaces; they do not install or invoke ECC. No ECC host-activation, ECC runtime, ECC security scan or deployment acceptance was performed. CI results above are tied to the cited commit; the subsequent documentation-only commit will receive its own checks.
