@@ -25,7 +25,7 @@ The observed `hso_members_select_self` RLS policy only governs row-level SELECT.
 
 ## Why this matters
 
-An authenticated session with the table-level TRUNCATE privilege may empty the membership table. That can disrupt the HSO authorization boundary and availability of member-scoped services. A row-level self-select policy does not prevent this operation.
+The PostgreSQL privilege permits a session executing SQL as the `authenticated` database role to issue TRUNCATE against the membership table; TRUNCATE is not filtered by RLS. Whether a particular client surface can invoke that SQL operation depends on the exposed API path (ordinary PostgREST table endpoints do not expose a TRUNCATE verb). The grant is still broader than required and creates avoidable risk for any SQL execution path that uses this role. A row-level self-select policy does not neutralize the privilege.
 
 This was identified while reconciling migration `20261124073651_hso_mission_control_hardening_and_notion_field_parity_v1`. Its timestamp-aligned source candidate contains `REVOKE ALL ... FROM anon` and `GRANT SELECT ... TO authenticated`, but it does not explicitly revoke non-SELECT table privileges from `authenticated`. Do not infer least-privilege state from those two statements alone.
 
