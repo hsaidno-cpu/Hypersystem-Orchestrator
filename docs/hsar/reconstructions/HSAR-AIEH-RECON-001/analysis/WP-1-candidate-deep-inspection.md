@@ -183,7 +183,7 @@ Preserve intent routing and the separation of document and structured-data tools
 
 ### Entrypoints and data path
 
-- Streamlit app.py (blob c6d75281b0e0bd0dbf499c1b7edee9062c253db0), groundx_utils.py (blob d6b0fb32400baf2cbbc9d531429df9faa31edc5c), evaluator_geval.py (blob e6f92dd92bd06a199c792dce4b589deddce5d179), CLI run_evaluation_cli.py (blob db6603f1376fad4bc3d9511fafe29d1b0681ceea).
+- Streamlit app.py (blob c6d75281b0e0bd0dbf499c1b7edee9062c253db0), groundx_utils.py (blob d6b0fb32400baf2cbbc9d531429df9faa31edc5c), evaluation_geval.py (blob e6f92dd92bd06a199c792dce4b589deddce5d179), CLI run_evaluation_cli.py (blob db6603f1376fad4bc3d9511fafe29d1b0681ceea).
 - Python >=3.8.1. Requires GroundX hosted API; app also calls local Ollama; evaluator calls OpenAI and optional Opik.
 - Uploaded documents are ingested to GroundX and X-Ray JSON is fetched back using returned URL. Data residency, provider retention, access controls and deletion policy are not specified.
 - app.py:236 creates NamedTemporaryFile(delete=False); cleanup of that file is not demonstrated in the inspected processing path.
