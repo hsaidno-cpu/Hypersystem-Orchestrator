@@ -1,0 +1,2290 @@
+{
+  "schema": "HSAR-AIEH-RECON-001-SOURCE-EXTRACTION-1.0.0",
+  "source": {
+    "repository": "patchy631/ai-engineering-hub",
+    "ref": "042aeb5067384981eeba6a07fa882f436bb1660d",
+    "commitDate": "2026-10-30T08:51:58Z",
+    "treeSha": "042aeb5067384981eeba6a07fa882f436bb1660d",
+    "truncated": false,
+    "totalTreeEntries": 2015,
+    "blobCount": 1519,
+    "treeObjectCount": 496,
+    "totalBlobBytes": 377349830
+  },
+  "extractionAudit": {
+    "readme": {
+      "discovered": 118,
+      "contentRead": 118,
+      "readmeIndexClaims": 93,
+      "uniqueMarkdownLinks": 88,
+      "validLinkedProjectDirectories": 86,
+      "unresolvedTargets": [
+        "attention-is-all-you-need-impl",
+        "nvidia-demo"
+      ],
+      "rootDirectoriesNotInReadmeIndex": 31
+    },
+    "manifests": {
+      "discovered": 56,
+      "contentRead": 56
+    },
+    "dependencyFiles": {
+      "discovered": 20,
+      "contentRead": 20
+    },
+    "lockfiles": {
+      "discovered": 51,
+      "contentRead": 51
+    },
+    "configurations": {
+      "discovered": 88,
+      "contentRead": 88
+    },
+    "scriptToolPaths": {
+      "discovered": 43,
+      "contentRead": 43,
+      "executed": 0
+    },
+    "notebooks": {
+      "discovered": 49,
+      "contentRead": 49,
+      "validJson": 47,
+      "zeroByte": 2,
+      "zeroBytePaths": [
+        "agentic_rag_deepseek/src/agentic_rag/tools/test.ipynb",
+        "o3-vs-claude-code/data_prep.ipynb"
+      ],
+      "executedDuringReview": 0,
+      "historicExecutionCountsAreNotCurrentEvidence": true
+    },
+    "explicitLicenseFiles": {
+      "discovered": 2,
+      "contentRead": 2,
+      "paths": [
+        "LICENSE",
+        "kitops-mcp/ml-project/docs/LICENSE"
+      ]
+    }
+  },
+  "crossProjectFindings": {
+    "noUnifiedEnvironment": true,
+    "pythonConstraintExamples": {
+      "buildCodeHarness": ">=3.11",
+      "contextEngineeringWorkflow": ">=3.13",
+      "ragSqlRouter": ">=3.12",
+      "groundXDocPipeline": ">=3.8.1"
+    },
+    "selectedLockfiles": [
+      {
+        "path": "build-code-harness/uv.lock",
+        "blobSha": "de8e0160f00912ff2f71696fd6cde3cc9569cf9c",
+        "packages": 161
+      },
+      {
+        "path": "context-engineering-workflow/uv.lock",
+        "blobSha": "7ba7d718b6d7e1c4483a0a418c759593f5180c59",
+        "packages": 199
+      },
+      {
+        "path": "rag-sql-router/uv.lock",
+        "blobSha": "77df39a47490eb55eac5c28a0fb542f50c2f7e29",
+        "packages": 192
+      },
+      {
+        "path": "open-agent-builder/package-lock.json",
+        "blobSha": "6059aeae6c6303161808d09daf4392eaa6fd42da",
+        "lockfileVersion": 3,
+        "packageEntries": 1126
+      }
+    ],
+    "trackedEnvFinding": {
+      "path": "openai-swarm-ollama/.env",
+      "blobSha": "8b6c389b5a123412c7e68eafeee14c3e3de57d93",
+      "sizeBytes": 65,
+      "assessment": "Contains a literal fake-key placeholder; no live credential confirmed. Tracked .env is a hygiene defect; secret value is intentionally withheld."
+    }
+  },
+  "licenseProvenance": {
+    "aiehRoot": {
+      "path": "LICENSE",
+      "blobSha": "84ee68d33c9b68bae6c139f591996f021a02b23a",
+      "declared": "MIT"
+    },
+    "nested": {
+      "path": "kitops-mcp/ml-project/docs/LICENSE",
+      "blobSha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "declared": "Apache-2.0"
+    },
+    "huggingFaceSkills": {
+      "upstreamRepository": "https://github.com/huggingface/skills",
+      "upstreamLicense": "Apache-2.0",
+      "upstreamLicenseCommit": "2a30f92beb97bd8815c9e516e1e7995d5fb9bd45",
+      "upstreamSkillComparisonCommit": "386571e3e65ef0c129af2747ff36d1fa6fc5b8a4",
+      "localSubtreeExplicitLicense": "not found",
+      "localSubtreeNotice": "not found",
+      "localSkillLicenseTxt": "not found although two skill frontmatters reference LICENSE.txt",
+      "assessment": "Upstream-derived content is plausible but local subtree has renamed/modified and unique skill material. Resolve provenance/attribution before copying or republishing."
+    },
+    "openAgentBuilder": {
+      "upstreamRepository": "https://github.com/firecrawl/open-agent-builder",
+      "upstreamApiLicenseMetadata": null,
+      "upstreamLicensePath": "404 at main",
+      "upstreamNoticePath": "404 at main",
+      "localSubtreeLicense": "not found",
+      "assessment": "AIEH README says fork/derived from Firecrawl; exact code lineage and rights are unresolved. Hold source reuse."
+    }
+  },
+  "groups": {
+    "readme": [
+      {
+        "path": "Build-reasoning-model/README.md",
+        "blobSha": "48db80cb73cc3a24f106abde689d2b08c96a8514",
+        "sizeBytes": 863
+      },
+      {
+        "path": "Colivara-deepseek-website-RAG/README.md",
+        "blobSha": "d66a72a87f11789f8ee350f65cc9d374822e0d40",
+        "sizeBytes": 1814
+      },
+      {
+        "path": "DeepSeek-finetuning/README.md",
+        "blobSha": "348aa4789ee66da2f049510ead85f30af60d7bdc",
+        "sizeBytes": 961
+      },
+      {
+        "path": "LaTeX-OCR-with-Llama/README.md",
+        "blobSha": "ace13f20e633926722307455c0f92e407c6c24f9",
+        "sizeBytes": 1484
+      },
+      {
+        "path": "Multi-Agent-deep-researcher-mcp-windows-linux/README.md",
+        "blobSha": "e412f664b321da8f900380e2bc7634b6b09b1bb1",
+        "sizeBytes": 1476
+      },
+      {
+        "path": "README.md",
+        "blobSha": "6c65ab12125814c5233f873c4c1af2765ff87d51",
+        "sizeBytes": 11950
+      },
+      {
+        "path": "Website-to-API-with-FireCrawl/README.md",
+        "blobSha": "15a63c66663c3722384b8b51d4e6a3cb9d6e0334",
+        "sizeBytes": 1407
+      },
+      {
+        "path": "Youtube-trend-analysis/README.md",
+        "blobSha": "26353cf7b90bc87b24815c6c04fe0fca75c83669",
+        "sizeBytes": 1693
+      },
+      {
+        "path": "acp-code/README.md",
+        "blobSha": "6ce78b452daa8a1fe89213c389ed2729a8b0a94f",
+        "sizeBytes": 2321
+      },
+      {
+        "path": "agent-with-mcp-memory/README.md",
+        "blobSha": "b86e49799e4747ea758bd47b4608f4119ebaaa09",
+        "sizeBytes": 3349
+      },
+      {
+        "path": "agentic_rag/README.md",
+        "blobSha": "16e765b54395d3a9985cdfec13ee72902c46522f",
+        "sizeBytes": 1659
+      },
+      {
+        "path": "agentic_rag_deepseek/README.md",
+        "blobSha": "11e79660aa75a06f9ded6ebe03b3c9ddcfb0fbf5",
+        "sizeBytes": 1773
+      },
+      {
+        "path": "ai-avatar-demo/README.md",
+        "blobSha": "f70c98234313a99a4d73a102da4e826e52dfe4ad",
+        "sizeBytes": 2125
+      },
+      {
+        "path": "ai-avatar-demo/data/README.md",
+        "blobSha": "d451e8dcaaa4aec028d4cef735e9415f904bc742",
+        "sizeBytes": 714
+      },
+      {
+        "path": "ai-engineering-roadmap/README.md",
+        "blobSha": "5b57e5b8d5c2fcc97e97b6b6b556d47e1f59de19",
+        "sizeBytes": 6459
+      },
+      {
+        "path": "ai-podcast-generation/README.md",
+        "blobSha": "c6424972f87d1b845e741768b3e3aa4cfd36f727",
+        "sizeBytes": 6134
+      },
+      {
+        "path": "ai-podcast-generator/README.md",
+        "blobSha": "87f91c47675847a05a959f045e0477a2bb03189f",
+        "sizeBytes": 3793
+      },
+      {
+        "path": "ai_news_generator/README.md",
+        "blobSha": "6bc3e25b6447d874cf11b7d2a4f904d59b8a2580",
+        "sizeBytes": 977
+      },
+      {
+        "path": "amazon-product-analysis-server/README.md",
+        "blobSha": "b223c0c0b87924cf04df53b8e20f0613dbfeb008",
+        "sizeBytes": 9162
+      },
+      {
+        "path": "art_mcp_rl/README.md",
+        "blobSha": "96f7a38c89ee0aad4f0fe1339d172e0d487cae80",
+        "sizeBytes": 3795
+      },
+      {
+        "path": "audio-analysis-toolkit/README.md",
+        "blobSha": "bef0e519bb439a48ffdc822c2cc0d87e4bdfd450",
+        "sizeBytes": 3389
+      },
+      {
+        "path": "autogen-stock-analyst/README.md",
+        "blobSha": "dc432425de0c957e9cc316e246113e4ff05380c0",
+        "sizeBytes": 959
+      },
+      {
+        "path": "biotech-agentic-analyst/README.md",
+        "blobSha": "3f5d6b8989228e2e180453cc774bc4b826b8fe65",
+        "sizeBytes": 2214
+      },
+      {
+        "path": "book-writer-flow/README.md",
+        "blobSha": "299c62d0ecff233827c283d077e5fa6be92c50a1",
+        "sizeBytes": 1956
+      },
+      {
+        "path": "book-writer-flow/book_flow/book_writing_flow/README.md",
+        "blobSha": "6f043c0848ebae1a1c24d031fbe391f47ddd03f2",
+        "sizeBytes": 2477
+      },
+      {
+        "path": "brand-monitoring/README.md",
+        "blobSha": "3cda73bbfea306cd7804fad004dfcb4642e928e7",
+        "sizeBytes": 2055
+      },
+      {
+        "path": "build-code-harness/README.md",
+        "blobSha": "8a1afc6710cfd86ee7d427bdf2dcc0cc159ce2bd",
+        "sizeBytes": 3364
+      },
+      {
+        "path": "chat-with-audios/README.md",
+        "blobSha": "e27c1d3b42027bf811f24f53bccb91ec0323798b",
+        "sizeBytes": 1802
+      },
+      {
+        "path": "chat-with-code/README.md",
+        "blobSha": "ce88b25e3083f696cf02d373ce3bf1d7af276426",
+        "sizeBytes": 2178
+      },
+      {
+        "path": "code-model-comparison/README.md",
+        "blobSha": "548520156dedc6746dd8f6bf375a3f815e0fc40d",
+        "sizeBytes": 2857
+      },
+      {
+        "path": "content_planner_flow/README.md",
+        "blobSha": "ea3d83951a94818c74895b0f608642efd31e4e65",
+        "sizeBytes": 1273
+      },
+      {
+        "path": "context-engineering-pipeline/README.md",
+        "blobSha": "19d3e632c847b1e7e0156fab1407dea3ae53cb50",
+        "sizeBytes": 2794
+      },
+      {
+        "path": "context-engineering-workflow/README.md",
+        "blobSha": "bcf24ca298f5f62bd907ae8f956e8f6fe6839db8",
+        "sizeBytes": 8449
+      },
+      {
+        "path": "conversational-support-flow/README.md",
+        "blobSha": "ed3f5ac5bb87c83ccb5819c85435d5388f54ffad",
+        "sizeBytes": 3869
+      },
+      {
+        "path": "conversational-support-flow/frontend/README.md",
+        "blobSha": "e215bc4ccf138bbc38ad58ad57e92135484b3c0f",
+        "sizeBytes": 1450
+      },
+      {
+        "path": "courses/README.md",
+        "blobSha": "dcc236707fd1353ab0320cfb232457bfab214e60",
+        "sizeBytes": 269
+      },
+      {
+        "path": "courses/anthropic-academy-courses/README.md",
+        "blobSha": "9e45f82a0007ef908b38976758ba798a498b3c24",
+        "sizeBytes": 4048
+      },
+      {
+        "path": "cursor_linkup_mcp/README.md",
+        "blobSha": "abf8e92366048aec433e8fd25e91b1d450d7e2c4",
+        "sizeBytes": 1314
+      },
+      {
+        "path": "database-memory-agent/README.md",
+        "blobSha": "69a253d4426d590585c2e6d2f350f4dbac9b3afc",
+        "sizeBytes": 4117
+      },
+      {
+        "path": "deepseek-multimodal-RAG/README.md",
+        "blobSha": "9b995b8ba3305166b4cba3d1c7733e016b5f3e61",
+        "sizeBytes": 1358
+      },
+      {
+        "path": "deepseek-thinking-ui/README.md",
+        "blobSha": "e5a3a144c2b4ca5cba6f00230e9f3670cbbacd28",
+        "sizeBytes": 1146
+      },
+      {
+        "path": "deploy-agentic-rag/README.md",
+        "blobSha": "973e7313793f951ce7b902ad93aaa529b7ca79c0",
+        "sizeBytes": 1057
+      },
+      {
+        "path": "document-chat-rag/README.md",
+        "blobSha": "87372b493554cec484c80b646a433da4fae8d321",
+        "sizeBytes": 1659
+      },
+      {
+        "path": "documentation-writer-flow/README.md",
+        "blobSha": "78a612103878c5b126e5e96eab6fb2a65cc6a0f2",
+        "sizeBytes": 2025
+      },
+      {
+        "path": "eval-and-observability/README.md",
+        "blobSha": "c556fb37e43433bc974dbdf598bae9a776ef00cd",
+        "sizeBytes": 1197
+      },
+      {
+        "path": "eyelevel-mcp-rag/README.md",
+        "blobSha": "5ed6c30ee2c7f63f3c896d6c0506632dd971339a",
+        "sizeBytes": 1248
+      },
+      {
+        "path": "fastest-rag-milvus-groq/README.md",
+        "blobSha": "d8ac3e41622f3cc4a2ba35c9832a5de68265dd7f",
+        "sizeBytes": 2567
+      },
+      {
+        "path": "fastest-rag-stack/README.md",
+        "blobSha": "b8f6aa399eef3d943d8f0e6d68106a68341c20e2",
+        "sizeBytes": 1547
+      },
+      {
+        "path": "financial-analyst-deepseek/README.md",
+        "blobSha": "70643a9f2c599102c57c981a6870f289bf3e68bc",
+        "sizeBytes": 2463
+      },
+      {
+        "path": "finetune-studio-mcp-app/README.md",
+        "blobSha": "fb43e021ead2179e8c22d3b7658356802adc00cb",
+        "sizeBytes": 16404
+      },
+      {
+        "path": "firecrawl-agent/README.md",
+        "blobSha": "f4d85822852fd4ad78f6322b8db09e3513bdf237",
+        "sizeBytes": 5609
+      },
+      {
+        "path": "gemma3-ocr/README.md",
+        "blobSha": "bcff9741d1592425ea7a6066677e831b3ac8bf65",
+        "sizeBytes": 1119
+      },
+      {
+        "path": "github-rag/README.md",
+        "blobSha": "772b7c05c7fe1a2d074b679e8b983d6ffba9f64f",
+        "sizeBytes": 1563
+      },
+      {
+        "path": "gpt-oss-thinking-ui/README.md",
+        "blobSha": "853361370fcccc03b098c7334d8901e557522e88",
+        "sizeBytes": 2045
+      },
+      {
+        "path": "gpt-oss-vs-qwen3/README.md",
+        "blobSha": "97c38e9d4c0d327f099b9be0f84403e279e615c3",
+        "sizeBytes": 4470
+      },
+      {
+        "path": "graphiti-mcp/README.md",
+        "blobSha": "2a4a1e7f58a094dbe41b323eec740c98d4df5247",
+        "sizeBytes": 3337
+      },
+      {
+        "path": "groundX-doc-pipeline/README.md",
+        "blobSha": "7f6570fd146115f811879a3120c57a2d5047c828",
+        "sizeBytes": 3191
+      },
+      {
+        "path": "grpo-finetuning-qwen3/README.md",
+        "blobSha": "4c02b5e148fcc0c41e752590d125aca40ded8f65",
+        "sizeBytes": 3650
+      },
+      {
+        "path": "guidelines-vs-traditional-prompt/README.md",
+        "blobSha": "f876612d7a0b0277223a19a28f4eddd9aa17fcb5",
+        "sizeBytes": 1903
+      },
+      {
+        "path": "hotel-booking-crew/README.md",
+        "blobSha": "14b862734940a5b33d3699f9a7b9560889729f9b",
+        "sizeBytes": 1608
+      },
+      {
+        "path": "hugging-face-skills/README.md",
+        "blobSha": "cd9249f33df1dc37d172388cefa2b2a4fa0bb11e",
+        "sizeBytes": 6727
+      },
+      {
+        "path": "hugging-face-skills/apps/hackers-leaderboard/README.md",
+        "blobSha": "4d4f1cc337e73ce7c9ec91a0ff91b7dffbda0b45",
+        "sizeBytes": 2038
+      },
+      {
+        "path": "hugging-face-skills/apps/quests/README.md",
+        "blobSha": "0ed3cacdc56395b3ff5ab71d966d05abc8d33ab3",
+        "sizeBytes": 4553
+      },
+      {
+        "path": "imagegen-janus-pro/README.md",
+        "blobSha": "9fd58763cb790dad180ef9fff56a896405081053",
+        "sizeBytes": 1010
+      },
+      {
+        "path": "kitops-mcp/README.md",
+        "blobSha": "4a2c5821814b235c5b16321c62b9f5e495f4c4e1",
+        "sizeBytes": 3044
+      },
+      {
+        "path": "kitops-mcp/ml-project/docs/README.md",
+        "blobSha": "2f975fb8f56822387d43e4a8c3c0c5cab254b0e3",
+        "sizeBytes": 2539
+      },
+      {
+        "path": "llama-4-rag/README.md",
+        "blobSha": "38f23177fa6eeb69a8fb808c34486daa8272e260",
+        "sizeBytes": 1098
+      },
+      {
+        "path": "llama-4_vs_deepseek-r1/README.md",
+        "blobSha": "95366e2753b6f8a791a3db8d5167bc5fdff63f0c",
+        "sizeBytes": 1456
+      },
+      {
+        "path": "llama-ocr/README.md",
+        "blobSha": "8cad7ec358797226c1aa50a8f0a818b0f8c01a2f",
+        "sizeBytes": 1027
+      },
+      {
+        "path": "llamaindex-mcp/README.md",
+        "blobSha": "c21ab7bf08d30b51a60863b9d88515fb7d51abab",
+        "sizeBytes": 1414
+      },
+      {
+        "path": "local-chatgpt with DeepSeek/README.md",
+        "blobSha": "00fbb6ae6ece366e2f79ed42bcc93ce45478ac8a",
+        "sizeBytes": 1266
+      },
+      {
+        "path": "local-chatgpt with Gemma 3/README.md",
+        "blobSha": "3ccf7ed5ee2bcf311e35c4a567eeaf430225e0fb",
+        "sizeBytes": 1274
+      },
+      {
+        "path": "local-chatgpt/README.md",
+        "blobSha": "52612832bc8dfa9e0102bcfd417e307d0253da48",
+        "sizeBytes": 1265
+      },
+      {
+        "path": "mcp-agentic-rag-firecrawl/README.md",
+        "blobSha": "1b0741dce659d58f2236be07e0a4c58316d0e574",
+        "sizeBytes": 2047
+      },
+      {
+        "path": "mcp-agentic-rag/README.md",
+        "blobSha": "e6c3075ca3b0ee4619d7005f8661c4e2aeb6ea63",
+        "sizeBytes": 2186
+      },
+      {
+        "path": "mcp-video-rag/README.md",
+        "blobSha": "9b697a6fed7cf382c4427ddcc9bef7e32e015d22",
+        "sizeBytes": 3044
+      },
+      {
+        "path": "mcp-voice-agent/README.md",
+        "blobSha": "8056cc3c089a2e1c61c56a90a78499708a5e7dc3",
+        "sizeBytes": 2049
+      },
+      {
+        "path": "mindsdb-mcp/README.md",
+        "blobSha": "80ccce1f8c1db71a83cb9658d12d9deeba5a1fe0",
+        "sizeBytes": 10178
+      },
+      {
+        "path": "minimaxm2-vs-sonnet4-5-vs-kimik2-vs-gemini3/README.md",
+        "blobSha": "5fa1ea242653336e1f33f759b023e2d4f2c3b63f",
+        "sizeBytes": 7932
+      },
+      {
+        "path": "modernbert-rag/README.md",
+        "blobSha": "eecdcfdb9001c97f9d0acaf3bec0d63b1c49785d",
+        "sizeBytes": 1885
+      },
+      {
+        "path": "motia-content-creation/README.md",
+        "blobSha": "6b4a3d6e973af1dc09ffe02f9959d3125ebcfb38",
+        "sizeBytes": 3736
+      },
+      {
+        "path": "multilingual-meeting-notes-generator/README.md",
+        "blobSha": "a82c96d0ec13e7884d7cffe5465a1018e08da29e",
+        "sizeBytes": 2779
+      },
+      {
+        "path": "multimodal-rag-assemblyai/README.md",
+        "blobSha": "3bb13960cc7d077d3b95aa04fdc448a4f00b238a",
+        "sizeBytes": 2219
+      },
+      {
+        "path": "multiplatform_deep_researcher/README.md",
+        "blobSha": "8b2e53d704ad807980e29d8747723ea8e23b5daa",
+        "sizeBytes": 2656
+      },
+      {
+        "path": "notebook-lm-clone/README.md",
+        "blobSha": "8c266bb87a8282e077bc9ac3b2270077f99bf541",
+        "sizeBytes": 7024
+      },
+      {
+        "path": "o3-vs-claude-code/README.md",
+        "blobSha": "51467fd4bb8cc501e26da9eccfebedc14427b8e2",
+        "sizeBytes": 1482
+      },
+      {
+        "path": "open-agent-builder/README.md",
+        "blobSha": "258df5a081033a66e9260f7b45f5f385e7605eb7",
+        "sizeBytes": 6454
+      },
+      {
+        "path": "open-agent-builder/convex/README.md",
+        "blobSha": "7fda0c3d6800a755d8e269df7221dbe26a687089",
+        "sizeBytes": 2524
+      },
+      {
+        "path": "openclaw-secure-deployment/README.md",
+        "blobSha": "0ee949584e3f189bbba6a5cbaf828f4eb380561c",
+        "sizeBytes": 6230
+      },
+      {
+        "path": "paralegal-agent-crew/README.md",
+        "blobSha": "ce11c36794a9c13f215dc4325383747034337d27",
+        "sizeBytes": 3036
+      },
+      {
+        "path": "parlant-conversational-agent/README.md",
+        "blobSha": "9acb7a2579e4f452c20d0b1effe0f954eb4ae23a",
+        "sizeBytes": 4471
+      },
+      {
+        "path": "pixeltable-mcp/README.md",
+        "blobSha": "142541504edb012bcb8492128bcbd1c62ed2d7fe",
+        "sizeBytes": 3412
+      },
+      {
+        "path": "pixeltable-mcp/audio-index/README.md",
+        "blobSha": "117ad117d84776e7ed0df1db4a38ccf22febcc04",
+        "sizeBytes": 2308
+      },
+      {
+        "path": "pixeltable-mcp/base-sdk/README.md",
+        "blobSha": "3d32d286b11f9eb1693c15f674c94db9be67e2cd",
+        "sizeBytes": 972
+      },
+      {
+        "path": "qwen-2.5VL-ocr/README.md",
+        "blobSha": "d832573adb86ebed73c17c410027889511431b4d",
+        "sizeBytes": 497
+      },
+      {
+        "path": "qwen3-thinking-ui/README.md",
+        "blobSha": "81a07c39b124bf6f9098e059324dbfe76e9185ce",
+        "sizeBytes": 1135
+      },
+      {
+        "path": "qwen3_vs_deepseek-r1/README.md",
+        "blobSha": "37eb6ca04379755baae825cec090721463129c8f",
+        "sizeBytes": 1460
+      },
+      {
+        "path": "rag-sql-router/README.md",
+        "blobSha": "f26ee5611116ec75fa38d864abb6beca7139c19c",
+        "sizeBytes": 3633
+      },
+      {
+        "path": "rag-voice-agent/README.md",
+        "blobSha": "d98ab772efbfd8f0f20572662f38a0dbc428222d",
+        "sizeBytes": 2448
+      },
+      {
+        "path": "rag-with-dockling/README.md",
+        "blobSha": "4c37f99b773077b4f15c84a24040efc28f6bf687",
+        "sizeBytes": 1201
+      },
+      {
+        "path": "real-time-voicebot/README.md",
+        "blobSha": "871a75492658505f8776971bde4aca2cf0a5688a",
+        "sizeBytes": 1773
+      },
+      {
+        "path": "run-jev-inside-agent-harness/README.md",
+        "blobSha": "bbfe7f37ee1de5b818a83973f447f43fbed1beb7",
+        "sizeBytes": 17668
+      },
+      {
+        "path": "sales-analytics-agent/README.md",
+        "blobSha": "e486982560403b666e802ab9d11f6a1e55eb9976",
+        "sizeBytes": 2167
+      },
+      {
+        "path": "sdv-mcp/README.md",
+        "blobSha": "dffee31c296b431e6009c6f2333a583c01761139",
+        "sizeBytes": 1608
+      },
+      {
+        "path": "siamese-network/README.md",
+        "blobSha": "37cf634a630e6d45415f6ea2489dd5a46c4a35ec",
+        "sizeBytes": 711
+      },
+      {
+        "path": "simple-rag-workflow/README.md",
+        "blobSha": "cd8bce3ceb671d1e1a7b386e10bb6f703aff9185",
+        "sizeBytes": 951
+      },
+      {
+        "path": "sonnet4-vs-o4/README.md",
+        "blobSha": "e40455d9fbb8424d24aa2247fdf8f934965a236b",
+        "sizeBytes": 2668
+      },
+      {
+        "path": "sonnet4-vs-qwen3-coder/README.md",
+        "blobSha": "dc8bc438a788679e46f92338fda3a86e635d1b43",
+        "sizeBytes": 2726
+      },
+      {
+        "path": "stagehand x mcp-use/README.md",
+        "blobSha": "324dcd298f5e90a3336314eb4085206794185556",
+        "sizeBytes": 2502
+      },
+      {
+        "path": "stock-portfolio-analysis-agent/README.md",
+        "blobSha": "8c65b3b9e5af6ac5c96334f22420a064fccb0630",
+        "sizeBytes": 2904
+      },
+      {
+        "path": "streaming-ai-chatbot/README.md",
+        "blobSha": "761177a213c4b76694746a5d69191d6f17c49a8b",
+        "sizeBytes": 4440
+      },
+      {
+        "path": "train-yolo26-object-detection/README.md",
+        "blobSha": "253b8f0ab16c3b4d6cb433f78fe422083eceac6b",
+        "sizeBytes": 1905
+      },
+      {
+        "path": "trustworthy-rag/README.md",
+        "blobSha": "865c276678197e6c333063029e197e03f0fefe45",
+        "sizeBytes": 1518
+      },
+      {
+        "path": "ultimate-ai-assitant-using-mcp/README.md",
+        "blobSha": "182f1a0e70dc8fe031bd3539299ebba76ddf42d6",
+        "sizeBytes": 2776
+      },
+      {
+        "path": "video-rag-gemini/README.md",
+        "blobSha": "7c2c6fce8cb2ae178056347b8564cb1224039f65",
+        "sizeBytes": 2556
+      },
+      {
+        "path": "web-browsing-agent/README.md",
+        "blobSha": "f6ff68cc54551f0199fea1343002739f27be983f",
+        "sizeBytes": 3072
+      },
+      {
+        "path": "zep-memory-assistant/README.md",
+        "blobSha": "3ed6dd752bbcd05ee65cfb4e2ea59373a4ad66ac",
+        "sizeBytes": 1588
+      },
+      {
+        "path": "zep-observations/README.md",
+        "blobSha": "6c4e8026866ee86380b1dca66023cb1a67b871b3",
+        "sizeBytes": 2654
+      }
+    ],
+    "manifests": [
+      {
+        "path": "Multi-Agent-deep-researcher-mcp-windows-linux/pyproject.toml",
+        "blobSha": "516ae013478296ce5e81010fd27b9f04e8e1f655",
+        "sizeBytes": 380
+      },
+      {
+        "path": "agent-with-mcp-memory/pyproject.toml",
+        "blobSha": "6671e01e85871288e8d6a15b5aec5f122f2ad543",
+        "sizeBytes": 285
+      },
+      {
+        "path": "agentic_rag/pyproject.toml",
+        "blobSha": "419bb635b8e4c3e07f0e1719f84d76e298308dc2",
+        "sizeBytes": 504
+      },
+      {
+        "path": "ai-avatar-demo/pyproject.toml",
+        "blobSha": "0bf2bb0b3d5202ac09c293767379ba40ae9d340a",
+        "sizeBytes": 365
+      },
+      {
+        "path": "ai-podcast-generation/pyproject.toml",
+        "blobSha": "251ea26e7af5d263632c6c343d96398cb06cf4ef",
+        "sizeBytes": 507
+      },
+      {
+        "path": "ai-podcast-generator/pyproject.toml",
+        "blobSha": "6854fed156d06fba1b8c3139c10102cfe8573865",
+        "sizeBytes": 304
+      },
+      {
+        "path": "amazon-product-analysis-server/package.json",
+        "blobSha": "d5c8ca6dfe7f848c3f8cb3ccab5047fbdda39485",
+        "sizeBytes": 1306
+      },
+      {
+        "path": "biotech-agentic-analyst/pyproject.toml",
+        "blobSha": "a857bb150c778209cd178ac0b6a1a0f36aa86605",
+        "sizeBytes": 420
+      },
+      {
+        "path": "book-writer-flow/book_flow/book_writing_flow/pyproject.toml",
+        "blobSha": "0ff9c59f309445bc1cfd8d5961f165214b58a2dc",
+        "sizeBytes": 456
+      },
+      {
+        "path": "brand-monitoring/brand_monitoring_flow/pyproject.toml",
+        "blobSha": "3424725c6918ed2792fc218e928ad0e834868910",
+        "sizeBytes": 472
+      },
+      {
+        "path": "build-code-harness/pyproject.toml",
+        "blobSha": "79089594843c8054d02393207a6dab053df3f2ef",
+        "sizeBytes": 262
+      },
+      {
+        "path": "chat-with-code/pyproject.toml",
+        "blobSha": "9aa17ae828428219184a4db05a027d47eda9820e",
+        "sizeBytes": 481
+      },
+      {
+        "path": "code-model-comparison/pyproject.toml",
+        "blobSha": "1f45de303daa6076cfbe1ebdf2150f55cd68f4d9",
+        "sizeBytes": 488
+      },
+      {
+        "path": "context-engineering-pipeline/pyproject.toml",
+        "blobSha": "bdcb67fee49204f49fa9db69e03a4b550339b9eb",
+        "sizeBytes": 365
+      },
+      {
+        "path": "context-engineering-workflow/pyproject.toml",
+        "blobSha": "55107140f3c4bc43036e91b88c1db66c1b797f05",
+        "sizeBytes": 564
+      },
+      {
+        "path": "conversational-support-flow/frontend/package.json",
+        "blobSha": "94249b637a17d68a99b4c4cae1282d7f1c162f7f",
+        "sizeBytes": 640
+      },
+      {
+        "path": "conversational-support-flow/pyproject.toml",
+        "blobSha": "e24c65eca54906c2440f672d8dcdc2bb993d2a90",
+        "sizeBytes": 330
+      },
+      {
+        "path": "cursor_linkup_mcp/pyproject.toml",
+        "blobSha": "246d1858d9a8a9628424c54aadeb4521db5a898d",
+        "sizeBytes": 352
+      },
+      {
+        "path": "database-memory-agent/pyproject.toml",
+        "blobSha": "dab716f2259fa9800bd8fc218b9bf0e1493ef6ec",
+        "sizeBytes": 408
+      },
+      {
+        "path": "documentation-writer-flow/pyproject.toml",
+        "blobSha": "3764130e0bebcbd32bb1b33a24b810df0fe50b2b",
+        "sizeBytes": 311
+      },
+      {
+        "path": "eyelevel-mcp-rag/pyproject.toml",
+        "blobSha": "9ff502772da786c25c0f3ad03c59ad0f6272e3bc",
+        "sizeBytes": 233
+      },
+      {
+        "path": "financial-analyst-deepseek/pyproject.toml",
+        "blobSha": "e4351b38df0f6efc156256aca2afe5c49c8215db",
+        "sizeBytes": 561
+      },
+      {
+        "path": "finetune-studio-mcp-app/package.json",
+        "blobSha": "ca03dfda332c4ae12ab551b2277ecf40346e9f5f",
+        "sizeBytes": 710
+      },
+      {
+        "path": "firecrawl-agent/pyproject.toml",
+        "blobSha": "84e09ff7e1c354cc879f47ce7bc6cecd47c4a9e3",
+        "sizeBytes": 747
+      },
+      {
+        "path": "gpt-oss-thinking-ui/pyproject.toml",
+        "blobSha": "feeda485ca9f663c853f71e034e58f7a856f34e4",
+        "sizeBytes": 212
+      },
+      {
+        "path": "gpt-oss-vs-qwen3/pyproject.toml",
+        "blobSha": "416075232a3e1becd72a3f4fd4cadc457be3f75d",
+        "sizeBytes": 415
+      },
+      {
+        "path": "groundX-doc-pipeline/pyproject.toml",
+        "blobSha": "c8940999db215a6e958779618c0ba41c8f56c398",
+        "sizeBytes": 954
+      },
+      {
+        "path": "guidelines-vs-traditional-prompt/pyproject.toml",
+        "blobSha": "37e30e91bfc5331e11caa40ad9a680961b29c769",
+        "sizeBytes": 347
+      },
+      {
+        "path": "hotel-booking-crew/pyproject.toml",
+        "blobSha": "508b4feddad7449babe91b503bea3b957f12c03c",
+        "sizeBytes": 326
+      },
+      {
+        "path": "kitops-mcp/pyproject.toml",
+        "blobSha": "e5d3f9df88c35ef88b75b04a3250921109e2da0f",
+        "sizeBytes": 225
+      },
+      {
+        "path": "llama-4-rag/pyproject.toml",
+        "blobSha": "d3e1e9cce214d577c24e47ac478583897116c486",
+        "sizeBytes": 550
+      },
+      {
+        "path": "llama-4_vs_deepseek-r1/pyproject.toml",
+        "blobSha": "d3e1e9cce214d577c24e47ac478583897116c486",
+        "sizeBytes": 550
+      },
+      {
+        "path": "llamaindex-mcp/pyproject.toml",
+        "blobSha": "93f5f145b0452854f98a92446fdc238612055ca0",
+        "sizeBytes": 362
+      },
+      {
+        "path": "mcp-video-rag/pyproject.toml",
+        "blobSha": "31ae059612670e4f61906c1ccbdff8ca34c32af8",
+        "sizeBytes": 273
+      },
+      {
+        "path": "minimaxm2-vs-sonnet4-5-vs-kimik2-vs-gemini3/pyproject.toml",
+        "blobSha": "d7b78f063933c084ad0db6499783f4472bfd5707",
+        "sizeBytes": 561
+      },
+      {
+        "path": "motia-content-creation/package.json",
+        "blobSha": "99a0b44db9098fbbcb7d8decfbb087fecc5b50b9",
+        "sizeBytes": 1109
+      },
+      {
+        "path": "multilingual-meeting-notes-generator/pyproject.toml",
+        "blobSha": "7b9b598aa7fadcd81831004eaeb0043ad5430831",
+        "sizeBytes": 419
+      },
+      {
+        "path": "multiplatform_deep_researcher/pyproject.toml",
+        "blobSha": "b6d18e21dc5aa9a505c1f4671c97052d7b41bbed",
+        "sizeBytes": 339
+      },
+      {
+        "path": "notebook-lm-clone/pyproject.toml",
+        "blobSha": "004dfb26cacc2a6fb423f76902ad89b2d021a3e7",
+        "sizeBytes": 625
+      },
+      {
+        "path": "open-agent-builder/package.json",
+        "blobSha": "93c2451d1ccb30c26bc3cc00c0552f5f4eb65e1f",
+        "sizeBytes": 5025
+      },
+      {
+        "path": "paralegal-agent-crew/pyproject.toml",
+        "blobSha": "2701ad1cfb1c7bf9a163f60817e4757a8de427ba",
+        "sizeBytes": 543
+      },
+      {
+        "path": "parlant-conversational-agent/pyproject.toml",
+        "blobSha": "0a490a8ff25fd749f5b05032c280b68fe9816348",
+        "sizeBytes": 210
+      },
+      {
+        "path": "pixeltable-mcp/pyproject.toml",
+        "blobSha": "1d215b1f67b6471100674f2ec3a68632f5c9e6c5",
+        "sizeBytes": 280
+      },
+      {
+        "path": "qwen3_vs_deepseek-r1/pyproject.toml",
+        "blobSha": "d3e1e9cce214d577c24e47ac478583897116c486",
+        "sizeBytes": 550
+      },
+      {
+        "path": "rag-sql-router/pyproject.toml",
+        "blobSha": "eee015f2118dce98ed1269306a9eec36df8b38d5",
+        "sizeBytes": 782
+      },
+      {
+        "path": "sdv-mcp/pyproject.toml",
+        "blobSha": "7f70fc7c6f7df75daf5fae030eaeb4c07a7aa10a",
+        "sizeBytes": 264
+      },
+      {
+        "path": "sonnet4-vs-o4/pyproject.toml",
+        "blobSha": "f86fd45f17d44fc35da86e564ba0c870899a8051",
+        "sizeBytes": 375
+      },
+      {
+        "path": "sonnet4-vs-qwen3-coder/pyproject.toml",
+        "blobSha": "1b10d15782a52a87314eb2c46ad98843c079498f",
+        "sizeBytes": 427
+      },
+      {
+        "path": "stagehand x mcp-use/pyproject.toml",
+        "blobSha": "8713e2f396d8cf23d84ed137477e7f5e4845b917",
+        "sizeBytes": 219
+      },
+      {
+        "path": "stock-portfolio-analysis-agent/frontend/package.json",
+        "blobSha": "794a9dd4963001974c8436823e804ce3fff0d4cd",
+        "sizeBytes": 744
+      },
+      {
+        "path": "stock-portfolio-analysis-agent/pyproject.toml",
+        "blobSha": "23f9913f5860593a129aaf61c50b393d97df40e4",
+        "sizeBytes": 512
+      },
+      {
+        "path": "streaming-ai-chatbot/package.json",
+        "blobSha": "eac57f3df9ee36144405c8a2718189fd72e0ea17",
+        "sizeBytes": 704
+      },
+      {
+        "path": "train-yolo26-object-detection/pyproject.toml",
+        "blobSha": "712cbe38fefacc7904aa7a82e6ada985016ad59b",
+        "sizeBytes": 341
+      },
+      {
+        "path": "ultimate-ai-assitant-using-mcp/pyproject.toml",
+        "blobSha": "8b3a4386f80562615db25697236d445f8d20bc1f",
+        "sizeBytes": 322
+      },
+      {
+        "path": "web-browsing-agent/pyproject.toml",
+        "blobSha": "9887d4458e838c09339ebe0f6f5e7686b10b6cf5",
+        "sizeBytes": 278
+      },
+      {
+        "path": "zep-memory-assistant/pyproject.toml",
+        "blobSha": "a7de1ab5b58375af104e51445950900fa6ebfd96",
+        "sizeBytes": 278
+      }
+    ],
+    "dependency": [
+      {
+        "path": "audio-analysis-toolkit/requirements.txt",
+        "blobSha": "64e85e7ea5abf379360903ee978dfc4b22caf1f7",
+        "sizeBytes": 59
+      },
+      {
+        "path": "content_planner_flow/requirements.txt",
+        "blobSha": "c89ea2b8dc45fd9dfbcc91e36fa588226dfae93d",
+        "sizeBytes": 36
+      },
+      {
+        "path": "firecrawl-agent/requirements.txt",
+        "blobSha": "361648d889a0c1f7a2570e1ecb07905d65d2a265",
+        "sizeBytes": 12864
+      },
+      {
+        "path": "github-rag/requirements.txt",
+        "blobSha": "e552953738017a761d9434f727da42620395e925",
+        "sizeBytes": 380
+      },
+      {
+        "path": "hugging-face-skills/apps/evals-leaderboard/requirements.txt",
+        "blobSha": "a577b77e717486ced6474da3ca5580c6debcdbc3",
+        "sizeBytes": 45
+      },
+      {
+        "path": "hugging-face-skills/apps/hackers-leaderboard/requirements.txt",
+        "blobSha": "e6b68361ad2f1f51c3043a3596e3c4878a4b7b65",
+        "sizeBytes": 56
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-evaluation/requirements.txt",
+        "blobSha": "5c6310e44b074320de1fc6eb2a025d08f1bd658a",
+        "sizeBytes": 485
+      },
+      {
+        "path": "kitops-mcp/ml-project/requirements.txt",
+        "blobSha": "ae7bd821360dba9a94ada298218d38db1eda3b3e",
+        "sizeBytes": 20
+      },
+      {
+        "path": "mcp-voice-agent/requirements.txt",
+        "blobSha": "ca29431777f14ce0144c7d855886ab0d994aca30",
+        "sizeBytes": 131
+      },
+      {
+        "path": "motia-content-creation/requirements.txt",
+        "blobSha": "47c8a9098ac79a3517a5784444a18119eac3cbc1",
+        "sizeBytes": 86
+      },
+      {
+        "path": "multimodal-rag-assemblyai/requirements.txt",
+        "blobSha": "f52b60dbd9ffec2bf66ec7eb0344b07afce66726",
+        "sizeBytes": 288
+      },
+      {
+        "path": "pixeltable-mcp/audio-index/requirements.txt",
+        "blobSha": "2b9c384ce2e3ba8a41b103506ded28d58a2c6f7c",
+        "sizeBytes": 91
+      },
+      {
+        "path": "pixeltable-mcp/base-sdk/requirements.txt",
+        "blobSha": "5e15a1c5629498ccf43fad8a394b2d5df70a8d3f",
+        "sizeBytes": 42
+      },
+      {
+        "path": "pixeltable-mcp/doc-index/requirements.txt",
+        "blobSha": "6a90b317764ade06fa47580084d77fd519179d12",
+        "sizeBytes": 90
+      },
+      {
+        "path": "pixeltable-mcp/image-index/requirements.txt",
+        "blobSha": "b79a42b129024ae50d662cdda6a15f46eab8bc42",
+        "sizeBytes": 90
+      },
+      {
+        "path": "pixeltable-mcp/video-index/requirements.txt",
+        "blobSha": "d21f7efa4d703fb578f65ccedc11472d61e10d17",
+        "sizeBytes": 107
+      },
+      {
+        "path": "rag-voice-agent/requirements.txt",
+        "blobSha": "153181d19d6406d3cc39f810568bce266afe7944",
+        "sizeBytes": 445
+      },
+      {
+        "path": "ultimate-ai-assitant-using-mcp/requirements.txt",
+        "blobSha": "054616fdf170daf28f6cc0bc2907cf18126b5f05",
+        "sizeBytes": 110
+      },
+      {
+        "path": "video-rag-gemini/requirements.txt",
+        "blobSha": "2b48311ccadd17e83135d7fe7c4f4458f1635158",
+        "sizeBytes": 81
+      },
+      {
+        "path": "zep-observations/requirements.txt",
+        "blobSha": "ba18a3b35df7093067bbe5406fdb5897018e8c84",
+        "sizeBytes": 16
+      }
+    ],
+    "lockfiles": [
+      {
+        "path": "Multi-Agent-deep-researcher-mcp-windows-linux/uv.lock",
+        "blobSha": "42075efdaa31c836b1a91fe1a208690e7f1751bf",
+        "sizeBytes": 562378
+      },
+      {
+        "path": "agent-with-mcp-memory/uv.lock",
+        "blobSha": "28a3c7d7313b754140ea5e1f65d421b5d68628cb",
+        "sizeBytes": 418132
+      },
+      {
+        "path": "ai-podcast-generation/uv.lock",
+        "blobSha": "2b207be6d00b86dfe684da63b200fb1f04fe5c80",
+        "sizeBytes": 438265
+      },
+      {
+        "path": "ai-podcast-generator/uv.lock",
+        "blobSha": "a61cd57fe91b6d4298f9e67b6d4d02c1308b343e",
+        "sizeBytes": 374234
+      },
+      {
+        "path": "amazon-product-analysis-server/package-lock.json",
+        "blobSha": "c955b0e17a517e63d0c654dbe5860fdd381d9285",
+        "sizeBytes": 250923
+      },
+      {
+        "path": "biotech-agentic-analyst/uv.lock",
+        "blobSha": "bfd8767933b29a18e11fe930e99a0f61dab57dc2",
+        "sizeBytes": 334700
+      },
+      {
+        "path": "build-code-harness/uv.lock",
+        "blobSha": "de8e0160f00912ff2f71696fd6cde3cc9569cf9c",
+        "sizeBytes": 912301
+      },
+      {
+        "path": "chat-with-code/uv.lock",
+        "blobSha": "0766923607a31b1b3680f8a0f48345475c406ecf",
+        "sizeBytes": 335835
+      },
+      {
+        "path": "code-model-comparison/uv.lock",
+        "blobSha": "cad52ccb509580e518253b7d4c5ca1d97c33f1a2",
+        "sizeBytes": 330424
+      },
+      {
+        "path": "context-engineering-pipeline/uv.lock",
+        "blobSha": "dc88fdc20709aed40ca044a2da2003afaeb277f4",
+        "sizeBytes": 464388
+      },
+      {
+        "path": "context-engineering-workflow/uv.lock",
+        "blobSha": "7ba7d718b6d7e1c4480a3a418c759593f5180c59",
+        "sizeBytes": 464612
+      },
+      {
+        "path": "conversational-support-flow/frontend/package-lock.json",
+        "blobSha": "470813ba776daa803f2e0bad1893dd5e6bc1317a",
+        "sizeBytes": 670688
+      },
+      {
+        "path": "conversational-support-flow/uv.lock",
+        "blobSha": "eb84263135ee64f133491a2a70ace40f7d38f21a",
+        "sizeBytes": 296849
+      },
+      {
+        "path": "cursor_linkup_mcp/uv.lock",
+        "blobSha": "5787250899a7c37520fc264ff1ba69f51402f952",
+        "sizeBytes": 283790
+      },
+      {
+        "path": "database-memory-agent/uv.lock",
+        "blobSha": "761544551d60e45f78206c1566a01ccf2174726a",
+        "sizeBytes": 705280
+      },
+      {
+        "path": "documentation-writer-flow/uv.lock",
+        "blobSha": "dbfb38cc23881164a0f1be64aa5c568a51d066d3",
+        "sizeBytes": 505698
+      },
+      {
+        "path": "eyelevel-mcp-rag/uv.lock",
+        "blobSha": "b8f95ed35553d87be1c6e0751ce47350b46a69d2",
+        "sizeBytes": 140321
+      },
+      {
+        "path": "financial-analyst-deepseek/uv.lock",
+        "blobSha": "b79c6e97b97c5e1773f1963ba68c9c3d0bdac431",
+        "sizeBytes": 476654
+      },
+      {
+        "path": "finetune-studio-mcp-app/package-lock.json",
+        "blobSha": "97f0944517d42d7fbd4cbd4089c8676fa489bb1c",
+        "sizeBytes": 112430
+      },
+      {
+        "path": "firecrawl-agent/uv.lock",
+        "blobSha": "d9d2bea7f322c4ab38f0e9ec4c969324bf14e606",
+        "sizeBytes": 674103
+      },
+      {
+        "path": "gpt-oss-thinking-ui/uv.lock",
+        "blobSha": "b47580920655a90f1aee92284b8b89b549332ecd",
+        "sizeBytes": 123298
+      },
+      {
+        "path": "gpt-oss-vs-qwen3/uv.lock",
+        "blobSha": "68f6d676f6a37c5de47c3a6b94f3fd098c116b19",
+        "sizeBytes": 278976
+      },
+      {
+        "path": "groundX-doc-pipeline/uv.lock",
+        "blobSha": "63e7ac81ff83c31f1e955cfe0a8bd2dfecaec2c6",
+        "sizeBytes": 1245408
+      },
+      {
+        "path": "guidelines-vs-traditional-prompt/uv.lock",
+        "blobSha": "d7ea59cb0cedd8b466a82043ba8fe3f5decd0679",
+        "sizeBytes": 588704
+      },
+      {
+        "path": "hotel-booking-crew/uv.lock",
+        "blobSha": "4ebdfb4231c1691a0a8610cd0fbe53cbf3af8fb9",
+        "sizeBytes": 432280
+      },
+      {
+        "path": "kitops-mcp/uv.lock",
+        "blobSha": "8e6cc630828c77ab13dcb5401162f9f18056dc0e",
+        "sizeBytes": 33790
+      },
+      {
+        "path": "llama-4-rag/uv.lock",
+        "blobSha": "78dc5ef8e24767b47125ff3f75841c906c389697",
+        "sizeBytes": 370466
+      },
+      {
+        "path": "llama-4_vs_deepseek-r1/uv.lock",
+        "blobSha": "78dc5ef8e24767b47125ff3f75841c906c389697",
+        "sizeBytes": 370466
+      },
+      {
+        "path": "llamaindex-mcp/uv.lock",
+        "blobSha": "8635858b228a29f5aa1cc42fff9396ee390d183d",
+        "sizeBytes": 259807
+      },
+      {
+        "path": "mcp-video-rag/uv.lock",
+        "blobSha": "5521478b5b31469cf6f1f836f2bcf8feefd36735",
+        "sizeBytes": 105458
+      },
+      {
+        "path": "minimaxm2-vs-sonnet4-5-vs-kimik2-vs-gemini3/uv.lock",
+        "blobSha": "424f39319112ef6e5fd6fdeb36adca582313c6f5",
+        "sizeBytes": 330432
+      },
+      {
+        "path": "multilingual-meeting-notes-generator/uv.lock",
+        "blobSha": "3bb409eefea9072819df4708596fb70a5d1de0fd",
+        "sizeBytes": 361997
+      },
+      {
+        "path": "multiplatform_deep_researcher/uv.lock",
+        "blobSha": "ad0b5f417cc34dd14ef396c2c8f12310d501e405",
+        "sizeBytes": 631857
+      },
+      {
+        "path": "notebook-lm-clone/uv.lock",
+        "blobSha": "c52b004d489d53bb530ed57d0577782a619e7c2c",
+        "sizeBytes": 582381
+      },
+      {
+        "path": "open-agent-builder/package-lock.json",
+        "blobSha": "6059aeae6c6303161808d09daf4392eaa6fd42da",
+        "sizeBytes": 496319
+      },
+      {
+        "path": "paralegal-agent-crew/uv.lock",
+        "blobSha": "6e122123977488fa5a36f27a888eb1e0e5133362",
+        "sizeBytes": 432303
+      },
+      {
+        "path": "parlant-conversational-agent/uv.lock",
+        "blobSha": "4848b659be52f9ff908c180d47537a4f8a1a1caa",
+        "sizeBytes": 588454
+      },
+      {
+        "path": "pixeltable-mcp/uv.lock",
+        "blobSha": "b7c6a75b63d9f256ec5c598ce3c1d4e895a54640",
+        "sizeBytes": 447695
+      },
+      {
+        "path": "qwen3_vs_deepseek-r1/uv.lock",
+        "blobSha": "78dc5ef8e24767b47125ff3f75841c906c389697",
+        "sizeBytes": 370466
+      },
+      {
+        "path": "rag-sql-router/uv.lock",
+        "blobSha": "77df39a47490eb55eac5c28a0fb542f50c2f7e29",
+        "sizeBytes": 435740
+      },
+      {
+        "path": "sdv-mcp/uv.lock",
+        "blobSha": "70c9d0a577a25454aea1480d16e62dd4269614e9",
+        "sizeBytes": 120735
+      },
+      {
+        "path": "sonnet4-vs-o4/uv.lock",
+        "blobSha": "006b982efbe16bc50c4a91b8cb81a2ba3a542883",
+        "sizeBytes": 357561
+      },
+      {
+        "path": "sonnet4-vs-qwen3-coder/uv.lock",
+        "blobSha": "57664f4732823705ac1bb3717cea9819ada4d865",
+        "sizeBytes": 315762
+      },
+      {
+        "path": "stagehand x mcp-use/uv.lock",
+        "blobSha": "124ad64907f5d789c6e2368e266842ed66410077",
+        "sizeBytes": 259330
+      },
+      {
+        "path": "stock-portfolio-analysis-agent/frontend/pnpm-lock.yaml",
+        "blobSha": "9459e88279b45fca506c2efd27cbbefd3465dd54",
+        "sizeBytes": 265550
+      },
+      {
+        "path": "stock-portfolio-analysis-agent/uv.lock",
+        "blobSha": "d65592946f9a920556c86fb5924becaae4866989",
+        "sizeBytes": 288165
+      },
+      {
+        "path": "streaming-ai-chatbot/package-lock.json",
+        "blobSha": "1b256c0479cbd6a68903217e531ac6f15e64fdb2",
+        "sizeBytes": 292983
+      },
+      {
+        "path": "train-yolo26-object-detection/uv.lock",
+        "blobSha": "5de8f389ef88ed78f628a85ba1148246db8c5a4d",
+        "sizeBytes": 277715
+      },
+      {
+        "path": "ultimate-ai-assitant-using-mcp/uv.lock",
+        "blobSha": "e61b82ba18fbd7a3571a757ae4102a1accffee76",
+        "sizeBytes": 318637
+      },
+      {
+        "path": "web-browsing-agent/uv.lock",
+        "blobSha": "4f93a3d15d4be64c04d2af8b6772ad6de0919bb3",
+        "sizeBytes": 460231
+      },
+      {
+        "path": "zep-memory-assistant/uv.lock",
+        "blobSha": "14c21d563f724c202894efbe9f32fa98b192031a",
+        "sizeBytes": 138806
+      }
+    ],
+    "configurations": [
+      {
+        "path": "Youtube-trend-analysis/config.yaml",
+        "blobSha": "818795a6bebef589cf2107dbae95abdaf5d60acb",
+        "sizeBytes": 3196
+      },
+      {
+        "path": "agent-with-mcp-memory/.env.example",
+        "blobSha": "7b27bc5e53f40e55ac6c22b285fa31556235a689",
+        "sizeBytes": 211
+      },
+      {
+        "path": "agentic_rag/.env.example",
+        "blobSha": "2479e231a3c3a35ea904162239806f58ffc8d7e6",
+        "sizeBytes": 246
+      },
+      {
+        "path": "agentic_rag_deepseek/.env.example",
+        "blobSha": "96045d6a8f2e359610764ebf49e55c893a17fcff",
+        "sizeBytes": 71
+      },
+      {
+        "path": "ai-avatar-demo/.env.example",
+        "blobSha": "14a830dd399a4de2af1b3b5854156e897aca2b4f",
+        "sizeBytes": 220
+      },
+      {
+        "path": "ai-avatar-demo/config/settings.py",
+        "blobSha": "39bbd72cb0d054c2d0e4c9410ffafc8ae294b8e8",
+        "sizeBytes": 762
+      },
+      {
+        "path": "ai-podcast-generation/.env.example",
+        "blobSha": "6fda29c33289aab47c0f18e5364addfd74f7a6ee",
+        "sizeBytes": 278
+      },
+      {
+        "path": "ai-podcast-generator/.env.example",
+        "blobSha": "de1c599321a63df87a5f884cf31bea9c561f634c",
+        "sizeBytes": 126
+      },
+      {
+        "path": "ai_news_generator/.env.example",
+        "blobSha": "a52a0479d8440f6c612f83fbaa13764b3f03833d",
+        "sizeBytes": 68
+      },
+      {
+        "path": "amazon-product-analysis-server/.env.example",
+        "blobSha": "24441e54bf89425afe6ceafca97a98fdc3d1f66b",
+        "sizeBytes": 36
+      },
+      {
+        "path": "amazon-product-analysis-server/tsconfig.json",
+        "blobSha": "6ceab382598e8787f8aca7cd22688b3300686dfe",
+        "sizeBytes": 638
+      },
+      {
+        "path": "autogen-stock-analyst/.env.example",
+        "blobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sizeBytes": 0
+      },
+      {
+        "path": "biotech-agentic-analyst/.env.example",
+        "blobSha": "16a103bee7eefbf8a6bdfcaea630b24fd8371808",
+        "sizeBytes": 17
+      },
+      {
+        "path": "book-writer-flow/book_flow/book_writing_flow/.env.example",
+        "blobSha": "64d60b53b17938aa3d3d93b64a53f5e697503989",
+        "sizeBytes": 73
+      },
+      {
+        "path": "brand-monitoring/brand_monitoring_flow/.env.example",
+        "blobSha": "c8f8a3b0e3704c9319ab451554c71a4baf3447e4",
+        "sizeBytes": 79
+      },
+      {
+        "path": "build-code-harness/.env.example",
+        "blobSha": "5bef9969d5913bb140f1ca1ea4efff11a724ed72",
+        "sizeBytes": 761
+      },
+      {
+        "path": "code-model-comparison/.env.example",
+        "blobSha": "74661c2fe762ab9569e637f12d64f4bab0239dc6",
+        "sizeBytes": 35
+      },
+      {
+        "path": "content_planner_flow/.env.example",
+        "blobSha": "80947e25d004df3858380e5d87552da2eb9043bb",
+        "sizeBytes": 155
+      },
+      {
+        "path": "context-engineering-workflow/.env.example",
+        "blobSha": "0aeae3e6afc33bc8aa8870e2fedcd107e6d7cbb9",
+        "sizeBytes": 182
+      },
+      {
+        "path": "context-engineering-workflow/src/config/config_loader.py",
+        "blobSha": "666e58756d6742a1e7c8dc3c5ce063dd4d95b835",
+        "sizeBytes": 2592
+      },
+      {
+        "path": "conversational-support-flow/.env.example",
+        "blobSha": "2b3f14729b1171c6fc9e45f4f1a1f352f72e6b74",
+        "sizeBytes": 71
+      },
+      {
+        "path": "conversational-support-flow/frontend/next.config.ts",
+        "blobSha": "e9ffa3083ad279ecf95fd8eae59cb253e9a539c4",
+        "sizeBytes": 133
+      },
+      {
+        "path": "conversational-support-flow/frontend/tsconfig.json",
+        "blobSha": "3a13f90a773b0facb675bf5b1a8239c8f33d36f5",
+        "sizeBytes": 666
+      },
+      {
+        "path": "cursor_linkup_mcp/.env.example",
+        "blobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sizeBytes": 0
+      },
+      {
+        "path": "database-memory-agent/.env.example",
+        "blobSha": "868b9a7332eae52f389db9187005e73682012576",
+        "sizeBytes": 110
+      },
+      {
+        "path": "database-memory-agent/config.py",
+        "blobSha": "210c0ba97723e670f118997d8e73d186a686a3a8",
+        "sizeBytes": 722
+      },
+      {
+        "path": "deploy-agentic-rag/.env.example",
+        "blobSha": "cbb2c77317580c2cf258b3f31ca60273b4bb8406",
+        "sizeBytes": 69
+      },
+      {
+        "path": "eyelevel-mcp-rag/.env.example",
+        "blobSha": "b45e11ffcc30e978e3d53621edb9dcc69ced47a8",
+        "sizeBytes": 36
+      },
+      {
+        "path": "fastest-rag-milvus-groq/.env.example",
+        "blobSha": "ec0bc5b078c37a8e047b8b3b6ccee91937a6d933",
+        "sizeBytes": 30
+      },
+      {
+        "path": "finetune-studio-mcp-app/postcss.config.js",
+        "blobSha": "ff8b4c56321a3362fc00224b01800f62466f9a1f",
+        "sizeBytes": 19
+      },
+      {
+        "path": "finetune-studio-mcp-app/tsconfig.json",
+        "blobSha": "59a881e6abd827c858c322930f0bb41ae733a0a5",
+        "sizeBytes": 248
+      },
+      {
+        "path": "finetune-studio-mcp-app/vite.config.ts",
+        "blobSha": "a21e2a1991a99b4d223a61e2722f1c0a8ae69aa3",
+        "sizeBytes": 256
+      },
+      {
+        "path": "flight-booking-crew/.env.example",
+        "blobSha": "9e03e3ac66c9ed87e428204e015c18b853bb0935",
+        "sizeBytes": 160
+      },
+      {
+        "path": "github-rag/.env.example",
+        "blobSha": "481446f0eccb38fbbe0f12e172233067ae778bfa",
+        "sizeBytes": 36
+      },
+      {
+        "path": "gpt-oss-vs-qwen3/.env.example",
+        "blobSha": "2ce628ab1c85fa06bcee3db3e4dfa3dedb946f94",
+        "sizeBytes": 59
+      },
+      {
+        "path": "groundX-doc-pipeline/.env.example",
+        "blobSha": "636d3d6050c864da942f3849e942c927d989ba7b",
+        "sizeBytes": 119
+      },
+      {
+        "path": "grpo-finetuning-qwen3/.env.example",
+        "blobSha": "2b4582ae2b874c1dc0a10ebf09ab2909ebd00ebd",
+        "sizeBytes": 112
+      },
+      {
+        "path": "guidelines-vs-traditional-prompt/.env.example",
+        "blobSha": "75a75b6b2238e7f00477cea652446f7730f8aa1c",
+        "sizeBytes": 80
+      },
+      {
+        "path": "hotel-booking-crew/.env.example",
+        "blobSha": "9e03e3ac66c9ed87e428204e015c18b853bb0935",
+        "sizeBytes": 160
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-evaluation/examples/.env.example",
+        "blobSha": "4a1474fb88242ea5721cdaeecb978cd1cfccc449",
+        "sizeBytes": 318
+      },
+      {
+        "path": "mcp-video-rag/.env.example",
+        "blobSha": "199ee93e76082f8f55824cedb4a70dea07f56715",
+        "sizeBytes": 34
+      },
+      {
+        "path": "mcp-voice-agent/.env.example",
+        "blobSha": "985868afb4b469247a32614e4d903973f3516f7d",
+        "sizeBytes": 184
+      },
+      {
+        "path": "minimaxm2-vs-sonnet4-5-vs-kimik2-vs-gemini3/.env.example",
+        "blobSha": "74661c2fe762ab9569e637f12d64f4bab0239dc6",
+        "sizeBytes": 35
+      },
+      {
+        "path": "motia-content-creation/.env.example",
+        "blobSha": "f6315947ff4c715418da67fcea3da6f08ae8afa9",
+        "sizeBytes": 125
+      },
+      {
+        "path": "multimodal-rag-assemblyai/.env.example",
+        "blobSha": "7d7e8079a66aa90cc1cf2ec5963ff7925c6638fa",
+        "sizeBytes": 98
+      },
+      {
+        "path": "multimodal-rag-assemblyai/config.py",
+        "blobSha": "40c3528c4489c13d54a39428e84ce6afe9265588",
+        "sizeBytes": 645
+      },
+      {
+        "path": "multimodal-rag-assemblyai/docker-compose.yml",
+        "blobSha": "2d3261450541729be2866e549ebf6cd4acfe9edc",
+        "sizeBytes": 2125
+      },
+      {
+        "path": "multiplatform_deep_researcher/.env.example",
+        "blobSha": "9c7c5ba16d06ac1324ab172461d4faec35cbec44",
+        "sizeBytes": 146
+      },
+      {
+        "path": "notebook-lm-clone/.env.example",
+        "blobSha": "9e17b54efdb0b1df2a8895b6e596be8f4f77c0b3",
+        "sizeBytes": 155
+      },
+      {
+        "path": "o3-vs-claude-code/.env.example",
+        "blobSha": "280f2af29f1a9d8ad86ea55b47398e151d7a341b",
+        "sizeBytes": 76
+      },
+      {
+        "path": "open-agent-builder/convex/auth.config.ts",
+        "blobSha": "0b592836a73b8949614292692dc99d5541cfdf83",
+        "sizeBytes": 466
+      },
+      {
+        "path": "open-agent-builder/convex/tsconfig.json",
+        "blobSha": "a0bf3a356cc50c31c625d692812ff3acb5b38b5a",
+        "sizeBytes": 182
+      },
+      {
+        "path": "open-agent-builder/lib/api/config.ts",
+        "blobSha": "bc8810aeb3c8b65e9d5a74dcd2f02959446f1d1f",
+        "sizeBytes": 944
+      },
+      {
+        "path": "open-agent-builder/lib/config/llm-config.ts",
+        "blobSha": "4a4291e12ed25465717b957d25a440ee2f455798",
+        "sizeBytes": 4570
+      },
+      {
+        "path": "open-agent-builder/next.config.js",
+        "blobSha": "b130b5bb5620953c8ec30f0a4072731d80ca0b99",
+        "sizeBytes": 457
+      },
+      {
+        "path": "open-agent-builder/postcss.config.js",
+        "blobSha": "2fb989e0c2c38e1fa83d3a4fb8297247aa948aa4",
+        "sizeBytes": 346
+      },
+      {
+        "path": "open-agent-builder/repomix.config.json",
+        "blobSha": "9f1645bfb83462136e355c5978ca59a1b4ec795a",
+        "sizeBytes": 1139
+      },
+      {
+        "path": "open-agent-builder/tailwind.config.ts",
+        "blobSha": "de2d9df9e91cbbd02878bfc44ba089c471305dec",
+        "sizeBytes": 9419
+      },
+      {
+        "path": "open-agent-builder/tsconfig.json",
+        "blobSha": "ac486909a84a693d1fe8a558453148884d915972",
+        "sizeBytes": 789
+      },
+      {
+        "path": "openai-swarm-ollama/.env",
+        "blobSha": "8b6c389b5a123412c7e68eafeee14c3e3de57d93",
+        "sizeBytes": 65
+      },
+      {
+        "path": "paralegal-agent-crew/.env.example",
+        "blobSha": "6557ecb25768453a1228da756f3b69a9e1e17889",
+        "sizeBytes": 79
+      },
+      {
+        "path": "paralegal-agent-crew/config/settings.py",
+        "blobSha": "a41b5282cd3389ec391398ffdf964daf1edcdf2a",
+        "sizeBytes": 1123
+      },
+      {
+        "path": "parlant-conversational-agent/.env.example",
+        "blobSha": "5bae6df0f21e00ecc24033f28bb32310ee71d701",
+        "sizeBytes": 36
+      },
+      {
+        "path": "pixeltable-mcp/.env.example",
+        "blobSha": "65d626a29f578f8f2cd7f6e0881cb2dce029891c",
+        "sizeBytes": 36
+      },
+      {
+        "path": "pixeltable-mcp/audio-index/Dockerfile",
+        "blobSha": "11cfcb4c8755a1d2d5c2e745077c1790195a92f0",
+        "sizeBytes": 698
+      },
+      {
+        "path": "pixeltable-mcp/base-sdk/Dockerfile",
+        "blobSha": "032d5a9bd3d52415aa1b03f8d5eeda36942250e7",
+        "sizeBytes": 358
+      },
+      {
+        "path": "pixeltable-mcp/doc-index/Dockerfile",
+        "blobSha": "0bffcb6ca7fab39eb93cb68cbf47abf075fd7b84",
+        "sizeBytes": 723
+      },
+      {
+        "path": "pixeltable-mcp/docker-compose.yaml",
+        "blobSha": "d91c56a82802c943568f54cfadb7dede41c1543a",
+        "sizeBytes": 1305
+      },
+      {
+        "path": "pixeltable-mcp/image-index/Dockerfile",
+        "blobSha": "81e305a332362ed1631e42439479c08f18e9a340",
+        "sizeBytes": 727
+      },
+      {
+        "path": "pixeltable-mcp/video-index/Dockerfile",
+        "blobSha": "271adcdeb8f4d846c2b8a777af27fb99c63a1226",
+        "sizeBytes": 727
+      },
+      {
+        "path": "rag-sql-router/.streamlit/config.toml",
+        "blobSha": "b690b747918f881f049af4e64ce29f9479004dfc",
+        "sizeBytes": 34
+      },
+      {
+        "path": "rag-voice-agent/.env.example",
+        "blobSha": "e531c785a88f2d6e64d02e4ff6203f6712a498fe",
+        "sizeBytes": 190
+      },
+      {
+        "path": "simple-rag-workflow/.env.example",
+        "blobSha": "d9a9e7ecd29ee783d4ddfdfd8cc776091e3032a4",
+        "sizeBytes": 34
+      },
+      {
+        "path": "sonnet4-vs-o4/.env.example",
+        "blobSha": "8493693650221b7bfa2441f0997079af28234fae",
+        "sizeBytes": 75
+      },
+      {
+        "path": "sonnet4-vs-qwen3-coder/.env.example",
+        "blobSha": "c9abf331a61ffaa09e582b4b2b5d48bd7b285301",
+        "sizeBytes": 61
+      },
+      {
+        "path": "stagehand x mcp-use/.env-example",
+        "blobSha": "d8cd35e1f72c1809dbd5b69351c4f7fcf813d675",
+        "sizeBytes": 95
+      },
+      {
+        "path": "stock-portfolio-analysis-agent/agent/.env.example",
+        "blobSha": "e9839107a0edfc629f29e0d942f348eddea9e52a",
+        "sizeBytes": 40
+      },
+      {
+        "path": "stock-portfolio-analysis-agent/frontend/.env.example",
+        "blobSha": "17aae45657173da03a9b3cd8f8121804a7c81acb",
+        "sizeBytes": 97
+      },
+      {
+        "path": "stock-portfolio-analysis-agent/frontend/next.config.ts",
+        "blobSha": "e9ffa3083ad279ecf95fd8eae59cb253e9a539c4",
+        "sizeBytes": 133
+      },
+      {
+        "path": "stock-portfolio-analysis-agent/frontend/tsconfig.json",
+        "blobSha": "c1334095f876a408c10f2357faaced969ec090ab",
+        "sizeBytes": 602
+      },
+      {
+        "path": "streaming-ai-chatbot/.env.example",
+        "blobSha": "cb0863d9cc3eb930fa787c74f922dbb902f8e4eb",
+        "sizeBytes": 269
+      },
+      {
+        "path": "streaming-ai-chatbot/tsconfig.json",
+        "blobSha": "9c30de1581a9aa7aad4e71e5b1e77744b215ab94",
+        "sizeBytes": 535
+      },
+      {
+        "path": "train-yolo26-object-detection/.env.example",
+        "blobSha": "863b97665a725e02428a84d0e13bfa75f40ff5a8",
+        "sizeBytes": 41
+      },
+      {
+        "path": "trustworthy-rag/.env.example",
+        "blobSha": "ec04595b4b93793efa564ddf15d6c07dbdfb30a1",
+        "sizeBytes": 83
+      },
+      {
+        "path": "video-rag-gemini/.env.example",
+        "blobSha": "df54adbec3610a47c4f81f1c878c526442d533d8",
+        "sizeBytes": 133
+      },
+      {
+        "path": "web-browsing-agent/.env.example",
+        "blobSha": "e545677298e8c6990c88c0d7165a188978b48cfa",
+        "sizeBytes": 31
+      },
+      {
+        "path": "zep-memory-assistant/llm_config.py",
+        "blobSha": "31bcc9937f3baed974b5f2dd0a1e2be21014b906",
+        "sizeBytes": 234
+      },
+      {
+        "path": "zep-observations/.env.example",
+        "blobSha": "60ff9f554da7be56a27ba77073f17503346b22f2",
+        "sizeBytes": 31
+      }
+    ],
+    "script_tool_paths": [
+      {
+        "path": "agentic_rag/src/agentic_rag/tools/__init__.py",
+        "blobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sizeBytes": 0
+      },
+      {
+        "path": "agentic_rag/src/agentic_rag/tools/custom_tool.py",
+        "blobSha": "24552c2d8ee02dd5da3e175633d91fc59b6e05f1",
+        "sizeBytes": 2792
+      },
+      {
+        "path": "agentic_rag_deepseek/src/agentic_rag/tools/__init__.py",
+        "blobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sizeBytes": 0
+      },
+      {
+        "path": "agentic_rag_deepseek/src/agentic_rag/tools/custom_tool.py",
+        "blobSha": "37e5e57cd8e3139947627fb7f81b2de1b2d48f6a",
+        "sizeBytes": 3075
+      },
+      {
+        "path": "agentic_rag_deepseek/src/agentic_rag/tools/test.ipynb",
+        "blobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sizeBytes": 0
+      },
+      {
+        "path": "ai-avatar-demo/scripts/ingest_to_graph.py",
+        "blobSha": "b583fb7f759d37d3b8efecb90eab277c9e4fb8b0",
+        "sizeBytes": 3269
+      },
+      {
+        "path": "book-writer-flow/book_flow/book_writing_flow/src/book_writing_flow/tools/__init__.py",
+        "blobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sizeBytes": 0
+      },
+      {
+        "path": "book-writer-flow/book_flow/book_writing_flow/src/book_writing_flow/tools/custom_tool.py",
+        "blobSha": "03e219a634051d3bb4d039a2744bde5b1a87e7b5",
+        "sizeBytes": 1278
+      },
+      {
+        "path": "brand-monitoring/brand_monitoring_flow/src/brand_monitoring_flow/tools/__init__.py",
+        "blobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sizeBytes": 0
+      },
+      {
+        "path": "brand-monitoring/brand_monitoring_flow/src/brand_monitoring_flow/tools/custom_tool.py",
+        "blobSha": "f7f039dafe2ff7620d81dfd308b5aa2b57e62beb",
+        "sizeBytes": 2448
+      },
+      {
+        "path": "context-engineering-workflow/src/tools/arxiv_tool.py",
+        "blobSha": "f941ac2c03085127c37fde551c5563175bd7048c",
+        "sizeBytes": 7391
+      },
+      {
+        "path": "context-engineering-workflow/src/tools/memory_tool.py",
+        "blobSha": "0fb41345681706a38f126833be54e21daf0e495a",
+        "sizeBytes": 1879
+      },
+      {
+        "path": "context-engineering-workflow/src/tools/rag_tool.py",
+        "blobSha": "297bc6dd8165902431f0ede5ac93b54c5ac9d719",
+        "sizeBytes": 7390
+      },
+      {
+        "path": "context-engineering-workflow/src/tools/web_search_tool.py",
+        "blobSha": "391f6681e286b571aae8a1e43f96275abb29352a",
+        "sizeBytes": 4362
+      },
+      {
+        "path": "hugging-face-skills/scripts/AGENTS_TEMPLATE.md",
+        "blobSha": "7ef0bfd49c3580a02aa2dabac5f4f7b8d740dba8",
+        "sizeBytes": 616
+      },
+      {
+        "path": "hugging-face-skills/scripts/generate_agents.py",
+        "blobSha": "6dec5a0aaab3bdb9e12115d5611bcabc61f67d44",
+        "sizeBytes": 7303
+      },
+      {
+        "path": "hugging-face-skills/scripts/link-skills.sh",
+        "blobSha": "6268fe7ffb6b25242816232d0124e104f2826a03",
+        "sizeBytes": 1477
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-datasets/scripts/dataset_manager.py",
+        "blobSha": "82d557a51b0c80edb291b3efaa1e66e466f2fde6",
+        "sizeBytes": 18958
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-datasets/scripts/sql_manager.py",
+        "blobSha": "96f8b2b3c0af9555eb8d87d1a725657cc8a9611f",
+        "sizeBytes": 29489
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-evaluation/scripts/evaluation_manager.py",
+        "blobSha": "6de0b40fc8538e64c325cdbf8a9cffa7f549f562",
+        "sizeBytes": 50065
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-evaluation/scripts/inspect_eval_uv.py",
+        "blobSha": "3afe96b73c5743a130ec6223673181a409c83e46",
+        "sizeBytes": 3088
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-evaluation/scripts/inspect_vllm_uv.py",
+        "blobSha": "d15d4e603b7746285d2b0b6a0ff4815b11d19ee5",
+        "sizeBytes": 9759
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-evaluation/scripts/lighteval_vllm_uv.py",
+        "blobSha": "40c3901794d16c7a324e3731c3aa1adf106e20ae",
+        "sizeBytes": 9703
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-evaluation/scripts/run_eval_job.py",
+        "blobSha": "6fddd1c5efc54c169c258ecec7850fe49b21fb99",
+        "sizeBytes": 2598
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-evaluation/scripts/run_vllm_eval_job.py",
+        "blobSha": "36708b86c9cf25ab54054a63f07e9c11cb266899",
+        "sizeBytes": 9837
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-evaluation/scripts/test_extraction.py",
+        "blobSha": "89bb29912e37085dbea3506c2558ffbde455d95f",
+        "sizeBytes": 5584
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-jobs/scripts/cot-self-instruct.py",
+        "blobSha": "81c154717942cc82e4b67c64af9fa868b5ca04bf",
+        "sizeBytes": 25600
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-jobs/scripts/finepdfs-stats.py",
+        "blobSha": "13428dfd7f13a1d679acdce13a6111356e1f796b",
+        "sizeBytes": 17661
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-jobs/scripts/generate-responses.py",
+        "blobSha": "de26d900be7972e3000c3aedb1589e8d62bb3351",
+        "sizeBytes": 21121
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-model-trainer/scripts/convert_to_gguf.py",
+        "blobSha": "8a87a7c2aefc34e80ef71c92b02279e8c91e366c",
+        "sizeBytes": 10220
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-model-trainer/scripts/dataset_inspector.py",
+        "blobSha": "e331075e39860daddff50ab4f514be0cb2612936",
+        "sizeBytes": 16077
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-model-trainer/scripts/estimate_cost.py",
+        "blobSha": "a20a041eca3032b9847e9c5ff30850f6f818a9dd",
+        "sizeBytes": 4967
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-model-trainer/scripts/train_dpo_example.py",
+        "blobSha": "4099d494872d81fe90c259e41895a4c2a3756346",
+        "sizeBytes": 3195
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-model-trainer/scripts/train_grpo_example.py",
+        "blobSha": "ad49ad23fc900bd436fed2d5a4d2e80ce4671e19",
+        "sizeBytes": 2444
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-model-trainer/scripts/train_sft_example.py",
+        "blobSha": "3b19c5d10758ac31e02e596f8fdceb870e205635",
+        "sizeBytes": 3444
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-paper-publisher/scripts/paper_manager.py",
+        "blobSha": "bfcbd6d2366bc878c486df6091d75a49c76fc87c",
+        "sizeBytes": 17868
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-tool-builder/references/baseline_hf_api.sh",
+        "blobSha": "b7bd0d19db66d3d6d74ebc63003fe447c391f60c",
+        "sizeBytes": 747
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-tool-builder/references/find_models_by_paper.sh",
+        "blobSha": "d638a8201a0fd568af77153f30944539d784a2b6",
+        "sizeBytes": 7925
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-tool-builder/references/hf_enrich_models.sh",
+        "blobSha": "f4e6c6ce2d2557bed3ee7dc2430ce64a806bd234",
+        "sizeBytes": 2363
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-tool-builder/references/hf_model_card_frontmatter.sh",
+        "blobSha": "f6c24fe4209ee9a637aa043022501a97d6aa5b01",
+        "sizeBytes": 4736
+      },
+      {
+        "path": "hugging-face-skills/skills/hugging-face-tool-builder/references/hf_model_papers_auth.sh",
+        "blobSha": "a3dae3a210032f23a9e60673713c5139e75567a3",
+        "sizeBytes": 5011
+      },
+      {
+        "path": "mcp-voice-agent/setup.sh",
+        "blobSha": "137ae358a5ee5337835f1f70e4f7c3b248f6c842",
+        "sizeBytes": 392
+      },
+      {
+        "path": "paralegal-agent-crew/src/tools/firecrawl_search_tool.py",
+        "blobSha": "787862f233997535154d2303c6cee4dcaab93d4a",
+        "sizeBytes": 2006
+      }
+    ],
+    "notebooks": [
+      {
+        "path": "Build-reasoning-model/Own_reasoning_model_with_GRPO.ipynb",
+        "blobSha": "5003e0e1f04f34b0037189ac94ff3aa8bc29841a",
+        "sizeBytes": 484038
+      },
+      {
+        "path": "DeepSeek-finetuning/Fine_tune_DeepSeek.ipynb",
+        "blobSha": "702d82423ae0a5662336f0a6ea259492f6ca7708",
+        "sizeBytes": 594419
+      },
+      {
+        "path": "Website-to-API-with-FireCrawl/notebook.ipynb",
+        "blobSha": "60a0ed7f812e1962f23272a31627d9404cd86782",
+        "sizeBytes": 6223
+      },
+      {
+        "path": "agent-with-mcp-memory/demo.ipynb",
+        "blobSha": "afcf9db5d8b408f95530e5c989ede58afd7ff6bf",
+        "sizeBytes": 356225
+      },
+      {
+        "path": "agent2agent-demo/notebook.ipynb",
+        "blobSha": "cc672e59071c6560779022f416ba5e51d72d4a22",
+        "sizeBytes": 2955
+      },
+      {
+        "path": "agentic_rag/agentic_rag.ipynb",
+        "blobSha": "0682b0a95312ce14f7e12b95046914203a4fb646",
+        "sizeBytes": 12961
+      },
+      {
+        "path": "agentic_rag/demo_llama3.2.ipynb",
+        "blobSha": "ed93628a04ba3dcdd3d7e9e0531a43a5a4ea0b6d",
+        "sizeBytes": 19294
+      },
+      {
+        "path": "agentic_rag/src/agentic_rag/agentic_rag.ipynb",
+        "blobSha": "b4544d0c29cbc8e8ba2b664c6742b71d55a3d20f",
+        "sizeBytes": 29531
+      },
+      {
+        "path": "agentic_rag_deepseek/src/agentic_rag/agentic_rag.ipynb",
+        "blobSha": "b4544d0c29cbc8e8ba2b664c6742b71d55a3d20f",
+        "sizeBytes": 29531
+      },
+      {
+        "path": "agentic_rag_deepseek/src/agentic_rag/tools/test.ipynb",
+        "blobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sizeBytes": 0
+      },
+      {
+        "path": "ai-avatar-demo/zep_demo.ipynb",
+        "blobSha": "ad767fb54b3c5b1d9106a6131e770215f8713cea",
+        "sizeBytes": 20340
+      },
+      {
+        "path": "art_mcp_rl/mcp_rl.ipynb",
+        "blobSha": "2626fc59d809ecc5d6d71c0a5e2e12154d164778",
+        "sizeBytes": 985077
+      },
+      {
+        "path": "autogen-stock-analyst/coding_and_financial_analyst.ipynb",
+        "blobSha": "d306a18400112be318bb5a383fefa0009582df00",
+        "sizeBytes": 28455
+      },
+      {
+        "path": "book-writer-flow/notebook.ipynb",
+        "blobSha": "826c6b7652929c24cca763fc04f75ee8e814c8ae",
+        "sizeBytes": 813286
+      },
+      {
+        "path": "chat-with-code/notebook.ipynb",
+        "blobSha": "6147c97760c417df7eb9527ec5a48a4cfb6d06e2",
+        "sizeBytes": 20506
+      },
+      {
+        "path": "content_planner_flow/notebook.ipynb",
+        "blobSha": "7cb7a5fa3d852e490440199b55c2fba71a614bcd",
+        "sizeBytes": 19581
+      },
+      {
+        "path": "context-engineering-pipeline/context_engineering_notebook.ipynb",
+        "blobSha": "06c7bd5c953d4b618889ca63121506b45498ba98",
+        "sizeBytes": 419672
+      },
+      {
+        "path": "document-chat-rag/main_self_hosted_vectorDB.ipynb",
+        "blobSha": "7322ab568e55ae8963423ce1a552192faf3ec09e",
+        "sizeBytes": 11219
+      },
+      {
+        "path": "document-chat-rag/rag_demo.ipynb",
+        "blobSha": "a0e04c310cf423483f0aa01bc0f5bc904912d0e8",
+        "sizeBytes": 5949
+      },
+      {
+        "path": "documentation-writer-flow/Building_Code_Documentation_Agents_Local.ipynb",
+        "blobSha": "2c19d0412975df9a9bf98cdbe6da537b1d82a994",
+        "sizeBytes": 45761
+      },
+      {
+        "path": "eval-and-observability/data_gen.ipynb",
+        "blobSha": "18f4c084fc5418b8eae20472bec54c8ae03c1769",
+        "sizeBytes": 13076978
+      },
+      {
+        "path": "eval-and-observability/demo.ipynb",
+        "blobSha": "43439265dae041e0490b7520cc11f233f561b83e",
+        "sizeBytes": 29486
+      },
+      {
+        "path": "fastest-rag-stack/notebook.ipynb",
+        "blobSha": "b0b22112590d165dcadfa1d2a2d8e7baffee69cc",
+        "sizeBytes": 128233
+      },
+      {
+        "path": "fastest-rag-stack/sambanova.ipynb",
+        "blobSha": "ef74e92f0ee7b9274b0f0b7e0bbb05b35ddf3f8b",
+        "sizeBytes": 6144
+      },
+      {
+        "path": "financial-analyst-deepseek/building-financial-analyst.ipynb",
+        "blobSha": "6c5b743685d682290207fd4433ee794eed4a0d1e",
+        "sizeBytes": 11231
+      },
+      {
+        "path": "grpo-finetuning-qwen3/grpo_json_extraction.ipynb",
+        "blobSha": "fca218e6a1600c35ca2372bc64098bf39cbb03fb",
+        "sizeBytes": 94392
+      },
+      {
+        "path": "knowledge distillation/Knowledge-Distillation-Notebook.ipynb",
+        "blobSha": "e2d80e79e4635c7f4436a773f99020933fa9b983",
+        "sizeBytes": 10219
+      },
+      {
+        "path": "llama-4_vs_deepseek-r1/evaluation.ipynb",
+        "blobSha": "fc9ae7400cca0ddc6ff443927f9023fabdcbcbb5",
+        "sizeBytes": 81065
+      },
+      {
+        "path": "llamaindex-mcp/ollama_client.ipynb",
+        "blobSha": "db75f94e1b507f130ef817734da7f7bc3c36ed6c",
+        "sizeBytes": 10943
+      },
+      {
+        "path": "local-chatgpt with DeepSeek/notebook.ipynb",
+        "blobSha": "468aa4c8ff1eb202d329ca7aafca7ccaebf84416",
+        "sizeBytes": 5982
+      },
+      {
+        "path": "local-chatgpt with Gemma 3/notebook.ipynb",
+        "blobSha": "468aa4c8ff1eb202d329ca7aafca7ccaebf84416",
+        "sizeBytes": 5982
+      },
+      {
+        "path": "mcp-agentic-rag-firecrawl/notebook.ipynb",
+        "blobSha": "75351a0337088bbd8263b2a11887c3550ece7f4a",
+        "sizeBytes": 12940
+      },
+      {
+        "path": "mcp-agentic-rag/notebook.ipynb",
+        "blobSha": "75351a0337088bbd8263b2a11887c3550ece7f4a",
+        "sizeBytes": 12940
+      },
+      {
+        "path": "mcp-video-rag/video_rag.ipynb",
+        "blobSha": "4a90a59a59db67a97896db6d560d9d69fda4dabc",
+        "sizeBytes": 58502
+      },
+      {
+        "path": "multi-modal-rag/clip.ipynb",
+        "blobSha": "5493cf56b3b191bc1cd336dd2a34a04625afe342",
+        "sizeBytes": 2585236
+      },
+      {
+        "path": "multi-modal-rag/mm_prompting.ipynb",
+        "blobSha": "a932f593bfd689153328046f71a7b187170802bf",
+        "sizeBytes": 2078135
+      },
+      {
+        "path": "notebook-lm-clone/notebooks/notebook-lm-walkthrough.ipynb",
+        "blobSha": "036341083aec897f0262b6d1b7578b9a5b0d764d",
+        "sizeBytes": 79547
+      },
+      {
+        "path": "o3-vs-claude-code/Opik for LLM evaluation.ipynb",
+        "blobSha": "95859f7f068303ff5522990631a84927d19398c4",
+        "sizeBytes": 13401
+      },
+      {
+        "path": "o3-vs-claude-code/data_prep.ipynb",
+        "blobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sizeBytes": 0
+      },
+      {
+        "path": "openai-swarm-ollama/demo.ipynb",
+        "blobSha": "08b0ead3412d6c4b1e5cc5e716b32cd911338e47",
+        "sizeBytes": 8210
+      },
+      {
+        "path": "pixeltable-mcp/crewai_mcp.ipynb",
+        "blobSha": "0d8c779313c9ac0aa4926e9e37059ab3ab5c1bed",
+        "sizeBytes": 423148
+      },
+      {
+        "path": "qwen3_vs_deepseek-r1/evaluation.ipynb",
+        "blobSha": "c34058f830283005b1649d25a0f11ee7f671dda6",
+        "sizeBytes": 80943
+      },
+      {
+        "path": "rag-sql-router/notebook.ipynb",
+        "blobSha": "c7195fe31337dcadab675e4de0065d32a6271d0a",
+        "sizeBytes": 193200
+      },
+      {
+        "path": "siamese-network/Siamese-Network.ipynb",
+        "blobSha": "a356720a87a243d5230e7b967e31cb21298fc59d",
+        "sizeBytes": 47697
+      },
+      {
+        "path": "simple-rag-workflow/evaluation.ipynb",
+        "blobSha": "64631c6fc137b7376346cc6aa95767d22c4da4c1",
+        "sizeBytes": 14934
+      },
+      {
+        "path": "simple-rag-workflow/workflow.ipynb",
+        "blobSha": "445e24eaa557013923ac0c8740944e7877d1217f",
+        "sizeBytes": 5822
+      },
+      {
+        "path": "sonnet4-vs-qwen3-coder/notebook.ipynb",
+        "blobSha": "8ca832b26e7c3dfa0232c866cee317ddf2ec183b",
+        "sizeBytes": 28110
+      },
+      {
+        "path": "train-yolo26-object-detection/train_yolo26_object_detection.ipynb",
+        "blobSha": "728f4d9cd9a72c69130e9d965d65e71d3d39d215",
+        "sizeBytes": 6768703
+      },
+      {
+        "path": "trustworthy-rag/main.ipynb",
+        "blobSha": "216873410441e3e509c98cb1d37b1c0561680562",
+        "sizeBytes": 8457
+      }
+    ],
+    "licenses": [
+      {
+        "path": "LICENSE",
+        "blobSha": "84ee68d33c9b68bae6c139f591996f021a02b23a",
+        "sizeBytes": 1066
+      },
+      {
+        "path": "kitops-mcp/ml-project/docs/LICENSE",
+        "blobSha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+        "sizeBytes": 11356
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+# HSAR-AIEH-RECON-001 — Security & Reliability Findings
+
+**Source:** `patchy631/ai-engineering-hub`  
+**Pinned commit:** `042aeb5067384981eeba6a07fa882f436bb1660d`  
+**Review type:** static source inspection; no code was executed.
+
+| ID | Severity | Evidence | Finding | Impact | Required remediation |
+|---|---|---|---|---|---|
+| SEC-AIEH-001 | CRITICAL | `context-engineering-workflow/src/rag/retriever.py:10-13` | `_ensure_collection()` drops an existing Milvus collection before recreating it. | Reinitialization can destroy corpus/index data. | Replace with idempotent schema inspection and versioned migrations; require explicit backup, dry-run and retention policy. |
+| SEC-AIEH-002 | CRITICAL | `context-engineering-workflow/src/memory/memory.py:23-30` | Initialization deletes the configured Zep thread before creating it again. | Reinitialization can erase conversation memory and provenance. | Use stable thread lifecycle, append-only history, explicit retention/tombstone policy and recovery tests. |
+| SEC-AIEH-003 | CRITICAL | `database-memory-agent/planning.py:38-44`; `database-memory-agent/tools.py:32-37` | `eval()` executes model-produced tool-selection text and user calculator input. | Untrusted content may become arbitrary Python execution. | Replace with JSON schema validation and a constrained arithmetic parser/AST allowlist; add malicious-input negative tests. |
+| SEC-AIEH-004 | HIGH | `open-agent-builder/app/api/workflows/[workflowId]/resume/route.ts:132-136`; `open-agent-builder/lib/workflow/langgraph.ts:976-995` | Missing resume values default to `approved=true`; approval state persistence is explicitly TODO. | An authenticated request lacking a decision payload can resume through an approval gate; missing state may fail open. | Require a persisted, identity-bound, one-use approval receipt; missing/expired/mismatched receipt must fail closed. |
+| SEC-AIEH-005 | HIGH | `open-agent-builder/convex/approvals.ts:75-105`, `110-145` | Approve/reject mutations do not verify `ctx.auth` or bind the caller to the target approval; `userId` is optional input. | Approval identity and authorization can be spoofed if these mutations are exposed as written. | Derive actor from authenticated identity, verify ownership/role and action scope, reject client-supplied identity claims. |
+| SEC-AIEH-006 | HIGH | `open-agent-builder/convex/approvals.ts:182-204` | Cleanup deletes resolved approval records after 24 hours. | Destroys decision history needed for audit and replay. | Preserve immutable decision ledger; apply retention/archive policies without destructive deletion. |
+| SEC-AIEH-007 | HIGH | `open-agent-builder/lib/workflow/langgraph.ts:120, 299-301`; resume route | Per-executor `MemorySaver` is in-memory; resume route creates a new executor before resuming. | Checkpoint state is not proven durable across process/instance restart or request boundary. | Use a durable checkpointer backed by approved HACP storage; test process restart, duplicate resume, lease expiry and idempotency. |
+| SEC-AIEH-008 | HIGH | `build-code-harness/code_harness.py:159-174` | Tool approval is a terminal `input()` prompt, not an identity- and scope-bound approval record. | Unsuitable for cloud/headless execution or GOV-01 audit requirements. | Replace with HACP Action ID, target, exact head SHA, scope digest, expiry, nonce, CI evidence and immutable decision receipt. |
+| SEC-AIEH-009 | MEDIUM | `open-agent-builder/lib/workflow/validation.ts:12-24` | `hasEnd` is computed but no missing-End validation is added. | Graphs may pass validation without an explicit terminal node. | Enforce start/end reachability, disconnected nodes, cycles/loop bounds, type compatibility and negative graph fixtures. |
+| SEC-AIEH-010 | MEDIUM | `open-agent-builder/package.json`; pinned tree | Declared npm test commands reference `tests/*` and `scripts/test-workflow.js`, but no `open-agent-builder/tests/` or `scripts/` paths were found. | Test commands are not reproducible from this pinned tree without missing assets. | Reconcile package scripts with tracked paths; run clean install, build, lint and tests in isolated CI. |
+| SEC-AIEH-011 | MEDIUM | `context-engineering-workflow/pyproject.toml:6-21` | Requires Python >=3.13 and multiple hosted providers. | Provider lock-in, cost, secret/data residency and runtime compatibility work. | Build provider-neutral adapters; test target Python; make providers optional and budgeted. |
+| SEC-AIEH-012 | MEDIUM | `openclaw-secure-deployment/README.md`, “Set Execution Policies” | Example disables execution approval (`tools.exec.ask off`) and enables full execution security tier. | Conflicts with HACP/HAP-01/GOV-01; unsafe to transplant into governed HSO. | Preserve network/SSH hardening only; require approval for privileged actions and scoped runtime permissions. |
+
+## Coverage and limitations
+
+- Findings are path/line-specific code observations at the pinned commit, not exploit demonstrations.
+- No dynamic exploit tests, dependency CVE audit, secret scan, SBOM, container scan or host activation was executed.
+- `open-agent-builder` identifies itself as a fork of Firecrawl's project; its subtree has no local LICENSE file and upstream license provenance needs review.
+- `hugging-face-skills` identifies itself as an extension of `huggingface/skills`; upstream is Apache-2.0, but the extension subtree has no local LICENSE/NOTICE file. Preserve attribution and verify redistribution requirements.
+- The root MIT license does not establish that every nested upstream-derived fragment, asset, model or dataset is independently cleared.
