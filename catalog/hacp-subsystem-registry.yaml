@@ -1,0 +1,197 @@
+apiVersion: hso.io/v1alpha1
+kind: HACPSubsystemRegistry
+metadata:
+  name: hso-autonomous-control-plane
+  version: 1.1.0
+  status: PROPOSED
+  owner: hso-core
+  human_authority: GOV-01
+spec:
+  action_classes:
+    - id: A0
+      name: observe
+      default: AUTOMATIC_READ_ONLY
+      examples: [inventory, audit, health_monitoring, source_reconciliation, reporting, plan_only]
+    - id: A1
+      name: reversible
+      default: AUTOMATIC_ONLY_WITHIN_ALLOWLIST_AND_SCOPE
+      examples: [create_branch, create_draft_pr, update_draft_documentation, run_tests, disposable_artifacts]
+      constraints: [rollback_boundary, S0_S5_RECONCILIATION, AUTONOMY_GATE, TARGET_POLICY]
+    - id: A2
+      name: sensitive
+      default: GOV01_EXACT_SCOPE_APPROVAL
+      examples: [protected_merge, production_deploy, ruleset_change, credential_activation, permission_change, consequential_external_mutation]
+    - id: A3
+      name: critical
+      default: DENY_UNLESS_SPECIFIC_ONE_TIME_AUTHORIZATION_IS_POLICY_PERMITTED
+      examples: [permanent_deletion, privilege_escalation, irreversible_or_destructive_operation]
+      hard_deny_overrides_approval: true
+  authority_classification:
+    action_classes_are_orthogonal_to: [G0, G1, G2, G3, G4, G5]
+    legacy_authority_contract: HSO_S0_S5
+    resolution_rule: STRICTEST_POLICY_WINS
+  system_of_record:
+    operational_database: HSO_POSTGRESQL_16
+    canonical_domains:
+      - action_ledger
+      - governance_and_approval_state
+      - capability_registry_state
+      - policy_versions
+      - canonical_event_sequence
+      - audit_ledger
+      - action_lifecycle_status
+    kestra_database:
+      role: EXECUTION_METADATA_ONLY
+      forbidden_authorities:
+        - action_business_status
+        - gov01_approval_state
+        - capability_identity_or_readiness
+        - final_verification
+        - action_closure
+    supabase:
+      role: DOMAIN_DATA_SERVICE
+      may_not_own:
+        - hacp_action_ledger
+        - hacp_governance_state
+  mission_control:
+    deployment_default: SELF_HOSTED
+    existing_application: apps/mission-control
+    frontend_framework: Next.js
+    package: Docker_container
+    backend: HSO_FastAPI_API
+    reverse_proxy: Caddy
+    vercel_dependency: NONE
+    command_authority: HSO_API_POLICY_GATE
+    database_access_from_browser: DENY
+  operations_stack:
+    container_runtime: Docker
+    reverse_proxy: Caddy
+    secret_manager_candidate: OpenBao
+    secret_manager_state: NOT_CONFIGURED
+    metrics: Prometheus
+    dashboards: Grafana
+    observability_state: PROPOSED
+  authority_model:
+    control_owner: HSO
+    foundation_owner: HSMART
+    workflow_engine_authority: NONE
+    final_verification_owner: HSO.CP-07
+    human_approval_authority: GOV-01
+    default_policy: DENY
+  existing_control_plane_components:
+    - id: HSO.CP-01
+      name: intake-and-scope-gate
+    - id: HSO.CP-02
+      name: catalog-and-provenance-resolver
+    - id: HSO.CP-03
+      name: eligibility-and-capability-gate
+    - id: HSO.CP-04
+      name: route-arbitration
+    - id: HSO.CP-05
+      name: plan-and-dependency-coordinator
+    - id: HSO.CP-06
+      name: handoff-and-state-manager
+    - id: HSO.CP-07
+      name: evidence-and-quality-gate
+    - id: HSO.CP-08
+      name: roadmap-and-change-bridge
+    - id: HSO.CP-09
+      name: governance-and-observability
+  implementation_modules:
+    - id: hacp-intake
+      maps_to: [HSO.CP-01]
+      state: PROPOSED
+      authority: NORMALIZE_ONLY
+    - id: hacp-source-reconciler
+      maps_to: [HSO.CP-02, HSO.CP-08]
+      state: PROPOSED
+      authority: READ_ONLY_UNTIL_SCOPED
+    - id: hacp-capability-registry
+      maps_to: [HSO.CP-02, HSO.CP-03]
+      state: EXISTING_FOUNDATION
+      authority: REGISTER_AND_PROBE_ONLY
+    - id: hacp-policy-engine
+      maps_to: [HSO.CP-03, HSO.CP-09]
+      state: EXISTING_FOUNDATION
+      authority: DENY_BY_DEFAULT
+    - id: hacp-route-arbiter
+      maps_to: [HSO.CP-04]
+      state: EXISTING_FOUNDATION
+      authority: ROUTE_ONLY
+    - id: hacp-plan-compiler
+      maps_to: [HSO.CP-05]
+      state: EXISTING_FOUNDATION
+      authority: PLAN_ONLY_UNLESS_DISPATCH_AUTHORIZED
+    - id: hacp-state-manager
+      maps_to: [HSO.CP-06]
+      state: GAP_TO_CLOSE
+      authority: DURABLE_STATE_AND_IDEMPOTENCY
+    - id: hacp-workflow-adapter
+      maps_to: [HSO.CP-05, HSO.CP-06]
+      state: PROPOSED
+      backend: kestra-oss
+      authority: EXECUTE_ONLY_APPROVED_ENVELOPES
+    - id: hacp-worker-broker
+      maps_to: [HSO.CP-05, HSO.CP-06]
+      state: GAP_TO_CLOSE
+      authority: TASK_SCOPED_LEASES
+    - id: hacp-approval-service
+      maps_to: [HSO.CP-09]
+      state: GAP_TO_CLOSE
+      authority: GOV01_EXACT_SCOPE_RECEIPTS
+    - id: hacp-verification-engine
+      maps_to: [HSO.CP-07]
+      state: EXISTING_FOUNDATION
+      authority: INDEPENDENT_READ_BACK
+    - id: hacp-audit-ledger
+      maps_to: [HSO.CP-09]
+      state: EXISTING_FOUNDATION
+      authority: APPEND_ONLY_HASH_CHAIN_PENDING_EXTERNAL_ANCHOR
+    - id: hacp-connector-gateway
+      maps_to: [HSO.CP-02, HSO.CP-05, HSO.CP-08]
+      state: PARTIAL
+      authority: NAMED_ADAPTERS_ONLY
+    - id: hacp-recovery-manager
+      maps_to: [HSO.CP-06, HSO.CP-07, HSO.CP-09]
+      state: PARTIAL
+      authority: IDEMPOTENT_BOUNDED_RECOVERY_ONLY
+    - id: hacp-observability
+      maps_to: [HSO.CP-09]
+      state: PARTIAL
+      authority: OBSERVE_AND_ALERT_ONLY
+    - id: hacp-mission-control
+      maps_to: [HSO.CP-01, HSO.CP-03, HSO.CP-05, HSO.CP-06, HSO.CP-07, HSO.CP-09]
+      state: EXISTING_FOUNDATION
+      authority: READ_MODEL_AND_OPERATOR_COMMANDS_THROUGH_API
+  workflow_backend:
+    selected_candidate: Kestra
+    license: Apache-2.0
+    integration_state: NOT_CONFIGURED
+    network_policy: PRIVATE_NETWORK_ONLY
+    allowed_roles:
+      - schedule-and-trigger
+      - workflow-state-machine
+      - bounded-worker-dispatch
+    forbidden_roles:
+      - policy-authority
+      - approval-authority
+      - capability-source-of-truth
+      - final-verifier
+      - audit-closure-authority
+  persistence:
+    operational_store: PostgreSQL
+    transactional_outbox: REQUIRED
+    inbox_deduplication: REQUIRED
+    distributed_idempotency: REQUIRED
+    local_sqlite: SANDBOX_TEST_ONLY
+  event_broker:
+    initial: PostgreSQL_TRANSACTIONAL_OUTBOX
+    optional_later: NATS_JETSTREAM
+    delivery_semantics: AT_LEAST_ONCE_WITH_IDEMPOTENT_CONSUMERS
+  safety:
+    arbitrary_shell: DENY
+    arbitrary_url: DENY
+    dynamic_import: DENY
+    generic_plugin_dispatch: DENY_UNTIL_NAMED_ADAPTER_VERIFIED
+    production_actions: GOV01_APPROVAL_AND_PROTECTED_ENVIRONMENT
+    policy_self_modification: DENY
