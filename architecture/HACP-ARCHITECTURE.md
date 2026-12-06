@@ -1,12 +1,12 @@
 # HSO Autonomous Control Plane (HACP)
 
 **Document ID:** HSO-ARCH-HACP-001  
-**Version:** 1.2.0  
+**Version:** 1.3.0  
 **Status:** PROPOSED / ARCHITECTURE-ONLY / NOT-IMPLEMENTED  
 **Owner:** HSMART–HSO Architecture  
 **Human authority:** GOV-01  
 **Canonical repository:** hsaidno-cpu/Hypersystem-Orchestrator  
-**Inspected main baseline:** bee743a3ba7c6e533b9600b5eaa8935ed8ff45c2 (2026-11-30)
+**Current main baseline at this checkpoint:** bab0665e817487f68274cb6dc93b15be6bef9440 (2026-12-06)
 
 > This document defines an architecture proposal and implementation contract. It does not claim that HACP, Kestra integration, distributed workers, a production API, or autonomous production execution has been deployed.
 
@@ -454,51 +454,56 @@ Gates are sequential evidence thresholds, not feature labels. HACP cannot self-p
 
 ## 15. Implementation roadmap
 
-### P0 — contract and compatibility baseline
+**Phase model:** F0 closes the five locked P0 acceptance sub-gates. P1–P6 begin only after F0 is accepted. P0.1–P0.5 are the internal acceptance gates of F0, not a second roadmap parallel to P1–P6.
 
-- Reconcile this architecture against CP-01..CP-09, existing runtime workflow schema and policy.
-- Reconcile the PR #66 / #69 stack against refreshed main before shared-file implementation.
-- Freeze HACP module ownership, Action/Plan/Receipt schemas and state transitions.
-- Validate YAML registry and gates in CI.
-- Acceptance: no duplicate authority, every module has one owner, schemas validate, no runtime claim.
+### F0 — Foundation closure (P0.1–P0.5)
 
-### P1 — durable HACP core
+- **P0.1 Baseline and compatibility:** reconcile CP-01..CP-09, current main, PR #66/#69/#70 dependencies, source authority, and operational boundaries.
+- **P0.2 Contract freeze:** freeze Action, Plan, ExecutionReceipt, State, Approval and PolicyDecision contracts, including canonical digests and negative tests.
+- **P0.3 Foundational durable ledger:** establish the minimum HSO PostgreSQL 16 Action Ledger, transactional inbox/outbox, pre-dispatch Action claim, stable idempotency, lease/fencing and durable state transition needed by the first slice.
+- **P0.4 Foundational policy and approval:** enforce A0–A3, S0–S5 and G0–G5 as orthogonal dimensions; implement exact-scope GOV-01 approval binding and durable one-time nonce consumption for the first slice.
+- **P0.5 Verified non-production slice:** run HSO FastAPI → private Kestra → isolated worker → execution receipt → independent HSO target read-back → PostgreSQL audit/state read-back. The minimum independent verifier is a F0 prerequisite, not deferred to P1.
+- **F0 acceptance:** every P0.1–P0.5 gate passes in order with exact-SHA evidence. P0.1 remains BLOCKED and P0.2–P0.5 remain NOT STARTED until their own evidence is accepted.
 
-- Implement PostgreSQL action, plan, state transition, approval, capability, evidence, event, outbox and inbox tables through Alembic migrations.
-- Implement transactional state transitions, inbox dedupe, distributed idempotency and leases.
-- Expose FastAPI endpoints for intake, plan, inspect, approval status, cancel and receipts.
-- Preserve current sandbox executor and existing runtime envelope through a versioned adapter.
-- Acceptance: crash/replay/duplicate/concurrency tests pass; state and receipts remain consistent.
+### P1 — Persistent HACP Core
 
-### P2 — Kestra adapter and isolated workers
+- Productionize the foundational ledger into the complete durable core: versioned schemas, transaction boundaries, inbox/outbox workers, leases/fencing, retention, recovery, audit and read models.
+- Extend concurrency, crash, replay, restore and fault-injection coverage beyond the minimum F0 vertical slice.
+- Acceptance: durable lifecycle and evidence remain consistent under tested concurrent execution and recovery.
 
-- Deploy Kestra privately; no public worker/API exposure.
-- Implement submit, inspect, cancel and execution receipt adapter.
-- Implement isolated read-only, CI and sandbox-write worker pools.
-- Add resource ceilings, egress policy and worker quarantine.
-- Acceptance: real non-production workflow invocation, timeout/cancellation, worker isolation, recovery and read-back evidence pass.
+### P2 — HSAR-SOM Integration
 
-### P3 — connector federation
+- Integrate HSAR-SOM as an advisory, evidence-bound leadership resolver only.
+- Validate signatures, evidence freshness, task/scope/graph digests and policy compatibility before HSO considers a proposal.
+- SOM cannot grant permissions, issue approval, dispatch work, alter HSO state or declare VERIFIED.
+- Acceptance: stale, unsupported or mismatched recommendations fail closed; HSO retains route and policy authority.
 
-- Add one named connector at a time: GitHub, Notion, Supabase, Hugging Face, Slack, Vercel, then other providers as justified.
-- Enforce source authority and read/write operation allow-lists.
-- Add freshness, pagination, reconciliation, digest, duplicate and stale detection.
-- Acceptance: real create/update/no-op/read-back tests for each authorized operation; no global overwrite.
+### P3 — Adapters & Workers
 
-### P4 — governance and evidence hardening
+- Expand beyond the single F0 Kestra vertical-slice adapter to named GitHub, Notion, Supabase, model-provider, Slack and other justified adapters.
+- Isolate worker pools by trust and task class; enforce least privilege, egress policy, resource ceilings, cancellation and quarantine.
+- Acceptance: each named operation has a verified adapter identity, exact allow-list, idempotency semantics, invocation receipt and independent read-back.
 
-- Establish central GOV-01 approval issuance, signature, nonce, expiry and key rotation.
-- Bind approval to Action ID, target, exact SHA, scope digest and evidence.
-- Add signed receipts and immutable/external audit anchoring.
-- Add protected environment enforcement and independent verifier.
-- Acceptance: stale, replayed, altered or expired approval is rejected; audit survives tamper and recovery tests.
+### P4 — Policy-Based Human Approval & Recovery
 
-### P5 — resilience and bounded autonomy
+- Expand the foundational approval control into a complete policy-based approval and recovery service: signing, key rotation, durable nonce store, expiry, revocation, approval UX, checkpoints and recovery decisions.
+- Add stronger independent verification, signed receipts and external immutable audit anchoring.
+- Keep GOV-01 as the sole human approval authority; no implicit second approver.
+- Acceptance: stale, replayed, altered, expired or widened approvals are rejected and recovery is auditable and bounded.
 
-- Add source reconciliation loops, bounded issue diagnosis and plan generation.
-- Add DLQ management, recovery playbooks, chaos and load tests.
-- Add SLO, cost ceilings, pause/stop and operator alerting.
-- Acceptance: no silent event loss, tested kill switch, bounded recovery, cost enforcement and human-governed policy.
+### P5 — Continuous Hyperloop
+
+- Operate the governed loop: OBSERVE → RECONCILE → DIAGNOSE → PLAN → POLICY GATE → APPROVE WHEN REQUIRED → EXECUTE → VERIFY → RECORD → LEARN.
+- Add bounded continuous reconciliation, issue diagnosis, plan generation, DLQ handling, SLOs, pause/stop and cost controls.
+- Acceptance: continuous operation remains inside accepted policy, authority, evidence and resource ceilings; uncertainty pauses execution.
+
+### P6 — Multi-host Operations
+
+- Federate approved execution across named hosts and worker pools with host identity, capability attestation, network boundaries and per-host policy.
+- Add cross-host scheduling, failover, cost/reliability controls and reconciliation without splitting HSO authority.
+- Acceptance: each host is independently enrolled, scoped, observable and revocable; one logical HACP Action Ledger remains canonical.
+
+**Phase invariants:** the minimum Action claim/idempotency, policy/approval, durable nonce and independent verifier required by P0.3–P0.5 are delivered inside F0. Later phases expand and harden those controls; they do not retroactively move F0 acceptance prerequisites.
 
 ## 16. First end-to-end vertical slice
 
@@ -554,11 +559,11 @@ Architecture acceptance requires implementation, tests, invocation receipts, rea
 
 ## 19. Immediate next action
 
-Complete P0 contract reconciliation: compare HACP module mapping against CP-01..CP-09 and the existing runtime/schema/policy; freeze the PostgreSQL Action Ledger and Kestra database boundary; reconcile A0-A3 with S0-S5; define the GOV-01 approval adapter; and reconcile PR #66/#69 against refreshed main. Only then implement the private FastAPI-to-Kestra execution slice. Package the existing Next.js Mission Control for self-hosted Docker deployment after the API and read-model contracts are stable.
+Complete F0 foundation closure in strict P0.1–P0.5 order, including the minimum durable ledger, exact-scope policy/approval controls, and independently verified non-production vertical slice. P1–P6 then expand the persistent core, advisory SOM integration, adapters/workers, policy-based approval and recovery, continuous Hyperloop, and multi-host operation.
 
 **Status at publication:** architecture proposal ready for technical review; implementation, GOV-01 ratification and deployment remain pending.
 
-## 20. P0.1 architecture reconciliation — 1 December 2026
+## 20. Historical P0.1 architecture reconciliation — 1 December 2026 (superseded by §21)
 
 **Disposition:** BASELINE_RECONCILED / INTEGRATION_ACCEPTANCE_BLOCKED. This addendum supersedes moving-reference and dependency statements in earlier sections; historical checkpoints remain preserved.
 
@@ -609,3 +614,22 @@ Hyperloop is not implemented by this documentation update. P0.2–P0.5 remain se
 The proposed logical authority split remains HSO-owned PostgreSQL 16 for new HACP Actions, Notion for preserved historical archive and human governance, Supabase for auxiliary identity/domain/read-model functions, and Kestra for execution metadata. The physical HSO PostgreSQL 16 host remains NOT_SELECTED. GOV-01 ratification of the data-authority proposal remains pending. Existing Notion/Supabase state has not been migrated or modified.
 
 **P0.1 status:** baseline and technical compatibility reconciliation are CAPTURED; integration acceptance remains BLOCKED until GOV-01 reviews the exact PR stack, the data-authority decision is ratified, and the physical PostgreSQL 16 target is identified. P0.2–P0.5 remain NOT STARTED. No merge, deployment, credential change, schema migration or autonomy increase is authorized.
+
+
+## 21. Current baseline and phase reconciliation — 6 December 2026
+
+This checkpoint supersedes earlier moving refs and phase descriptions while preserving their historical evidence.
+
+### Current exact refs
+
+- HSO `main`: `bab0665e817487f68274cb6dc93b15be6bef9440`.
+- PR #66 HSAR: CLOSED / MERGED at `ad2fae9a52ada358f633dcf28709a480b2af1eb4`.
+- PR #69 ESRO: CLOSED / MERGED into current main; its integrated result is represented by the current main SHA above.
+- PR #70 HACP: OPEN / DRAFT / NOT MERGED; base `bab0665e817487f68274cb6dc93b15be6bef9440`; head `6f49183b348cda7ec8dbe5b1286f34eb9f5560c4` at checkpoint start. Review hardening is a separate documentation-only work package and must be validated on its resulting exact head.
+- No HACP production runtime, PostgreSQL 16 host, Kestra deployment or live autonomous operation is claimed.
+
+### Phase authority
+
+F0 = closure of P0.1–P0.5. P1–P6 are the subsequent implementation phases defined in §15. The minimum PostgreSQL Action Ledger, policy/approval foundation and independent verifier remain mandatory F0 acceptance prerequisites. P1 expands the durable core; P4 expands approval/recovery assurance. Neither may be used to defer the minimum F0 controls.
+
+**Disposition:** F0 remains OPEN / NOT ACCEPTED. No P0 gate is promoted by this documentation update.
