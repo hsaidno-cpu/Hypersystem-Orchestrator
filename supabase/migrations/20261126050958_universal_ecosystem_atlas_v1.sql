@@ -42,7 +42,7 @@ create table if not exists public.hso_atlas_resources (
       || setweight(to_tsvector('simple'::regconfig, coalesce(repository_url, ''::text)), 'B'::"char"))
       || setweight(to_tsvector('simple'::regconfig, coalesce(authority_record_id, ''::text)), 'A'::"char"))
       || setweight(to_tsvector('simple'::regconfig, coalesce(source_path_symbol, ''::text)), 'C'::"char"))
-      || setweight(to_tsvector('simple'::regconfig, coalesce(notes_limitations, ''::text)), 'D'::"char")
+      || setweight(to_tsvector('simple'::regconfig, coalesce(notes_limitations, ''::text)), 'D'::"char"))
   ) stored,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -82,7 +82,7 @@ create table if not exists public.hso_atlas_conversation_captures (
     (((setweight(to_tsvector('simple'::regconfig, coalesce(capture_title, ''::text)), 'A'::"char")
       || setweight(to_tsvector('simple'::regconfig, coalesce(summary, ''::text)), 'B'::"char"))
       || setweight(to_tsvector('simple'::regconfig, coalesce(redacted_body, ''::text)), 'C'::"char"))
-      || setweight(to_tsvector('simple'::regconfig, coalesce(follow_up_actions, ''::text)), 'D'::"char")
+      || setweight(to_tsvector('simple'::regconfig, coalesce(follow_up_actions, ''::text)), 'D'::"char"))
   ) stored,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
