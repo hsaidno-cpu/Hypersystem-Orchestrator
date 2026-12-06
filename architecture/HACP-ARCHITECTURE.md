@@ -326,36 +326,40 @@ NATS JetStream is an optional later broker when measured throughput, fan-out or 
 
 TECHNICAL_DONE, READY_FOR_GOV01, APPROVED, EXECUTED and VERIFIED are separate states. Additional terminal or blocking states include DENIED, CANCELLED, EXPIRED, BLOCKED_CAPABILITY, BLOCKED_POLICY and OUTCOME_UNKNOWN. An execution success is not acceptance. A successful CI job is not proof of external host activation. Verification is performed by an independent read-back or test, not by the executor's self-report.
 
-## 8. Kestra integration contract
+## 8. Federated Kestra operational-workflow contract
+
+Kestra is retained as a bounded operational/data/integration child-workflow engine. It is not the parent HACP Action lifecycle engine. Temporal owns the durable parent Action workflow; Kestra is invoked from a declared Temporal Activity when a Plan requires a Kestra-native flow.
 
 ### 8.1 Bounded role
 
-Kestra OSS is the selected first candidate because the workflow engine is Apache-2.0 and supports event-driven and scheduled workflows, API-driven execution, retries, worker execution, logs and operational UI.
+Kestra OSS may:
+- execute version-pinned declared operational, data and integration child flows;
+- schedule or trigger approved operational jobs within its own domain;
+- expose execution state, logs and native identifiers;
+- coordinate narrowly bounded tasks inside the approved child-flow envelope.
 
-Kestra is allowed to:
-- schedule and trigger declared workflows;
-- execute the workflow graph in the approved envelope;
-- coordinate bounded workers and retries;
-- expose execution state, logs and backend identifiers.
-
-Kestra is forbidden to:
-- become the HSO capability source of truth;
-- determine HSO policy or GOV-01 approval;
-- bypass HSO scope, credential or environment policy;
-- declare final HSO verification or closure;
-- dynamically execute arbitrary user-provided shell, imports or URLs.
+Kestra must not:
+- own HACP Action lifecycle or canonical business status;
+- determine policy, GOV-01 approval or capability identity/readiness;
+- bypass HSO target, scope, credential or environment policy;
+- assign VERIFIED or close an HSO Action;
+- submit arbitrary user-supplied shell, imports, URLs or dynamic flow definitions.
 
 ### 8.2 Adapter boundary
 
-The HSO adapter owns the translation between the HSO Action/Plan contract and Kestra's execution API. It must implement submit, inspect, cancel, timeout, correlation, retry semantics, execution receipt validation and reconciliation after ambiguous network results.
+The HSO Kestra adapter is invoked from a Temporal Activity. It translates an exact child-flow request into the Kestra API and returns a normalized receipt. It must pin namespace, flow name and flow revision; persist the stable external correlation and returned execution ID; implement submit, inspect, cancel, timeout and reconciliation; and reject any mismatch against Action, Plan, target, parameter and scope digests.
 
-An engine-neutral receipt includes HSO Action ID, Plan digest, engine ID, workflow ID, execution ID, adapter revision, input digest, output digest, start/end time, terminal status, attempt number, log reference, worker identity and verification reference.
+Temporal is the sole parent-Action retry owner. Kestra child retries must be disabled or tightly bounded to prevent retry multiplication. A lost submit response triggers lookup by the same stable external correlation. If the existing execution cannot be uniquely identified, the parent Action becomes OUTCOME_UNKNOWN and is quarantined.
+
+The normalized receipt binds HSO Action ID, Plan digest, child correlation, flow revision, Kestra execution ID, adapter revision, input/output digests, timing, terminal state, worker identity and evidence references. It is execution evidence only.
 
 ### 8.3 OSS security constraint
 
-Do not expose Kestra OSS workers or internal API directly to the public internet. The initial topology keeps Kestra and workers on a private network, fronted by HSO's authenticated gateway. The design must not assume Enterprise-only worker mTLS, JWT or granular RBAC controls exist in the OSS edition. Required security is provided by network isolation, a private control path, short-lived scoped credentials, container isolation, outbound allow-lists, secret redaction and HSO-side authorization.
+Do not expose Kestra OSS worker gRPC or internal APIs to an untrusted network. Official OSS worker-controller transport is plaintext and unauthenticated by default; shared basic authentication does not encrypt transport. The initial P0.5 profile therefore uses a colocated single-process/standalone topology. Remote OSS workers remain BLOCKED until encrypted transport, worker identity/authentication and revocation are independently demonstrated.
 
-Kestra's internal database is isolated from the HSO business ledger. It stores Kestra scheduler/workflow/execution metadata only; HSO remains authoritative for Action status, approvals, capability state, verification and closure. Kestra integration remains NOT_CONFIGURED until deployment, adapter, identity, network policy, security tests and a real execution receipt have been verified.
+Do not assume Enterprise-only mTLS, JWT worker identity or granular worker-group features exist in OSS. Network isolation, short-lived scoped credentials, container isolation, egress allow-lists, secret redaction and HSO-side authorization remain mandatory.
+
+Kestra persistence stores Kestra execution metadata only. HSO PostgreSQL remains canonical for Action status, approvals, capability state, verification and closure. Kestra remains NOT_CONFIGURED until the adapter, identity, network profile, security tests and a real child-flow receipt are accepted.
 
 ## 9. Integration gateway and capability contract
 

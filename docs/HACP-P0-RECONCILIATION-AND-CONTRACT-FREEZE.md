@@ -199,22 +199,20 @@ P0.2 must also define canonical status enums, error codes, event envelope, idemp
 - PolicyDecision must preserve the complete reason chain and return `DENY`, `REQUIRES_APPROVAL`, `BLOCKED_CAPABILITY`, `BLOCKED_POLICY` or `ALLOW` with a deterministic receipt.
 - Test allow, deny, wrong authority, A3 hard-deny, missing capability, wrong environment, stale SHA, changed digest, expired approval, replayed nonce and policy-version change.
 
-## 9. P0.5 non-production vertical-slice acceptance
+## 9. P0.5 engineering automation acceptance (revised by ADR-001)
 
-The first slice must prove one real workflow end to end, without production targets:
+The former Kestra-primary sequence is superseded. The normative acceptance flow, preconditions, five-tool composition, failure-injection matrix and evidence checklist are defined in [HACP P0.5 Engineering Automation Pilot Design](HACP-P0.5-ENGINEERING-AUTOMATION-PILOT-DESIGN.md). That design is the sole current P0.5 proposal.
 
-1. HSO FastAPI accepts a bounded request and creates an immutable Action + Plan in PostgreSQL before dispatch.
-2. HSO evaluates PolicyDecision and confirms the required GOV-01 approval; a non-approval sandbox action still passes the same policy engine.
-3. HSO submits an exact execution envelope to a private Kestra instance through the HSO adapter.
-4. Kestra runs one isolated worker against a disposable workspace with fixed allow-listed capability; no arbitrary shell/import/URL.
-5. Worker and Kestra return an ExecutionReceipt tied to Action ID, Plan digest, attempt and input/output digests.
-6. HSO CP-07/HACP Verification Engine independently reads back the actual target from outside the worker's self-report and verifies the expected digest and acceptance criteria.
-7. HSO persists verification evidence and audit events; only then may HSO transition the Action to `VERIFIED`.
-8. HSO may transition to `CLOSED` only after the audit/receipt chain is durably committed and independently verifiable.
-9. Replay the same event/action and prove deduplication/no duplicate side effect.
-10. Inject a failure at submit, worker execution, receipt delivery, verification and audit commit. Preserve `OUTCOME_UNKNOWN` or blocked/failed state when the outcome cannot be proven.
+At minimum, P0.5 must prove a disposable non-production Action across:
+1. Temporal durable parent Action lifecycle coordination with deterministic workflow replay and stable Workflow ID reconciliation.
+2. LangGraph bounded proposal generation with persistent PostgreSQL checkpoint and restart/resume.
+3. OpenHands isolated patch generation in a disposable workspace with strict path/tool/network scope.
+4. Dagger reproducible validation, security scanning, SBOM and artifact digest against immutable input.
+5. Kestra harmless, version-pinned operational child flow with stable correlation and the approved colocated OSS pilot profile.
+6. Normalized adapter receipts and recovery tests for duplicate delivery, worker crash, lost response and ambiguous result.
+7. Independent HSO CP-07 read-back of the actual target and all required evidence, followed by durable PostgreSQL state/audit read-back.
 
-**The critical rule:** Kestra `SUCCESS` is execution evidence only. LLM self-report is not verification. Only HSO's independent target read-back plus accepted evidence and audit integrity can produce `VERIFIED`. If verification or audit persistence fails, do not close the Action.
+Only HSO may assign VERIFIED or CLOSED. Engine SUCCESS, agent self-report, CI green state, graph interrupt or workflow pause cannot substitute for independent verification or GOV-01 approval. If any child execution cannot be uniquely reconciled, preserve OUTCOME_UNKNOWN and quarantine rather than resubmitting blindly.
 
 ## 10. Evidence and implementation status at inspection
 
