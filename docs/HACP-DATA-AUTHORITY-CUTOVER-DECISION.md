@@ -1,7 +1,7 @@
 # HACP Data Authority & Cutover Decision
 
 **Decision ID:** HSO-HACP-DACD-001  
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** PROPOSED / GOV-01 RATIFICATION PENDING  
 **Owner:** HSO / GOV-01  
 **Inspection date:** 2026-11-30  
