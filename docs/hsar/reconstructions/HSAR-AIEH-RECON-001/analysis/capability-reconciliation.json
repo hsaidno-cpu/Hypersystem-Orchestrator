@@ -1,0 +1,581 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "HSAR-AIEH-RECON-001",
+  "source_commit": "042aeb5067384981eeba6a07fa882f436bb1660d",
+  "review_scope": "Static project-level decomposition and comparison against HSO registry/runtime snapshots at HSO commit bab0665e817487f68274cb6dc93b15be6bef9440",
+  "hso_baseline": {
+    "plugin_count": 28,
+    "engineering_component_count": 1,
+    "compatibility_edges": 15,
+    "runtime_capability_records": 4,
+    "registered_source_repository_count": 12
+  },
+  "capability_domains": [
+    {
+      "capability_id": "agent_orchestration",
+      "description": "Multi-agent coordination, role/task decomposition, routing and synthesis.",
+      "representative_projects": [
+        "open-agent-builder",
+        "build-code-harness",
+        "context-engineering-workflow",
+        "conversational-support-flow",
+        "book-writer-flow",
+        "hotel-booking-crew",
+        "paralegal-agent-crew",
+        "multiplatform_deep_researcher",
+        "Multi-Agent-deep-researcher-mcp-windows-linux",
+        "openai-swarm-ollama",
+        "agent2agent-demo"
+      ],
+      "hso_targets": [
+        "workflow-systems-orchestrator",
+        "plugin-agent-orchestrator",
+        "HSO Super Orchestrator",
+        "HACP"
+      ],
+      "decision": "RECONSTRUCT_PATTERNS",
+      "risk": "Framework overlap and orchestration ownership conflict if multiple runtimes become active."
+    },
+    {
+      "capability_id": "autonomous_engineering",
+      "description": "Repository exploration, bounded code edits, sandboxed commands, test loops, checkpointing and reviewer handoff.",
+      "representative_projects": [
+        "build-code-harness",
+        "documentation-writer-flow",
+        "chat-with-code",
+        "run-jev-inside-agent-harness",
+        "open-agent-builder"
+      ],
+      "hso_targets": [
+        "Skill Developer Orchestrator",
+        "Evaluator Team",
+        "A.S.F.R.E.E",
+        "HACP Action Ledger and Verification Engine"
+      ],
+      "decision": "RECONSTRUCT_WITH_HACP_ENFORCEMENT",
+      "risk": "Demo approvals are terminal prompts or fail-open resume defaults; do not inherit as governance."
+    },
+    {
+      "capability_id": "workflow_engines",
+      "description": "Visual DAG construction, node schemas, conditional routing, loops and event streaming.",
+      "representative_projects": [
+        "open-agent-builder",
+        "context-engineering-workflow",
+        "content_planner_flow",
+        "book-writer-flow",
+        "conversational-support-flow",
+        "motia-content-creation",
+        "streaming-ai-chatbot"
+      ],
+      "hso_targets": [
+        "workflow-systems-orchestrator",
+        "HSO workflow planner",
+        "HACP execution control"
+      ],
+      "decision": "EXTEND_EXISTING_HSO_WORKFLOW_MODEL",
+      "risk": "Open Agent Builder is a separate stack; not a drop-in runtime."
+    },
+    {
+      "capability_id": "mcp_and_agent_interoperability",
+      "description": "MCP tools, ACP examples, A2A examples and cross-framework interfaces.",
+      "representative_projects": [
+        "acp-code",
+        "agent2agent-demo",
+        "cursor_linkup_mcp",
+        "eyelevel-mcp-rag",
+        "llamaindex-mcp",
+        "mcp-agentic-rag",
+        "mcp-agentic-rag-firecrawl",
+        "mcp-video-rag",
+        "mcp-voice-agent",
+        "mindsdb-mcp",
+        "pixeltable-mcp",
+        "kitops-mcp",
+        "stagehand x mcp-use",
+        "ultimate-ai-assitant-using-mcp"
+      ],
+      "hso_targets": [
+        "HSO MCP registry and remote MCP adapter",
+        "plugin compatibility contracts"
+      ],
+      "decision": "SELECTIVE_PROTOCOL_ADAPTERS",
+      "risk": "ACP, A2A and MCP are distinct protocol concerns; a demo is not protocol conformance evidence."
+    },
+    {
+      "capability_id": "skill_packaging_and_management",
+      "description": "Agent skill folders, YAML frontmatter, supporting scripts, deterministic generation and marketplace validation.",
+      "representative_projects": [
+        "hugging-face-skills",
+        "grpo-finetuning-qwen3"
+      ],
+      "hso_targets": [
+        "Agent Skills Atlas",
+        "Skill Analyzer",
+        "Skill Developer Orchestrator",
+        "HSAR registry"
+      ],
+      "decision": "INTEGRATE_VALIDATION_PATTERNS",
+      "risk": "HF-specific subset, not a universal capability registry; attribution obligations need review."
+    },
+    {
+      "capability_id": "rag_and_knowledge_engineering",
+      "description": "Document ingestion, vector retrieval, hybrid SQL/RAG routing, code search and context synthesis.",
+      "representative_projects": [
+        "context-engineering-workflow",
+        "rag-sql-router",
+        "trustworthy-rag",
+        "github-rag",
+        "agentic_rag",
+        "agentic_rag_deepseek",
+        "rag-with-dockling",
+        "document-chat-rag",
+        "fastest-rag-stack",
+        "colbert-rag",
+        "notebook-lm-clone",
+        "simple-rag-workflow"
+      ],
+      "hso_targets": [
+        "SDGDS",
+        "HSAR",
+        "Universal Ecosystem Atlas",
+        "HSAR data analytics integration"
+      ],
+      "decision": "RECONSTRUCT_SOURCE_ADAPTERS_AND_HYBRID_RETRIEVAL",
+      "risk": "Preserve PostgreSQL migration lineage and corpus ownership; vector DB is an index, not canonical storage."
+    },
+    {
+      "capability_id": "persistent_memory",
+      "description": "Conversation history, preferences and temporal/graph memory experiments.",
+      "representative_projects": [
+        "agent-with-mcp-memory",
+        "zep-memory-assistant",
+        "zep-observations",
+        "graphiti-mcp",
+        "database-memory-agent",
+        "context-engineering-workflow"
+      ],
+      "hso_targets": [
+        "HACP Action Ledger",
+        "HSAR knowledge lineage",
+        "SDGDS corpus"
+      ],
+      "decision": "RECONSTRUCT_RETENTION_AND_PROVENANCE_CONTRACTS",
+      "risk": "Zep sample deletes a thread on initialization; do not copy lifecycle behavior."
+    },
+    {
+      "capability_id": "document_intelligence",
+      "description": "Document parsing, structured extraction, citation and multimodal document pipelines.",
+      "representative_projects": [
+        "groundX-doc-pipeline",
+        "rag-with-dockling",
+        "trustworthy-rag",
+        "eyelevel-mcp-rag",
+        "document-chat-rag",
+        "notebook-lm-clone",
+        "Colivara-deepseek-website-RAG"
+      ],
+      "hso_targets": [
+        "SDGDS ingestion",
+        "HSAR source scanner",
+        "Universal Ecosystem Atlas"
+      ],
+      "decision": "ADAPTER_BENCHMARK_CANDIDATES",
+      "risk": "Hosted API/data residency and output fidelity require benchmarking."
+    },
+    {
+      "capability_id": "evaluation_and_observability",
+      "description": "RAG evaluation, trace capture, confidence scoring and model comparisons.",
+      "representative_projects": [
+        "eval-and-observability",
+        "trustworthy-rag",
+        "rag-sql-router",
+        "code-model-comparison",
+        "o3-vs-claude-code",
+        "qwen3_vs_deepseek-r1"
+      ],
+      "hso_targets": [
+        "Evaluator Team",
+        "PRE/RPEDS",
+        "HSO evidence ledger"
+      ],
+      "decision": "RECONSTRUCT_EVALUATION_PROTOCOLS",
+      "risk": "Confidence and trace scores do not establish factual truth or independent verification."
+    },
+    {
+      "capability_id": "security_and_sandboxing",
+      "description": "Isolated execution, pre-tool hooks and secure deployment patterns.",
+      "representative_projects": [
+        "build-code-harness",
+        "open-agent-builder",
+        "openclaw-secure-deployment"
+      ],
+      "hso_targets": [
+        "A.S.F.R.E.E",
+        "HACP",
+        "HAP-01",
+        "GOV-01"
+      ],
+      "decision": "PRESERVE_GOOD_PATTERNS_REMEDIATE_FAIL_OPEN_PATTERNS",
+      "risk": "OpenClaw guide disables approval; Builder resume path can default to approved."
+    },
+    {
+      "capability_id": "model_lifecycle",
+      "description": "Fine-tuning, SFT/DPO/GRPO, reasoning-model training, model comparisons and experiment tracking.",
+      "representative_projects": [
+        "DeepSeek-finetuning",
+        "Build-reasoning-model",
+        "grpo-finetuning-qwen3",
+        "kitops-mcp",
+        "train-yolo26-object-detection",
+        "knowledge distillation"
+      ],
+      "hso_targets": [
+        "HSAR capability registry",
+        "specialist capability evaluation"
+      ],
+      "decision": "PRESERVE_AS_RESEARCH_AND_BENCHMARK_REFERENCES",
+      "risk": "Cloud GPU cost, model licensing, dataset governance and reproducibility remain unassessed."
+    },
+    {
+      "capability_id": "multimodal_intelligence",
+      "description": "OCR, image/video/audio, voice agents and vision models.",
+      "representative_projects": [
+        "LaTeX-OCR-with-Llama",
+        "llama-ocr",
+        "gemma3-ocr",
+        "qwen-2.5VL-ocr",
+        "audio-analysis-toolkit",
+        "chat-with-audios",
+        "video-rag-gemini",
+        "mcp-video-rag",
+        "mcp-voice-agent",
+        "pixeltable-mcp",
+        "ai-avatar-demo",
+        "train-yolo26-object-detection"
+      ],
+      "hso_targets": [
+        "SDGDS multimodal corpus",
+        "BIM-SALABIM document/media workflows",
+        "specialist plugins"
+      ],
+      "decision": "SELECTIVE_SPECIALIST_ADAPTERS",
+      "risk": "Large payloads, hardware, data rights and model-specific dependencies."
+    }
+  ],
+  "existing_capability_overlap": [
+    {
+      "source_project": "open-agent-builder",
+      "hso_owners": [
+        "workflow-systems-orchestrator",
+        "plugin-agent-orchestrator",
+        "HSO workflow planner",
+        "HACP"
+      ],
+      "gap_candidate": "Visual workflow authoring, typed node catalog and execution UX.",
+      "ownership_rule": "HSO remains the sole orchestration authority; candidate can inform UI/adapter, not a second control plane."
+    },
+    {
+      "source_project": "build-code-harness",
+      "hso_owners": [
+        "Skill Developer Orchestrator",
+        "Evaluator Team",
+        "A.S.F.R.E.E",
+        "HACP"
+      ],
+      "gap_candidate": "Closed-loop code exploration/edit/test worker and sandbox adapter.",
+      "ownership_rule": "GOV-01 and HACP approval replace terminal confirmation."
+    },
+    {
+      "source_project": "hugging-face-skills",
+      "hso_owners": [
+        "Agent Skills Atlas",
+        "Skill Analyzer",
+        "Skill Developer Orchestrator",
+        "HSAR"
+      ],
+      "gap_candidate": "Deterministic skill packaging and marketplace consistency checks.",
+      "ownership_rule": "Use HSAR identities, source pinning and evidence states; do not create parallel registry."
+    },
+    {
+      "source_project": "context-engineering-workflow",
+      "hso_owners": [
+        "SDGDS",
+        "HSAR",
+        "Universal Ecosystem Atlas",
+        "Evaluator Team"
+      ],
+      "gap_candidate": "Parallel context collection, relevance filtering and research synthesis.",
+      "ownership_rule": "Keep canonical data in HSMART/HSO stores; adapters may use indexes."
+    },
+    {
+      "source_project": "eval-and-observability",
+      "hso_owners": [
+        "Evaluator Team",
+        "PRE/RPEDS",
+        "HSO evidence ledger"
+      ],
+      "gap_candidate": "RAG trace schema and repeatable evaluation protocol.",
+      "ownership_rule": "Independent evaluator and evidence artifacts required; Opik is optional instrumentation."
+    },
+    {
+      "source_project": "trustworthy-rag",
+      "hso_owners": [
+        "Evaluator Team",
+        "PRE/RPEDS",
+        "SDGDS"
+      ],
+      "gap_candidate": "Confidence-aware response QA and uncertainty reporting.",
+      "ownership_rule": "Confidence cannot be elevated to truth or capability verification."
+    },
+    {
+      "source_project": "rag-sql-router",
+      "hso_owners": [
+        "SDGDS",
+        "Universal Ecosystem Atlas",
+        "HACP data access policy"
+      ],
+      "gap_candidate": "Query routing across relational and semantic retrieval.",
+      "ownership_rule": "SQL remains policy-bound and parameterized."
+    },
+    {
+      "source_project": "groundX-doc-pipeline",
+      "hso_owners": [
+        "SDGDS",
+        "HSAR source scanner"
+      ],
+      "gap_candidate": "Structured extraction for complex documents.",
+      "ownership_rule": "Use parser adapter contract and corpus benchmark; no mandatory hosted vendor."
+    }
+  ],
+  "selected_reconstruction_candidates": [
+    {
+      "project": "open-agent-builder",
+      "path": "open-agent-builder/",
+      "priority": "P1",
+      "decision": "RECONSTRUCT_SELECTIVE_PATTERNS",
+      "tested": "STATIC_REVIEW_ONLY",
+      "status": "ANALYZED",
+      "evidence_paths": [
+        "README.md",
+        "package.json",
+        "lib/workflow/langgraph.ts",
+        "lib/workflow/validation.ts",
+        "convex/approvals.ts",
+        "app/api/workflows/[workflowId]/resume/route.ts"
+      ],
+      "technology": [
+        "LangGraph",
+        "React Flow",
+        "Next.js",
+        "Convex",
+        "Clerk",
+        "MCP",
+        "E2B"
+      ],
+      "value": "Visual workflow model, node types, conditional graph, streaming UX and approval interaction patterns.",
+      "constraints": "Fork provenance/license unclear; test and scripts folders referenced by npm scripts absent in pinned tree."
+    },
+    {
+      "project": "build-code-harness",
+      "path": "build-code-harness/",
+      "priority": "P1",
+      "decision": "RECONSTRUCT_WITH_HACP_ENFORCEMENT",
+      "tested": "STATIC_REVIEW_ONLY",
+      "status": "ANALYZED",
+      "evidence_paths": [
+        "README.md",
+        "code_harness.py",
+        "pyproject.toml",
+        "workspace/"
+      ],
+      "technology": [
+        "CrewAI",
+        "E2B",
+        "pytest",
+        "OpenRouter",
+        "OpenAI embeddings"
+      ],
+      "value": "Explore-plan-edit-test loop, specialist delegation, sandbox execution, checkpoints and pre-tool approval hook.",
+      "constraints": "Fixed demo workspace, terminal approval, provider keys and no HSO Action Ledger or SHA-bound scope."
+    },
+    {
+      "project": "hugging-face-skills",
+      "path": "hugging-face-skills/",
+      "priority": "P1",
+      "decision": "INTEGRATE_VALIDATION_PATTERNS",
+      "tested": "STATIC_REVIEW_ONLY",
+      "status": "ANALYZED",
+      "evidence_paths": [
+        "README.md",
+        "scripts/generate_agents.py",
+        "skills/*/SKILL.md",
+        ".claude-plugin/marketplace.json",
+        ".github/workflows/"
+      ],
+      "technology": [
+        "Agent Skills",
+        "YAML frontmatter",
+        "Python",
+        "Hugging Face Hub",
+        "uv"
+      ],
+      "value": "Skill convention, generated AGENTS.md, registry table and frontmatter/marketplace parity validation.",
+      "constraints": "Nine HF-specific skills; upstream HF Skills Apache-2.0 attribution must be retained; selected subtree has no local LICENSE."
+    },
+    {
+      "project": "context-engineering-workflow",
+      "path": "context-engineering-workflow/",
+      "priority": "P1",
+      "decision": "RECONSTRUCT_SOURCE_ADAPTERS_AND_HYBRID_CONTEXT",
+      "tested": "STATIC_REVIEW_ONLY",
+      "status": "ANALYZED",
+      "evidence_paths": [
+        "README.md",
+        "pyproject.toml",
+        "src/workflows/flow.py",
+        "src/rag/retriever.py",
+        "src/memory/memory.py"
+      ],
+      "technology": [
+        "CrewAI",
+        "Milvus",
+        "TensorLake",
+        "Voyage AI",
+        "Zep",
+        "Firecrawl",
+        "OpenAI"
+      ],
+      "value": "Parallel RAG/memory/web/ArXiv gathering, source relevance filtering and synthesis.",
+      "constraints": "Python >=3.13 and hosted providers; collection drop and thread deletion are destructive."
+    },
+    {
+      "project": "eval-and-observability",
+      "path": "eval-and-observability/",
+      "priority": "P1",
+      "decision": "RECONSTRUCT_EVALUATION_PROTOCOLS",
+      "tested": "NOTEBOOK_NOT_EXECUTED",
+      "status": "ANALYZED",
+      "evidence_paths": [
+        "README.md",
+        "demo.ipynb",
+        "data_gen.ipynb"
+      ],
+      "technology": [
+        "Opik",
+        "LlamaIndex",
+        "OpenAI"
+      ],
+      "value": "End-to-end RAG trace and evaluation experiment.",
+      "constraints": "Notebook-only sample, provider keys, no repository-wide test receipt observed."
+    },
+    {
+      "project": "trustworthy-rag",
+      "path": "trustworthy-rag/",
+      "priority": "P1",
+      "decision": "RECONSTRUCT_UNCERTAINTY_AND_QA_PATTERN",
+      "tested": "STATIC_REVIEW_ONLY",
+      "status": "ANALYZED",
+      "evidence_paths": [
+        "README.md",
+        "app.py",
+        "utils.py",
+        "docs/"
+      ],
+      "technology": [
+        "Cleanlab TLM",
+        "LlamaParse",
+        "LlamaIndex",
+        "Hugging Face embeddings"
+      ],
+      "value": "Confidence-bearing response QA and uncertainty handling.",
+      "constraints": "Model confidence is not independent factual verification."
+    },
+    {
+      "project": "rag-sql-router",
+      "path": "rag-sql-router/",
+      "priority": "P1",
+      "decision": "RECONSTRUCT_POLICY_BOUND_HYBRID_ROUTING",
+      "tested": "STATIC_REVIEW_ONLY",
+      "status": "ANALYZED",
+      "evidence_paths": [
+        "README.md",
+        "workflow.py",
+        "tools.py",
+        "app.py",
+        "pyproject.toml"
+      ],
+      "technology": [
+        "LlamaIndex",
+        "Milvus",
+        "Docling",
+        "SQLAlchemy",
+        "Cleanlab Codex",
+        "OpenRouter"
+      ],
+      "value": "Route between structured SQL and semantic document retrieval.",
+      "constraints": "Prototype and vendor dependencies; SQL needs least privilege, parameterization, row limits and audit."
+    },
+    {
+      "project": "groundX-doc-pipeline",
+      "path": "groundX-doc-pipeline/",
+      "priority": "P1",
+      "decision": "BENCHMARK_AS_DOCUMENT_PARSER_ADAPTER",
+      "tested": "STATIC_REVIEW_ONLY",
+      "status": "ANALYZED",
+      "evidence_paths": [
+        "README.md",
+        "app.py",
+        "groundx_utils.py",
+        "evaluation_geval.py",
+        "pyproject.toml"
+      ],
+      "technology": [
+        "GroundX",
+        "Streamlit",
+        "Ollama",
+        "Opik"
+      ],
+      "value": "Document upload, structured parsing, extraction views and evaluation CLI.",
+      "constraints": "Hosted GroundX API and data residency require review."
+    }
+  ],
+  "additional_references": [
+    {
+      "project": "acp-code",
+      "finding": "Small ACP client/server demo using CrewAI and smolagents; protocol research, not interoperability proof."
+    },
+    {
+      "project": "agent2agent-demo",
+      "finding": "Three-agent notebook/Python demonstration; no README or test evidence at root."
+    },
+    {
+      "project": "graphiti-mcp",
+      "finding": "README-only guide pointing to upstream Graphiti; not an executable server in this repo."
+    },
+    {
+      "project": "omnigraph-multi-agent",
+      "finding": "Seven-file minimal graph schema and JSONL/query sample; not a runtime implementation."
+    },
+    {
+      "project": "openclaw-secure-deployment",
+      "finding": "Guide includes tools.exec.ask off and tools.exec.security full; do not transplant into HSO."
+    },
+    {
+      "project": "documentation-writer-flow",
+      "finding": "Clones a repository and removes existing workdir recursively; requires sandbox and preservation."
+    },
+    {
+      "project": "database-memory-agent",
+      "finding": "Uses eval() for LLM tool selection and user calculator input; unsafe as supplied."
+    }
+  ],
+  "evidence_boundary": {
+    "static_inspection": "Complete recursive Git tree metadata; targeted source/document review for eight priority candidates and high-risk auxiliary examples.",
+    "runtime_tests": "NOT_RUN",
+    "upstream_ci": "No GitHub Actions run found on exact pinned commit; no repository-root workflow directory, but four workflows exist in hugging-face-skills subtree.",
+    "security_scans": "No Trivy/Gitleaks/Syft/zizmor/Scorecard or dependency audit executed.",
+    "host_activation": "NOT_RUN",
+    "performance_benchmarks": "NOT_RUN",
+    "license_clearance": "Root MIT inspected; nested upstream provenance remains unresolved for selected components."
+  }
+}

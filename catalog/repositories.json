@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_inventory_date": "2026-11-27",
+  "last_inventory_date": "2026-12-06",
   "repositories": [
     {
       "repository_id": "hypersystem-orchestrator",
@@ -220,6 +220,29 @@
       ],
       "verified_artifact": "Private standalone TypeScript engineering component. Exact feature branch head de70b0042c4147e86c60e1e8a4563d06e47cfafb passed GitHub Actions typecheck, 6 test files / 24 tests, and build on 2026-12-01. PR #1 is draft. Live Obsidian vault connectivity, host acceptance, Supabase provisioning, canonical HSAR API conformance and release status remain unverified.",
       "notes": "Platform integration component, not a ChatGPT plugin identity. Not added to catalog/plugins.json, not a submodule, and not distributable. Promote registration only after GOV-01 approves the parent PR and host acceptance evidence."
+    },
+    {
+      "repository_id": "ai-engineering-hub",
+      "full_name": "patchy631/ai-engineering-hub",
+      "url": "https://github.com/patchy631/ai-engineering-hub",
+      "visibility": "public",
+      "default_branch": "main",
+      "role": "related_platform_repository",
+      "status": "related_not_submodule",
+      "baseline_commit": "042aeb5067384981eeba6a07fa882f436bb1660d",
+      "source_classification": "RELATED_PLATFORM",
+      "license_status": "MIT_AT_PARENT_ROOT_NESTED_PROVENANCE_REVIEW_REQUIRED",
+      "license_note": "Root LICENSE is MIT. Nested source provenance and per-project redistribution rights are not uniformly established: open-agent-builder README identifies a Firecrawl fork but no nested LICENSE was found; hugging-face-skills extends huggingface/skills (Apache-2.0 upstream) but no nested LICENSE/NOTICE file was found in this subtree. Review each selected component before copying or redistributing.",
+      "inventory_evidence": {
+        "dossier": "docs/hsar/reconstructions/HSAR-AIEH-RECON-001/README.md",
+        "full_tree_inventory": "docs/hsar/reconstructions/HSAR-AIEH-RECON-001/inventory/full-inventory.json",
+        "pinned_commit": "042aeb5067384981eeba6a07fa882f436bb1660d",
+        "recursive_tree_entries": 2015,
+        "recursive_blob_files": 1519,
+        "recursive_tree_directories": 496,
+        "tree_truncated": false
+      },
+      "notes": "External multi-project AI engineering reference collection. Not a canonical HSO plugin source, no single plugin.json/package identity, no runtime dependency and no submodule. Registered for source intelligence and selective capability reconstruction only. Static review does not establish executable/runtime capability. Do not add to canonical HSAR-SOM plugin source-attestation manifest."
     }
   ],
   "search_scope": {
