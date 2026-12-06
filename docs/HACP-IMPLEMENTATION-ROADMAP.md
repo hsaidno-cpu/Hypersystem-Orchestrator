@@ -10,10 +10,10 @@ This roadmap translates the target architecture into evidence-gated implementati
 
 | Priority | Scope | Acceptance gate |
 |---|---|---|
-| F0 — Foundation closure (P0.1–P0.5) | Reconcile baseline and dependencies; freeze canonical contracts; implement the minimum durable HSO PostgreSQL 16 Action Ledger, transactional inbox/outbox, pre-dispatch claim/idempotency and leases; enforce A0–A3, S0–S5 and G0–G5 with exact-scope GOV-01 approval and durable nonce; prove one private non-production FastAPI → Kestra → isolated worker → receipt → independent HSO verification slice | All five P0 sub-gates pass sequentially on exact-SHA evidence; final VERIFIED state is assigned only by independent HSO read-back; no production side effect |
+| F0 — Foundation closure (P0.1–P0.5) | Reconcile baseline and dependencies; freeze canonical contracts; implement the minimum durable HSO PostgreSQL 16 Action Ledger, transactional inbox/outbox, pre-dispatch claim/idempotency and leases; enforce A0–A3, S0–S5 and G0–G5 with exact-scope GOV-01 approval and durable nonce; prove one private non-production FastAPI → HSO PostgreSQL/outbox → Temporal Action Workflow → LangGraph → OpenHands disposable workspace → Dagger pipeline → Kestra operational child flow → HSO independent verification slice | All five P0 sub-gates pass sequentially on exact-SHA evidence; final VERIFIED state is assigned only by independent HSO read-back; no production side effect |
 | P1 — Persistent HACP Core | Expand the foundational ledger into complete durable lifecycle, schemas, transaction boundaries, recovery, audit, retention, read models and concurrency/fault handling | Durable state, inbox/outbox, idempotency, leases/fencing and receipts survive crash/replay/concurrency/restore tests |
 | P2 — HSAR-SOM Integration | Integrate SOM as advisory, evidence-bound task leadership/collaboration resolver; validate its receipt, freshness and graph/task/scope digests | Unsupported, stale or mismatched proposals fail closed; SOM never grants authority, approves, dispatches or sets HSO state |
-| P3 — Adapters & Workers | Expand named provider adapters and isolated worker pools beyond the single F0 Kestra vertical slice | Each operation has explicit identity, allow-list, least privilege, idempotency, receipt, and independent target read-back |
+| P3 — Adapters & Workers | Expand named provider adapters and isolated worker pools beyond the five-tool F0 engineering automation slice | Each operation has explicit identity, allow-list, least privilege, idempotency, receipt, and independent target read-back |
 | P4 — Policy-Based Human Approval & Recovery | Harden approval issuance/signing, nonce/expiry/revocation, key rotation, checkpoints, recovery, independent verification and external audit anchoring | Stale, replayed, altered, expired or widened approvals are rejected; recovery is bounded and auditable |
 | P5 — Continuous Hyperloop | Operate OBSERVE → RECONCILE → DIAGNOSE → PLAN → POLICY GATE → APPROVE WHEN REQUIRED → EXECUTE → VERIFY → RECORD → LEARN within accepted boundaries | No silent event loss; uncertainty pauses; kill switch, SLO and cost ceilings pass; no self-modifying policy |
 | P6 — Multi-host Operations | Federate approved execution across named hosts and worker pools without splitting HSO authority | Every host is enrolled, scoped, observable and revocable; one canonical HACP Action Ledger remains |
@@ -39,10 +39,10 @@ This roadmap translates the target architecture into evidence-gated implementati
 2. Compile one immutable Action/Plan with exact target, scope, argument digest and acceptance criteria.
 3. **Before dispatch**, atomically persist the Action claim, stable idempotency key, argument digest, policy/approval reference and outbox event in HSO PostgreSQL. A worker may dispatch only after acquiring a valid lease/fencing token for that outbox record.
 4. Evaluate A0–A3 policy and S0–S5 authority with G0–G5 evidence maturity; validate the exact-scope GOV-01 approval and consume its nonce durably when approval is required.
-5. Submit the exact envelope to private Kestra using the stable HSO Action ID/idempotency key as the external correlation key.
-6. Persist the returned Kestra execution ID and correlation record immediately from the synchronous response or authenticated webhook, before receipt polling, retry or replay. Enforce uniqueness on the correlation key.
-7. If the submit response or receipt is lost, query Kestra for the existing execution by the stable external correlation/idempotency key and reconcile that execution into HSO. Do not submit again merely because a receipt is missing. If no unique result can be established, persist OUTCOME_UNKNOWN, quarantine the Action and require recovery review.
-8. Receive and validate the worker/Kestra ExecutionReceipt against Action ID, Plan digest, attempt, input/output digests and execution correlation.
+5. Start one Temporal Action Workflow using stable ID hacp-action/{action_id}/{plan_revision}. Persist the Workflow ID and confirmed Run ID; query the same Workflow ID if the start response is lost.
+6. Run LangGraph, OpenHands and Dagger through separately versioned Temporal Activities. Each child adapter persists stable correlation and returns an Action/Plan/source/adapter/input/output digest-bound receipt.
+7. Invoke one harmless, version-pinned Kestra operational child flow from a Temporal Activity. Persist the external correlation and Kestra execution ID before polling or retry. Query the existing execution after a lost response; do not resubmit blindly.
+8. Receive and validate all engine receipts. Any execution that cannot be uniquely reconciled becomes OUTCOME_UNKNOWN and is quarantined.
 9. HSO's independent verifier reads the actual target outside the worker's self-report, checks the expected digest/acceptance criteria, then persists verification evidence and the final state/audit chain.
 10. Project read-only status in self-hosted Mission Control; replay the source event and inject failures to prove deduplication, no duplicate side effect and bounded recovery.
 
@@ -78,7 +78,7 @@ The owner-directed P0 order is locked as five sequential sub-gates. See [HACP P0
 2. **P0.2 — Contract freeze:** Action, Plan, ExecutionReceipt, State, Approval and PolicyDecision. Extend existing contracts rather than fork them. Add HACP YAML/schema/transition validation and negative tests.
 3. **P0.3 — PostgreSQL Action Ledger:** HSO PostgreSQL 16, transactional inbox/outbox, distributed idempotency, worker leases/fencing and durable state transitions.
 4. **P0.4 — Policy and approval:** A0-A3 risk classification + S0-S5 authority + G0-G5 evidence gate; all dimensions are independent and fail-closed. Add exact-scope GOV-01 approval and durable nonce replay defense.
-5. **P0.5 — Non-production vertical slice:** HSO FastAPI → private Kestra → isolated worker → execution receipt → HSO independent verification → PostgreSQL state/audit read-back. Kestra SUCCESS and LLM self-report cannot set VERIFIED.
+5. **P0.5 — Non-production engineering automation slice:** HSO FastAPI → PostgreSQL/outbox → Temporal Action Workflow → LangGraph → OpenHands → Dagger → Kestra operational child flow → engine-neutral receipts → HSO independent verification → PostgreSQL read-back. No child engine or LLM self-report can set VERIFIED.
 
 No later sub-gate may start by assuming an earlier gate passed. The sequence does not itself authorize merge, deployment, credential activation or autonomy expansion.
 
@@ -101,7 +101,7 @@ No later sub-gate may start by assuming an earlier gate passed. The sequence doe
 4. Exact-head CI for the rebased PR #69 and refreshed PR #70 must be collected; prior-head runs are not transferable.
 5. HSAR-SOM operational evidence, host invocation and independent acceptance remain NOT_RUN / NOT_ACCEPTED.
 
-P0.2 contract freeze, P0.3 PostgreSQL ledger, P0.4 policy/approval service and P0.5 Kestra vertical slice remain NOT STARTED. A later phase cannot bypass a failed P0.1 acceptance gate.
+P0.2 contract freeze, P0.3 PostgreSQL ledger, P0.4 policy/approval service and P0.5 five-tool engineering automation slice remain NOT STARTED. A later phase cannot bypass a failed P0.1 acceptance gate.
 
 
 ## 11. Current phase and repository checkpoint — 6 December 2026

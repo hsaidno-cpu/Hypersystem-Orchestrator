@@ -19,7 +19,7 @@ The five gates below are strictly sequential. A later gate cannot compensate for
 | P0.2 — Contract freeze | Freeze versioned Action, Plan, ExecutionReceipt, State, Approval and PolicyDecision contracts | One canonical schema for each entity; version rules, state transitions, positive/negative tests and compatibility mapping pass | NOT STARTED |
 | P0.3 — Durable PostgreSQL Action Ledger | Implement HSO PostgreSQL 16 models/migrations, inbox/outbox, distributed idempotency, leases/fencing and state transitions | Atomic state + outbox, duplicate/replay/concurrency/crash/recovery tests, read-back and migration rollback pass | NOT STARTED |
 | P0.4 — Policy and GOV-01 adapter | Implement A0-A3 action-risk decisions together with S0-S5 authority enforcement and exact-scope GOV-01 approval | Deny-by-default; two dimensions evaluated independently; stale, mismatched, expired, replayed and widened approvals rejected | NOT STARTED |
-| P0.5 — Non-production vertical slice | HSO FastAPI → private Kestra → isolated worker → execution receipt → HSO independent verification → HSO PostgreSQL | A real non-production run is independently read back, evidence/audit persisted, and final VERIFIED state is assigned only by HSO | NOT STARTED |
+| P0.5 — Non-production engineering automation slice | HSO FastAPI → PostgreSQL/outbox → Temporal Action Workflow → LangGraph → OpenHands disposable workspace → Dagger pipeline → Kestra operational child flow → engine-neutral receipts → HSO CP-07 independent verification → PostgreSQL read-back | One fixture run exercises all five capabilities, handles duplicates/restarts/lost receipts, and assigns VERIFIED only after independent HSO read-back | NOT STARTED |
 
 **Sequence status:** LOCKED BY OWNER.  
 **Implementation status:** NOT STARTED.  
@@ -249,7 +249,7 @@ The existing HACP CI runs did not validate the new HACP YAML registry/gates or a
 | P0.2 contract freeze | NOT STARTED |
 | P0.3 PostgreSQL ledger | NOT STARTED |
 | P0.4 policy and GOV-01 adapter | NOT STARTED |
-| P0.5 Kestra vertical slice | NOT STARTED |
+| P0.5 five-tool engineering automation slice | NOT STARTED |
 | Main / PR merge authorization | NOT GRANTED BY THIS DOCUMENT |
 | Production deployment / autonomy increase | NOT AUTHORIZED |
 

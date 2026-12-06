@@ -23,7 +23,7 @@ HACP is not a second orchestrator and does not replace the existing HSO runtime.
 1. HSMART owns the system foundation and system-level architecture.
 2. HSO owns ecosystem coordination, routing, execution authority, capability eligibility, state transitions, and closure.
 3. HACP is an HSO core subsystem, not a separate plugin, product, or competing source of truth.
-4. Kestra is a replaceable workflow execution backend. It has no HSO policy, approval, capability-identity, or final-verification authority.
+4. Temporal is the primary durable Action workflow runtime, but has no HSO business-state, policy, GOV-01 approval, capability-identity or final-verification authority. LangGraph, OpenHands, Dagger and Kestra are bounded, replaceable child capabilities.
 5. GOV-01 remains the human approval authority for policy-defined consequential actions, including protected repository changes, production releases, permission expansion, ruleset changes, credential activation, and autonomy increases.
 6. Mission Control is the self-hosted-by-default operator interface and read model. It is not a policy authority; all commands pass through the HSO API.
 7. A catalog record is not a live capability. Activation requires a named adapter, exact scope, least-privilege authorization, a successful capability probe, an invocation receipt, and independent verification.
@@ -54,7 +54,7 @@ No global bidirectional overwrite is allowed. A connected service remains author
 
 The ownership and execution chain is deliberately asymmetric:
 
-**HSMART foundation → HSO / HACP control plane → Kestra execution engine → execution ecosystem.**
+**HSMART foundation → HSO / HACP control plane → Temporal Action Workflow → bounded specialist and operational engines → execution ecosystem.**
 
 - **HSMART** owns the system foundation, architecture principles and cross-system governance.
 - **HSO / HACP** owns policy, decisions, capability eligibility, Action identity, approval state, canonical operational state, verification and closure.
@@ -180,7 +180,7 @@ HACP API, intake, source reconciler, route arbiter, plan compiler, policy gate, 
 
 ### Plane B — workflow orchestration
 
-Kestra OSS is the first proposed backend for schedules, event triggers, declared flows, retries and bounded worker dispatch. A narrow HSO adapter translates approved HSO action envelopes into backend executions and maps their completion into HSO execution receipts. The backend is replaceable. A local sandbox adapter remains available for bootstrap and deterministic testing.
+Temporal is the primary durable runtime for the parent HACP Action lifecycle. Workflow code must be deterministic; database, network, model/LLM and child-engine I/O run in Activities. Temporal workflow history is execution metadata, not the canonical Action Ledger. LangGraph, OpenHands, Dagger and Kestra run only as bounded child Activities or executions and return normalized receipts. A local sandbox adapter remains available for deterministic bootstrap and tests.
 
 ### Plane C — execution and data
 
@@ -201,7 +201,7 @@ Provider-neutral adapters connect GitHub, Notion, Supabase, Hugging Face, Codex/
 
 ### Plane E — state, evidence and provenance
 
-HSO-owned PostgreSQL 16 is the canonical durable operational store for Action Ledger, governance state, capability registry, policy versions, canonical audit and lifecycle status. HACP uses transactional state changes, outbox publication, inbox deduplication, distributed idempotency, execution receipts, evidence references and policy versions. Kestra's own database stores workflow/execution internals only and is never a second business source of truth. Supabase remains a domain data service, not the HACP ledger. GitHub remains canonical for code and CI; Notion remains the human-readable decision and project-control layer.
+HSO-owned PostgreSQL 16 is the canonical durable operational store for Action Ledger, governance state, capability registry, policy versions, canonical audit and lifecycle status. Temporal history, LangGraph checkpoints, OpenHands workspace/conversation state, Dagger cache/artifacts and Kestra persistence remain bounded engine-domain stores and never become a second HSO business source of truth. Supabase remains a domain data service, not the HACP ledger. GitHub remains canonical for code and CI; Notion remains the human-readable decision and project-control layer.
 
 ### Plane F — observability and operations
 
@@ -462,7 +462,7 @@ Gates are sequential evidence thresholds, not feature labels. HACP cannot self-p
 - **P0.2 Contract freeze:** freeze Action, Plan, ExecutionReceipt, State, Approval and PolicyDecision contracts, including canonical digests and negative tests.
 - **P0.3 Foundational durable ledger:** establish the minimum HSO PostgreSQL 16 Action Ledger, transactional inbox/outbox, pre-dispatch Action claim, stable idempotency, lease/fencing and durable state transition needed by the first slice.
 - **P0.4 Foundational policy and approval:** enforce A0–A3, S0–S5 and G0–G5 as orthogonal dimensions; implement exact-scope GOV-01 approval binding and durable one-time nonce consumption for the first slice.
-- **P0.5 Verified non-production slice:** run HSO FastAPI → private Kestra → isolated worker → execution receipt → independent HSO target read-back → PostgreSQL audit/state read-back. The minimum independent verifier is a F0 prerequisite, not deferred to P1.
+- **P0.5 Verified non-production slice:** run HSO FastAPI → HSO PostgreSQL/outbox → Temporal Action Workflow → LangGraph → OpenHands disposable workspace → Dagger validation pipeline → Kestra operational child flow → engine-neutral receipts → independent HSO target read-back → PostgreSQL audit/state read-back. The five-tool composition is a non-production, non-merge fixture. The minimum independent verifier is a F0 prerequisite, not deferred to P1.
 - **F0 acceptance:** every P0.1–P0.5 gate passes in order with exact-SHA evidence. P0.1 remains BLOCKED and P0.2–P0.5 remain NOT STARTED until their own evidence is accepted.
 
 ### P1 — Persistent HACP Core
@@ -527,7 +527,7 @@ Acceptance requires a reproducible test transcript and exact source commit. A mo
 | Decision | Chosen direction | Alternatives considered | Rationale |
 |---|---|---|---|
 | HACP ownership | HSO core subsystem | Separate orchestrator product | Avoid split authority and duplicate state |
-| First workflow engine | Kestra OSS, private network | Temporal, Windmill, Activepieces | Workflow-oriented backend with Apache-2.0 engine; replaceable adapter |
+| Primary Action lifecycle engine | Temporal Server + Temporal Python SDK | Kestra as parent Action lifecycle engine | Durable long-running workflow coordination, signals, timers and replay; HSO ledger and policy remain authoritative |
 | Service architecture | Modular monolith first | Sixteen microservices | Reduce deployment and operational complexity |
 | Durable state | PostgreSQL 16 | Runner-local SQLite | Transactional shared state, leases and outbox |
 | Event delivery | PostgreSQL outbox first | Immediate NATS deployment | Avoid premature broker dependency |
