@@ -1,7 +1,7 @@
 # HACP Implementation Roadmap
 
 **Document ID:** HSO-ROADMAP-HACP-001  
-**Version:** 1.5.0  
+**Version:** 1.6.0  
 **Status:** PROPOSED / NOT-IMPLEMENTED  
 **Parent architecture:** HSO-ARCH-HACP-001  
 **Approval authority:** GOV-01
@@ -131,3 +131,36 @@ The minimum durable Action claim/idempotency, policy/approval with durable nonce
 ### Acceptance boundary
 
 F0 is not closed. No P0 gate is promoted by this roadmap revision. No merge, database provisioning/migration, credential change, deployment or autonomy increase is authorized by this documentation update.
+
+## 12. Engineering automation stack adoption — 6 December 2026
+
+This addendum is governed by ADR HACP-ENGINEERING-AUTOMATION-STACK-ADOPTION-001. It supersedes the Kestra-primary P0.5 sequence described in earlier sections while preserving historical records.
+
+### Revised F0 and P0.5 scope
+
+F0 continues to close P0.1–P0.5 strictly sequentially. P0.5 now proves the following non-production path:
+
+1. HSO FastAPI validates the request and commits Action, Plan, PolicyDecision, idempotency claim and transactional outbox in HSO PostgreSQL.
+2. The dispatcher starts exactly one Temporal Action Workflow using a stable Workflow ID derived from Action ID and Plan revision. A lost start response is reconciled by querying that ID.
+3. LangGraph runs a bounded cognitive graph with persistent PostgreSQL checkpointing. Its output is a proposal, not authorization.
+4. OpenHands SDK/Agent Server applies a bounded patch in a disposable, rootless or equivalently isolated workspace. No protected branch, merge, deploy or production credential is available.
+5. Dagger runs pinned reproducible validation/security/SBOM steps against the immutable patch digest.
+6. A Temporal Activity invokes one harmless, version-pinned Kestra operational child flow. The initial Kestra OSS pilot is colocated; remote workers are blocked until secure transport and worker identity are proven.
+7. Each child adapter returns a normalized receipt bound to Action, Plan, capability/source/adapter version, correlation, attempt and input/output digests.
+8. HSO CP-07 independently reads back the target and evidence. Only HSO may assign VERIFIED and later CLOSED.
+
+Temporal owns the parent Action retry lifecycle. Child engine retries must be disabled or tightly bounded to avoid retry multiplication. Before every retry, adapters reconcile the existing workflow/child execution by stable correlation. An ambiguous outcome becomes OUTCOME_UNKNOWN and is quarantined; blind resubmission is prohibited.
+
+### Dependencies and gate order
+
+- P0.1 baseline and dependency acceptance remains a prerequisite.
+- P0.2 freezes the canonical HACP entity contracts plus the Engineering Automation Envelope, Receipt and Capability Probe contracts.
+- P0.3 implements HSO PostgreSQL Action Ledger, transactional inbox/outbox, idempotency, leases/fencing and durable workflow correlation.
+- P0.4 implements A0–A3, S0–S5 and G0–G5 policy, exact-scope GOV-01 approval and durable nonce replay defense.
+- Only then may P0.5 run the non-production five-capability fixture.
+
+### Adoption status
+
+The five tools remain PROPOSED / NOT INSTALLED / NOT CONFIGURED / NOT VERIFIED. Upstream SHA values in the source/license manifest are immutable audit snapshots, not qualified release pins. Recursive license review, dependency lock, SBOM, vulnerability scan, provenance and adapter tests are required before runtime qualification.
+
+P0.1 remains BLOCKED; P0.2–P0.5 remain NOT STARTED. The revised design does not authorize infrastructure provisioning, credentials, migration, merge, deployment, production write or autonomy expansion.

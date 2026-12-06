@@ -1,7 +1,7 @@
 # HSO Autonomous Control Plane (HACP)
 
 **Document ID:** HSO-ARCH-HACP-001  
-**Version:** 1.3.0  
+**Version:** 1.4.0  
 **Status:** PROPOSED / ARCHITECTURE-ONLY / NOT-IMPLEMENTED  
 **Owner:** HSMART–HSO Architecture  
 **Human authority:** GOV-01  
@@ -633,3 +633,36 @@ This checkpoint supersedes earlier moving refs and phase descriptions while pres
 F0 = closure of P0.1–P0.5. P1–P6 are the subsequent implementation phases defined in §15. The minimum PostgreSQL Action Ledger, policy/approval foundation and independent verifier remain mandatory F0 acceptance prerequisites. P1 expands the durable core; P4 expands approval/recovery assurance. Neither may be used to defer the minimum F0 controls.
 
 **Disposition:** F0 remains OPEN / NOT ACCEPTED. No P0 gate is promoted by this documentation update.
+
+## 22. Engineering automation stack adoption addendum — 6 December 2026
+
+This addendum is governed by ADR HACP-ENGINEERING-AUTOMATION-STACK-ADOPTION-001 and supersedes conflicting engine-selection and P0.5-topology statements in earlier sections without deleting their historical rationale or checkpoints.
+
+### Responsibility allocation
+
+- HSO/HACP remains the only authority for Action identity, Plan, PolicyDecision, GOV-01 Approval, capability eligibility, canonical lifecycle state, independent verification, audit and closure.
+- Temporal is the primary durable parent Action workflow runtime. It coordinates timers, signals, cancellation, replay and Activities. Workflow history is engine metadata, not the HSO Action Ledger.
+- LangGraph executes bounded cognitive graphs inside an Activity and returns schema-validated proposals and persistent checkpoints only.
+- OpenHands Software Agent SDK/Agent Server performs bounded engineering tasks in disposable isolated workspaces and returns patch artifacts only. OpenHands Automation Server is not selected as HACP scheduler or dispatcher.
+- Dagger executes reproducible build, test, security and SBOM pipelines against immutable source and pipeline digests.
+- Kestra is retained as a federated operational/data/integration child-workflow engine, normally invoked from a Temporal Activity. It does not own the parent Action lifecycle.
+
+### Revised topology
+
+HSMART foundation → HSO/HACP control plane → HSO PostgreSQL transactional outbox → Temporal Action Workflow → LangGraph/OpenHands/Dagger/Kestra bounded Activities → engine-neutral receipts → HSO CP-07 independent target read-back → HSO PostgreSQL audit/state.
+
+Temporal is the primary lifecycle orchestrator, not a competing business control plane. All external I/O, database access, model calls and child-engine operations occur in Activities. Temporal Activities may be retried; each side-effecting Activity must reconcile by stable external correlation and use the HSO idempotency key before any repeat submission.
+
+### Revised P0.5
+
+P0.5 must prove one disposable non-production engineering task across the five named capabilities: LangGraph proposal, OpenHands patch generation, Dagger reproducible validation, one harmless Kestra operational child flow, and Temporal durable lifecycle orchestration. HSO must independently read back the actual artifact and all associated evidence before it can assign VERIFIED or CLOSED. The detailed protocol and failure matrix are in docs/HACP-P0.5-ENGINEERING-AUTOMATION-PILOT-DESIGN.md.
+
+### Kestra OSS transport constraint
+
+The initial Kestra OSS pilot profile is colocated single-process/standalone execution. Remote/distributed OSS workers remain blocked until encrypted worker-controller transport, worker identity/authentication and revocation are independently demonstrated. Basic authentication alone is not transport encryption; do not assume Enterprise-only mTLS/JWT worker identity or worker-group routing is available in OSS.
+
+### Adoption and acceptance status
+
+The HSAR registry records all five capabilities as PROPOSED. Source repository commit snapshots are for provenance only, not release qualification, installation evidence or production dependency pins. Recursive dependency license review, SBOM, vulnerability scanning, provenance and exact-head CI remain required.
+
+This addendum is PROPOSED / GOV-01 RATIFICATION PENDING. P0.1 remains BLOCKED; P0.2–P0.5 remain NOT STARTED. No runtime was installed, provisioned or activated. No merge, deployment, data migration, credential/permission change, production side effect or autonomy increase is authorized.

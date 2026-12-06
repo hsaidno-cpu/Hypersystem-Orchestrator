@@ -1,10 +1,10 @@
 # HACP P0 Reconciliation & Contract Freeze
 
 **Document ID:** HSO-P0-HACP-001  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **Status:** BASELINE CAPTURED / P0 ACCEPTANCE NOT PASSED  
 **Owner:** HSO / GOV-01  
-**Architecture:** HSO Autonomous Control Plane (HACP) v1.3  
+**Architecture:** HSO Autonomous Control Plane (HACP) v1.4  
 **Inspection date:** 2026-12-06
 
 > This document locks the order and evidence required for HACP P0. It records a read-only reconciliation snapshot. It does not authorize merge, production changes, credential provisioning, Kestra deployment, or autonomy expansion.
@@ -562,3 +562,28 @@ The exact PR #70 head above is the source head approved for this review-hardenin
 The five inline review threads were re-read on the approved source head. The five actionable findings above have corresponding documentation changes in the four files scoped by Action `HACP-F0-PR70-REVIEW-HARDENING-20261206-001`. Advisory cutover-marker and authority-ratification observations are also addressed in the data-authority decision.
 
 This checkpoint is a change record, not an acceptance claim. The resulting PR head must pass applicable exact-head CI and receive a fresh technical review. PR #70 remains OPEN / DRAFT / NOT MERGED; F0/P0.1 remains BLOCKED; P0.2–P0.5 remain NOT STARTED. No database host was provisioned, no data was exported or migrated, no authority was switched, no credentials were changed, and no deployment or autonomy increase occurred.
+
+## 26. Engineering automation stack adoption and P0.5 revision — 6 December 2026
+
+This append-only addendum supersedes the Kestra-primary P0.5 design in §§1 and 9. Earlier content remains historical evidence and is not deleted.
+
+### Decision
+
+- Temporal owns the durable parent HACP Action workflow and its timers, signals, cancellation, replay and Activity orchestration. It does not own HSO business state, policy, approval, verification or closure.
+- LangGraph owns bounded cognitive graph execution and returns validated proposals/checkpoints only.
+- OpenHands SDK/Agent Server owns bounded software-agent execution in disposable workspaces and returns patch artifacts only. OpenHands Automation Server is not selected as HACP scheduler.
+- Dagger owns reproducible engineering build/test/security/SBOM pipelines against immutable input digests.
+- Kestra owns federated operational/data/integration child flows only. The initial OSS pilot uses colocated execution; remote worker channels remain blocked until transport encryption and worker identity are proven.
+- HSO remains the only Action, PolicyDecision, Approval, canonical state, verification and closure authority. HSO PostgreSQL 16 remains the planned canonical ledger; no physical target is yet selected or provisioned.
+
+### Package contents
+
+The proposal package contains ADR-001, HSAR capability registry, source/license manifest, adapter contracts, JSON schemas, STRIDE threat model and a detailed non-production P0.5 pilot design. All five capabilities remain PROPOSED. Upstream SHAs are source snapshots, not release pins or installation proof; transitive license review, SBOM, vulnerability scan, provenance and exact-head CI remain required.
+
+### Exact baseline and acceptance boundary
+
+- Source base: PR #70 HACP branch head 666f1a92765170e520316fe48dd597ffbe38fa10.
+- Main base for the dependency stack: bab0665e817487f68274cb6dc93b15be6bef9440.
+- Adoption package branch: feat/hacp-engineering-automation-stack-adoption-001.
+- GOV-01 ratification: PENDING until a new Action approval is bound to the final exact head, changed-file set, scope digest, evidence, expiry and one-time nonce.
+- P0.1 remains BLOCKED; P0.2–P0.5 remain NOT STARTED. No software is installed, no infrastructure provisioned, no data migrated, no credentials changed, no merge/deployment performed, and no autonomy level increased.

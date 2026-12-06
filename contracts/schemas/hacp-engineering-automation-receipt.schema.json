@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hso.local/contracts/hacp-engineering-automation-receipt.schema.json",
+  "title": "HACP Engineering Automation Execution Receipt",
+  "description": "Engine-neutral evidence receipt. Receipt is not an HSO verification or closure decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "receipt_id",
+    "action_id",
+    "plan_id",
+    "plan_revision",
+    "plan_digest",
+    "correlation_id",
+    "idempotency_key",
+    "capability_id",
+    "capability_version",
+    "source_commit",
+    "adapter_id",
+    "adapter_version",
+    "engine_id",
+    "engine_execution_id",
+    "attempt",
+    "worker_identity",
+    "status",
+    "input_digest",
+    "output_digest",
+    "started_at",
+    "completed_at",
+    "evidence"
+  ],
+  "properties": {
+    "contract_version": {"type": "string", "const": "1.0.0"},
+    "receipt_id": {"type": "string", "minLength": 1},
+    "action_id": {"type": "string", "minLength": 1},
+    "plan_id": {"type": "string", "minLength": 1},
+    "plan_revision": {"type": "integer", "minimum": 1},
+    "plan_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "correlation_id": {"type": "string", "minLength": 1},
+    "idempotency_key": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "capability_id": {"type": "string", "minLength": 1},
+    "capability_version": {"type": "string", "minLength": 1},
+    "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "adapter_id": {"type": "string", "minLength": 1},
+    "adapter_version": {"type": "string", "minLength": 1},
+    "engine_id": {"type": "string", "minLength": 1},
+    "engine_execution_id": {"type": "string", "minLength": 1},
+    "engine_workflow_id": {"type": ["string", "null"]},
+    "attempt": {"type": "integer", "minimum": 1},
+    "worker_identity": {"type": "string", "minLength": 1},
+    "status": {
+      "type": "string",
+      "enum": ["ACCEPTED", "RUNNING", "SUCCEEDED", "FAILED", "CANCELLED", "TIMED_OUT", "OUTCOME_UNKNOWN"]
+    },
+    "input_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "output_digest": {"type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": ["string", "null"], "format": "date-time"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "uri", "digest"],
+        "properties": {
+          "kind": {"type": "string", "minLength": 1},
+          "uri": {"type": "string", "minLength": 1},
+          "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+          "retention_class": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "signature_ref": {"type": ["string", "null"]},
+    "error_code": {"type": ["string", "null"]},
+    "error_digest": {"type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$"}
+  }
+}
