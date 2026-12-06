@@ -82,31 +82,32 @@ Detailed mappings and additional references are in `analysis/capability-reconcil
 
 ## 6. Security and reliability
 
-Twelve static findings are recorded in `analysis/security-findings.md`. Highest-risk issues include:
-- Milvus collection drop on initialization (`retriever.py:10-13`).
-- Zep thread deletion on initialization (`memory.py:28-30`).
-- `eval()` of LLM output and user input (`planning.py:41`, `tools.py:34`).
-- Resume endpoints defaulting to approved when a resume payload is absent (`resume/route.ts:135`; `langgraph.ts:994`).
-- Approval mutations lacking caller identity/ownership validation and cleanup deleting resolved records after 24 hours.
-- Per-instance `MemorySaver` plus approval persistence TODO; not proven durable.
-- Open Agent Builder declares test/script commands for paths absent from its pinned tree.
+The baseline dossier records 12 static security findings in `analysis/security-findings.md`. WP-1 adds candidate-specific deep inspection and 15 conversion items (some re-analyse the baseline findings rather than representing 15 wholly new vulnerabilities). High-priority issues include:
+- Milvus collection drop and Zep thread deletion during context-engineering-workflow initialization.
+- Open Agent Builder resume defaulting to approved when payload is missing; approval actor/owner binding and durable state are not demonstrated; resolved records are removed after 24 hours.
+- Build Code Harness uses terminal input() rather than scoped GOV-01/HACP approval and interpolates a model-controlled test path into a shell command.
+- RAG SQL Router exposes a free-form SQL text area to the demo database query path without a visible SQL policy boundary.
+- GroundX pipeline sends documents to a hosted parser, leaves temp-file cleanup unproven, and clears a named Opik dataset during evaluation.
+- Hugging Face extension contains an rm -rf link-rebuild step and a GGUF conversion script that installs packages and builds external source without an immutable upstream pin.
+- A tracked .env file contains a fake-key placeholder; no live credential was confirmed.
 
-No dynamic exploit tests, dependency CVE scan, secret scan, SBOM, container scan or host activation was performed. Findings are static, path/line-specific observations.
+Full source/license provenance is recorded in `analysis/license-and-provenance.md`. Findings are static observations; no exploit demonstration, dynamic tests, dependency CVE scan, SBOM, container scan or host activation was performed.## 7. Acceptance gates
 
-## 7. Acceptance gates
+| Gate | State | Evidence / limitation |
+|---|---|---|
+| G1 — immutable inventory and requested content extraction | **PASS (scoped)** | Exact pinned tree is complete; 118 README, 56 manifest, 20 dependency, 51 lockfile, 88 config, 43 script/tool path and 49 notebook files were fetched/read. Two notebooks are zero-byte; remaining non-text assets are indexed by SHA/size. |
+| G2 — eight-candidate decomposition | **PARTIAL** | WP-1 source-level inspection completed for eight priority candidates; no candidate installed or executed; project-level dependency/licensing and test validation still need additional evidence. |
+| G3 — capability ownership/semantic reconciliation | **PARTIAL** | High-level mapping to 28 HSO plugin identities and 15 compatibility edges exists; semantic comparison against the full HSAR skill corpus remains open. |
+| G4 — security and provenance review | **PARTIAL** | Baseline static findings plus WP-1 candidate findings and license/provenance dossier exist; full scanner suite, dependency CVE scan, license scanner, dynamic test and independent review remain NOT_RUN. |
+| G5 — runtime and benchmark verification | **NOT_RUN** | No candidate was installed or executed; no reproducible runtime benchmark, host activation or invocation receipt exists. |
 
-| Gate | State |
-|---|---|
-| G1 — complete reproducible source tree inventory | **PASS (Git tree metadata)** |
-| G2 — ownership/dependencies | **PARTIAL** |
-| G3 — semantic duplicate/compatibility | **PARTIAL** |
-| G4 — critical security findings/remediation paths | **PARTIAL** |
-| G5 — selected candidate technical validation | **NOT_RUN** |
+**Overall:** `ANALYZED_PARTIAL`. No capability from this repository is marked VERIFIED, PERFORMANCE_VALIDATED or host-accepted.## 8. Evidence artefacts and next work
 
-**No capability from this repository is marked VERIFIED.** No code was installed, imported, deployed or activated. This branch prepares an auditable proposal only; HSO `main` and HSMART `main` remain unchanged.
+- [Complete source-content extraction inventory](inventory/source-content-extraction.json) — all requested file classes, source blob SHAs, counts, notebook validity and provenance references.
+- [WP-1 candidate deep inspection](analysis/WP-1-candidate-deep-inspection.md) — eight-candidate entrypoints, dependency/data flow, risks, test status, and conversion decisions.
+- [License and provenance review](analysis/license-and-provenance.md) — root/nested license evidence and external upstream rights boundaries.
+- [Full recursive tree inventory](inventory/full-inventory.json), [capability reconciliation](analysis/capability-reconciliation.json), [baseline security findings](analysis/security-findings.md), and [reconstruction roadmap](analysis/reconstruction-roadmap.md).
 
-## 8. Next work
-
-Follow `analysis/reconstruction-roadmap.md`: complete project-level README and dependency extraction, reconcile all selected capabilities against the full HSO plugin/skill baseline, execute static security and dependency tooling in isolation, then build bounded adapter prototypes and reproducible benchmarks. GOV-01 approval is required before merge or privileged/runtime adoption.
+WP-0 requested content extraction is complete at the pinned source commit for the specified classes. WP-1 deep inspection is complete at a static/source-review level for the eight priority candidates. Next work is WP-2 semantic duplicate/ownership reconciliation against the full HSAR/HSO plugin and skill corpus; then WP-3 isolated security/license scans and negative-test design; only then may bounded WP-4 reconstruction pilots be proposed. GOV-01 approval is required before merge or privileged/runtime adoption.
 
 **NO PROCESS WITHOUT RECORD. NO PROGRESS WITHOUT EVIDENCE. NO CHANGE WITHOUT HISTORY. NO CLOSURE WITHOUT AUDIT.**

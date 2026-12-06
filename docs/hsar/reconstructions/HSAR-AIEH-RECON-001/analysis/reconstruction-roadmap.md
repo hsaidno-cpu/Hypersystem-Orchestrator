@@ -8,10 +8,10 @@ This work is registered on feature branch `hsar/aieh-recon-001-20261206` from HS
 
 | Gate | Result | Evidence / limitation |
 |---|---|---|
-| G1 — Source inventory reproducible | PASS (tree metadata) | Exact commit pinned; recursive tree not truncated; all 2,015 entries, paths, Git blob SHAs and sizes recorded. |
-| G2 — Ownership and dependencies | PARTIAL | 117 root directories inventoried; eight priority candidates decomposed; dependency and service-provider extraction for selected candidates. Remaining projects need README/manifest/dependency review. |
-| G3 — Duplicate and compatibility analysis | PARTIAL | Compared priority capabilities against HSO's 28-plugin catalogue, 15 compatibility edges, one engineering component and runtime registry. Full instruction-by-instruction semantic reconciliation remains open. |
-| G4 — Critical security findings and remediation | PARTIAL | Twelve static findings and remediation paths recorded. No full-repository secrets/dependency/SBOM/container scan or dynamic security test executed. |
+| G1 — Immutable inventory and requested content extraction | PASS (scoped) | Exact commit pinned; recursive tree is not truncated; 2,015 entries inventoried; all 118 README, 56 manifests, 20 dependency files, 51 lockfiles, 88 config files, 43 script/tool paths and 49 notebooks fetched/read. Two notebooks are zero-byte. |
+| G2 — Eight-candidate decomposition | PARTIAL | WP-1 static deep inspection completed for eight candidates. No candidate installed/executed; licensing closure, automated tests and dependency scans are not complete. |
+| G3 — Duplicate and compatibility analysis | PARTIAL | High-level overlap against 28 HSO plugin identities and 15 compatibility edges recorded. Full semantic comparison against the HSAR skill corpus remains open. |
+| G4 — Security and provenance review | PARTIAL | Baseline and WP-1 static findings plus license/provenance dossier recorded. Full secrets/SBOM/CVE/license scanning, dynamic tests and independent review remain NOT_RUN. |
 | G5 — Candidate technical validation | NOT_RUN | No selected project installed or executed; no runtime, benchmark or host-invocation receipt exists. |
 
 **Overall:** `ANALYZED_PARTIAL`. No capability from this source is marked VERIFIED.
@@ -26,16 +26,17 @@ This work is registered on feature branch `hsar/aieh-recon-001-20261206` from HS
 
 ## Work packages
 
-### WP-0 — Registry and immutable source baseline
+### WP-0 — Registry, immutable source baseline and requested content extraction — COMPLETE (scoped)
 - Register `patchy631/ai-engineering-hub` as a related external engineering reference, not a canonical plugin source.
-- Retain exact commit, branch, root MIT license reference and recursive Git tree inventory.
-- Keep it out of `catalog/hsar-som-source-attestation-manifest.json`: that manifest targets canonical child plugin packages with package identity/manifest/skill roots.
-- No git submodule and no runtime dependency.
+- Pin exact source commit and retain recursive Git tree inventory.
+- Fetch/read 118 README, 56 manifests, 20 dependency files, 51 lockfiles, 88 configuration files, 43 script/tool paths and all 49 notebook files (47 valid JSON, two zero-byte); record path, blob SHA and size in `inventory/source-content-extraction.json`.
+- Reconcile README index discrepancy; retain source license/provenance gaps in `analysis/license-and-provenance.md`.
+- Keep it out of `catalog/hsar-som-source-attestation-manifest.json`; no git submodule and no runtime dependency.
 
-### WP-1 — Complete project-level extraction
-- Read all project-root READMEs and manifests/lockfiles.
-- Extract service providers, API-key requirements, model/data downloads, local/hosted runtime assumptions and licensing references.
-- Record README link discrepancies and unindexed source projects without altering upstream facts.
+### WP-1 — Candidate deep inspection — STATIC PASS / execution NOT_RUN
+- Eight priority candidates were inspected at source level for entrypoints, dependency graph, data flows, provider boundaries, approval/auth controls, destructive operations and test structure.
+- Results are recorded in `analysis/WP-1-candidate-deep-inspection.md`.
+- No candidate was installed, executed, benchmarked or host-activated. WP-1 does not imply technical acceptance.
 
 ### WP-2 — HSAR semantic reconciliation
 - Compare candidate project capabilities against all 28 plugin identities and their skill instructions.
@@ -65,4 +66,4 @@ This work is registered on feature branch `hsar/aieh-recon-001-20261206` from HS
 
 ## Immediate next action
 
-Complete project-level README and dependency extraction, then run semantic duplicate detection against the full HSO plugin/skill baseline. Do not start framework installation or runtime activation before the security findings and ownership overlaps are reconciled.
+Complete WP-2 semantic duplicate/ownership reconciliation against the full HSO plugin and HSAR skill corpus, using exact source path/blob evidence and current canonical owner records. Do not install frameworks, activate runtimes or mark candidate capabilities VERIFIED before security/provenance closure, negative tests and independent review.
