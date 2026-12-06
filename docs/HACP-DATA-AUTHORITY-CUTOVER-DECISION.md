@@ -1,7 +1,7 @@
 # HACP Data Authority & Cutover Decision
 
 **Decision ID:** HSO-HACP-DACD-001  
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** PROPOSED / GOV-01 RATIFICATION PENDING  
 **Owner:** HSO / GOV-01  
 **Inspection date:** 2026-11-30  
@@ -143,7 +143,7 @@ This sequence is a future implementation plan, not permission to execute it.
 4. **Staging import:** load legacy Notion and only the explicitly selected Supabase operational records into staging tables on the HSO PG16 target. Do not copy unrelated Atlas, migration inventory, PRE or Auth data into the Action Ledger.
 5. **Reconciliation:** compare source/export/import record counts, per-record hashes, relations, event delivery IDs, source cursors, references and timestamps. Missing or conflicting data blocks cutover.
 6. **Shadow read:** run read-only comparison between the legacy Notion/Supabase views and HSO PostgreSQL. No dual-authoritative writes.
-7. **Cutover freeze:** create a unique cutover ID and durably record the authority epoch and migration phase in the HSO operator record; pause legacy execution-ledger writes and HACP event dispatch; drain in-flight operations; capture a final source watermark; re-export or re-read the frozen Notion ledger after writes are paused; compare every row, relation and attachment reference against the prior export; import any changed rows into staging; record final export and staging digests. Do not switch authority until the operator can prove whether the system is still in PRE_CUTOVER or has crossed the one-way authority boundary.
+7. **Cutover freeze:** pause legacy execution-ledger writes and HACP event dispatch, drain in-flight operations, record a final watermark and reconcile all events up to that watermark.
 8. **Switch authority:** enable new HACP Action writes only through HSO API to PostgreSQL. Supabase becomes projection/auxiliary only; Notion remains historical archive and governance documentation.
 9. **Post-cutover acceptance:** verify HSO PostgreSQL read-back, audit continuity, replay/deduplication, projection lag and Mission Control read-only behavior. Keep legacy systems intact through the agreed observation window.
 10. **Rollback:** before cutover, abort without changing authority. After cutover, stop intake/dispatch and recover or forward-fix from PostgreSQL backup/WAL and durable inbox/outbox. Do not silently resume writes to Notion or Supabase as a second ledger.
@@ -170,7 +170,7 @@ Until these conditions pass: P0.1 = BLOCKED; P0.2 = NOT STARTED. This decision p
 ## 8. Governance and change control
 
 - GOV-01 is the sole HSO human decision authority; no implicit second approver is introduced.
-- Every consequential operation remains blocked until the approval service actually enforces exact Action ID, repository/target, operation, base and head SHA, scope/argument digest, policy/evidence digest, expiry and durable one-time nonce consumption. A proposal or ratification record is not an executable approval receipt.
+- Every approval must bind to the exact change/Action ID, repository/target, operation, base and head SHA, scope/digest, CI/evidence digest, expiry and one-time nonce when the approval service exists.
 - A changed commit, target, migration scope, policy or evidence invalidates the earlier approval.
 - This proposal is not itself an approval receipt. No signed approval, durable nonce consumption or HACP Approval adapter is claimed.
 - Any material change to this decision requires a new version and synchronized GitHub/Notion read-back.

@@ -1,11 +1,11 @@
 # HACP P0 Reconciliation & Contract Freeze
 
 **Document ID:** HSO-P0-HACP-001  
-**Version:** 1.0.3  
+**Version:** 1.0.4  
 **Status:** BASELINE CAPTURED / P0 ACCEPTANCE NOT PASSED  
 **Owner:** HSO / GOV-01  
 **Architecture:** HSO Autonomous Control Plane (HACP) v1.1  
-**Inspection date:** 2026-11-30
+**Inspection date:** 2026-12-01
 
 > This document locks the order and evidence required for HACP P0. It records a read-only reconciliation snapshot. It does not authorize merge, production changes, credential provisioning, Kestra deployment, or autonomy expansion.
 
@@ -408,3 +408,56 @@ The proposed data split remains HSO-owned PostgreSQL 16 as the canonical ledger 
 - **P0.2–P0.5:** NOT STARTED.
 
 No merge, deployment, credential change, database migration, Kestra installation, ruleset change, permission expansion or autonomy increase is included in this checkpoint.
+
+
+## 22. Exact-head reconciliation and CI evidence — 1 December 2026
+
+This checkpoint supersedes the earlier PR head, dependency and workflow state in section 21. Prior evidence is retained as historical evidence and is not reused for a later SHA.
+
+### Current branch graph
+
+- HSO `main`: `2ef1837ab1487b0179aa7984a7a063f1c103da90`.
+- PR #69 base: exact current `main` above; head: `a4bd20b39fd17bba90ae65b680879fb5f22d7292`.
+- PR #70 base: exact PR #69 head above; the last inspected head before the latest documentation/contract refresh was `092b026da0ea5300464410ec28ba89f554e2de38`. The most recent documentation refresh is a subsequent commit and must be validated on its own exact head.
+- PR #66 remains merged at `ad2fae9a52ada358f633dcf28709a480b2af1eb4`.
+- PR #78 remains merged at `f981111c4571e2925e20fa71875e030c7275f558`; SOM operational leadership acceptance remains NOT_ACCEPTED.
+
+The dependency graph is now linear: current main → PR #69 → PR #70. The shared README/catalog history was reapplied additively. Both PRs remain OPEN / NOT MERGED. Mergeable=true is a GitHub mergeability observation, not review acceptance or GOV-01 authorization.
+
+### PR #69 exact-head evidence
+
+| Workflow | Run | Result | Evidence interpretation |
+|---|---:|---|---|
+| Catalog and distribution validation | [#46672239710](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/46672239710) | SUCCESS | Catalog/distribution validation, 260 unit/resolver tests, sandbox capability probe, dependency-ordered execution, audit verification and retry/recovery fault-injection passed |
+| HSO Mission Control synchronization | [#46672239791](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/46672239791) | SUCCESS | Event-ingestion passed; scheduled reconciliation skipped because this was an event-triggered run |
+| HSAR-SOM source attestation and performance evidence | [#46672239808](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/46672239808) | PARTIAL | Source/contract validation passed; signed-evidence collection was SKIPPED; this is not signed performance evidence or host invocation |
+| Claude Code marketplace validation | [#46672239889](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/46672239889) | SUCCESS | Structural marketplace validation only |
+| HSO Mission Control app CI | [#46672239898](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/46672239898) | FAILURE | Architecture graph freshness, type check and build passed; four browser acceptance tests failed because the expected workspace/3D/fallback/benchmark/mobile UI landmarks were not found. The server auth guard passed. This remains an independent Mission Control observatory acceptance blocker, not evidence of a failed catalog or sandbox ledger test. |
+
+Vercel Mission Control reported SUCCESS and Vercel HSO reported FAILURE for this exact PR #69 head. The P0 Remote MCP specialist invocation job remained SKIPPED. No live ESRO/HSAR skill invocation is claimed.
+
+### PR #70 pre-refresh evidence and revalidation requirement
+
+- HSO Mission Control synchronization [run #46672946003](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/46672946003) completed SUCCESS on the pre-refresh head `092b026da0ea5300464410ec28ba89f554e2de38`; the event-ingestion job passed and scheduled reconciliation was skipped as an event-triggered path.
+- Vercel Mission Control reported SUCCESS; Vercel HSO reported FAILURE.
+- The latest documentation/contract refresh was committed after that run. No exact-head catalog/unit/app/contract CI or live HSAR-SOM invocation result has yet been returned for the refreshed PR #70 head. Do not infer success from PR #69's inherited tests or from the pre-refresh PR #70 head.
+- The available CodeRabbit review was bound to the previous PR #70 commit `d29f52bd80adfd0e3156985eaae2b834e5e836dc`, not this current head. It is advisory stale-head evidence, not a formal current-head review.
+
+### Responsibility and SOM interface update
+
+The responsibility matrix now assigns HSO/HACP final Action, policy, accepted route, Plan, dispatch, verification and closure authority; PRE/RPEDS roadmap lifecycle; HSAR core anatomy/evidence intelligence; SOM advisory leadership proposals; WSO reusable workflow design; execution engines bounded execution only; Evaluator Team independent quality judgement; GOV-01 sole human approval.
+
+The proposed [HACP ↔ HSAR-SOM Integration Contract](HACP-HSAR-SOM-INTEGRATION.md) and its schema now reuse the existing HSAR-SOM `decision_receipt` schema. HSO must independently validate signature, audit anchor, task/scope/graph digest, evidence freshness, assurance thresholds and policy compatibility before accepting a proposal into a Plan. SOM's authority constants remain `NOT_GRANTED` / `UNCHANGED`. The new interface is PROPOSED, not an operational capability claim.
+
+The implementation roadmap has been reconciled to one phase system: P0.1/P0.2, then P1 persistent core, P2 SOM, P3 adapters/workers, P4 PBHA/checkpoint/recovery, P5 continuous Hyperloop and P6 multi-host operation. The former overlapping HACP P0.3–P0.5 labels are mapped into P1/P3/P4.
+
+### Current disposition
+
+- **P0.1 technical baseline:** RECONCILED.
+- **P0.1 acceptance:** BLOCKED pending formal technical review, exact-head CI for the latest PR #70 refresh, current-head app acceptance disposition, GOV-01 ratification of data authority and named HSO PostgreSQL 16 infrastructure.
+- **SOM source integration:** MERGED; operational leadership authority NOT_ACCEPTED.
+- **P0.2 contract freeze:** NOT STARTED.
+- **P1–P6:** NOT STARTED.
+- **Execution, merge, deployment and autonomy expansion:** NOT AUTHORIZED.
+
+No database migration, host provisioning, credential/ruleset change, main merge, production deployment or autonomy change occurred in this checkpoint.
