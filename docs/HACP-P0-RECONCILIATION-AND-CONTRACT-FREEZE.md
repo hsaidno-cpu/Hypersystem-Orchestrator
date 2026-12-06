@@ -1,11 +1,11 @@
 # HACP P0 Reconciliation & Contract Freeze
 
 **Document ID:** HSO-P0-HACP-001  
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **Status:** BASELINE CAPTURED / P0 ACCEPTANCE NOT PASSED  
 **Owner:** HSO / GOV-01  
-**Architecture:** HSO Autonomous Control Plane (HACP) v1.1  
-**Inspection date:** 2026-12-01
+**Architecture:** HSO Autonomous Control Plane (HACP) v1.3  
+**Inspection date:** 2026-12-06
 
 > This document locks the order and evidence required for HACP P0. It records a read-only reconciliation snapshot. It does not authorize merge, production changes, credential provisioning, Kestra deployment, or autonomy expansion.
 
@@ -281,11 +281,11 @@ Minimum synchronization receipt:
 **Acceptance invariant:** no process without a record; no progress without evidence; no change without history; no closure without audit. A change is not documentation-synchronized merely because a write API returned success; both repositories/pages must be read back and linked to the same exact source revision.
 
 
-## 13. P0.1 evidence update — 30 November 2026
+## 13. Historical P0.1 evidence update — 30 November 2026 (superseded by §25)
 
 This checkpoint supersedes the earlier moving-branch status values while preserving sections 2–12 as historical evidence.
 
-### Current refs and exact-head review
+### Refs and exact-head review at that historical checkpoint (superseded by §25)
 
 - `main` remains `bee743a3ba7c6e533b9600b5eaa8935ed8ff45c2`; it has not advanced since the #70 base snapshot.
 - PR #66 remains OPEN / DRAFT / NOT MERGED at `df8d4b05ed233f3eca332b160ebd08a3f8a1a9d2`. Catalog/distribution run [#46151131993](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/46151131993) and Mission Control sync [#46151132014](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/46151132014) succeeded. No formal GitHub review is recorded; Remote MCP invocation was skipped. Its route remains fail-closed as `BLOCKED_CAPABILITY`.
@@ -524,3 +524,41 @@ The latest architecture and roadmap source files are now:
 The canonical source for these files is the PR #70 branch. Their prior Git blob versions are preserved in Git history; no historical checkpoint is deleted or rewritten.
 
 **Disposition remains unchanged:** P0.1 technical baseline reconciled; P0.1 acceptance BLOCKED; P0.2 and P1–P6 NOT STARTED. Both PRs remain Draft and unmerged.
+
+
+## 25. PR #70 review hardening and current baseline — 6 December 2026
+
+This append-only checkpoint supersedes the moving refs and current-state assertions in earlier sections. Earlier checkpoints remain historical evidence and are not deleted or rewritten.
+
+### 25.1 Current exact repository state
+
+| Object | Exact state at review-hardening start |
+|---|---|
+| HSO `main` | `bab0665e817487f68274cb6dc93b15be6bef9440` |
+| PR #66 HSAR | CLOSED / MERGED at `ad2fae9a52ada358f633dcf28709a480b2af1eb4` |
+| PR #69 ESRO | CLOSED / MERGED; integrated result is represented by current main |
+| PR #70 HACP | OPEN / DRAFT / NOT MERGED; base `bab0665e817487f68274cb6dc93b15be6bef9440`; head `6f49183b348cda7ec8dbe5b1286f34eb9f5560c4` |
+| HSO PostgreSQL 16 target | NOT_SELECTED / NOT_PROVISIONED |
+| HACP runtime / Kestra deployment | NOT_IMPLEMENTED / NOT_CONFIGURED |
+
+The exact PR #70 head above is the source head approved for this review-hardening package. Any resulting commit creates a new head and requires exact-head CI and review revalidation. This documentation work does not merge PR #70.
+
+### 25.2 Review finding dispositions
+
+1. **Architecture phase contradiction — corrected in HACP architecture §15 and roadmap:** F0 now means closure of the locked P0.1–P0.5 sequence. Minimum ledger, policy/approval with durable nonce, and independent verifier remain F0 prerequisites. P1–P6 are subsequent expansion phases.
+2. **Final Notion row reconciliation — corrected in data-authority decision §6:** after writes are paused and in-flight work is drained, a complete frozen export and per-record digest comparison is mandatory; changed/new rows must be imported and re-compared before authority switch.
+3. **Independent verifier placement — corrected in roadmap and architecture:** the minimum independent HSO target read-back required by P0.5 is inside F0, not deferred to P1/P4. Broader verification assurance remains later hardening.
+4. **Pre-dispatch idempotency and lost-receipt recovery — corrected in roadmap:** the Action claim, stable idempotency key and outbox event are committed before dispatch; Kestra execution correlation is persisted before replay; a lost receipt is reconciled by querying the existing execution by stable external correlation key. Ambiguous outcomes become OUTCOME_UNKNOWN and are quarantined; blind resubmission is prohibited.
+5. **Stale PR #66/main references — corrected by explicit supersession:** this dated checkpoint records PR #66 as merged and current HSO main at `bab0665e817487f68274cb6dc93b15be6bef9440`. The earlier §13 values are retained only as a historical 30 November snapshot.
+
+### 25.3 Additional cutover safety decisions
+
+- Persist `cutover_id`, `authority_epoch` and `cutover_phase` as durable state. A restart must determine the handoff side from a validated database read-back, never process memory.
+- Distinguish GOV-01 ratification of the logical data-authority model from a separate exact-scope approval to execute a specific cutover. Ratification alone does not authorize write freeze, migration or authority switch.
+- Require durable nonce consumption and a rehearsed, independently verified recovery path before any cutover operation. Missing or contradictory cutover state fails closed into RECOVERY_REQUIRED.
+
+### 25.4 Exact review and acceptance boundary
+
+The five inline review threads were re-read on the approved source head. The five actionable findings above have corresponding documentation changes in the four files scoped by Action `HACP-F0-PR70-REVIEW-HARDENING-20261206-001`. Advisory cutover-marker and authority-ratification observations are also addressed in the data-authority decision.
+
+This checkpoint is a change record, not an acceptance claim. The resulting PR head must pass applicable exact-head CI and receive a fresh technical review. PR #70 remains OPEN / DRAFT / NOT MERGED; F0/P0.1 remains BLOCKED; P0.2–P0.5 remain NOT STARTED. No database host was provisioned, no data was exported or migrated, no authority was switched, no credentials were changed, and no deployment or autonomy increase occurred.
