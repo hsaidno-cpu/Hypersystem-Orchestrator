@@ -1,7 +1,7 @@
 # HACP Data Authority & Cutover Decision
 
 **Decision ID:** HSO-HACP-DACD-001  
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Status:** PROPOSED / GOV-01 RATIFICATION PENDING  
 **Owner:** HSO / GOV-01  
 **Inspection date:** 2026-11-30  
@@ -143,10 +143,15 @@ This sequence is a future implementation plan, not permission to execute it.
 4. **Staging import:** load legacy Notion and only the explicitly selected Supabase operational records into staging tables on the HSO PG16 target. Do not copy unrelated Atlas, migration inventory, PRE or Auth data into the Action Ledger.
 5. **Reconciliation:** compare source/export/import record counts, per-record hashes, relations, event delivery IDs, source cursors, references and timestamps. Missing or conflicting data blocks cutover.
 6. **Shadow read:** run read-only comparison between the legacy Notion/Supabase views and HSO PostgreSQL. No dual-authoritative writes.
-7. **Cutover freeze:** pause legacy execution-ledger writes and HACP event dispatch, drain in-flight operations, record a final watermark and reconcile all events up to that watermark.
-8. **Switch authority:** enable new HACP Action writes only through HSO API to PostgreSQL. Supabase becomes projection/auxiliary only; Notion remains historical archive and governance documentation.
-9. **Post-cutover acceptance:** verify HSO PostgreSQL read-back, audit continuity, replay/deduplication, projection lag and Mission Control read-only behavior. Keep legacy systems intact through the agreed observation window.
-10. **Rollback:** before cutover, abort without changing authority. After cutover, stop intake/dispatch and recover or forward-fix from PostgreSQL backup/WAL and durable inbox/outbox. Do not silently resume writes to Notion or Supabase as a second ledger.
+7. **Cutover freeze:** create and persist a unique `cutover_id`, current `authority_epoch`, and `cutover_phase=PRE_FREEZE` in the HSO control ledger before starting. Pause legacy Notion execution-ledger writes and HACP event dispatch; transition the marker through `WRITES_PAUSED`, drain or explicitly account for every in-flight operation, then persist `DRAINED`. Record the final source/event watermark only after the drain is proven.
+8. **Final frozen export and row-level reconciliation:** while legacy writes remain paused, export the complete Notion ledger again using a complete pagination/cursor proof. Compare every frozen source row against the staged/imported row by stable Notion page ID and canonical record digest, including property values, timestamps, relations and evidence references. Import any changed or newly discovered rows into the legacy-history namespace, then repeat the comparison until every row matches. Persist the final export manifest, row count, per-record digests and comparison report; advance the marker to `FINAL_EXPORT_VERIFIED` only on exact match. A final event watermark or event reconciliation alone is not a substitute for this row-level comparison.
+9. **Switch authority:** only after a separate exact-scope GOV-01 cutover execution approval has been validated and its nonce durably consumed, atomically advance the authority epoch and marker to `AUTHORITY_SWITCHED`; enable new HACP Action writes only through HSO API to PostgreSQL. Supabase becomes projection/auxiliary only; Notion remains historical archive and governance documentation.
+10. **Post-cutover acceptance:** verify HSO PostgreSQL read-back, audit continuity, replay/deduplication, projection lag and Mission Control read-only behavior. Advance to `POST_SWITCH_VALIDATED` only after independent checks pass. Keep legacy systems intact through the agreed observation window.
+11. **Abort and recovery:** before authority switch, an abort sets `ABORTED` and leaves the legacy authority unchanged. After switch, stop intake/dispatch and recover or forward-fix from PostgreSQL backup/WAL and durable inbox/outbox. If the persisted marker is missing, contradictory, or cannot establish which authority epoch owns writes, fail closed: stop writes and dispatch, quarantine new actions, inspect durable audit/DB state, and require GOV-01-directed recovery. Never infer the cutover side from process memory or silently resume writes to Notion/Supabase.
+
+The durable marker must be transactionally persisted and independently readable. Allowed phases are `PRE_FREEZE`, `WRITES_PAUSED`, `DRAINED`, `FINAL_EXPORT_VERIFIED`, `AUTHORITY_SWITCHED`, `POST_SWITCH_VALIDATED`, `ABORTED`, and `RECOVERY_REQUIRED`. Every transition records `cutover_id`, prior/new `authority_epoch`, actor, timestamp, source/export digest, event watermark, evidence reference and reason. A restart must resume only from a validated persisted phase; ambiguous state is a hard stop.
+
+**Authority separation:** GOV-01 ratification of this logical data-authority model is a governance decision only. It does not authorize a physical host, schema migration, final export/import, write freeze, authority switch or operational cutover. Cutover execution requires a separate approval bound to a unique Action ID, exact source/target, operation, current base/head or schema digest, cutover ID, authority epoch, frozen export manifest/digest, rehearsal evidence, scope digest, expiry and one-time nonce. The approval service and nonce-consumption store must already be durable and independently verified before any cutover write is paused or switched. No ratification may be interpreted as cutover authorization.
 
 No historical records or Supabase tables are to be deleted as part of the first cutover.
 
@@ -182,7 +187,7 @@ This decision proposal is based on read-only evidence inspected on 2026-11-30. I
 No HACP runtime, PostgreSQL 16 operational host, database migration, Kestra installation, credential change, production deployment or autonomy increase was performed.
 
 
-## 10. Evidence refresh — 1 December 2026
+## 10. Historical evidence refresh — 1 December 2026 (superseded by §11)
 
 This is a read-only control-plane reconciliation update. It does not revise or ratify the proposed authority decision.
 
@@ -194,3 +199,13 @@ This is a read-only control-plane reconciliation update. It does not revise or r
 - GOV-01 ratification of this decision remains pending. No host was selected, purchased or provisioned; no Supabase schema, credential, Edge Function or production data was changed.
 
 **Current disposition:** PROPOSED / GOV-01 RATIFICATION PENDING / PHYSICAL PG16 TARGET NOT_SELECTED / P0.1 BLOCKED. Re-enumerate the Notion and Supabase records with complete pagination and consistent snapshots before any migration plan is accepted. The 30 November counts must not be treated as a live guarantee.
+
+
+## 11. Cutover control hardening — 6 December 2026
+
+This version clarifies the final-freeze integrity boundary and restart-safe authority transition. The decision remains PROPOSED / GOV-01 RATIFICATION PENDING; this update does not ratify the model or authorize a cutover.
+
+- A final complete Notion export and row-level per-record digest comparison is mandatory after legacy writes are paused and in-flight operations are drained. Changed/new rows must be imported and re-compared before the authority switch.
+- A durable `cutover_id`, `authority_epoch`, and `cutover_phase` identify the exact side of the handoff after process interruption. A missing or contradictory marker forces `RECOVERY_REQUIRED` and stops writes/dispatch.
+- Ratification of the logical data-authority model and authorization to execute a migration/cutover are separate GOV-01 decisions. The latter requires a distinct exact-scope Action approval and durable nonce consumption after rehearsal.
+- No physical PG16 target has been selected or provisioned; no export freeze, migration, authority switch or production effect has occurred.
