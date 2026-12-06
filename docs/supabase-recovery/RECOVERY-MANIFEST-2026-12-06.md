@@ -106,6 +106,7 @@ The live readback confirmed:
 - Both Atlas views use `security_invoker=true` and have SELECT access only for `service_role`.
 - Atlas search and graph functions have EXECUTE access only for `service_role`.
 - `pre_federation_get_secret(text)` has EXECUTE for `service_role`; no `anon` or `authenticated` execution.
+- Separate P0 finding outside the Atlas tables: `authenticated` has `TRUNCATE` privilege on `public.hso_members` (RLS is enabled; authenticated INSERT/UPDATE/DELETE are false). PostgreSQL RLS does not constrain TRUNCATE. This was read back directly from live privileges and is recorded as an unresolved security blocker; no privilege was changed.
 
 These observations are snapshot evidence for 2026-12-06, not a substitute for replay and automated permission tests.
 
@@ -126,8 +127,9 @@ Before production promotion:
 2. Create a disposable PostgreSQL/Supabase target matching the production Postgres major version and required Supabase extensions.
 3. Replay all 20 migrations in exact version order into an empty target.
 4. Compare the resulting schema, routines, triggers, indexes, policies, grants and view options against the 2026-12-06 live catalog snapshot.
-5. Run Deno type checks/tests for the restored functions, then perform authenticated negative/positive tests using non-production credentials.
-6. Inspect linked migration history with the Supabase CLI before any further production migration operation. Do not run a blind `db push` or mark versions repaired without an exact mismatch report.
-7. Obtain exact GOV-01 approval bound to the PR head before merge, deploy or production migration actions.
+5. Resolve the `hso_members` authenticated TRUNCATE grant under a separately reviewed migration; retain only the intentionally required membership read permission and add a negative privilege test.
+6. Run Deno type checks/tests for the restored functions, then perform authenticated negative/positive tests using non-production credentials.
+7. Inspect linked migration history with the Supabase CLI before any further production migration operation. Do not run a blind `db push` or mark versions repaired without an exact mismatch report.
+8. Obtain exact GOV-01 approval bound to the PR head before merge, deploy or production migration actions.
 
-**Overall state: SOURCE_PATH_RECONCILED; HISTORICAL_BYTE_IDENTITY_PARTIAL; CLEAN_REPLAY_NOT_RUN; PRODUCTION_DEPLOYMENT_NOT_AUTHORIZED.**
+**Overall state: SOURCE_PATH_RECONCILED; HISTORICAL_BYTE_IDENTITY_PARTIAL; CLEAN_REPLAY_NOT_RUN; SECURITY_BLOCKER_OPEN; PRODUCTION_DEPLOYMENT_NOT_AUTHORIZED.**
