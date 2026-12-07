@@ -183,6 +183,8 @@ It consumes PVEE's approved Fact Lock and campaign brief. It may run a consisten
 | Agent Jailbreak Skill DS | Defensive AI-agent threat modeling, prompt-injection and tool-action security | General software/plugin anatomy or offensive unauthorized testing |
 | Plugin Agent Orchestrator | AI-agent lifecycle: design, build/operate, deployment, access and ecosystem | Skill/plugin source lifecycle owned by SDO |
 | AI Workflow Systems Orchestrator | Reusable workflow, SOP, project, module and orchestration architecture | Agent product lifecycle or plugin source implementation |
+| Executive Workday Orchestrator | Workday-level task, project, calendar/meeting, communication, knowledge, focus and productivity-review coordination | Generic reusable workflow architecture, AI-agent product/runtime lifecycle, plugin source engineering or independent evaluation |
+| Vibe Coding Mentor | Non-IT digital-product discovery, MVP/requirements, PRD quality and PRD-to-AI-builder prompt compilation | Universal prompt architecture (Anatomi Prompt), reference/content-to-prompt reconstruction (AI Prompt Finder), workday prompt generation (EWO), generic workflow/SOP architecture (WSO), business strategy (GrowthForge), or application execution/deployment |
 | Cortex Workbench | General knowledge-work command workbench | Business-specific OS or specialized command alias catalog |
 | CommandCraft 56 | 56 text command aliases and compact task profiles | Native slash-command UI or general case orchestration |
 | Agent Skills Atlas | Capability inventory, provenance, taxonomy and adoption maturity | Claiming every mapped skill is executable |
@@ -218,3 +220,28 @@ It consumes PVEE's approved Fact Lock and campaign brief. It may run a consisten
 It owns engineering-method intake, affected-code/context mapping, minimal-change option selection, read-only repository audit, contextual diff review, risk-based regression planning, security/reliability checks and evidence-based technical-debt/efficiency reporting.
 
 It does not own source writes, commits, pull requests, merges or releases. SDO owns the engineering lifecycle. It does not replace SKILL ANALYZER for general methodology, A.S.F.R.E.E for forensic plugin anatomy, Evaluator Team for independent judgement, AI Workflow Systems Orchestrator for reusable process architecture, or HSO for ecosystem-level arbitration. No dispatcher, installer, autonomous test runner or production runtime is included.
+
+
+## Multifunctional Fullstack Developer Orchestrator — software, IT and AI engineering domain superhead
+
+Coordinates a senior-level engineering team across fullstack product work, architecture, APIs, data infrastructure, distributed integration, cloud/platform operations, authorized IT/network systems, SRE, defensive application security, QA, modernization, developer tooling and AI/ML/LLM/MLOps.
+
+The private USER/PRIVATE v0.1.0 package has one master orchestrator plus eighteen focus-specific specialists. HSO records it as `pending_repository / NOT_IDENTIFIED`; the public HSO parent stores a metadata pointer only.
+
+**Ownership boundaries:** HSO retains ecosystem routing; HSAR retains system anatomy/evidence; SKILL ANALYZER retains general methodology; A.S.F.R.E.E retains plugin forensics; SDO retains skill/plugin source lifecycle; Evaluator Team retains independent assessment; HSAR Data Analytics retains dataset/KPI/statistical/BI conclusions; AI Workflow Systems Orchestrator retains generic workflow/SOP architecture.
+
+The eighteen specialists cover Requirements/Product; System Architecture; Frontend; Backend/API; Database/Data; Integration/Distributed Systems; Cloud/DevOps/Platform; IT/Network; SRE/Performance; Application Security; QA Automation; Modernization/Code Quality; Developer Tooling; AI/ML; LLM/Generative AI; Data/MLOps Evaluation; Release/Incident; and Technical Documentation/Governance.
+
+The HSO route is declarative only. The authenticated host adapter and exact action capability are not registered; dispatch must remain `BLOCKED_CAPABILITY` until host indexing, permissions, exact-version invocation and a host-native receipt are verified.
+
+## External Security Research Orchestrator (ESRO) — authorized external security assessment
+
+**Philosophy:** test a clearly defined external security boundary, prove the smallest meaningful impact, and preserve an evidence trail that a program reviewer can reproduce.
+
+ESRO owns the workflow for official bug bounty and authorized third-party red-team assessments limited to explicitly listed external assets: public web applications and APIs, public identity endpoints, explicitly included cloud endpoints, VPN/perimeter services, owner-supplied APKs and public software-supply-chain metadata. Its core responsibilities are written authorization and scope interpretation, target/method gatekeeping, safe validation planning, finding state management, evidence redaction, program-aligned severity reasoning and report production.
+
+It does not own generic analytical methodology (SKILL ANALYZER), independent quality judgement (Evaluator Team), package engineering or release lifecycle (SDO), plugin technical anatomy (A.S.F.R.E.E), or agent-product lifecycle (Plugin Agent Orchestrator). Evaluator Team may review a distinct report-quality artifact; it does not authorize a test or replace ESRO's finding ownership.
+
+**Hard boundary:** no internal Active Directory, lateral movement, persistence, stealth/evasion, malware, C2, phishing, social engineering, credential stuffing, password spraying, MFA fatigue, DoS, destructive changes, bulk extraction or testing third parties without written inclusion. A public endpoint, discovered credential, CNAME, CDN or provider-owned address is not automatically in scope. The scope gate must return `SCOPE_VALIDATED` before any active test.
+
+**Runtime status:** the private Plugin Creator package has 13 skills at version 0.1.1 (Plugin Creator release metadata). HSO routing is declarative; no HSO host adapter, scanner execution capability, live invocation or production runtime is claimed. A skill package is not a network scanner and does not itself confer authorization.

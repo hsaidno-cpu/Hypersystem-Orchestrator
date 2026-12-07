@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hsaidno-cpu.github.io/Hypersystem-Orchestrator/contracts/orchestrator-manifest.schema.json",
+  "title": "HSO Plugin Orchestrator Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "descriptorStandard",
+    "id",
+    "name",
+    "pluginKey",
+    "descriptorScope",
+    "package",
+    "hsoRegistration",
+    "hsarRegistration",
+    "purpose",
+    "capabilities",
+    "interfaces",
+    "source",
+    "distribution",
+    "verification",
+    "implementationLimits",
+    "integrity",
+    "governance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "descriptorStandard": {
+      "const": "HSO-PDS-1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pluginKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "descriptorScope": {
+      "enum": [
+        "CANONICAL_CHILD_PACKAGE",
+        "CENTRAL_AUDIT_SNAPSHOT",
+        "PENDING_HSO_REGISTRATION_SNAPSHOT"
+      ]
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pluginCreatorId",
+        "version",
+        "scope",
+        "discoverability"
+      ],
+      "properties": {
+        "pluginCreatorId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "releaseId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "USER",
+            "WORKSPACE",
+            "GLOBAL",
+            "UNKNOWN"
+          ]
+        },
+        "discoverability": {
+          "enum": [
+            "PRIVATE",
+            "UNLISTED",
+            "LISTED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "hsoRegistration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_REGISTERED",
+            "PROPOSED",
+            "REGISTERED",
+            "RETIRED",
+            "REGISTERED_IN_CATALOG",
+            "NOT_IN_26_ENTRY_CATALOG"
+          ]
+        },
+        "catalogRevision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proposalRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "hsarRegistration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "proposedSuperheadId"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_REGISTERED_OR_NOT_VERIFIED",
+            "PROPOSED_NOT_REGISTERED",
+            "DESCRIPTOR_PROPOSED_NOT_REGISTERED",
+            "REGISTERED",
+            "NOT_APPLICABLE_LEGACY_REDIRECT"
+          ]
+        },
+        "proposedSuperheadId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "acceptedSuperheadId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "interfaces": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Only advertise interfaces supported by package evidence. Mark unknown/unavailable interfaces explicitly."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "canonicalCommit",
+        "sourcePackageParity"
+      ],
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "canonicalCommit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+        },
+        "sourcePackageParity": {
+          "enum": [
+            "NOT_VERIFIED",
+            "MATCH",
+            "DRIFT",
+            "NOT_APPLICABLE"
+          ]
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "authority"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "authority": {
+          "type": "string"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "testFilesPresent",
+        "testFileCount",
+        "testExecution",
+        "hostIndexing",
+        "callability",
+        "liveInvocation",
+        "independentAcceptance"
+      ],
+      "properties": {
+        "testFilesPresent": {
+          "type": "boolean"
+        },
+        "testFileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "testExecution": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "PARTIAL",
+            "STALE",
+            "NOT_APPLICABLE",
+            "NOT_RUN_IN_THIS_AUDIT"
+          ]
+        },
+        "hostIndexing": {
+          "type": "string"
+        },
+        "callability": {
+          "type": "string"
+        },
+        "liveInvocation": {
+          "type": "string"
+        },
+        "independentAcceptance": {
+          "type": "string"
+        }
+      }
+    },
+    "implementationLimits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packageArchiveSha256",
+        "packageArchiveChecksumStatus"
+      ],
+      "properties": {
+        "packageArchiveSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "packageArchiveChecksumStatus": {
+          "enum": [
+            "PENDING_ARCHIVE_BYTES",
+            "PENDING",
+            "VERIFIED",
+            "FAILED",
+            "STALE"
+          ]
+        },
+        "descriptorFileChecksums": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "humanApprover",
+        "autonomousMerge",
+        "autonomousDeployment",
+        "autonomousCredentialProvisioning"
+      ],
+      "properties": {
+        "humanApprover": {
+          "const": "GOV-01"
+        },
+        "autonomousMerge": {
+          "type": "boolean"
+        },
+        "autonomousDeployment": {
+          "type": "boolean"
+        },
+        "autonomousCredentialProvisioning": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,16 @@ on:
   pull_request:
     paths:
       - "apps/mission-control/**"
+      - "contracts/architecture-graph.schema.json"
+      - "tools/validate_architecture_graph.py"
+      - "tools/build_architecture_snapshot.py"
+      - "tests/test_architecture_graph.py"
+      - "tests/test_architecture_snapshot.py"
+      - "docs/HSO-360-LIGHTWEIGHT-3D-CORE.md"
+      - "catalog/plugins.json"
+      - "catalog/repositories.json"
+      - "catalog/compatibility-matrix.json"
+      - "catalog/distribution-registry.json"
       - ".github/workflows/hso-mission-control-ci.yml"
   workflow_dispatch:
 
@@ -23,6 +33,12 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
+      - name: Validate source-backed architecture graph
+        run: |
+          cd ../..
+          python tools/build_architecture_snapshot.py --check
+          python tools/validate_architecture_graph.py
+          python -m unittest discover -s tests -p 'test_architecture*.py' -v
       - name: Install dependencies
         run: npm install --no-audit --no-fund --no-package-lock
       - name: Type check
@@ -35,3 +51,21 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co"
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_build_placeholder"
         run: npm run build
+      - name: Build browser acceptance fixture
+        run: npm run browser:build
+      - name: Install Chromium for browser acceptance
+        run: npx playwright install --with-deps chromium
+      - name: Run browser acceptance and 500-node benchmark
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3999"
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_e2e_mock_key"
+        run: npm run test:browser
+      - name: Upload browser and benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hso-360-browser-acceptance-${{ github.sha }}
+          path: |
+            apps/mission-control/test-results/
+            apps/mission-control/playwright-report/
+          if-no-files-found: warn

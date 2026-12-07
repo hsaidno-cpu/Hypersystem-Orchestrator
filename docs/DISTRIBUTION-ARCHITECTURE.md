@@ -75,22 +75,22 @@ Authorization must be enforced server-side during discovery and each tool call. 
 
 No state implies another. Each requires its own source of truth and evidence.
 
-## Initial eligibility baseline
+## Current eligibility baseline
 
-As of 23 November 2026 the 21 plugin identities map to these distribution states:
+As of 26 November 2026 the 24 plugin identities map to these distribution states. The current instruction snapshot registry contains 279 skill records across these 24 identities (capture date 2026-11-26). Source ownership states are 5 integrated submodules, 16 pending Git source identities, 2 candidates and 1 canonical redirect. The newly registered Executive Workday Orchestrator is a USER/PRIVATE package pointer with 14 private instruction files but no canonical child Git source; it remains pending_repository and snapshot_only.
 
 | State | Count |
 |---|---:|
 | review_required | 2 |
 | blocked | 2 |
 | private_source_restricted | 1 |
-| snapshot_only | 13 |
+| snapshot_only | 16 |
 | candidate_incomplete | 2 |
 | legacy_redirect | 1 |
 | **Installable** | **0** |
 
 
-People & Business Competency Academy is included in snapshot_only: the Plugin Creator package is private, no canonical child source repository or independent license clearance has been established, and no public package artifact is published. This remains non-installable and is not a host/runtime activation claim.
+People & Business Competency Academy, Ponytail Engineering System, Progressive Roadmap Evaluator and Executive Workday Orchestrator are among the snapshot_only records: each has a private or incomplete package/source boundary, no fully eligible public release artifact and unresolved release or rights evidence. EWO specifically has a verified USER/PRIVATE Plugin Creator package 0.1.0, but no canonical child source repository, independent license clearance, public artifact or host-tested adapter. It remains non-installable and is not a host/runtime activation claim.
 
 Five source submodules are pinned, but source pinning alone is insufficient for redistribution. Examples: SKILL ANALYZER has no root license identified; A.S.F.R.E.E has PolyForm Noncommercial terms requiring distribution review; Anatomi Prompt is private and has no license cleared; Video Explainer source 4.1.9 lags deployment 4.1.12; SDO has instruction-content drift despite package version 0.1.0 matching.
 
@@ -116,7 +116,9 @@ Eligibility states:
 
 ## Platform adapter strategy
 
-Targets recorded in the platform registry: ChatGPT, Claude, Gemini CLI, VS Code/GitHub Copilot and generic MCP hosts. All are currently PLANNED; host activation and runtime execution are NOT_RUN.
+Targets recorded in the platform registry: ChatGPT, Claude Code, Gemini CLI, VS Code/GitHub Copilot and generic MCP hosts. The Claude Code native marketplace/skills adapter is ADAPTER_IMPLEMENTED, while host activation and runtime execution remain NOT_RUN. ChatGPT, Gemini CLI, VS Code/GitHub Copilot and generic MCP adapters remain PLANNED. See docs/CLAUDE-CODE-ADAPTER.md.
+
+The compatibility matrix records 15 plugin handoff edges as of this snapshot. Current C2 schema and C3 mock receiver tests pass for all 15 edges in catalog validation run 45699714030; C4 host activation and C5 runtime remain NOT_RUN. This matrix does not include EWO as a plugin-to-plugin handoff; EWO has a separate private routing-contract catalogue.
 
 MCP is a common tool transport where supported, not a universal plugin package format. Native skills, agent manifests, hooks, UI, auth policies and lifecycle still need host-specific adapters. Adapter records must specify supported formats/transports, exact host/version, tool namespace mapping, auth/entitlement policy, secret references, lifecycle operations and test evidence.
 

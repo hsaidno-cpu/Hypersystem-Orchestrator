@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "catalog" / "plugins.json"
 REPOSITORIES_PATH = ROOT / "catalog" / "repositories.json"
+ENGINEERING_COMPONENTS_PATH = ROOT / "catalog" / "engineering-components.json"
 GITMODULES_PATH = ROOT / ".gitmodules"
 
 
@@ -47,11 +48,15 @@ def parse_submodules(path: Path):
 def validate():
     catalog = load_json(CATALOG_PATH)
     repo_doc = load_json(REPOSITORIES_PATH)
+    engineering_doc = load_json(ENGINEERING_COMPONENTS_PATH)
     plugins = catalog.get("plugins")
     repositories = repo_doc.get("repositories")
+    engineering_components = engineering_doc.get("components")
 
     if not isinstance(plugins, list) or not isinstance(repositories, list):
         fail("Catalog plugins and repositories must both be arrays")
+    if not isinstance(engineering_components, list):
+        fail("Engineering component catalog components must be an array")
     if len(plugins) != catalog.get("expected_plugin_count"):
         fail(f"Expected {catalog.get('expected_plugin_count')} plugin records, found {len(plugins)}")
 
@@ -72,6 +77,7 @@ def validate():
         "integrated_submodule",
         "candidate_repository",
         "pending_repository",
+        "private_repository_source",
         "canonical_redirect",
     }
 
@@ -111,10 +117,27 @@ def validate():
                 fail(f"{key}: canonical redirect must point to a registered alias_of target")
             if alias == key:
                 fail(f"{key}: alias cannot point to itself")
+        if state == "private_repository_source":
+            repo = next((r for r in repositories if r["repository_id"] == repo_id), None)
+            if repo is None:
+                fail(f"{key}: private source repository is not registered")
+            if repo.get("status") != "private_source_verified" or repo.get("visibility") != "private":
+                fail(f"{key}: private repository source must be registered and verified as private")
+            if not re.fullmatch(r"[0-9a-f]{40}", repo.get("pinned_commit", "")):
+                fail(f"{key}: private source requires a pinned 40-character commit")
+            if repo.get("package_version") != plugin.get("repository_version"):
+                fail(f"{key}: private repository version does not match catalog repository_version")
+            if repo.get("package_parity_status") != "MATCH" or not isinstance(repo.get("package_file_count"), int) or repo.get("package_file_count") < 1:
+                fail(f"{key}: private source requires a positive package file count and exact package parity evidence")
+            if repo.get("license_status") != "NOT_ASSESSED":
+                fail(f"{key}: private source license status must remain explicit")
         if not plugin.get("primary_triggers") or not plugin.get("negative_triggers"):
             fail(f"{key}: positive and negative routing triggers are required")
         if not isinstance(plugin.get("instruction_skill_count"), int) or plugin["instruction_skill_count"] < 1:
             fail(f"{key}: instruction_skill_count must be a positive integer")
+        current_skill_count = plugin.get("current_installed_skill_count")
+        if current_skill_count is not None and (not isinstance(current_skill_count, int) or current_skill_count < plugin["instruction_skill_count"]):
+            fail(f"{key}: current_installed_skill_count must be an integer >= snapshot-covered instruction_skill_count")
         snapshot_path = ROOT / plugin["instruction_snapshot_path"]
         if not snapshot_path.is_file():
             fail(f"{key}: instruction snapshot path is missing: {plugin['instruction_snapshot_path']}")
@@ -124,6 +147,8 @@ def validate():
             fail(f"{key}: candidate source must use CANDIDATE_INCOMPLETE classification")
         if state == "canonical_redirect" and plugin.get("source_classification") != "LEGACY_REDIRECT":
             fail(f"{key}: canonical redirect must use LEGACY_REDIRECT classification")
+        if state == "private_repository_source" and plugin.get("source_classification") != "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED":
+            fail(f"{key}: private repository source must disclose unassessed license/provenance status")
         if state == "integrated_submodule" and not plugin.get("source_classification", "").startswith("OFFICIAL_"):
             fail(f"{key}: integrated submodule must use an OFFICIAL source classification")
         for platform_field in ["platform_package_version", "platform_current_release_id", "platform_scope", "platform_discoverability", "platform_source_authority", "version_alignment_state", "repository_version", "version_alignment_note", "version_authority", "version_reconciliation_status", "source_sync_status"]:
@@ -151,6 +176,11 @@ def validate():
             fail(f"{key}: instruction drift must remain explicitly open")
         if parity == "MATCH" and plugin.get("source_sync_status") == "SOURCE_INSTRUCTION_DRIFT_DETECTED":
             fail(f"{key}: matching instruction state conflicts with drift status")
+        if state == "private_repository_source":
+            if parity != "MATCH" or plugin.get("source_sync_status") != "SOURCE_PACKAGE_PARITY_VERIFIED":
+                fail(f"{key}: private source requires verified Plugin Creator/Git package parity")
+            if plugin.get("instruction_source_authority") != "CANONICAL_REPOSITORY_SOURCE":
+                fail(f"{key}: private source must designate the canonical repository as instruction authority")
         for related in plugin.get("related_plugins", []):
             if related not in plugin_key_set:
                 fail(f"{key}: unknown related plugin '{related}'")
@@ -191,6 +221,70 @@ def validate():
     print("PASS: source-state, alias, relationship and repository URL consistency")
     print("PASS: every plugin has a segregated instruction snapshot/pointer and explicit routing boundaries")
     print(f"PASS: {snapshot_index['total_skill_records']} indexed skill instruction records across {len(plugins)} plugins")
+
+    component_ids = [component.get("component_id") for component in engineering_components]
+    if len(component_ids) != len(set(component_ids)):
+        fail("Duplicate engineering component_id detected")
+    for component in engineering_components:
+        component_id = component.get("component_id", "<missing>")
+        required_component_fields = [
+            "display_name", "component_class", "repository_id", "version",
+            "lifecycle_state", "acceptance_state", "runtime_state",
+            "canonical_repository", "repository_visibility", "source_branch",
+            "source_head_sha", "pull_request", "ci_evidence", "intended_systems",
+            "implementation_capabilities", "authority_boundaries", "acceptance",
+            "blockers", "prohibited_actions", "last_verified", "registration_state"
+        ]
+        for field in required_component_fields:
+            if field not in component or component[field] in (None, ""):
+                fail(f"{component_id}: engineering component is missing {field}")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", component_id):
+            fail(f"{component_id}: invalid engineering component_id")
+        repository = next((r for r in repositories if r.get("repository_id") == component["repository_id"]), None)
+        if repository is None:
+            fail(f"{component_id}: source repository is not registered")
+        if repository.get("role") != "ecosystem_integration_component_source":
+            fail(f"{component_id}: repository role must be ecosystem_integration_component_source")
+        if repository.get("full_name", "").lower() != component["canonical_repository"].lower():
+            fail(f"{component_id}: canonical repository does not match repository inventory")
+        if repository.get("visibility") != component["repository_visibility"]:
+            fail(f"{component_id}: repository visibility mismatch")
+        if not re.fullmatch(r"[0-9a-f]{40}", component["source_head_sha"]):
+            fail(f"{component_id}: source_head_sha must be a 40-character SHA")
+        if component["lifecycle_state"] not in {"PROPOSED", "IMPLEMENTATION_BASELINE", "TECHNICAL_VERIFICATION", "HOST_ACCEPTANCE", "RELEASED", "DEPRECATED"}:
+            fail(f"{component_id}: unsupported lifecycle_state")
+        if component["acceptance_state"] not in {"NOT_STARTED", "PARTIAL", "PASS", "BLOCKED", "FAIL"}:
+            fail(f"{component_id}: unsupported acceptance_state")
+        if component["runtime_state"] not in {"NOT_CONNECTED", "CONNECTED_UNVERIFIED", "VERIFIED", "BLOCKED"}:
+            fail(f"{component_id}: unsupported runtime_state")
+        pull_request = component["pull_request"]
+        if not isinstance(pull_request.get("number"), int) or not pull_request.get("url"):
+            fail(f"{component_id}: pull_request must carry an integer number and URL")
+        if pull_request.get("merged") and pull_request.get("draft"):
+            fail(f"{component_id}: a merged PR cannot remain draft")
+        ci_runs = component["ci_evidence"]
+        if not isinstance(ci_runs, list) or not ci_runs:
+            fail(f"{component_id}: at least one exact-head CI run is required")
+        for run in ci_runs:
+            if run.get("exact_head_sha") != component["source_head_sha"]:
+                fail(f"{component_id}: CI evidence does not match exact source_head_sha")
+            if run.get("conclusion") not in {"success", "failure", "cancelled", "neutral"}:
+                fail(f"{component_id}: invalid CI conclusion")
+            if not isinstance(run.get("run_id"), int) or not run.get("evidence_url"):
+                fail(f"{component_id}: CI evidence requires run_id and evidence_url")
+        acceptance_cases = component["acceptance"]
+        expected_case_ids = [f"AC-{number:02d}" for number in range(1, 11)]
+        if [case.get("id") for case in acceptance_cases] != expected_case_ids:
+            fail(f"{component_id}: exactly AC-01 through AC-10 are required in order")
+        allowed_case_states = {"PARTIAL", "PASS", "BLOCKED", "FAIL"}
+        for case in acceptance_cases:
+            if case.get("status") not in allowed_case_states or not case.get("evidence"):
+                fail(f"{component_id}: every acceptance case requires a valid status and evidence")
+        if component["runtime_state"] != "VERIFIED" and component["acceptance_state"] == "PASS":
+            fail(f"{component_id}: acceptance cannot be PASS while runtime is not VERIFIED")
+        if component["registration_state"] == "REGISTERED" and pull_request.get("draft"):
+            fail(f"{component_id}: parent catalog registration cannot be REGISTERED while source PR remains draft")
+    print(f"PASS: {len(engineering_components)} registered engineering components with exact-head evidence and explicit acceptance state")
 
     compatibility = load_json(ROOT / "catalog" / "compatibility-matrix.json")
     integration_edges = compatibility.get("integrations")

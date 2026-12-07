@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hsaidno-cpu.github.io/Hypersystem-Orchestrator/contracts/data-analytics-handoff.schema.json",
+  "title": "HSO to HSAR Data Analytics Handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "task_type",
+    "primary_owner",
+    "decision_question",
+    "authority",
+    "data_scope",
+    "privacy",
+    "requested_stages",
+    "capability_state"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "const": "plugin.data_analytics"
+    },
+    "primary_owner": {
+      "const": "hsar"
+    },
+    "decision_question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_decision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stakeholder": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approved",
+        "purpose",
+        "source_allowlist"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_allowlist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "permission_evidence_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "data_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sources",
+        "period",
+        "timezone"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "grain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "population": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "pii_policy",
+        "retention"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "RESTRICTED",
+            "UNKNOWN"
+          ]
+        },
+        "pii_policy": {
+          "enum": [
+            "NONE",
+            "MINIMIZED",
+            "MASKED",
+            "PSEUDONYMIZED",
+            "APPROVED_RAW",
+            "BLOCKED"
+          ]
+        },
+        "retention": {
+          "type": "string"
+        },
+        "residency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "metric_contract_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requested_stages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "METRIC_DESIGN",
+          "SOURCE_LINEAGE",
+          "DATA_QUALITY",
+          "PREPARATION",
+          "SEMANTIC_MODELING",
+          "EDA_STATISTICS",
+          "EXPERIMENTATION",
+          "CAUSAL_INFERENCE",
+          "PREDICTIVE",
+          "BI",
+          "DECISION_MONITORING",
+          "REPRODUCIBILITY"
+        ]
+      }
+    },
+    "acceptance_gates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "capability_state": {
+      "enum": [
+        "CAPABILITY_SPECIFIED",
+        "CAPABILITY_IMPLEMENTED_TESTED",
+        "CAPABILITY_INDEPENDENTLY_VERIFIED_PRODUCTION"
+      ]
+    },
+    "execution_receipt_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

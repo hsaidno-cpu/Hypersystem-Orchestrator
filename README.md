@@ -18,7 +18,7 @@ This is a hybrid multi-repository architecture. It is not a monorepo, does not s
 
 ## What is included now
 
-The registry contains **23 plugin identities** supplied for this ecosystem.
+The registry contains **28 plugin identities** supplied for this ecosystem.
 
 Five verified official plugin source repositories are pinned as Git submodules:
 
@@ -32,7 +32,7 @@ Five verified official plugin source repositories are pinned as Git submodules:
 
 The other plugin identities remain recorded with explicit source states. Instruction snapshots and candidate repositories are not treated as canonical distributable source packages.
 
-## The 23 registered plugins
+## The 28 registered plugins
 
 1. Video Explainer Promkes V4.1.12
 2. Skill Developer Orchestrator
@@ -57,8 +57,17 @@ The other plugin identities remain recorded with explicit source states. Instruc
 21. PVEE Promkes Super Orchestrator
 22. Progressive Roadmap Evaluator (PRE)
 23. Ponytail Engineering System
+24. Executive Workday Orchestrator
+25. Vibe Coding Mentor
+26. HSAR — HSO System Anatomy & Architecture Registry
+27. Multifunctional Fullstack Developer Orchestrator
+28. External Security Research Orchestrator (ESRO)
 
 The machine-readable identities and statuses are in [catalog/plugins.json](catalog/plugins.json).
+
+## External Security Research Orchestrator (ESRO)
+
+ESRO is a private ChatGPT Plugin Creator package for authorized external bug bounty and third-party red-team engagements. The parent repository stores metadata only; private skill bodies are not copied here. It uses a mandatory written authorization/scope gate, non-destructive validation, evidence redaction, program-first severity triage and reproducible reporting. Internal Active Directory, persistence, evasion, malware, C2, phishing, credential attacks, DoS and out-of-scope third-party testing are excluded. See [ESRO integration and operating contract](docs/EXTERNAL-SECURITY-RESEARCH-ORCHESTRATOR.md) and the [metadata-only private source pointer](plugin-instructions/external-security-research-orchestrator/SOURCE-POINTER.md).
 
 ## Distribution and cross-platform installation
 
@@ -78,7 +87,7 @@ The current change adds:
 - [Cross-platform adapter matrix](docs/PLATFORM-ADAPTER-MATRIX.md)
 - [Package and installation contracts](contracts/)
 
-**Implementation status:** this is a versioned architecture, schema, static eligibility registry and dry-run resolver baseline. No production installer, remote MCP gateway or platform adapter is implemented by this change. At the initial baseline, zero plugin packages are marked installable. The resolver returns blockers rather than pretending that registered identities or instruction snapshots are ready for installation.
+**Implementation status:** this is a versioned architecture, schema, static eligibility registry and dry-run resolver baseline. No general-purpose child-plugin production installer or remote MCP gateway is implemented. A narrow native Claude Code marketplace/skills adapter is provided separately; its host activation and runtime evidence remain NOT_RUN. At the initial baseline, zero child plugin portfolio packages are marked installable. The separate HSO Claude Code adapter is an ecosystem integration package and does not promote any child catalog record to installable. The resolver returns blockers rather than pretending that registered identities or instruction snapshots are ready for installation.
 
 Run:
 
@@ -89,9 +98,45 @@ python tools/resolve_distribution.py --manifest distribution/manifests/manifest.
 
 The resolver is plan-only. It does not download, install, enable, authorize or execute plugins. See [distribution/README.md](distribution/README.md) for the operational boundary.
 
+## Claude Code marketplace
+
+This repository exposes a native Claude Code marketplace at .claude-plugin/marketplace.json. It lists one HSO-authored integration package at integrations/claude-code/plugins/hso-ecosystem.
+
+Install from a terminal:
+
+~~~bash
+claude plugin marketplace add hsaidno-cpu/Hypersystem-Orchestrator
+claude plugin install hso-ecosystem@hso-ecosystem-marketplace
+claude plugin list
+~~~
+
+The package currently provides two skills:
+
+- /hso-ecosystem:ecosystem-audit — inspect a repository's architecture, source authority, governance and evidence state.
+- /hso-ecosystem:plugin-adapter-design — design a host-specific plugin adapter without flattening HSO's multi-repository ownership model.
+
+Validate the marketplace and plugin with the Claude Code CLI:
+
+~~~bash
+claude plugin validate .
+claude plugin validate ./integrations/claude-code/plugins/hso-ecosystem
+~~~
+
+The repository CI runs an additional standard-library structural validator. That check is not a substitute for Claude Code's own validator or a real host installation/invocation test. The adapter contains skills only: it does not ship the 27 child-plugin packages, private instruction snapshots, an MCP server, or a live HSO runtime. Those child packages retain their separate source, license and distribution gates.
+
+See [Claude Code Adapter](docs/CLAUDE-CODE-ADAPTER.md) for architecture, security boundaries and acceptance evidence.
+
 ## Ponytail Engineering System
 
 [Ponytail integration and ownership contract](docs/PONYTAIL-ENGINEERING-INTEGRATION.md). The package is USER/PRIVATE; only its metadata pointer is kept here. The upstream Ponytail repository is cited as methodology provenance, not as the derivative package's canonical source.
+
+## Engineering components
+
+Platform-level infrastructure and integration components are tracked separately from the 28 ChatGPT plugin identities in [catalog/engineering-components.json](catalog/engineering-components.json). The registry records component ownership, source repository, exact source head, CI provenance, authority boundaries and host-acceptance state. A registry entry does not imply deployment or runtime readiness.
+
+The initial HSO Obsidian Knowledge Bridge record is a **private implementation baseline** with a draft child PR. Exact-head CI has passed, but its runtime remains `NOT_CONNECTED` and all ten host acceptance criteria remain `PARTIAL` until a real Obsidian vault, Local REST API with MCP endpoint, credentials and live security tests are verified. It is an engineering component, not a plugin catalog identity or a Git submodule.
+
+See [Engineering Component Registry](docs/ENGINEERING-COMPONENT-REGISTRY.md) and [its schema](contracts/engineering-component-catalog.schema.json).
 
 ## Repository map
 
@@ -107,9 +152,9 @@ The resolver is plan-only. It does not download, install, enable, authorize or e
 - tests/ — catalog/distribution/eligibility regressions, C2/C3 contract assurance, planning and runtime recovery/security tests.
 - .github/workflows/ — automated static validation.
 
-## Complete plugin instruction vault
+## Plugin instruction registry
 
-The parent maintains an isolated instruction boundary for every registered plugin. The machine-readable index records **265 skill definitions** across 23 plugin identities. These snapshots do not merge source ownership or replace canonical plugin repositories. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
+The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The public instruction index contains 291 enumerated skill metadata records. The machine-readable `total_skill_records` count is 363, including private skill definitions represented by metadata-only pointers. ESRO contributes 13 private skill definitions; their instruction bodies and per-skill metadata are not mirrored into this public repository. Private Plugin Creator packages remain private; this repository stores only package pointers and available metadata, not private instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
 
 ## Distinct plugin positioning
 
@@ -119,6 +164,8 @@ The normative responsibility boundaries are in [PLUGIN-POSITIONING.md](architect
 - People & Business Competency Academy owns the development and evidence-based transfer of human People/Business Skills; Agent Skills Atlas owns AI capability inventory, while GrowthForge owns business-domain decisions and deliverables.
 - Evaluator Team owns independent quality judgement; SDO owns the engineering lifecycle and accepted implementation.
 - Anatomi Prompt audits/designs prompts using eight Octa-Prompt pillars; AI Prompt Finder & Creator analyzes source content and turns it into a prompt.
+- Executive Workday Orchestrator owns workday-level task, project, meeting, communication, focus and review coordination; it delegates generic workflow architecture to WSO, agent-product lifecycle to Plugin Agent Orchestrator, source engineering to SDO, independent judgement to Evaluator Team and universal prompt architecture to Anatomi Prompt.
+- Vibe Coding Mentor owns non-IT software-product discovery, PRD/MVP specification and PRD-to-AI-builder prompt compilation; its canonical source is private and HSO route selection remains blocked until a dedicated plugin host adapter is verified.
 - Photo Fixer owns general photo editing; Master Photo Restoration is reserved for restoration of old/damaged photographs.
 - GODEX owns audio/voice-over truth and post; Motion Graphic owns general visual-first animation; PVEE owns health communication truth/governance; Video Explainer owns the technical production engine after PVEE approval.
 
@@ -128,7 +175,7 @@ Plugin Creator package versions, canonical Git source versions and embedded skil
 
 ## Source inventory
 
-Five official source repositories are pinned, two candidate/incomplete sources are tracked, fifteen identities remain pending canonical source identification and one identity is a legacy redirect. The catalog is 23 identities total; see the [UEDE HSO capability audit](architecture/UEDE-HSO-CAPABILITY-AUDIT-2026-11-25.md) for the date-bound breakdown. See [SOURCE-REPOSITORY-STATUS.md](docs/SOURCE-REPOSITORY-STATUS.md). An instruction snapshot is not a canonical source repository.
+Five official source repositories are pinned, two candidate/incomplete source repositories are tracked, eighteen plugin identities remain pending an accepted canonical Git source, two private source repositories are separately verified, and one identity is a legacy redirect. The new Fullstack Developer Orchestrator remains pending its own canonical repository; HSO stores a private-package pointer only. See [SOURCE-REPOSITORY-STATUS.md](docs/SOURCE-REPOSITORY-STATUS.md). An instruction snapshot is not a canonical source repository. The separate 2026-11-25, 23-identity UEDE baseline is preserved as a historical audit in [UEDE–HSO Capability Audit](architecture/UEDE-HSO-CAPABILITY-AUDIT-2026-11-25.md); its counts are not current catalog totals.
 
 ## Skill migration audit
 
@@ -176,8 +223,24 @@ Read [docs/NOTION-DOCUMENTATION.md](docs/NOTION-DOCUMENTATION.md) for the Notion
 
 ## Unified HSMART–HSO ecosystem
 
-[HSMART](https://github.com/hsaidno-cpu/HSMART) and Hypersystem Orchestrator are one unified, mutually developing ecosystem with separate canonical repositories and explicit implementation boundaries. HSMART provides the shared platform foundation and accepted services; HSO provides the capability ecosystem, orchestration and engineering tools that can develop both systems. The repositories are intentionally not merged: source ownership, plugin licensing, release lifecycles and independent verification remain modular. The shared Universal Ecosystem Development Engine (UEDE) architecture and integration contract are documented in [UNIFIED-HSMART-HSO-UEDE-CONTRACT.md](architecture/UNIFIED-HSMART-HSO-UEDE-CONTRACT.md). This target architecture does not claim that UEDE or all HSMART services are deployed; integration proceeds through versioned contracts and staged acceptance.
+[HSMART](https://github.com/hsaidno-cpu/HSMART) and Hypersystem Orchestrator are one mutually developing ecosystem with separate canonical repositories and explicit implementation boundaries. HSMART owns the shared platform foundation and each service only after its own acceptance gates pass; HSO owns the capability ecosystem, canonical plugin identities/catalog, source and rights boundaries. The repositories are intentionally not merged: source ownership, licensing, release lifecycles and independent verification remain modular.
+
+UEDE is the cross-ecosystem development capability and coordination model, not a second operational control plane. HSO-owned HACP is the single operational control plane for HSO's governed policy/decision handling, dispatch, action/event lifecycle, execution state, verification/closure and recovery. HACP's operational capability projection does not replace HSO's canonical capability catalog. This is the target ownership model; it does not claim that UEDE or all HACP modules are deployed. The shared architecture and integration contract are documented in [UNIFIED-HSMART-HSO-UEDE-CONTRACT.md](architecture/UNIFIED-HSMART-HSO-UEDE-CONTRACT.md).
 
 ## License and source rights
 
 The parent repository's license governs only material authored in this repository. It does not relicense submodules, plugins or third-party assets. Each child repository's own license and usage terms continue to apply.
+
+
+## PRE–RPEDS shared roadmap DNA federation
+
+PRE Standalone and RPEDS are two first-class manifestations of one jointly evolved roadmap competency. PRE remains independently usable. RPEDS remains the native A.S.F.R.E.E roadmap workstream with its four original modules. They share R0–R9 semantics, roadmap objects, evidence, progress, gate, adaptive decision, audit, closure, learning and release contracts while keeping host-specific extensions. AFSA adapts shared capabilities to each host's SOP, authority, security, privacy and data boundaries without deleting host behavior.
+
+The HSO federation registry is catalog/pre-rpeds-federation.json. Its runtime source and operating contract are documented in docs/PRE-RPEDS-FEDERATION-AND-AUTO-SYNC.md. The Supabase registry and pre-core-federation Edge Function are deployed, but end-to-end release event delivery remains unaccepted. Plugin Creator USER/PRIVATE releases still need an authenticated publisher or scheduled polling bridge; no canonical PRE source repository or event publisher is registered. Auto-adoption remains disabled until host adapters, scoped credentials, CI, rollback and read-back are verified.
+
+
+## Proposed REA Defense Superhead
+
+A defensive TypeScript package proposal for artifact exposure audits, integrity baselines, inert canary observability, bounded MCP access, and release verification is documented in [proposals/rea-defense-orchestrator/README.md](proposals/rea-defense-orchestrator/README.md). Its descriptor is [orchestrator.manifest.json](proposals/rea-defense-orchestrator/orchestrator.manifest.json), with the required source/identity/CI/GOV-01 gates in [registration-checklist.md](proposals/rea-defense-orchestrator/registration-checklist.md).
+
+**Status: PROPOSED_REGISTRATION only.** It is not added to `catalog/plugins.json` until a canonical child repository, immutable source commit, genuine platform identity/release evidence, source-package parity, and GOV-01 approval are available.

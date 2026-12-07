@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HSO Fullstack MCP Tool Input",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "plugin_id",
+        "release_id",
+        "plugin_version",
+        "source_commit",
+        "source_scope_digest_sha256"
+      ],
+      "properties": {
+        "operation": {
+          "const": "INDEX_STATUS"
+        },
+        "plugin_id": {
+          "const": "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c"
+        },
+        "release_id": {
+          "const": "pluginrel_6b0d6893f67081919ef28ba9773b62b9"
+        },
+        "plugin_version": {
+          "const": "0.1.0"
+        },
+        "source_commit": {
+          "const": "28aae5b621bb7aa70965e5aff5f9efb1817ebeb0"
+        },
+        "source_scope_digest_sha256": {
+          "const": "5bbdebfe136cdada85fb709250ba651cc07d59f28adff02d6f24fbbf06cc4cce"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "plugin_id",
+        "release_id",
+        "plugin_version",
+        "source_commit",
+        "source_scope_digest_sha256",
+        "skill_id",
+        "skill_sha256",
+        "task_id",
+        "task_type",
+        "task",
+        "target_scope",
+        "authority",
+        "request_digest_sha256",
+        "idempotency_key",
+        "target_ref",
+        "approval_action_id",
+        "approval_nonce_sha256"
+      ],
+      "properties": {
+        "operation": {
+          "const": "INVOKE"
+        },
+        "plugin_id": {
+          "const": "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c"
+        },
+        "release_id": {
+          "const": "pluginrel_6b0d6893f67081919ef28ba9773b62b9"
+        },
+        "plugin_version": {
+          "const": "0.1.0"
+        },
+        "source_commit": {
+          "const": "28aae5b621bb7aa70965e5aff5f9efb1817ebeb0"
+        },
+        "source_scope_digest_sha256": {
+          "const": "5bbdebfe136cdada85fb709250ba651cc07d59f28adff02d6f24fbbf06cc4cce"
+        },
+        "skill_id": {
+          "type": "string",
+          "enum": [
+            "ai-ml-engineering",
+            "application-security-engineering",
+            "backend-api-engineering",
+            "cloud-devops-platform-engineering",
+            "data-mlops-evaluation-engineering",
+            "database-data-engineering",
+            "developer-experience-tooling",
+            "frontend-engineering",
+            "integration-distributed-systems",
+            "it-systems-network-engineering",
+            "llm-generative-ai-engineering",
+            "multifunctional-fullstack-developer-orchestrator",
+            "quality-test-automation-engineering",
+            "release-change-incident-engineering",
+            "requirements-product-engineering",
+            "software-modernization-code-quality",
+            "sre-reliability-performance",
+            "system-architecture-design",
+            "technical-documentation-governance"
+          ]
+        },
+        "skill_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "task_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "task": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 12000
+        },
+        "target_scope": {
+          "const": "SYNTHETIC_NON_PRODUCTION_READ_ONLY"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_digest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "approval_action_id": {
+          "const": "plugin.skill.invoke.fullstack-it-ai-engineering"
+        },
+        "approval_nonce_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  ]
+}

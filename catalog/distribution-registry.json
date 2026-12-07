@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "registry_revision": "2026-11-23",
+  "registry_revision": "2026-12-01",
   "authority": "Hypersystem-Orchestrator parent registry",
-  "plugin_count": 23,
+  "plugin_count": 28,
   "installability_rule": "Eligible only when status is installable_public or installable_private, license_status is cleared, package_artifact exists, source_commit is pinned, and target adapter has host_tested or runtime_verified evidence.",
   "selection_modes": {
     "single": "Exactly one eligible plugin.",
@@ -255,9 +255,9 @@
       "display_name": "A.S.F.R.E.E",
       "source_state": "integrated_submodule",
       "source_repository_id": "asfree",
-      "source_commit": "a5eb55db0f6c2c6126a7fbcba645caf44c660c93",
-      "source_version": "0.5.0-rc.1",
-      "platform_package_version": "0.3.2",
+      "source_commit": "f814cff8e800136a6e3a1f664b41085076f19ac8",
+      "source_version": "0.5.0-rc.2",
+      "platform_package_version": "0.5.0-rc.2",
       "distribution_status": "review_required",
       "license_status": "review_required",
       "package_artifact": null,
@@ -266,9 +266,11 @@
       "blockers": [
         "POLYFORM_NONCOMMERCIAL_TERMS_REQUIRE_DISTRIBUTION_REVIEW",
         "PACKAGE_ARTIFACT_NOT_PUBLISHED",
-        "PLATFORM_ADAPTER_NOT_HOST_TESTED"
+        "PLATFORM_ADAPTER_NOT_HOST_TESTED",
+        "RPEDS_AFSA_HOST_POLICY_PROFILE_AND_READBACK_PENDING",
+        "SOURCE_PACKAGE_BYTE_PARITY_NOT_VERIFIED"
       ],
-      "eligibility_note": "No distributable host package is released; clear all blockers before enabling installation."
+      "eligibility_note": "Canonical A.S.F.R.E.E source is pinned at 0.5.0-rc.2 (commit f814cff8e800136a6e3a1f664b41085076f19ac8). The latest Plugin Creator USER/PRIVATE package is also 0.5.0-rc.2 (release pluginrel_6b097130b520819197895298a0a0f73c). Version labels match, but byte-level source/package parity, independent release artifact attestation, host policy acceptance and runtime adoption remain unverified. The source is governed by PolyForm Noncommercial 1.0.0; no public redistribution or installable package artifact is authorized by this record."
     },
     {
       "plugin_key": "asfree-legacy",
@@ -424,23 +426,27 @@
     },
     {
       "plugin_key": "progressive-roadmap-evaluator",
-      "display_name": "Progressive Roadmap Evaluator (PRE)",
-      "source_state": "pending_repository",
-      "source_repository_id": null,
-      "source_commit": null,
-      "source_version": null,
-      "platform_package_version": "0.1.1",
-      "distribution_status": "snapshot_only",
+      "display_name": "PRE–RPEDS Shared Roadmap DNA",
+      "source_state": "private_repository_source",
+      "source_repository_id": "pre-rpeds-shared-roadmap-dna",
+      "source_commit": "98008cdf3e082fd4cc8de03e51b2863fbae8cf11",
+      "source_version": "0.1.6",
+      "platform_package_version": "0.1.6",
+      "distribution_status": "private_source_restricted",
       "license_status": "not_assessed",
       "package_artifact": null,
       "hard_dependencies": [],
       "dependency_metadata_status": "not_assessed",
       "blockers": [
-        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
-        "INSTRUCTION_SNAPSHOT_IS_NOT_A_RELEASE_PACKAGE",
+        "LICENSE_RIGHTS_NOT_ASSESSED",
+        "PRIVATE_SOURCE_NOT_PUBLICLY_DISTRIBUTABLE",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "HOST_ADAPTER_NOT_CONFIGURED",
+        "INDEPENDENT_RELEASE_ATTESTATION_NOT_COMPLETED",
+        "INSTRUCTION_SNAPSHOT_COVERS_9_OF_14_SKILL_DEFINITIONS",
         "PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE"
       ],
-      "eligibility_note": "Plugin Creator USER/PRIVATE package 0.1.1 is verified, but no canonical Git source, independently cleared distribution license or public package artifact is registered. The parent instruction bundle is a provenance snapshot, not an installable release."
+      "eligibility_note": "PRE 0.1.6 canonical source snapshot is privately registered at commit 98008cdf3e082fd4cc8de03e51b2863fbae8cf11, with 37 text package files transferred from the exact Plugin Creator release read-back. The source is still restricted: rights/redistribution have not been assessed, package artifact and independent signed release attestation are not published, host adapter acceptance is pending, and the public HSO parent deliberately retains only its historical nine-skill pointer rather than mirroring private skill content. Not installable or publicly distributable."
     },
     {
       "plugin_key": "ponytail-engineering-optimizer",
@@ -463,6 +469,125 @@
         "PLATFORM_ADAPTER_NOT_HOST_TESTED"
       ],
       "eligibility_note": "USER/PRIVATE Plugin Creator package 0.1.0 is verified. The upstream public MIT project is methodology provenance only, not a canonical source or package-wide license grant for this derivative. No public distribution artifact, independent license clearance or host-tested adapter exists."
+    },
+    {
+      "plugin_key": "executive-workday-orchestrator",
+      "display_name": "Executive Workday Orchestrator",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.1.0",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE",
+        "PACKAGE_LICENSE_NOT_INDEPENDENTLY_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "PLATFORM_ADAPTER_NOT_HOST_TESTED",
+        "INSTRUCTION_SNAPSHOT_IS_NOT_A_RELEASE_PACKAGE",
+        "LICENSE_FILE_NOT_PRESENT_IN_PLUGIN_SOURCE",
+        "ORIGINAL_SOURCE_LICENSE_AND_ATTRIBUTION_NOT_ASSESSED"
+      ],
+      "eligibility_note": "Plugin Creator USER/PRIVATE package 0.1.0 is verified, but its current file inventory has no LICENSE file and neither manifest declares a license. The README identifies a supplied workday prompt as derivation input without recording a canonical source URL or redistribution permission. No canonical child Git source, independent license clearance, public package artifact or host-tested platform adapter is registered. The public HSO parent stores metadata and a private package pointer only; this record is snapshot_only and is not installable."
+    },
+    {
+      "plugin_key": "vibe-coding-mentor",
+      "display_name": "Vibe Coding Mentor",
+      "source_state": "private_repository_source",
+      "source_repository_id": "vibe-coding-mentor",
+      "source_commit": "84214752bb298002b96f9ff1c60e16b7a09e99d7",
+      "source_version": "0.1.0",
+      "platform_package_version": "0.1.0",
+      "distribution_status": "private_source_restricted",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "LICENSE_RIGHTS_NOT_ASSESSED",
+        "PRIVATE_SOURCE_NOT_PUBLICLY_DISTRIBUTABLE",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "HOST_ADAPTER_NOT_CONFIGURED",
+        "CURSOR_BOLT_LOVABLE_RUNTIME_TESTS_NOT_RUN",
+        "INDEPENDENT_EVALUATION_NOT_COMPLETED"
+      ],
+      "eligibility_note": "Canonical private source and package parity are verified at commit 84214752bb298002b96f9ff1c60e16b7a09e99d7; package CI passed. Distribution remains restricted because no license/redistribution grant has been selected, source is private, no install artifact is published, the VCM host adapter is not configured, builder tests are NOT_RUN and independent evaluation is outstanding."
+    },
+    {
+      "plugin_key": "hsar",
+      "display_name": "HSAR — Hyperdeep Forensic System Anatomy & Architecture Registry",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.6.1",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE",
+        "PACKAGE_LICENSE_NOT_INDEPENDENTLY_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "HOST_ADAPTER_NOT_CONFIGURED",
+        "FIVE_P0_ANALYTICS_DEPENDENCIES_NOT_PROVISIONED",
+        "INDEPENDENT_RELEASE_ACCEPTANCE_NOT_COMPLETED"
+      ],
+      "eligibility_note": "Plugin Creator exact-ID read-back confirms HSAR 0.6.1 as USER/PRIVATE. The HSO public repository contains metadata-only catalog and instruction pointers; it does not mirror private instructions or establish redistribution rights. No canonical HSAR Git source repository, public install artifact, independent license clearance, authenticated HSO host adapter or provisioned P0 analytics runtime is evidenced. Keep snapshot_only and non-installable."
+    },
+    {
+      "plugin_key": "multifunctional-fullstack-developer-orchestrator",
+      "display_name": "Multifunctional Fullstack Developer Orchestrator",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.1.0",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE",
+        "PACKAGE_LICENSE_NOT_INDEPENDENTLY_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "PLATFORM_ADAPTER_NOT_HOST_TESTED",
+        "HSO_HOST_CAPABILITY_NOT_CONFIGURED"
+      ],
+      "eligibility_note": "Plugin Creator USER/PRIVATE package 0.1.0 with nineteen skill files is verified, but no canonical Git repository, redistribution clearance, HSO distribution artifact, authenticated host adapter or runtime receipt exists. The public HSO parent stores metadata and a private-package pointer only. Keep snapshot_only and non-installable."
+    },
+    {
+      "plugin_key": "external-security-research-orchestrator",
+      "display_name": "External Security Research Orchestrator (ESRO)",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.1.1",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_DISTRIBUTABLE",
+        "PACKAGE_LICENSE_AND_REDISTRIBUTION_RIGHTS_NOT_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "PLATFORM_ADAPTER_NOT_HOST_TESTED",
+        "HOST_SKILL_INDEXING_AND_INVOCATION_NOT_VERIFIED",
+        "PRIVATE_SKILL_BODIES_NOT_MIRRORED"
+      ],
+      "eligibility_note": "Plugin Creator USER/PRIVATE package 0.1.1 is verified (plugin plugins_6b0cd9f7ef1481918289d2f5376ca942, release pluginrel_6b0cdb1690c4819195b4b2fefd8a90cb). The HSO public parent stores metadata only; it does not mirror the 13 private skill bodies. No canonical child Git source, license/redistribution clearance, public package artifact, host-tested adapter or skill invocation receipt is evidenced. Keep snapshot_only and non-installable."
     }
   ]
 }

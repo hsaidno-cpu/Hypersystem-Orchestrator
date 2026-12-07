@@ -10,6 +10,10 @@ try:
     from tools import remote_mcp_responses_adapter
 except ImportError:
     import remote_mcp_responses_adapter
+try:
+    from tools import fullstack_remote_mcp_adapter
+except ImportError:
+    import fullstack_remote_mcp_adapter
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPABILITIES_PATH = ROOT / "catalog" / "hso-runtime-capabilities.json"
@@ -122,10 +126,16 @@ HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {
 def _remote_mcp_skill_invoke(workspace: Path, target_path: str, payload: dict[str, Any], context: dict[str, Any]) -> dict[str, Any]:
     return remote_mcp_responses_adapter.invoke_remote_mcp_skill(workspace, target_path, payload, context)
 
+def _fullstack_remote_mcp_skill_invoke(workspace: Path, target_path: str, payload: dict[str, Any], context: dict[str, Any]) -> dict[str, Any]:
+    return fullstack_remote_mcp_adapter.invoke_fullstack_engineering_skill(
+        workspace, target_path, payload, context
+    )
+
 HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {
     "write_text": _write_text,
     "verify_sha256": _verify_sha256,
     "remote_mcp_skill_invoke": _remote_mcp_skill_invoke,
+    "fullstack_remote_mcp_skill_invoke": _fullstack_remote_mcp_skill_invoke,
 }
 TEST_HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {"flaky_write_text": _flaky_write_text}
 TRUSTED_ADAPTERS = {
@@ -133,6 +143,7 @@ TRUSTED_ADAPTERS = {
     "verify_sha256": "builtin.python.verifier",
     "flaky_write_text": "builtin.python.test-fault-injector",
     "remote_mcp_skill_invoke": "builtin.openai.responses-remote-mcp",
+    "fullstack_remote_mcp_skill_invoke": "builtin.hso.fullstack-remote-mcp",
 }
 
 class AuditLog:
@@ -225,6 +236,17 @@ def discover_capabilities(include_test: bool = False) -> dict[str, Any]:
                     "handler": name, "test_only": False, "evidence": evidence,
                     "probe_details": probe, "probed_at": utc_now(),
                     "host": probe.get("host", "openai-responses-api"),
+                    "python": platform.python_version(), "scope": item.get("scope"),
+                })
+                continue
+            elif item.get("enabled") and (not test_only or include_test) and name == "fullstack_remote_mcp_skill_invoke":
+                probe = fullstack_remote_mcp_adapter.probe_fullstack_remote_host(probe_root)
+                status, evidence = probe.get("status", "UNAVAILABLE"), probe.get("evidence", "Fullstack MCP preflight returned no evidence")
+                actions.append({
+                    "capability_id": cap_id, "adapter_id": item["adapter_id"], "status": status,
+                    "handler": name, "test_only": False, "evidence": evidence,
+                    "probe_details": probe, "probed_at": utc_now(),
+                    "host": probe.get("host_id", fullstack_remote_mcp_adapter.HOST_ID),
                     "python": platform.python_version(), "scope": item.get("scope"),
                 })
                 continue
@@ -535,6 +557,9 @@ def execute_workflow(workflow: dict[str, Any], workspace: Path, ledger_path: Pat
                     "case_id": workflow["case_id"],
                     "approval_receipt": package.get("approval_receipt"),
                     "approval_verified": bool(action_policy.get("approval_required")),
+                    "nonce_ledger_path": str(ledger_path.with_name(
+                        ledger_path.stem + "-fullstack-host-nonces.sqlite3"
+                    )),
                 })
                 audit.emit("ACTION_RETURNED", package_id, attempt=attempt,
                     target_path=action_result.get("target_path"), output_sha256=action_result.get("sha256"),

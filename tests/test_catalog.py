@@ -18,9 +18,11 @@ class CatalogValidationTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
-        self.assertIn("PASS: 23 unique plugin identities", result.stdout)
+        catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        snapshots = json.loads((ROOT / "catalog" / "instruction-snapshots.json").read_text(encoding="utf-8"))
+        self.assertIn(f"PASS: {len(catalog['plugins'])} unique plugin identities", result.stdout)
         self.assertIn("PASS: 5 declared and pinned source submodules", result.stdout)
-        self.assertIn("PASS: 265 indexed skill instruction records", result.stdout)
+        self.assertIn(f"PASS: {snapshots['total_skill_records']} indexed skill instruction records", result.stdout)
 
     def test_private_submodule_is_declared(self):
         gitmodules = (ROOT / ".gitmodules").read_text(encoding="utf-8")
@@ -57,6 +59,7 @@ class CatalogValidationTests(unittest.TestCase):
 
     def test_package_version_planes_are_recorded_without_collapsing_source_and_deployment(self):
         catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        repositories = json.loads((ROOT / "catalog" / "repositories.json").read_text(encoding="utf-8"))
         by_key = {p["plugin_key"]: p for p in catalog["plugins"]}
         for item in catalog["plugins"]:
             self.assertTrue(item["platform_package_version"])
@@ -65,8 +68,12 @@ class CatalogValidationTests(unittest.TestCase):
             self.assertEqual(item["platform_discoverability"], "PRIVATE")
         self.assertEqual(by_key["skill-analyzer"]["repository_version"], "1.3.0")
         self.assertEqual(by_key["skill-analyzer"]["platform_package_version"], "1.0.0")
-        self.assertEqual(by_key["asfree-canonical"]["repository_version"], "0.5.0-rc.1")
-        self.assertEqual(by_key["asfree-canonical"]["platform_package_version"], "0.3.2")
+        self.assertEqual(by_key["asfree-canonical"]["repository_version"], "0.5.0-rc.2")
+        self.assertEqual(by_key["asfree-canonical"]["platform_package_version"], "0.5.0-rc.2")
+        self.assertEqual(by_key["asfree-canonical"]["instruction_skill_count"], 15)
+        asfree_source = next(r for r in repositories["repositories"] if r["repository_id"] == "asfree")
+        self.assertEqual(asfree_source["pinned_commit"], "f814cff8e800136a6e3a1f664b41085076f19ac8")
+        self.assertEqual(asfree_source["package_version"], "0.5.0-rc.2")
         self.assertEqual(by_key["video-explainer-promkes-v4-1-12"]["repository_version"], "4.1.9")
         self.assertEqual(by_key["video-explainer-promkes-v4-1-12"]["platform_package_version"], "4.1.12")
         self.assertEqual(by_key["anatomi-prompt-v3-octa-prompt"]["repository_version"], "3.0.0")
@@ -200,17 +207,47 @@ class CatalogValidationTests(unittest.TestCase):
         snapshots = json.loads((ROOT / "catalog" / "instruction-snapshots.json").read_text(encoding="utf-8"))
         pre = next(p for p in catalog["plugins"] if p["plugin_key"] == "progressive-roadmap-evaluator")
         indexed = next(p for p in snapshots["plugins"] if p["plugin_key"] == "progressive-roadmap-evaluator")
-        self.assertEqual(catalog["expected_plugin_count"], 23)
-        self.assertEqual(len(catalog["plugins"]), 23)
+        self.assertEqual(catalog["expected_plugin_count"], len(catalog["plugins"]))
         self.assertEqual(pre["plugin_creator_id"], "plugins_6b038580bc488191ac56d9e586071bfc")
-        self.assertEqual(pre["platform_package_version"], "0.1.1")
-        self.assertEqual(pre["platform_current_release_id"], "pluginrel_6b0385d7a4488191a681997c0d9ae531")
-        self.assertEqual(pre["source_state"], "pending_repository")
-        self.assertIsNone(pre["source_repository_id"])
+        self.assertEqual(pre["platform_package_version"], "0.1.6")
+        self.assertEqual(pre["repository_version"], "0.1.6")
+        self.assertEqual(pre["source_sync_status"], "SOURCE_PACKAGE_PARITY_VERIFIED")
+        self.assertEqual(pre["platform_current_release_id"], "pluginrel_6b0961f9dca08191a8af34dbb2e02881")
+        self.assertEqual(pre["source_state"], "private_repository_source")
+        self.assertEqual(pre["source_repository_id"], "pre-rpeds-shared-roadmap-dna")
+        self.assertEqual(pre["current_installed_skill_count"], 14)
+        self.assertEqual(pre["deployed_plugin_version"], "0.1.6")
+        self.assertEqual(pre["plugin_creator_current_release_id"], "pluginrel_6b0961f9dca08191a8af34dbb2e02881")
         self.assertEqual(pre["instruction_skill_count"], 9)
         self.assertEqual(indexed["skill_count"], 9)
-        self.assertEqual(snapshots["total_skill_records"], 265)
+        self.assertEqual(indexed["package_version"], "0.1.1")
+        self.assertEqual(indexed["latest_observed_package_version"], "0.1.6")
+        self.assertEqual(indexed["latest_observed_release_id"], "pluginrel_6b0961f9dca08191a8af34dbb2e02881")
+        self.assertEqual(indexed["snapshot_freshness"], "STALE_HISTORICAL_SNAPSHOT")
+        self.assertEqual(
+            snapshots["total_skill_records"],
+            sum(item.get("skill_count", 0) for item in snapshots["plugins"]),
+        )
 
+
+    def test_executive_workday_orchestrator_is_private_and_pointer_only(self):
+        catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        snapshots = json.loads((ROOT / "catalog" / "instruction-snapshots.json").read_text(encoding="utf-8"))
+        item = next(p for p in catalog["plugins"] if p["plugin_key"] == "executive-workday-orchestrator")
+        self.assertEqual(item["plugin_creator_id"], "plugins_6b073a60088081918a8958ab761cb505")
+        self.assertEqual(item["source_state"], "pending_repository")
+        self.assertIsNone(item["source_repository_id"])
+        self.assertEqual(item["instruction_skill_count"], 14)
+        self.assertEqual(item["platform_package_version"], "0.1.0")
+        self.assertEqual(item["platform_scope"], "USER")
+        self.assertEqual(item["platform_discoverability"], "PRIVATE")
+        self.assertEqual(item["source_sync_status"], "GITHUB_SOURCE_NOT_IDENTIFIED")
+        self.assertEqual(item["version_reconciliation_status"], "NOT_VERIFIED")
+
+        indexed = next(p for p in snapshots["plugins"] if p["plugin_key"] == "executive-workday-orchestrator")
+        self.assertEqual(indexed["skill_count"], 14)
+        self.assertEqual(indexed["plugin_creator_release_id"], "pluginrel_6b073a6285d481918d11cdbf1bb7643f")
+        self.assertEqual(indexed["public_mirror_status"], "POINTER_AND_METADATA_ONLY")
 
     def test_ponytail_is_private_method_specialist_not_canonical_source(self):
         catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
@@ -228,5 +265,53 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertTrue(pointer.is_file())
         self.assertIn("not mirrored", pointer.read_text(encoding="utf-8").lower())
 
+
+    def test_vibe_coding_mentor_uses_verified_private_source(self):
+        catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        snapshots = json.loads((ROOT / "catalog" / "instruction-snapshots.json").read_text(encoding="utf-8"))
+        repositories = json.loads((ROOT / "catalog" / "repositories.json").read_text(encoding="utf-8"))
+        item = next(p for p in catalog["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
+        source = next(r for r in repositories["repositories"] if r["repository_id"] == "vibe-coding-mentor")
+        indexed = next(p for p in snapshots["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
+        self.assertEqual(catalog["expected_plugin_count"], 28)
+        self.assertEqual(item["source_state"], "private_repository_source")
+        self.assertEqual(item["source_repository_id"], "vibe-coding-mentor")
+        self.assertEqual(item["source_classification"], "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED")
+        self.assertEqual(item["instruction_source_authority"], "CANONICAL_REPOSITORY_SOURCE")
+        self.assertEqual(item["repository_version"], "0.1.0")
+        self.assertEqual(item["platform_package_version"], "0.1.0")
+        self.assertEqual(item["version_alignment_state"], "SOURCE_AND_PLATFORM_MATCH")
+        self.assertEqual(item["version_reconciliation_status"], "SOURCE_VERIFIED_IN_SYNC")
+        self.assertEqual(item["source_instruction_parity_status"], "MATCH")
+        self.assertEqual(item["source_sync_status"], "SOURCE_PACKAGE_PARITY_VERIFIED")
+        self.assertEqual(item["instruction_skill_count"], 10)
+        self.assertEqual(source["visibility"], "private")
+        self.assertEqual(source["status"], "private_source_verified")
+        self.assertEqual(source["pinned_commit"], "84214752bb298002b96f9ff1c60e16b7a09e99d7")
+        self.assertEqual(source["package_file_count"], 18)
+        self.assertEqual(source["package_parity_status"], "MATCH")
+        self.assertEqual(source["license_status"], "NOT_ASSESSED")
+        self.assertEqual(indexed["skill_count"], 10)
+        self.assertEqual(indexed["source_commit"], source["pinned_commit"])
+        self.assertEqual(snapshots["total_skill_records"], 363)
+        self.assertTrue((ROOT / item["instruction_snapshot_path"]).is_file())
+
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_pre_rpeds_federation_registry_preserves_peer_manifestations(self):
+        registry = json.loads((ROOT / 'catalog' / 'pre-rpeds-federation.json').read_text(encoding='utf-8'))
+        self.assertEqual(registry['canonical_identity'], 'pre-rpeds-shared-roadmap-dna')
+        manifestations = {item['manifestation_id']: item for item in registry['manifestations']}
+        self.assertIn('pre-standalone', manifestations)
+        self.assertIn('asfree-rpeds', manifestations)
+        self.assertEqual(manifestations['pre-standalone']['kind'], 'FIRST_CLASS_MANIFESTATION')
+        self.assertEqual(manifestations['asfree-rpeds']['kind'], 'FIRST_CLASS_MANIFESTATION')
+        self.assertEqual(len(manifestations['asfree-rpeds']['retained_modules']), 4)
+        self.assertFalse(registry['adoption_policy']['default_auto_adopt_nonbreaking'])
+        self.assertEqual(registry['readiness']['status'], 'PARTIALLY_DEPLOYED')
+        self.assertEqual(registry['readiness']['release_event_test'], 'NOT_RUN')
+        self.assertEqual(registry['readiness']['edge_function_version'], 5)
+        self.assertEqual(registry['readiness']['reconciliation_endpoint'], 'DEPLOYED')
+        self.assertFalse(registry['readiness']['runtime_verified'])

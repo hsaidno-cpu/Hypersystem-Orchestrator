@@ -13,7 +13,8 @@ This amendment supersedes any interpretation that HSMART is merely an unrelated/
 
 - HSMART owns shared platform foundation services and governance.
 - HSO owns the ecosystem capability portfolio, catalog, plugin/skill/subskill/script/agent orchestration, routing and engineering capabilities.
-- UEDE is the shared autonomous development control plane that coordinates roadmap-directed development across both.
+- UEDE is the cross-ecosystem development capability and coordination model. It coordinates roadmap-directed development across both systems but is not an independent operational control plane and does not own authoritative HSO dispatch, action state or operational policy enforcement.
+- HACP is HSO's single operational control plane for governed operational policy/decision handling, dispatch, action/event lifecycle, execution state, verification/closure and recovery. Its capability projection is operational; HSO remains canonical owner of plugin/capability identities and the catalog.
 - PRE is the authoritative roadmap direction, baseline, evaluation and adaptation system.
 - HSO capabilities can be selected to implement changes in either HSO or HSMART, through scoped repository workspaces and PRs.
 - HSMART platform services support HSO through versioned, authenticated contracts as those services pass their own acceptance gates.
@@ -30,20 +31,26 @@ A wholesale merge now would:
 
 Therefore, use a hybrid/federated model. One ecosystem identity does not require one repository, one database or one deployment.
 
-## 3. UEDE responsibilities and modules
+## 3. UEDE responsibilities and HACP operational boundary
 
-UEDE coordinates:
-1. PRE roadmap read/eligibility adapter;
-2. HSO capability discovery and routing adapter;
-3. task decomposition and dependency planner;
-4. workflow controller and durable execution state;
-5. isolated engineering worker adapter (OpenHands initially);
-6. CI/test/security/quality verification coordinator;
-7. evidence and roadmap reconciliation;
-8. capability-gap detection and capability evolution proposals;
-9. policy, approval, audit and recovery guard.
+UEDE is the cross-ecosystem development capability and coordination model. It coordinates:
+1. approved PRE roadmap intake and work-eligibility interpretation;
+2. HSO capability discovery requests against the canonical HSO catalog;
+3. task decomposition, dependency mapping and plan proposals;
+4. cross-repository work-package and acceptance-criteria mapping;
+5. routing recommendations and bounded work requests to HACP;
+6. verification requirements and evidence-to-milestone mapping;
+7. reconciliation proposals across HSMART, HSO, GitHub and PRE records;
+8. capability-gap detection and capability-evolution proposals;
+9. coordination of human decision requests without creating a second approval authority.
 
-UEDE is not a new authority over PRE or HSMART security. It cannot change its own privileges, rewrite acceptance criteria, self-approve critical changes, or turn its own execution report into independent verification.
+UEDE does not own operational dispatch, durable execution state, the HSO action ledger, event processing, operational policy enforcement, credential authority or approval receipt consumption.
+
+**HACP is the single HSO-owned operational control plane.** It owns HSO operational policy/decision handling, governed dispatch, event/action lifecycle, execution state, approval-state validation, operational verification/closure and recovery. Its capability registry/projection is not a replacement for the HSO canonical plugin identity/catalog. HACP is the control-plane authority boundary, not a second ecosystem orchestrator; its architecture designation does not claim that its planned modules are fully implemented or deployed.
+
+PRE remains authoritative for roadmap objectives, baselines, acceptance criteria and transition semantics. HSMART remains authoritative for its accepted platform identity/security/policy services. HSO remains authoritative for plugin/capability identities, catalog, source pointers, rights and distribution. Neither UEDE nor HACP may rewrite those authorities.
+
+UEDE/HACP cannot change their own privileges, rewrite acceptance criteria, self-approve critical changes, or turn an agent's execution report into independent verification.
 
 ## 4. HSO capability contract
 
@@ -82,10 +89,10 @@ These are replaceable runtime integrations. They do not own HSO's canonical cata
 - A0 Observe: read-only roadmap, catalog, repository and CI observation.
 - A1 Prepare: task decomposition, execution brief, test plan and proposed changes.
 - A2 Execute: isolated branch/workspace, scoped changes, tests and draft PR.
-- A3 Controlled delivery: only pre-authorized low-risk merge/release after all required gates.
+- A3 Governed delivery preparation: prepare release candidates and evidence packages under bounded policy; it does not authorize AI merge, publication, release or deployment.
 - A4 Critical governance: human approval required for identity, access, secrets, audit, protected branches, production, destructive migrations and roadmap baseline/acceptance changes.
 
-Start at A0/A1. A2 must begin with one synthetic task and one end-to-end acceptance test. Do not enable broad autonomous merge.
+Start at A0/A1. A2 must begin with one synthetic task and one end-to-end acceptance test. AI does not merge PRs or publish/deploy releases; any merge, release or deployment remains a separate GOV-01-authorized operation under the target repository's protections.
 
 ## 8. HSO implementation obligations
 
@@ -99,7 +106,15 @@ Start at A0/A1. A2 must begin with one synthetic task and one end-to-end accepta
 
 ## 9. HSMART integration obligations
 
-HSMART remains canonical for its foundation services, policy and identity contracts. HSO/UEDE integrations must use accepted APIs and least-privilege credentials. Until a HSMART service is operational and accepted, UEDE must use an explicitly marked adapter stub/read-only mode or a separately approved temporary integration; it must not assume a planned gateway, registry, runtime, secret vault or audit service is live.
+HSMART remains canonical for its foundation services, policy and identity contracts. UEDE coordination flows and HACP operations must use accepted APIs and least-privilege credentials. Until a HSMART service is operational and accepted, integrations must use an explicitly marked adapter stub/read-only mode or a separately approved temporary interface; they must not assume a planned gateway, registry, runtime, secret vault or audit service is live.
+
+### 9.1 Canonical contract schema ownership
+
+There is exactly one canonical schema source for each contract/entity. Consumers reference and validate against that source; they must not fork, mirror or independently redefine the same contract in another repository.
+
+- The HSO workflow-plan contract remains HSO-owned and canonical at `contracts/hso-workflow-plan.schema.json`, version `1.0.0`. HSO's plan-only planner continues to use it; HSMART/UEDE must reuse it rather than create a duplicate workflow-plan schema.
+- The shared cross-ecosystem `ExecutionReceipt` interchange schema is proposed in HSMART PR #33 at `docs/contracts/uede-execution-receipt.schema.json`. Until PR #33 is reconciled and accepted, this is a proposed canonical location, not an active accepted contract. HSO/HACP will consume it for operational ingestion, validation, persistence and lifecycle without maintaining a duplicate schema in HSO.
+- Compatibility changes require a versioned migration and explicit cross-repository contract tests. A schema proposal, source file or static validation result alone does not activate the contract.
 
 ## 10. Initial acceptance path
 

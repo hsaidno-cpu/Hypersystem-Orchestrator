@@ -21,6 +21,8 @@ def validate() -> None:
     catalog = load(ROOT / "catalog" / "plugins.json")
     distribution = load(ROOT / "catalog" / "distribution-registry.json")
     platforms = load(ROOT / "catalog" / "platform-registry.json")
+    repositories_doc = load(ROOT / "catalog" / "repositories.json")
+    repositories = {item["repository_id"]: item for item in repositories_doc.get("repositories", [])}
     catalog_plugins = catalog.get("plugins", [])
     records = distribution.get("plugins", [])
     keys = [p.get("plugin_key") for p in catalog_plugins]
@@ -50,6 +52,25 @@ def validate() -> None:
             raise ValueError(f"{key}: snapshot_only requires pending_repository")
         if status == "candidate_incomplete" and source_state != "candidate_repository":
             raise ValueError(f"{key}: candidate_incomplete requires candidate_repository")
+        if source_state == "private_repository_source":
+            source = repositories.get(item.get("source_repository_id"))
+            if source is None or source.get("status") != "private_source_verified" or source.get("visibility") != "private":
+                raise ValueError(f"{key}: private repository source is not verified in the repository registry")
+            if status != "private_source_restricted":
+                raise ValueError(f"{key}: private source must remain private_source_restricted until distribution rights pass")
+            if item.get("source_commit") != source.get("pinned_commit") or not item.get("source_commit"):
+                raise ValueError(f"{key}: distribution source_commit must match the pinned private repository commit")
+            if item.get("license_status") != "not_assessed":
+                raise ValueError(f"{key}: private-source license status cannot be promoted without rights evidence")
+            if item.get("package_artifact") is not None:
+                raise ValueError(f"{key}: private restricted source cannot advertise a public package artifact")
+            required_blockers = {
+                "LICENSE_RIGHTS_NOT_ASSESSED",
+                "PRIVATE_SOURCE_NOT_PUBLICLY_DISTRIBUTABLE",
+                "HOST_ADAPTER_NOT_CONFIGURED",
+            }
+            if not required_blockers.issubset(set(item.get("blockers", []))):
+                raise ValueError(f"{key}: private source must disclose license, visibility and runtime blockers")
         if item.get("package_artifact") is not None and status not in ELIGIBLE:
             raise ValueError(f"{key}: non-installable record cannot advertise a package artifact")
     adapters = platforms.get("adapters", [])
@@ -60,8 +81,32 @@ def validate() -> None:
     for adapter in adapters:
         if adapter.get("adapter_status") not in allowed:
             raise ValueError(f"{adapter.get('target_id')}: invalid adapter_status")
-        if adapter["adapter_status"] == "planned" and (adapter.get("host_activation_test") != "NOT_RUN" or adapter.get("runtime_execution_test") != "NOT_RUN"):
-            raise ValueError(f"{adapter.get('target_id')}: planned adapter cannot claim completed tests")
+        status = adapter["adapter_status"]
+        activation = adapter.get("host_activation_test")
+        runtime = adapter.get("runtime_execution_test")
+        if status in {"planned", "adapter_implemented"} and (activation != "NOT_RUN" or runtime != "NOT_RUN"):
+            raise ValueError(f"{adapter.get('target_id')}: {status} adapter cannot claim host/runtime tests")
+        if status == "host_tested" and (activation != "PASS" or runtime != "NOT_RUN"):
+            raise ValueError(f"{adapter.get('target_id')}: host_tested requires host PASS and runtime NOT_RUN")
+        if status == "runtime_verified" and (activation != "PASS" or runtime != "PASS"):
+            raise ValueError(f"{adapter.get('target_id')}: runtime_verified requires host and runtime PASS")
+        if status == "adapter_implemented":
+            scope = adapter.get("implementation_scope")
+            evidence = adapter.get("implementation_evidence")
+            if not isinstance(scope, str) or not scope.strip():
+                raise ValueError(f"{adapter.get('target_id')}: adapter_implemented requires implementation_scope")
+            if not isinstance(evidence, list) or not evidence:
+                raise ValueError(f"{adapter.get('target_id')}: adapter_implemented requires implementation_evidence")
+            for relative_path in evidence:
+                if not isinstance(relative_path, str) or not relative_path.strip():
+                    raise ValueError(f"{adapter.get('target_id')}: implementation evidence paths must be non-empty strings")
+                path = Path(relative_path)
+                if path.is_absolute() or ".." in path.parts:
+                    raise ValueError(f"{adapter.get('target_id')}: unsafe implementation evidence path {relative_path!r}")
+                if not (ROOT / path).is_file():
+                    raise ValueError(f"{adapter.get('target_id')}: missing implementation evidence file {relative_path!r}")
+        elif adapter.get("implementation_evidence") or adapter.get("implementation_scope"):
+            raise ValueError(f"{adapter.get('target_id')}: implementation evidence is only valid for adapter_implemented")
     print(f"PASS: {len(records)} distribution records map one-to-one to catalog identities")
     print("PASS: eligibility, license, source, artifact and blocker invariants")
     print(f"PASS: {len(adapters)} adapter targets have explicit verification states")

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "capture_date": "2026-11-23",
-  "total_skill_records": 265,
+  "capture_date": "2026-12-01",
+  "total_skill_records": 363,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -838,7 +838,7 @@
       "plugin_key": "asfree-canonical",
       "instruction_path": "plugin-instructions/asfree-canonical/README.md",
       "origin": "canonical_submodule",
-      "skill_count": 13,
+      "skill_count": 15,
       "skills": [
         {
           "skill_name": "asfree-master-orchestrator",
@@ -904,8 +904,21 @@
           "skill_name": "o12-evaluation-intelligence",
           "source_uri": "skills://plugins/asfree/o12-evaluation-intelligence",
           "description": "Use when criteria, indicators, measurement, scoring, evaluation validity, impact, trade-offs, acceptance judgments, evaluator bias, or meta-evaluation are required."
+        },
+        {
+          "skill_name": "rpeds-progressive-development",
+          "source_uri": "skills://plugins/asfree/rpeds-progressive-development",
+          "description": "Use when a system, product, plugin, repository, capability, or program needs a phased development roadmap with milestones, iterations, evidence-based progress evaluation, stage gates, or adaptive replanning."
+        },
+        {
+          "skill_name": "rpeds-adaptive-functional-situational-adapter",
+          "source_uri": "skills://plugins/asfree/rpeds-adaptive-functional-situational-adapter",
+          "description": "Use before applying shared PRE–RPEDS roadmap capabilities in A.S.F.R.E.E when an incoming release, method, recommendation, or contribution must be checked against A.S.F.R.E.E SOP, authority, security, privacy, data boundaries, runtime limits, or retained RPEDS-specific behavior."
         }
-      ]
+      ],
+      "source_commit": "f814cff8e800136a6e3a1f664b41085076f19ac8",
+      "source_version": "0.5.0-rc.2",
+      "snapshot_freshness": "CANONICAL_SOURCE_METADATA_INDEX_ONLY"
     },
     {
       "plugin_key": "asfree-legacy",
@@ -1484,7 +1497,12 @@
       ],
       "plugin_creator_release_id": "pluginrel_6b0385d7a4488191a681997c0d9ae531",
       "package_version": "0.1.1",
-      "git_source_version": null
+      "git_source_version": null,
+      "latest_observed_package_version": "0.1.6",
+      "latest_observed_release_id": "pluginrel_6b0961f9dca08191a8af34dbb2e02881",
+      "latest_observed_skill_count": 14,
+      "snapshot_freshness": "STALE_HISTORICAL_SNAPSHOT",
+      "snapshot_note": "Stored bundle remains nine skill bodies captured from v0.1.1 on 2026-11-23. Latest Plugin Creator read-back is v0.1.6 with 14 skill definitions. The USER/PRIVATE package is not mirrored here; do not copy private bodies until canonical source, rights and publication scope are established."
     },
     {
       "plugin_key": "ponytail-engineering-optimizer",
@@ -1533,6 +1551,165 @@
       "plugin_creator_release_id": "pluginrel_6b044f37640081918df7f449298d72cf",
       "package_version": "0.1.0",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY"
+    },
+    {
+      "plugin_key": "executive-workday-orchestrator",
+      "instruction_path": "plugin-instructions/executive-workday-orchestrator/SOURCE-POINTER.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 14,
+      "skills": [
+        {
+          "skill_name": "approval-risk-gate",
+          "description": "Use before an external or consequential action, including sending messages, changing calendar events, publishing, deleting, purchasing, or making commitments on the user's behalf."
+        },
+        {
+          "skill_name": "automation-integration-architect",
+          "description": "Use when designing recurring workday automation, connecting task/calendar/email/knowledge systems, or assessing whether a manual process is ready for automation."
+        },
+        {
+          "skill_name": "calendar-meeting-operations",
+          "description": "Use when preparing meetings, evaluating calendar conflicts, organizing appointments, extracting decisions, or turning meeting notes into accountable follow-up actions."
+        },
+        {
+          "skill_name": "daily-planning",
+          "description": "Use when the user wants to plan a workday, allocate tasks to time blocks, balance capacity, or prepare a realistic daily schedule."
+        },
+        {
+          "skill_name": "email-communication-operations",
+          "description": "Use when triaging email or messages, identifying requests and deadlines, drafting replies, or tracking follow-up obligations."
+        },
+        {
+          "skill_name": "focus-adaptive-scheduling",
+          "description": "Use when interruptions, unexpected work, overruns, energy changes, or new deadlines require a safe and realistic replan of the remaining workday."
+        },
+        {
+          "skill_name": "notes-knowledge-management",
+          "description": "Use when converting unstructured notes, ideas, decisions, or meeting summaries into structured, retrievable knowledge with provenance and action extraction."
+        },
+        {
+          "skill_name": "performance-review-learning",
+          "description": "Use at the end of a workday or week to review accomplishments, delays, bottlenecks, outcomes, and improve future planning."
+        },
+        {
+          "skill_name": "priority-decision-engine",
+          "description": "Use when the user needs to decide what to do first, compare competing tasks, expose trade-offs, or organize work with the Eisenhower Matrix and additional decision criteria."
+        },
+        {
+          "skill_name": "project-portfolio-management",
+          "description": "Use when organizing projects, milestones, workstreams, dependencies, owners, delivery risk, portfolio capacity, or cross-project commitments."
+        },
+        {
+          "skill_name": "prompt-generator",
+          "description": "Use when the user asks to create, refine, audit, compare, or explain an AI prompt, especially for workday, task, project, meeting, email, note, or automation workflows."
+        },
+        {
+          "skill_name": "task-intake-triage",
+          "description": "Use when the user supplies scattered requests, messages, notes, ideas, or task lists that need to be captured, normalized, classified, deduplicated, or routed."
+        },
+        {
+          "skill_name": "workday-data-governance",
+          "description": "Use when the workday assistant depends on durable task state, project memory, shared knowledge, data synchronization, privacy, data retention, or source-of-truth decisions."
+        },
+        {
+          "skill_name": "workday-orchestrator",
+          "description": "Use as the master controller when the user wants an AI system to organize daily work, tasks, projects, meetings, communications, notes, focus, reviews, or related automation."
+        }
+      ],
+      "plugin_creator_id": "plugins_6b073a60088081918a8958ab761cb505",
+      "plugin_creator_release_id": "pluginrel_6b073a6285d481918d11cdbf1bb7643f",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY"
+    },
+    {
+      "plugin_key": "vibe-coding-mentor",
+      "instruction_path": "plugin-instructions/vibe-coding-mentor/SOURCE-POINTER.md",
+      "origin": "canonical_private_repository_source_pointer",
+      "skill_count": 10,
+      "skills": [
+        {
+          "skill_name": "vibe-coding-mentor",
+          "description": "Use as the master orchestrator when a non-IT project owner wants to turn a digital-product idea into a structured PRD, define an MVP, review product requirements, or compile a PRD into prompts for Cursor, Bolt, or Lovable."
+        },
+        {
+          "skill_name": "idea-intake-discovery",
+          "description": "Use when a product idea is rough, scattered, contradictory, or lacks the context needed to prepare a PRD."
+        },
+        {
+          "skill_name": "problem-user-audience-architect",
+          "description": "Use when the PRD needs a clear problem statement, target users, actors, use cases, permissions, or audience boundaries."
+        },
+        {
+          "skill_name": "mvp-requirements-scope-architect",
+          "description": "Use when the product idea must be decomposed into testable requirements and explicit MVP, future, and out-of-scope boundaries."
+        },
+        {
+          "skill_name": "user-flow-ux-spec-architect",
+          "description": "Use when requirements need to become user journeys, screens, interactions, states, validation, and error paths."
+        },
+        {
+          "skill_name": "product-logic-data-architect",
+          "description": "Use when the product needs clear business rules, conceptual data entities, status lifecycle, permissions, or integrations."
+        },
+        {
+          "skill_name": "stack-cost-advisor",
+          "description": "Use when comparing technology stacks, hosting, databases, authentication, costs, free-tier limits, lock-in, and migration options."
+        },
+        {
+          "skill_name": "builder-platform-adapter",
+          "description": "Use when adapting implementation instructions to a specific AI coding builder such as Cursor, Bolt.new, or Lovable."
+        },
+        {
+          "skill_name": "prd-to-builder-prompt-compiler",
+          "description": "Use when converting an existing PRD into staged, traceable execution prompts for Cursor, Bolt.new, Lovable, or another AI coding builder."
+        },
+        {
+          "skill_name": "prd-quality-gate",
+          "description": "Use before handing a PRD or builder prompt to verify completeness, consistency, traceability, assumptions, risk, and testability."
+        }
+      ],
+      "plugin_creator_id": "plugins_6b0744bffe9c8191a5eb9c932fcc3f24",
+      "plugin_creator_release_id": "pluginrel_6b0744c2806481919620bdf8b8719f57",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "source_repository_id": "vibe-coding-mentor",
+      "source_commit": "84214752bb298002b96f9ff1c60e16b7a09e99d7",
+      "source_version": "0.1.0"
+    },
+    {
+      "plugin_key": "hsar",
+      "instruction_path": "plugin-instructions/hsar/PRIVATE-PACKAGE-REFERENCE.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 40,
+      "skills": [],
+      "plugin_creator_id": "plugins_6b07184f648081918f51a8495b59deac",
+      "plugin_creator_release_id": "pluginrel_6b0ad826766c8191aba0f770cade7f68",
+      "package_version": "0.6.1",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Forty skill definitions are counted from the exact Plugin Creator release, but individual instruction bodies and private skill metadata are not mirrored in this public HSO repository. Use authorized Plugin Creator access for source inspection."
+    },
+    {
+      "plugin_key": "multifunctional-fullstack-developer-orchestrator",
+      "instruction_path": "plugin-instructions/multifunctional-fullstack-developer-orchestrator/PRIVATE-PACKAGE-REFERENCE.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 19,
+      "skills": [],
+      "plugin_creator_id": "plugins_6b0d6890c7648191a6e5c6dd3ea03c3c",
+      "plugin_creator_release_id": "pluginrel_6b0d6893f6708191aba0f770cade7f68",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Exact-ID readback confirms nineteen skill files. HSO stores package identity/version/release and filename-level count only; private skill bodies are not mirrored. No canonical source repository, parity or host runtime invocation is established."
+    },
+    {
+      "plugin_key": "external-security-research-orchestrator",
+      "instruction_path": "plugin-instructions/external-security-research-orchestrator/SOURCE-POINTER.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 13,
+      "skills": [],
+      "plugin_creator_id": "plugins_6b0cd9f7ef1481918289d2f5376ca942",
+      "plugin_creator_release_id": "pluginrel_6b0cdb1690c4819195b4b2fefd8a90cb",
+      "package_version": "0.1.1",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Thirteen skill definitions are counted from the exact Plugin Creator release, but individual instruction bodies and private skill metadata are not mirrored in this public HSO repository. The pointer records identity and inventory count only; use authorized Plugin Creator access for source inspection."
     }
   ]
 }

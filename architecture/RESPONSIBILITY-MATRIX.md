@@ -16,7 +16,7 @@ HSO owns the cross-ecosystem control concerns:
 - aggregation of results, test evidence, unresolved risks and roadmap handoffs;
 - parent-repository governance, source pins, compatibility and distribution eligibility records.
 
-HSO does **not** own the specialist decisions below: general analytical method selection (SKILL ANALYZER), plugin technical forensics (A.S.F.R.E.E), independent quality judgement (Evaluator Team), skill/plugin source engineering (SDO), reusable workflow design (AI Workflow Systems Orchestrator), roadmap progression/adaptation (PRE), or agent runtime implementation/operation (Plugin Agent Orchestrator). It does not override domain truth owners such as PVEE.
+HSO does **not** own the specialist decisions below: general analytical method selection (SKILL ANALYZER), plugin technical forensics (A.S.F.R.E.E), independent quality judgement (Evaluator Team), skill/plugin source engineering (SDO), reusable workflow design (AI Workflow Systems Orchestrator), non-IT product discovery and PRD authoring (Vibe Coding Mentor), roadmap progression/adaptation (PRE), or agent runtime implementation/operation (Plugin Agent Orchestrator). It does not override domain truth owners such as PVEE.
 
 Routing invariant: HSO may coordinate several work packages, but every package has one primary decision owner. Supporting specialists are added only when they produce a distinct required artifact or control. A registry record, instruction snapshot, or declared handoff is not proof that a host can invoke the named plugin.
 
@@ -34,6 +34,7 @@ For the intended operating sequence and maturity gates, see [SUPER-ORCHESTRATOR-
 | Design the minimum complete software change, audit a codebase, review a diff, or produce a risk-based engineering dossier | Ponytail Engineering System | SDO for source engineering; Evaluator Team for independent acceptance; A.S.F.R.E.E only when the target is plugin/system anatomy | Generic analysis, source writes/releases without SDO, or treating a skill as an execution runtime |
 | Audit or construct a prompt using eight Octa-Prompt pillars | Anatomi Prompt V3 — Octa-Prompt | AI Prompt Finder before it when a prompt must first be reconstructed from content | Prompt Finder as a substitute for eight-pillar structural audit |
 | Analyze image/video/document/design/content and turn it into a prompt | AI Prompt Finder & Creator | Anatomi Prompt for optional eight-pillar hardening | Anatomi Prompt alone when the source content itself must be analyzed |
+| Turn a non-IT digital-product idea into a structured PRD, define MVP/requirements, or compile an accepted PRD into a builder prompt | Vibe Coding Mentor | GrowthForge for a distinct business opportunity brief; Anatomi Prompt for universal prompt architecture; AI Prompt Finder only for source-content/reference reconstruction | Generic prompt generation, reusable workflow architecture, or actual application execution/deployment |
 | General photo edit, retouch, object/background, product photo or visual enhancement | Photo Fixer | Master Photo Restoration only when restoration is the actual task | Master Photo Restoration for ordinary editing |
 | Restore an old/damaged/faded/blurred/archival photo | Master Photo Restoration | Photo Fixer only for separate general-editing work requested in addition | Photo Fixer as the primary restoration specialist |
 | Audio/VO analysis, transcript provenance, timing, caption timing, sound and mix | GODEX Motion Audio | Motion Graphic or Video Explainer for visual/renderer work | Motion Graphic as owner of audio provenance |
@@ -61,6 +62,7 @@ For the intended operating sequence and maturity gates, see [SUPER-ORCHESTRATOR-
 | Integrated skill/plugin engineering lifecycle | SDO | Requirement trace, change manifest, tests, read-back, PR and release evidence |
 | Eight-pillar prompt architecture | Anatomi Prompt | Octa-Prompt master prompt and structural validation |
 | Source-content analysis and reconstructed prompt | AI Prompt Finder & Creator | Observation/inference/unknown map and target-generator prompt package |
+| Product discovery, requirements, MVP, PRD and PRD-to-builder prompt compilation for non-IT owners | Vibe Coding Mentor | Requirement-traceable PRD, product flows, acceptance criteria and staged builder prompts; no application execution |
 | General photo-edit operation | Photo Fixer | Scoped edit plan and QA result |
 | Archival/photo restoration operation | Master Photo Restoration | Restoration plan, identity-preservation constraints and reconstruction uncertainty |
 | Audio/transcript/VO provenance and audio-post specification | GODEX | Audio dossier, timing classes, caption/audio plan and mix handoff |
@@ -131,3 +133,30 @@ The positions above are the central ecosystem's accepted responsibility baseline
 - **Evaluator Team** owns independent quality judgement and acceptance recommendation. It must not be replaced by Ponytail's self-assessment or SDO's implementation report.
 - **A.S.F.R.E.E** handles forensic anatomy and supervised reconstruction when the target is an AI plugin, skill, agent or system. It is not the default owner for ordinary software coding tasks.
 - **HSO** remains the ecosystem control plane. It selects the registered specialist for a work package and validates declared handoffs; it does not execute the specialist or imply runtime dispatch.
+
+
+## 4. Data Intelligence & Analytics — HSAR domain route
+
+| Dominant intent | Primary owner | Conditional support | Authority boundary |
+|---|---|---|---|
+| Dataset profiling, KPI/metric definition, EDA, statistics, experiment, forecasting, BI and reproducible analytical evidence | HSAR — `hsar-data-analytics-orchestrator` | SKILL ANALYZER for general method selection; Agent Skills Atlas Data Analytics for reference/method discovery; GrowthForge Data Decision Intelligence for business BI context; Evaluator Team for independent acceptance | HSAR owns dataset analysis and statistical interpretation. HSO owns ecosystem route arbitration and handoff. |
+
+**Non-duplication rules**
+- SKILL ANALYZER remains the owner of general analysis methodology; it is not the dataset pipeline owner.
+- A.S.F.R.E.E remains the owner of technical forensics of plugin/system artifacts, source, scripts, code, dependencies and permissions.
+- Agent Skills Atlas Data Analytics is a foundational capability/method reference, not a live SQL connector or runtime service.
+- GrowthForge Data Decision Intelligence contributes business interpretation and decision context, but does not silently redefine the canonical metric dictionary or source lineage.
+- Plugin Agent Orchestrator and Agent Jailbreak Skill DS are conditional respectively for an actual agent lifecycle deliverable and defensive agent/data-access security work.
+- CSO/Cortex remain supporting cognitive/research capabilities, not data-calculation authorities.
+- Each HSO work package has one primary decision owner. Conditional reviewers require a separate artifact/control and distinct handoff evidence.
+
+## 5. Roster reconciliation — preserve both six-member lists
+
+| Roster | Six members | Governance purpose |
+|---|---|---|
+| HSO core domain owners | SKILL ANALYZER; A.S.F.R.E.E; Evaluator Team; Skill Developer Orchestrator; AI Workflow Systems Orchestrator; PRE/RPEDS | Ecosystem-level domain ownership and roadmap/source/evaluation/workflow governance. |
+| HSAR primary forensic spearheads | SKILL ANALYZER; Anatomi Prompt v3.0 / Octa-Prompt; A.S.F.R.E.E; AI Workflow Systems Orchestrator; Evaluator Team; Skill Developer Orchestrator | HSAR's primary forensic and implementation-analysis roles. |
+
+PRE/RPEDS remains an HSO core owner and conditional HSAR specialist, not a seventh HSAR spearhead. Anatomi Prompt v3.0 remains an HSAR primary spearhead and is not thereby promoted to HSO core owner. The new Data Analytics orchestrator is a distinct HSAR domain route, not a seventh spearhead or seventh HSO core owner.
+
+The full delivery plan and capability gates live in `architecture/HSAR-DATA-ANALYTICS-INTEGRATION.md`.

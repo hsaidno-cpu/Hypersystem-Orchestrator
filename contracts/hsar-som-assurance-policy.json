@@ -1,0 +1,29 @@
+{
+  "policy_version": "1.0.0",
+  "attestation_algorithm": "HMAC-SHA256",
+  "source_evidence_type": "source_snapshot",
+  "performance_evidence_types": [
+    "unit_test",
+    "integration_test",
+    "host_invocation",
+    "benchmark",
+    "package_integrity_test"
+  ],
+  "minimum_independent_runs": 2,
+  "minimum_independent_evaluators": 2,
+  "minimum_independent_evaluator_keys": 2,
+  "minimum_evaluation_samples": 10,
+  "minimum_wilson_lower_bound": 0.6,
+  "decision_receipt_evidence_type": "decision_receipt",
+  "maximum_future_clock_skew_seconds": 300,
+  "leadership_default_assurance_state": "CAPABILITY_PERFORMANCE_VALIDATED",
+  "notes": [
+    "Decision receipts require a separate role-scoped signer before they can authorize leadership handoff.",
+    "Source snapshot and performance evaluation evidence must be signed by different role-scoped verifier keys.",
+    "Performance validation requires distinct evaluator identities and distinct performance verifier key IDs.",
+    "HMAC verifier keys are runtime secrets and must never be committed to the repository.",
+    "A verified source snapshot proves a canonical source/version binding, not successful runtime invocation.",
+    "Performance validation uses a 95% Wilson lower confidence bound and requires multiple runs.",
+    "Thresholds are conservative initial policy defaults and require calibration against representative workload outcomes."
+  ]
+}

@@ -1,0 +1,155 @@
+name: HSAR-SOM source attestation and performance evidence
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      produce_signed_evidence:
+        description: "Produce signed source and package-integrity evidence from the pinned source manifest."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: hsar-som-evidence-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  validate-contracts:
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned contract-test dependencies
+        run: python -m pip install -r requirements-test.txt
+      - name: Validate canonical source manifest
+        run: python tools/validate_hsar_som_source_manifest.py
+      - name: Run HSAR-SOM source and evidence pipeline tests
+        run: python -m unittest tests.test_hsar_som_source_pipeline tests.test_hsar_som_resolver -v
+
+  collect-signed-evidence:
+    if: >-
+      ${{
+        github.event_name == 'workflow_dispatch' &&
+        github.ref == 'refs/heads/main' &&
+        github.actor == 'hsaidno-cpu' &&
+        inputs.produce_signed_evidence == true
+      }}
+    needs: [validate-contracts]
+    environment: hsar-som-source-attestation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout trusted default branch only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned contract-test dependencies
+        run: python -m pip install -r requirements-test.txt
+      - name: Validate read-only credentials and role-scoped signing keys
+        env:
+          HSAR_SOURCE_GITHUB_TOKEN: ${{ secrets.HSAR_SOURCE_GITHUB_TOKEN }}
+          HSAR_EVIDENCE_HMAC_KEYS_JSON: ${{ secrets.HSAR_EVIDENCE_HMAC_KEYS_JSON }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from tools.hsar_som_assurance import load_trusted_keys
+          keys = load_trusted_keys()
+          expected = {
+              "hsar-source-collector": {"source_snapshot"},
+              "hsar-static-package-evaluator": {"package_integrity_test"},
+              "hsar-upstream-ci-evaluator": {"unit_test"}
+          }
+          for key_id, required_scope in expected.items():
+              config = keys.get(key_id)
+              if not isinstance(config, dict) or not required_scope.issubset(set(config.get("allowed_evidence_types", []))):
+                  raise SystemExit(f"missing role-scoped signing key: {key_id}")
+          if not os.environ.get("HSAR_SOURCE_GITHUB_TOKEN"):
+              raise SystemExit("HSAR_SOURCE_GITHUB_TOKEN is required for the private canonical source repositories")
+          if not os.environ.get("GITHUB_TOKEN"):
+              raise SystemExit("GITHUB_TOKEN is required for the HSO workflow's own metadata access")
+          print("Read-only source access and required signing key scopes are present.")
+          PY
+      - name: Collect exact pinned canonical source attestations
+        env:
+          HSAR_SOURCE_GITHUB_TOKEN: ${{ secrets.HSAR_SOURCE_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HSAR_EVIDENCE_HMAC_KEYS_JSON: ${{ secrets.HSAR_EVIDENCE_HMAC_KEYS_JSON }}
+        run: >-
+          python tools/hsar_som_source_attestation_collector.py
+          --output /tmp/hsar-som-source-receipt.json
+          --allow-partial
+      - name: Evaluate package integrity and exact-commit upstream CI results
+        env:
+          HSAR_SOURCE_GITHUB_TOKEN: ${{ secrets.HSAR_SOURCE_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HSAR_EVIDENCE_HMAC_KEYS_JSON: ${{ secrets.HSAR_EVIDENCE_HMAC_KEYS_JSON }}
+        run: >-
+          python tools/hsar_som_ci_performance_attestor.py
+          --source-receipt /tmp/hsar-som-source-receipt.json
+          --output /tmp/hsar-som-performance-receipt.json
+          --allow-partial
+      - name: Verify all produced evidence signatures
+        env:
+          HSAR_EVIDENCE_HMAC_KEYS_JSON: ${{ secrets.HSAR_EVIDENCE_HMAC_KEYS_JSON }}
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from tools.hsar_som_assurance import load_policy, load_trusted_keys, verify_attestation
+
+          keys = load_trusted_keys()
+          policy = load_policy()
+          now = datetime.now(timezone.utc)
+          source = json.loads(Path("/tmp/hsar-som-source-receipt.json").read_text())
+          performance = json.loads(Path("/tmp/hsar-som-performance-receipt.json").read_text())
+          records = source.get("evidence_records", []) + performance.get("evidence_records", [])
+          for record in records:
+              valid, reason = verify_attestation(record, keys, now, policy)
+              if not valid:
+                  raise SystemExit(f"evidence signature verification failed: {record.get('evidence_id')} ({reason})")
+          summary = {
+              "source_attestation_count": len(source.get("evidence_records", [])),
+              "performance_attestation_count": len(performance.get("evidence_records", [])),
+              "repository_count": source.get("repository_count"),
+              "source_unverified_count": source.get("unverified_count"),
+              "performance_repository_count": performance.get("repository_count"),
+              "signed_evidence_verification": "PASS"
+          }
+          print(json.dumps(summary, indent=2))
+          PY
+      - name: Preserve signed receipts and evaluator diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsar-som-source-and-performance-evidence-${{ github.run_id }}
+          path: |
+            /tmp/hsar-som-source-receipt.json
+            /tmp/hsar-som-performance-receipt.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -3,7 +3,7 @@
 **Document ID:** HSO-GOV-HAP-01  
 **Version:** 1.0.1-draft  
 **Date:** 2026-11-25  
-**Canonical owner:** HSO Governance / UEDE Governance Guard  
+**Canonical owner:** HSO Governance / HACP Governance Guard  
 **Human decision authority:** GOV-01 (the project owner only)  
 **Applies to:** HSMART, HSO, UEDE, PRE, their GitHub repositories, Notion project records, integrations and future execution runtimes.
 
@@ -216,7 +216,7 @@ Use idempotency keys derived from repository + action type + target PR/issue + e
 
 ## 10. Required implementation architecture for automated notification
 
-The future UEDE implementation should add a **Human Action Notification & Approval Gate** under the Governance Guard / Workflow Controller, with these bounded components:
+HACP should implement the **Human Action Notification & Approval Gate** under its Governance Guard / Workflow Controller as the single HSO operational control-plane function. UEDE may submit cross-ecosystem coordination requests to this gate but does not own a parallel gate, action ledger or approval engine. The bounded components are:
 
 1. **GitHub Event Adapter:** observes relevant pull-request, review, check/workflow, issue-comment, push and branch events.
 2. **Event Verifier:** verifies webhook signature, delivery ID, repository allowlist and event authenticity; rejects untrusted payloads.
@@ -259,7 +259,7 @@ HAP-01 is not considered operationally implemented until all of the following ar
 - [ ] A rejected/expired/stale approval does not release the workflow.
 - [ ] Every ecosystem response includes next-work advice and a ready-to-copy next prompt.
 
-**Core rule:** AI performs bounded engineering work. GitHub records and validates repository changes. Notion preserves the owner-action ledger. UEDE coordinates and verifies. GOV-01 alone makes owner-level decisions.
+**Core rule:** AI performs bounded engineering work. GitHub records and validates repository changes. Notion preserves the owner-facing decision record. UEDE coordinates cross-ecosystem development but is not an operational control plane; HACP is HSO's single operational control plane for governed dispatch, action/event lifecycle, execution state, verification and recovery. GOV-01 alone makes owner-level decisions.
 
 
 ## 17. GOV-01 Authorization Protocol
@@ -281,7 +281,7 @@ This section clarifies the existing governance decision: **GOV-01 is the sole hu
 | A0 Observe | Read-only inspection | Writes, execution, state mutation |
 | A1 Prepare | Analysis, plans, test plans, proposals | Dispatch, protected writes, merge, deployment |
 | A2 Execute | Scoped isolated branch/worktree edits, tests, sandbox, commits, draft PR | Merge, ruleset/bypass, production credentials, deployment, destructive migration, PRE acceptance, autonomy upgrade |
-| A3 Controlled delivery | Only low-risk actions explicitly pre-delegated by a bounded policy with scope, expiry and rollback | Critical release, production, identity/access, secrets, protected branch, governance changes |
+| A3 Governed delivery preparation | Prepare release candidates, draft PRs and evidence packages under a bounded policy with scope, expiry and rollback | Any PR merge, publication/release, deployment, protected-branch mutation, identity/access, secrets or governance change |
 | A4 Critical governance | No automatic authority | All actions require explicit GOV-01 authorization |
 
 An instruction to create a PR is not permission to merge it. Merge is not permission to deploy. Permission to use a secret is not permission to reveal or export its value.

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_inventory_date": "2026-11-22",
+  "last_inventory_date": "2026-11-27",
   "repositories": [
     {
       "repository_id": "hypersystem-orchestrator",
@@ -41,14 +41,14 @@
       "default_branch": "main",
       "role": "plugin_source",
       "status": "integrated_submodule",
-      "pinned_commit": "a5eb55db0f6c2c6126a7fbcba645caf44c660c93",
+      "pinned_commit": "f814cff8e800136a6e3a1f664b41085076f19ac8",
       "submodule_path": "plugins/asfree",
-      "verified_artifact": "README.md and plugin/plugin.json inspected 2026-11-22; package version 0.5.0-rc.1 is a release candidate.",
+      "verified_artifact": "README.md, plugin/plugin.json, M00, O01–O12, RPEDS progressive-development and AFSA host-adapter skill paths inspected at main commit f814cff8e800136a6e3a1f664b41085076f19ac8; package version 0.5.0-rc.2 is a release candidate.",
       "source_classification": "OFFICIAL_PUBLIC_SOURCE",
       "license_status": "POLYFORM_NONCOMMERCIAL_1_0_0",
       "license_url": "https://polyformproject.org/licenses/noncommercial/1.0.0",
       "required_notice": "Copyright (c) 2026 Hary Saidno and A.S.F.R.E.E contributors.",
-      "package_version": "0.5.0-rc.1",
+      "package_version": "0.5.0-rc.2",
       "package_version_status": "RELEASE_CANDIDATE"
     },
     {
@@ -157,19 +157,83 @@
       "source_classification": "CANDIDATE_INCOMPLETE",
       "license_status": "APACHE-2.0",
       "candidate_reason": "Source provenance pointer exists, but repository content is incomplete and does not contain the current PVEE 2.0.2 package. No Git source version can be asserted and no submodule is created."
+    },
+    {
+      "repository_id": "vibe-coding-mentor",
+      "full_name": "hsaidno-cpu/vibe-coding-mentor",
+      "url": "https://github.com/hsaidno-cpu/vibe-coding-mentor",
+      "visibility": "private",
+      "default_branch": "main",
+      "role": "plugin_source",
+      "status": "private_source_verified",
+      "pinned_commit": "84214752bb298002b96f9ff1c60e16b7a09e99d7",
+      "package_version": "0.1.0",
+      "package_version_evidence": [
+        "plugin.json",
+        "Plugin Creator release metadata",
+        "GitHub Actions package-contract run 45701037593"
+      ],
+      "source_classification": "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED",
+      "license_status": "NOT_ASSESSED",
+      "license_note": "No LICENSE file/public license or redistribution grant declared. Private use only until a separate rights decision is recorded.",
+      "plugin_creator_id": "plugins_6b0744bffe9c8191a5eb9c932fcc3f24",
+      "plugin_creator_current_release_id": "pluginrel_6b0744c2806481919620bdf8b8719f57",
+      "package_file_count": 18,
+      "package_parity_status": "MATCH",
+      "package_parity_evidence": "18/18 manifest/reference/skill files compared byte-for-byte between Plugin Creator release and this exact GitHub source commit.",
+      "validation_workflow_run_id": 45701037593,
+      "validation_commit_sha": "84214752bb298002b96f9ff1c60e16b7a09e99d7",
+      "notes": "Canonical private source for Vibe Coding Mentor. Source package CI passed static package validator and 4 unit tests on this exact commit. This is source verification, not host invocation, Cursor/Bolt/Lovable execution, public distribution clearance or production readiness."
+    },
+    {
+      "repository_id": "pre-rpeds-shared-roadmap-dna",
+      "full_name": "hsaidno-cpu/pre-rpeds-shared-roadmap-dna",
+      "url": "https://github.com/hsaidno-cpu/pre-rpeds-shared-roadmap-dna",
+      "visibility": "private",
+      "default_branch": "main",
+      "role": "plugin_source",
+      "status": "private_source_verified",
+      "pinned_commit": "98008cdf3e082fd4cc8de03e51b2863fbae8cf11",
+      "verified_artifact": "PRE Plugin Creator v0.1.6 source snapshot imported with 37 text files: manifests, master and 13 specialist skill definitions, schemas, contracts, tests and documentation. Binary bytecode cache excluded. This is source-snapshot parity, not an independently attested release archive.",
+      "source_classification": "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED",
+      "license_status": "NOT_ASSESSED",
+      "license_note": "No separate license grant or redistribution scope has been assessed. Repository remains private.",
+      "package_version": "0.1.6",
+      "package_file_count": 37,
+      "package_parity_status": "MATCH",
+      "package_parity_evidence": "37/37 text files were transferred from the exact Plugin Creator v0.1.6 file read-back into Git blobs. Independent archive digest and signed release attestation remain pending."
+    },
+    {
+      "repository_id": "hso-obsidian-knowledge-bridge",
+      "full_name": "hsaidno-cpu/hso-obsidian-knowledge-bridge",
+      "url": "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge",
+      "visibility": "private",
+      "default_branch": "main",
+      "role": "ecosystem_integration_component_source",
+      "status": "implementation_baseline_pending_acceptance",
+      "reviewed_branch": "feat/obsidian-knowledge-bridge",
+      "reviewed_branch_head": "de70b0042c4147e86c60e1e8a4563d06e47cfafb",
+      "draft_pull_request": "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge/pull/1",
+      "exact_head_ci": [
+        "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge/actions/runs/46552983075",
+        "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge/actions/runs/46552976736"
+      ],
+      "verified_artifact": "Private standalone TypeScript engineering component. Exact feature branch head de70b0042c4147e86c60e1e8a4563d06e47cfafb passed GitHub Actions typecheck, 6 test files / 24 tests, and build on 2026-12-01. PR #1 is draft. Live Obsidian vault connectivity, host acceptance, Supabase provisioning, canonical HSAR API conformance and release status remain unverified.",
+      "notes": "Platform integration component, not a ChatGPT plugin identity. Not added to catalog/plugins.json, not a submodule, and not distributable. Promote registration only after GOV-01 approves the parent PR and host acceptance evidence."
     }
   ],
   "search_scope": {
     "inventory_date": "2026-11-22",
     "owner": "hsaidno-cpu",
-    "visible_owned_repositories": 6,
+    "visible_owned_repositories": 7,
     "visible_repository_names": [
       "Hypersystem-Orchestrator",
       "HSMART",
       "skill-analyzer",
       "A.S.F.R.E.E",
       "Photo-Fixer",
-      "anatomi-prompt-strategis"
+      "anatomi-prompt-strategis",
+      "pre-rpeds-shared-roadmap-dna"
     ],
     "result": "Five official plugin source repositories are now verified and pinned. Twelve plugin identities remain NOT_IDENTIFIED at GitHub-source level. Two explicitly referenced repositories remain CANDIDATE_INCOMPLETE: Photo-Fixer (minimal README/LICENSE only) and PVEE's CL-VAEPPC pointer (legacy README/LICENSE/empty marker only). A.S.F.R.E.E Legacy is redirect-only. Similar-name repositories and upstream datasets are not promoted to canonical source without matching provenance and a complete source tree.",
     "classification_rule": "A name-similar repository, search result owned by another account, prototype or mirror is not accepted as canonical without identity, provenance, manifest, license and source-history evidence.",
@@ -193,8 +257,8 @@
         "commit_signature_verified": true
       }
     ],
-    "verified_plugin_source_repositories": 5,
-    "not_identified_plugin_sources": 12,
+    "verified_plugin_source_repositories": 6,
+    "not_identified_plugin_sources": 11,
     "candidate_incomplete_plugin_sources": 2,
     "external_source_candidates": [
       {

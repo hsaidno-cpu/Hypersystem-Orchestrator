@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "registry_revision": "2026-11-23",
+  "registry_revision": "2026-11-30",
   "note": "Adapter targets only. Registration does not prove host support, plan entitlement, host activation or runtime execution.",
   "adapters": [
     {
@@ -22,20 +22,28 @@
     },
     {
       "target_id": "claude",
-      "display_name": "Claude",
-      "adapter_status": "planned",
+      "display_name": "Claude Code",
+      "adapter_status": "adapter_implemented",
       "integration_modes": [
-        "remote_mcp",
-        "local_mcp"
+        "native_claude_code_plugin_marketplace",
+        "native_claude_code_skills"
       ],
-      "authentication_models": [
-        "oauth",
-        "host_managed_credentials"
-      ],
+      "authentication_models": [],
       "host_activation_test": "NOT_RUN",
       "runtime_execution_test": "NOT_RUN",
       "constraints": [
-        "Validate exact product/client version, transport and feature support."
+        "The implemented package is a skills-only HSO ecosystem adapter; child catalog plugins and private instruction snapshots are not bundled.",
+        "Claude Code CLI marketplace validation, host activation and real skill invocation have not yet been run.",
+        "Remote and local MCP integration remain separate planned work; this native package does not provide an MCP server."
+      ],
+      "implementation_scope": "Native Claude Code marketplace index plus a skills-only HSO plugin package and repository structural CI; excludes child-plugin distribution, private instruction snapshots and MCP runtime.",
+      "implementation_evidence": [
+        ".claude-plugin/marketplace.json",
+        "integrations/claude-code/plugins/hso-ecosystem/.claude-plugin/plugin.json",
+        "integrations/claude-code/plugins/hso-ecosystem/skills/ecosystem-audit/SKILL.md",
+        "integrations/claude-code/plugins/hso-ecosystem/skills/plugin-adapter-design/SKILL.md",
+        "tools/validate_claude_marketplace.py",
+        ".github/workflows/claude-marketplace-validation.yml"
       ]
     },
     {

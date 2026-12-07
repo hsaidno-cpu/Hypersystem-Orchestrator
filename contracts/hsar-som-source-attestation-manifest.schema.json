@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hsar-som-source-attestation-manifest.schema.json",
+  "title": "HSAR-SOM canonical source attestation manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "manifest_revision",
+    "description",
+    "source_capability_id",
+    "source_signing_key_id",
+    "static_evaluator",
+    "upstream_ci_evaluator",
+    "policy",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "manifest_revision": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source_capability_id": {
+      "type": "string"
+    },
+    "source_signing_key_id": {
+      "type": "string"
+    },
+    "static_evaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluator_id",
+        "evaluator_version",
+        "suite_id",
+        "key_id",
+        "evaluation_profile"
+      ],
+      "properties": {
+        "evaluator_id": {
+          "type": "string"
+        },
+        "evaluator_version": {
+          "type": "string"
+        },
+        "suite_id": {
+          "type": "string"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "evaluation_profile": {
+          "type": "string"
+        }
+      }
+    },
+    "upstream_ci_evaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluator_id_prefix",
+        "evaluator_version",
+        "key_id",
+        "evaluation_profile"
+      ],
+      "properties": {
+        "evaluator_id_prefix": {
+          "type": "string"
+        },
+        "evaluator_version": {
+          "type": "string"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "evaluation_profile": {
+          "type": "string"
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_evidence_ttl_days",
+        "performance_evidence_ttl_days",
+        "maximum_source_files",
+        "maximum_source_blob_bytes",
+        "require_full_tree",
+        "verify_commit_signature"
+      ],
+      "properties": {
+        "source_evidence_ttl_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "performance_evidence_ttl_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_source_files": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_source_blob_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "require_full_tree": {
+          "type": "boolean"
+        },
+        "verify_commit_signature": {
+          "type": "boolean"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository_id",
+          "component_id",
+          "canonical_repository",
+          "repository_node_id",
+          "visibility",
+          "pinned_commit",
+          "package_version",
+          "package_manifest_path",
+          "package_version_key",
+          "readme_path",
+          "skill_roots",
+          "ci_check_names"
+        ],
+        "properties": {
+          "repository_id": {
+            "type": "string"
+          },
+          "component_id": {
+            "type": "string"
+          },
+          "canonical_repository": {
+            "type": "string"
+          },
+          "repository_node_id": {
+            "type": "string"
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "private"
+            ]
+          },
+          "pinned_commit": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{40}$"
+          },
+          "package_version": {
+            "type": "string"
+          },
+          "package_manifest_path": {
+            "type": "string"
+          },
+          "package_version_key": {
+            "type": "string"
+          },
+          "readme_path": {
+            "type": "string"
+          },
+          "skill_roots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "ci_check_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

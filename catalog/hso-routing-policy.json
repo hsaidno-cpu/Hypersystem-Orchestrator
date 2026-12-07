@@ -84,6 +84,48 @@
         "plugin.skill.invoke.remote-mcp.skill-analyzer"
       ],
       "decision_rationale": "SKILL ANALYZER is the sole primary owner. The one P0 executor is OpenAI Responses API using one authenticated Streamable HTTP Remote MCP tool; no other skill, MCP tool or downstream capability is included."
+    },
+    "plugin.vibe_coding_mentor_prd": {
+      "rule_id": "ROUTE-PLUGIN-VCM-001",
+      "primary_owner": "vibe-coding-mentor",
+      "supporting_specialists": [],
+      "action_id": "plugin.skill.invoke",
+      "required_capabilities": [
+        "plugin.skill.invoke"
+      ],
+      "decision_rationale": "Vibe Coding Mentor owns non-IT product discovery, PRD/MVP specification and PRD-to-builder prompt compilation. This is a declarative route only. The generic plugin.skill.invoke capability remains NOT_CONFIGURED; HSO must return BLOCKED_CAPABILITY until a dedicated VCM private-source host adapter, endpoint, authentication/authorization contract and verified invocation receipt exist."
+    },
+    "plugin.data_analytics": {
+      "rule_id": "ROUTE-DATA-ANALYTICS-001",
+      "primary_owner": "hsar",
+      "supporting_specialists": [],
+      "action_id": "plugin.skill.invoke.remote-mcp.hsar-data-analytics",
+      "required_capabilities": [
+        "plugin.skill.invoke.remote-mcp.hsar-data-analytics"
+      ],
+      "decision_rationale": "HSAR Data Intelligence & Analytics is the single primary owner for dataset/KPI/statistical/experiment/forecast/BI analysis. Supporting plugins are conditional and require a distinct artifact or control. This is a declarative route only: the exact authenticated HSAR host adapter is not registered in hso-runtime-capabilities.json, so execution must return BLOCKED_CAPABILITY until host provisioning, authorization and a host-native invocation receipt are verified."
+    },
+    "plugin.fullstack_it_ai_engineering": {
+      "rule_id": "ROUTE-FULLSTACK-IT-AI-ENGINEERING-001",
+      "primary_owner": "multifunctional-fullstack-developer-orchestrator",
+      "supporting_specialists": [],
+      "action_id": "plugin.skill.invoke.fullstack-it-ai-engineering",
+      "required_capabilities": [
+        "plugin.skill.invoke.fullstack-it-ai-engineering"
+      ],
+      "decision_rationale": "Single primary owner for fullstack software, IT/platform, cloud/reliability/security and AI engineering. Declarative route only: package is USER/PRIVATE, there is no authenticated HSO host adapter or invocation receipt, and this exact capability is intentionally absent from hso-runtime-capabilities.json. HSO must return BLOCKED_CAPABILITY until host indexing, auth scope, exact-version invocation and a host-native receipt are verified. Delegate distinct artifacts to SDO, SKILL ANALYZER, A.S.F.R.E.E, Evaluator Team or HSAR Data Analytics."
+    },
+    "security.external_assessment": {
+      "rule_id": "ROUTE-SECURITY-EXTERNAL-001",
+      "primary_owner": "external-security-research-orchestrator",
+      "supporting_specialists": [
+        "evaluator-team"
+      ],
+      "action_id": "plugin.skill.invoke",
+      "required_capabilities": [
+        "plugin.skill.invoke"
+      ],
+      "decision_rationale": "ESRO owns the external security assessment workflow and findings. Evaluator Team may provide a distinct independent quality judgement on the final report. Routing is declarative only: HSO must fail closed until an authenticated host adapter, exact invocation capability and receipt are verified. ESRO must run the written authorization/scope gate before active testing; no generic scanner or privilege fallback is implied."
     }
   }
 }

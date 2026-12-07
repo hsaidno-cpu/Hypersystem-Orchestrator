@@ -29,7 +29,7 @@ class DistributionValidationTests(unittest.TestCase):
         catalog=self.load(ROOT/"catalog"/"plugins.json")
         registry=self.load(REGISTRY)
         self.assertEqual({p["plugin_key"] for p in catalog["plugins"]},{p["plugin_key"] for p in registry["plugins"]})
-        self.assertEqual(registry["plugin_count"],23)
+        self.assertEqual(registry["plugin_count"],len(registry["plugins"]))
 
     def test_people_business_competency_academy_remains_snapshot_only(self):
         registry = self.load(REGISTRY)
@@ -41,6 +41,20 @@ class DistributionValidationTests(unittest.TestCase):
         self.assertIsNone(item["package_artifact"])
         self.assertIn("CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED", item["blockers"])
         self.assertIn("PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE", item["blockers"])
+
+    def test_executive_workday_orchestrator_remains_snapshot_only_until_release_gates_pass(self):
+        registry = self.load(REGISTRY)
+        item = next(p for p in registry["plugins"] if p["plugin_key"] == "executive-workday-orchestrator")
+        self.assertEqual(item["distribution_status"], "snapshot_only")
+        self.assertEqual(item["source_state"], "pending_repository")
+        self.assertEqual(item["license_status"], "not_assessed")
+        self.assertIsNone(item["source_repository_id"])
+        self.assertIsNone(item["source_commit"])
+        self.assertIsNone(item["package_artifact"])
+        self.assertIn("CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED", item["blockers"])
+        self.assertIn("PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE", item["blockers"])
+        self.assertIn("PACKAGE_LICENSE_NOT_INDEPENDENTLY_ASSESSED", item["blockers"])
+        self.assertIn("PLATFORM_ADAPTER_NOT_HOST_TESTED", item["blockers"])
 
     def test_no_package_is_falsely_marked_installable(self):
         registry=self.load(REGISTRY)
@@ -67,7 +81,12 @@ class DistributionValidationTests(unittest.TestCase):
         plan=json.loads(result.stdout)
         self.assertEqual(plan["requested_plugin_keys"],[])
         self.assertIn("NO_INSTALLABLE_PLUGIN_PACKAGES_AVAILABLE",plan["blockers"])
-        self.assertEqual(len(plan["excluded_plugins"]),23)
+        registry = self.load(REGISTRY)
+        expected_excluded = sum(
+            1 for item in registry["plugins"]
+            if item["distribution_status"] not in {"installable_public", "installable_private"}
+        )
+        self.assertEqual(len(plan["excluded_plugins"]), expected_excluded)
 
     def test_legacy_is_redirect_only(self):
         registry=self.load(REGISTRY)
@@ -75,23 +94,65 @@ class DistributionValidationTests(unittest.TestCase):
         self.assertEqual(item["distribution_status"],"legacy_redirect")
 
     def test_host_adapter_states_are_not_overclaimed(self):
-        platforms=self.load(PLATFORMS)
+        platforms = self.load(PLATFORMS)
+        allowed_statuses = {"planned", "adapter_implemented", "host_tested", "runtime_verified"}
         for adapter in platforms["adapters"]:
-            self.assertEqual(adapter["adapter_status"],"planned")
-            self.assertEqual(adapter["host_activation_test"],"NOT_RUN")
-            self.assertEqual(adapter["runtime_execution_test"],"NOT_RUN")
+            status = adapter["adapter_status"]
+            self.assertIn(status, allowed_statuses, msg=adapter["target_id"])
+            activation = adapter["host_activation_test"]
+            runtime = adapter["runtime_execution_test"]
+
+            if status in {"planned", "adapter_implemented"}:
+                self.assertEqual(activation, "NOT_RUN", msg=adapter["target_id"])
+                self.assertEqual(runtime, "NOT_RUN", msg=adapter["target_id"])
+            elif status == "host_tested":
+                self.assertEqual(activation, "PASS", msg=adapter["target_id"])
+                self.assertEqual(runtime, "NOT_RUN", msg=adapter["target_id"])
+            elif status == "runtime_verified":
+                self.assertEqual(activation, "PASS", msg=adapter["target_id"])
+                self.assertEqual(runtime, "PASS", msg=adapter["target_id"])
+
+            if status == "adapter_implemented":
+                self.assertTrue(adapter.get("implementation_scope"), msg=adapter["target_id"])
+                evidence = adapter.get("implementation_evidence")
+                self.assertIsInstance(evidence, list, msg=adapter["target_id"])
+                self.assertTrue(evidence, msg=adapter["target_id"])
+                for relative_path in evidence:
+                    path = Path(relative_path)
+                    self.assertFalse(path.is_absolute(), msg=relative_path)
+                    self.assertNotIn("..", path.parts, msg=relative_path)
+                    self.assertTrue((ROOT / path).is_file(), msg=relative_path)
+            else:
+                self.assertNotIn("implementation_evidence", adapter, msg=adapter["target_id"])
 
 
-    def test_pre_remains_snapshot_only_until_source_and_rights_are_cleared(self):
+    def test_pre_source_is_registered_but_distribution_remains_restricted(self):
         registry = self.load(REGISTRY)
+        repositories = self.load(ROOT / "catalog" / "repositories.json")
         item = next(p for p in registry["plugins"] if p["plugin_key"] == "progressive-roadmap-evaluator")
-        self.assertEqual(item["distribution_status"], "snapshot_only")
-        self.assertEqual(item["source_state"], "pending_repository")
+        source = next(r for r in repositories["repositories"] if r["repository_id"] == "pre-rpeds-shared-roadmap-dna")
+        self.assertEqual(item["distribution_status"], "private_source_restricted")
+        self.assertEqual(item["source_state"], "private_repository_source")
+        self.assertEqual(item["source_repository_id"], "pre-rpeds-shared-roadmap-dna")
+        self.assertEqual(item["source_commit"], source["pinned_commit"])
+        self.assertEqual(item["source_version"], "0.1.6")
         self.assertEqual(item["license_status"], "not_assessed")
-        self.assertIsNone(item["source_commit"])
         self.assertIsNone(item["package_artifact"])
-        self.assertIn("CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED", item["blockers"])
-        self.assertIn("PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE", item["blockers"])
+        self.assertIn("LICENSE_RIGHTS_NOT_ASSESSED", item["blockers"])
+        self.assertIn("PRIVATE_SOURCE_NOT_PUBLICLY_DISTRIBUTABLE", item["blockers"])
+        self.assertIn("HOST_ADAPTER_NOT_CONFIGURED", item["blockers"])
+        self.assertIn("INDEPENDENT_RELEASE_ATTESTATION_NOT_COMPLETED", item["blockers"])
+        self.assertEqual(source["package_file_count"], 37)
+        self.assertEqual(source["package_parity_status"], "MATCH")
+
+    def test_asfree_platform_package_matches_source_version_but_remains_review_required(self):
+        registry = self.load(REGISTRY)
+        item = next(p for p in registry["plugins"] if p["plugin_key"] == "asfree-canonical")
+        self.assertEqual(item["source_version"], "0.5.0-rc.2")
+        self.assertEqual(item["platform_package_version"], "0.5.0-rc.2")
+        self.assertEqual(item["distribution_status"], "review_required")
+        self.assertIn("SOURCE_PACKAGE_BYTE_PARITY_NOT_VERIFIED", item["blockers"])
+        self.assertIsNone(item["package_artifact"])
 
 
     def test_ponytail_private_package_remains_snapshot_only(self):
@@ -104,6 +165,26 @@ class DistributionValidationTests(unittest.TestCase):
         self.assertIsNone(item["package_artifact"])
         self.assertIn("PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE", item["blockers"])
         self.assertIn("PACKAGE_LICENSE_NOT_INDEPENDENTLY_ASSESSED", item["blockers"])
+
+
+    def test_vibe_coding_mentor_is_source_verified_but_not_publicly_installable(self):
+        catalog = self.load(ROOT / "catalog" / "plugins.json")
+        registry = self.load(REGISTRY)
+        repositories = self.load(ROOT / "catalog" / "repositories.json")
+        catalog_item = next(p for p in catalog["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
+        item = next(p for p in registry["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
+        source = next(r for r in repositories["repositories"] if r["repository_id"] == "vibe-coding-mentor")
+        self.assertEqual(item["source_state"], "private_repository_source")
+        self.assertEqual(item["source_repository_id"], "vibe-coding-mentor")
+        self.assertEqual(item["source_commit"], source["pinned_commit"])
+        self.assertEqual(item["distribution_status"], "private_source_restricted")
+        self.assertEqual(item["license_status"], "not_assessed")
+        self.assertIsNone(item["package_artifact"])
+        self.assertIn("LICENSE_RIGHTS_NOT_ASSESSED", item["blockers"])
+        self.assertIn("PRIVATE_SOURCE_NOT_PUBLICLY_DISTRIBUTABLE", item["blockers"])
+        self.assertIn("HOST_ADAPTER_NOT_CONFIGURED", item["blockers"])
+        self.assertEqual(catalog_item["source_state"], "private_repository_source")
+        self.assertEqual(source["package_parity_status"], "MATCH")
 
 if __name__=="__main__":
     unittest.main()

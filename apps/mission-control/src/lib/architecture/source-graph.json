@@ -1,0 +1,2868 @@
+{
+  "schema_version": "1.0.0",
+  "graph_id": "hso-360-source-snapshot",
+  "snapshot": {
+    "mode": "SOURCE_SNAPSHOT",
+    "authoritative": false,
+    "captured_at": null,
+    "source_commit": "a4bd20b39fd17bba90ae65b680879fb5f22d7292",
+    "note": "Read-only projection of HSO parent registries at the recorded source commit. Node runtime status remains UNKNOWN. Registry mappings and contract-test declarations do not prove host activation, live invocation, package parity, external repository freshness or production health."
+  },
+  "nodes": [
+    {
+      "id": "hso",
+      "label": "Hypersystem Orchestrator",
+      "kind": "PLATFORM",
+      "level": 0,
+      "parent_id": null,
+      "position": {
+        "x": 0,
+        "y": 0.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Canonical parent ecosystem repository. The snapshot describes registered architecture and declared relationships, not live runtime health.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/README.md"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+        "source_commit": "a4bd20b39fd17bba90ae65b680879fb5f22d7292",
+        "authority": "parent ecosystem registry"
+      }
+    },
+    {
+      "id": "plugin-portfolio",
+      "label": "Plugin Portfolio",
+      "kind": "DOMAIN",
+      "level": 1,
+      "parent_id": "hso",
+      "position": {
+        "x": -24,
+        "y": 1.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "container": true
+      }
+    },
+    {
+      "id": "source-repositories",
+      "label": "Source Repositories",
+      "kind": "DATA",
+      "level": 1,
+      "parent_id": "hso",
+      "position": {
+        "x": 24,
+        "y": 1.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "container": true
+      }
+    },
+    {
+      "id": "governance-contracts",
+      "label": "Catalog & Governance",
+      "kind": "POLICY",
+      "level": 1,
+      "parent_id": "hso",
+      "position": {
+        "x": 0,
+        "y": 1.5,
+        "z": 22
+      },
+      "status": "UNKNOWN",
+      "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "container": true
+      }
+    },
+    {
+      "id": "mission-control-observatory",
+      "label": "Mission Control & Observatory",
+      "kind": "SERVICE",
+      "level": 1,
+      "parent_id": "hso",
+      "position": {
+        "x": 0,
+        "y": 1.5,
+        "z": -22
+      },
+      "status": "UNKNOWN",
+      "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "container": true
+      }
+    },
+    {
+      "id": "video-explainer-promkes-v4-1-12",
+      "label": "Video Explainer Promkes V4.1.12",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -39,
+        "y": 2.5,
+        "z": -12
+      },
+      "status": "UNKNOWN",
+      "summary": "Renderer-neutral production engine for health-promotion explainer media. Converts an approved PVEE health-truth/campaign handoff into visual identity, storyboard, motion, prompt references, audio/scene timing, renderer manifest, production QA and technical delivery.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/promkespkmbinuang-coder/VIDEO-ANIMATION-EXPLAINER-PROMKES-PROMPT-CREATOR/tree/f8f8c0f29ff9d851fa75eba764978c24bdd79416"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "health-promotion-video-production",
+        "responsibility_owner": "Owns the technical media-production compiler and renderer-ready package after PVEE content approval.",
+        "source_repository_id": "video-explainer-promkes",
+        "source_state": "integrated_submodule",
+        "release_version": "4.1.12",
+        "source_classification": "OFFICIAL_PUBLIC_SOURCE_LAGGING",
+        "distribution_status": "blocked",
+        "source_version": "4.1.9",
+        "platform_package_version": "4.1.12",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "skill-developer-orchestrator",
+      "label": "Skill Developer Orchestrator",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -33,
+        "y": 2.5,
+        "z": -12
+      },
+      "status": "UNKNOWN",
+      "summary": "Owns the engineering lifecycle for AI skills and plugins: intake, capability readiness, baseline, accepted architecture, controlled implementation, regression, independent verification, repository handoff and release preparation.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/promkespkmbinuang-coder/SPDO/tree/9d3c4bc09179ff857df4f3819be83e1847571add"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "skill-plugin-lifecycle-engineering",
+        "responsibility_owner": "Owns the end-to-end engineering lifecycle and integration of skill/plugin source changes.",
+        "source_repository_id": "skill-developer-orchestrator",
+        "source_state": "integrated_submodule",
+        "release_version": "0.1.0",
+        "source_classification": "OFFICIAL_SUBMODULE",
+        "distribution_status": "blocked",
+        "source_version": "0.1.0",
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "evaluator-team",
+      "label": "Evaluator Team",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -27,
+        "y": 2.5,
+        "z": -12
+      },
+      "status": "UNKNOWN",
+      "summary": "Independent assurance and redesign system for AI skills, prompts and plugin packages: evaluate evidence and architecture, score against criteria, expose gaps/risks, derive Octa-Prompt redesign and produce accepted change recommendations.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=evaluator-team"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "independent-skill-evaluation-and-redesign",
+        "responsibility_owner": "Owns evaluation criteria, scoring, comparative judgement, redesign quality and acceptance recommendation.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "1.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "master-photo-restoration",
+      "label": "Master Photo Restoration",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -21,
+        "y": 2.5,
+        "z": -12
+      },
+      "status": "UNKNOWN",
+      "summary": "Specialist for restoration of old, damaged, faded, blurred, noisy or degraded photographs, with conservative reconstruction and preservation of original identity, historical context and visual evidence.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=master-photo-restoration"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "portrait-photo-restoration",
+        "responsibility_owner": "Owns restoration-specific diagnosis, conservative reconstruction and restoration-quality criteria.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "1.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "anatomi-prompt-v3-octa-prompt",
+      "label": "Anatomi Prompt V3.0 — Octa-Prompt",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -15,
+        "y": 2.5,
+        "z": -12
+      },
+      "status": "UNKNOWN",
+      "summary": "Structural auditor and architect of prompts under the eight Octa-Prompt pillars. Examines prompt completeness, consistency, authority, workflow, guardrails, recovery, completion gates and output schema; builds or revises prompts to that standard.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/anatomi-prompt-strategis/tree/06b46b88ed7eddc437792fae715f255cbe4eb13d"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "prompt-instruction-architecture",
+        "responsibility_owner": "Owns prompt anatomy, eight-pillar compliance and master prompt architecture.",
+        "source_repository_id": "anatomi-prompt-strategis",
+        "source_state": "integrated_submodule",
+        "release_version": "3.0.0",
+        "source_classification": "OFFICIAL_PRIVATE_SUBMODULE_LICENSE_NOT_FOUND",
+        "distribution_status": "private_source_restricted",
+        "source_version": "3.0.0",
+        "platform_package_version": "3.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "skill-analyzer",
+      "label": "SKILL ANALYZER",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -9,
+        "y": 2.5,
+        "z": -12
+      },
+      "status": "UNKNOWN",
+      "summary": "General analytical methodology engine. Selects and applies methods to investigate almost any suitable topic or decision across business, organizations, policy, society, technology, risk, strategy, evidence and evaluation.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/skill-analyzer/tree/c469af7977c9bf6dcb3f5ab7b085a6de20d87004"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "cross-domain-analysis-and-evaluation",
+        "responsibility_owner": "Owns method selection, general analytical decomposition, evidence reasoning, risk review, solution conversion, foresight and evaluation methodology.",
+        "source_repository_id": "skill-analyzer",
+        "source_state": "integrated_submodule",
+        "release_version": "1.3.0",
+        "source_classification": "OFFICIAL_SUBMODULE_LICENSE_NOT_FOUND",
+        "distribution_status": "review_required",
+        "source_version": "1.3.0",
+        "platform_package_version": "1.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "godex-motion-audio",
+      "label": "GODEX Motion Audio",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -39,
+        "y": 2.5,
+        "z": -6
+      },
+      "status": "UNKNOWN",
+      "summary": "Audio/voice-over-first production system. Owns source audio inspection, transcript and speaker provenance, timing precision, narrative segmentation, VO direction, sound design, subtitle synchronization, audio post and audio-led motion handoff.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=godex-motion-audio"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "voiceover-to-motion-graphics-production",
+        "responsibility_owner": "Owns audio truth, voice-over interpretation, audio timing and sound/post-production specifications for voice-led media.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "2.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "ai-prompt-finder-creator",
+      "label": "AI Prompt Finder & Creator",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -33,
+        "y": 2.5,
+        "z": -6
+      },
+      "status": "UNKNOWN",
+      "summary": "Source-content-to-prompt system. Analyzes a supplied image, video, document, design, concept or other accessible content, extracts its relevant visual/semantic structure and constructs a reconstructed or new prompt for a target generator.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=ai-prompt-finder-creator"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "reference-to-prompt-engineering",
+        "responsibility_owner": "Owns content/reference analysis, prompt reconstruction, prompt creation, generator adaptation and prompt quality control.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "1.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "agent-jailbreak-skill-ds",
+      "label": "Agent Jailbreak Skill DS",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -27,
+        "y": 2.5,
+        "z": -6
+      },
+      "status": "UNKNOWN",
+      "summary": "Defensive AI-agent security specialist. Threat-models jailbreak, prompt injection, context poisoning, tool misuse, data exfiltration and authorization failure; designs safe tests, layered defenses and incident response.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=agent-jailbreak-skill-ds"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "defensive-agent-security",
+        "responsibility_owner": "Owns defensive threat modeling and controls for AI-agent attack surfaces and instruction/tool trust boundaries.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.2.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "motion-graphic-arifanara-v-01",
+      "label": "Motion Graphic by arifanara V.01",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -21,
+        "y": 2.5,
+        "z": -6
+      },
+      "status": "UNKNOWN",
+      "summary": "General visual-first motion-graphics and explainer production system. Owns visual concept, art direction, narrative-to-scene translation, storyboard, kinetic typography, motion choreography, timeline, render/export planning and visual delivery QA.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=motion-graphic-arifanara-v-01"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "motion-graphics-production",
+        "responsibility_owner": "Owns visual language and generic motion-graphics production from brief to visual delivery handoff.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "V.01",
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.2.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "plugin-agent-orchestrator",
+      "label": "Plugin Agent Orchestrator",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -15,
+        "y": 2.5,
+        "z": -6
+      },
+      "status": "UNKNOWN",
+      "summary": "AI-agent lifecycle and ecosystem controller. Owns agent ideation, requirements, system design, implementation coordination, runtime integration, deployment, operations, versioning, tenant/registry, access and scale.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=plugin-agent-orchestrator"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "ai-agent-lifecycle-and-ecosystem",
+        "responsibility_owner": "Owns the lifecycle of AI agents as engineered and operated products/systems.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "2.0",
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "2.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "photo-fixer",
+      "label": "Photo Fixer",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -9,
+        "y": 2.5,
+        "z": -6
+      },
+      "status": "UNKNOWN",
+      "summary": "General-purpose photo editing and enhancement. Owns localized retouch, portrait cleanup, light/color correction, object/background editing, compositing, product/vehicle photography, detail enhancement, crop and social formatting.",
+      "source": {
+        "state": "REFERENCE_ONLY",
+        "ref": "https://github.com/hsaidno-cpu/Photo-Fixer"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "general-photo-editing",
+        "responsibility_owner": "Owns everyday and professional photo-editing operations excluding dedicated archival restoration.",
+        "source_repository_id": "photo-fixer-candidate",
+        "source_state": "candidate_repository",
+        "release_version": null,
+        "source_classification": "CANDIDATE_INCOMPLETE",
+        "distribution_status": "candidate_incomplete",
+        "source_version": null,
+        "platform_package_version": "1.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "asfree-canonical",
+      "label": "A.S.F.R.E.E",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -39,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Technical anatomy and forensic reconstruction engine for AI plugins, skills, agents and related software systems. Examines manifests, skill topology, instruction logic, dependencies, schemas, tools, permissions, code, tests, evidence and failure paths; supervises controlled repair and independent verification.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/A.S.F.R.E.E/tree/f814cff8e800136a6e3a1f664b41085076f19ac8"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "technical-forensics-and-supervised-engineering",
+        "responsibility_owner": "Owns authorized technical plugin/system anatomy, evidence-controlled reconstruction and engineering assurance.",
+        "source_repository_id": "asfree",
+        "source_state": "integrated_submodule",
+        "release_version": "0.5.0-rc.2",
+        "source_classification": "OFFICIAL_SUBMODULE_POLYFORM_NONCOMMERCIAL",
+        "distribution_status": "review_required",
+        "source_version": "0.5.0-rc.2",
+        "platform_package_version": "0.5.0-rc.2",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "asfree-legacy",
+      "label": "A.S.F.R.E.E Legacy",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -33,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Compatibility redirect and migration aid that points to the A.S.F.R.E.E canonical package.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/A.S.F.R.E.E/tree/f814cff8e800136a6e3a1f664b41085076f19ac8"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "legacy-compatibility-redirect",
+        "responsibility_owner": "Owns redirect-only legacy identity support.",
+        "source_repository_id": "asfree",
+        "source_state": "canonical_redirect",
+        "release_version": "1.0.4",
+        "source_classification": "LEGACY_REDIRECT",
+        "distribution_status": "legacy_redirect",
+        "source_version": null,
+        "platform_package_version": "1.0.4",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "cortex-workbench",
+      "label": "Cortex Workbench",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -27,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "General knowledge-work command workbench for learning, explanation, research, writing, critical thinking, productivity and coding workflows.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=cortex-workbench"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "command-driven-knowledge-work",
+        "responsibility_owner": "Owns command resolution and coherent delivery for broad knowledge-work tasks.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "1.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "commandcraft-56",
+      "label": "CommandCraft 56",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -21,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "56 command-alias library and task-profile router. Provides compact command-driven modes for writing, research, decision, strategy, career, business, health, learning and productivity.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=commandcraft-56"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "slash-command-workflows",
+        "responsibility_owner": "Owns the 56-alias vocabulary, command normalization and task-profile boundaries.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "agent-skills-atlas",
+      "label": "Agent Skills Atlas",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -15,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Capability inventory and staged-adoption catalog. Discovers and classifies skills, tools, workflows and agents; maps domains/dependencies/provenance and distinguishes discovered, inventoried, adapted, packaged, host-tested and executable states.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=agent-skills-atlas"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "cross-domain-skill-catalog-and-adoption",
+        "responsibility_owner": "Owns portfolio-level capability discovery, taxonomy, adoption maturity and provenance registry.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.3.1",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "people-business-competency-academy",
+      "label": "People & Business Competency Academy",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -9,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Competency-development system that helps individuals and teams diagnose, learn, practice, simulate, apply and evaluate 12 People Skills and 8 Business Skills. Its reference catalogue contains 100 title-author entries transcribed from a user-supplied image.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=people-business-competency-academy"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "people-and-business-competency-development",
+        "responsibility_owner": "Owns human competency development pathways, observable behavior practice, simulations and evidence-led transfer from learning into workplace and business behavior.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "workflow-systems-orchestrator",
+      "label": "AI Workflow Systems Orchestrator",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -39,
+        "y": 2.5,
+        "z": 6
+      },
+      "status": "UNKNOWN",
+      "summary": "Workflow and project-system architect. Designs reusable modular workflows, SOPs, project/workspace boundaries, handoffs, orchestration topology and automation design.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=workflow-systems-orchestrator"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "workflow-and-project-system-architecture",
+        "responsibility_owner": "Owns reusable workflow/process architecture and cross-project composition.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.2.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "growthforge-business-os",
+      "label": "GrowthForge Business OS",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -33,
+        "y": 2.5,
+        "z": 6
+      },
+      "status": "UNKNOWN",
+      "summary": "Business-domain operating system for strategy, market/customer insight, brand, product, marketing, finance, sales, customer lifecycle, operations, analytics and learning products.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=growthforge-business-os"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "business-growth-and-operations",
+        "responsibility_owner": "Owns business decision frameworks, commercial planning and business deliverables.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "1.1.1",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "pvee-promkes-super-orchestrator",
+      "label": "PVEE Promkes Super Orchestrator",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -27,
+        "y": 2.5,
+        "z": 6
+      },
+      "status": "UNKNOWN",
+      "summary": "Health-promotion communication authority for source dossier, health-claim evidence, Health Truth Registry/Fact Lock, audience and behavior objectives, campaign integrity, risk/ethics/accessibility governance and evaluation of audience outcomes.",
+      "source": {
+        "state": "REFERENCE_ONLY",
+        "ref": "https://github.com/promkespkmbinuang-coder/CL-VAEPPC"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "health-promotion-video-production",
+        "responsibility_owner": "Owns what health information may be communicated, how it is framed for audience/behavior goals, and whether health communication is evidence-safe.",
+        "source_repository_id": "pvee-promkes-candidate",
+        "source_state": "candidate_repository",
+        "release_version": null,
+        "source_classification": "CANDIDATE_INCOMPLETE",
+        "distribution_status": "candidate_incomplete",
+        "source_version": null,
+        "platform_package_version": "2.0.2",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "progressive-roadmap-evaluator",
+      "label": "PRE–RPEDS Shared Roadmap DNA",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -21,
+        "y": 2.5,
+        "z": 6
+      },
+      "status": "UNKNOWN",
+      "summary": "A jointly evolved roadmap competency with two first-class manifestations: PRE Standalone and the native RPEDS workstream in A.S.F.R.E.E. They share the R0–R9 kernel, roadmap model, evidence/progress/gate contracts, adaptive planning, process audit, assurance, capability learning and release lineage while retaining dist",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/pre-rpeds-shared-roadmap-dna/tree/98008cdf3e082fd4cc8de03e51b2863fbae8cf11"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "progressive-roadmap-development-and-evaluation",
+        "responsibility_owner": "Owns shared roadmap DNA and reusable lifecycle contracts across PRE Standalone and RPEDS; coordinates R0–R9 governance, versioned shared capabilities and release synchronization while preserving host extensions and authority boundaries.",
+        "source_repository_id": "pre-rpeds-shared-roadmap-dna",
+        "source_state": "private_repository_source",
+        "release_version": "0.1.6",
+        "source_classification": "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED",
+        "distribution_status": "private_source_restricted",
+        "source_version": "0.1.6",
+        "platform_package_version": "0.1.6",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "ponytail-engineering-optimizer",
+      "label": "Ponytail Engineering System",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -15,
+        "y": 2.5,
+        "z": 6
+      },
+      "status": "UNKNOWN",
+      "summary": "Engineering-method system for coding work: codebase understanding, minimal complete change design, repository audit, contextual change review, risk-based testing, security/reliability gates and evidence-based debt/efficiency evaluation.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=ponytail-engineering-optimizer"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "minimal-complete-software-engineering",
+        "responsibility_owner": "Owns the engineering-method dossier and decision logic for the smallest complete and safe software change, read-only repository audit/review and risk-based verification design.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "executive-workday-orchestrator",
+      "label": "Executive Workday Orchestrator",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -9,
+        "y": 2.5,
+        "z": 6
+      },
+      "status": "UNKNOWN",
+      "summary": "A modular workday operating system that turns scattered tasks, projects, meetings, messages and notes into traceable priorities, schedules, follow-ups, learning reviews and guarded automation designs. Includes a dedicated Octa-Prompt prompt generator.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=executive-workday-orchestrator"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "workday-and-personal-operations-management",
+        "responsibility_owner": "Owns workday-level planning and coordination across daily tasks, task intake, prioritization, project portfolio, calendar/meeting operations, communication drafts, knowledge capture, adaptive scheduling and productivity review.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "vibe-coding-mentor",
+      "label": "Vibe Coding Mentor",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -39,
+        "y": 2.5,
+        "z": 12
+      },
+      "status": "UNKNOWN",
+      "summary": "Turns a non-IT project owner's digital product idea into a traceable Product Requirements Document (PRD), MVP scope, user flows, product logic and acceptance criteria, then compiles an accepted PRD into staged prompts for AI coding builders. It does not execute or deploy applications.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/vibe-coding-mentor/tree/84214752bb298002b96f9ff1c60e16b7a09e99d7"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "non-it-product-discovery-prd-and-ai-builder-prompts",
+        "responsibility_owner": "Owns product-intent intake, problem and audience definition, MVP and requirement decomposition, user-flow and product-logic specification, proportional stack/cost review, PRD quality gating, and PRD-to-builder prompt compilation for non-IT project owners.",
+        "source_repository_id": "vibe-coding-mentor",
+        "source_state": "private_repository_source",
+        "release_version": "0.1.0",
+        "source_classification": "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED",
+        "distribution_status": "private_source_restricted",
+        "source_version": "0.1.0",
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "hsar",
+      "label": "HSAR — Hyperdeep Forensic System Anatomy & Architecture Registry",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -33,
+        "y": 2.5,
+        "z": 12
+      },
+      "status": "UNKNOWN",
+      "summary": "Private HSAR 0.6.1 package for governed system/plugin forensics, evidence assurance and a distinct Data Intelligence & Analytics domain that owns dataset analysis and statistical interpretation.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=hsar"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "forensic-intelligence-and-data-analytics",
+        "responsibility_owner": "HSAR owns its forensic knowledge/evidence and Data Intelligence & Analytics domain execution. Within analytics cases, hsar-data-analytics-orchestrator owns dataset analysis and statistical interpretation; HSO owns ecosystem routing and handoff governance.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "0.6.1",
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.6.1",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "multifunctional-fullstack-developer-orchestrator",
+      "label": "Multifunctional Fullstack Developer Orchestrator",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -27,
+        "y": 2.5,
+        "z": 12
+      },
+      "status": "UNKNOWN",
+      "summary": "A modular engineering team orchestrator for software product/fullstack, IT systems, cloud/platform, reliability, defensive security and AI/ML/LLM engineering, coordinated through one master orchestrator and eighteen focused specialist skills.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "fullstack-it-platform-and-ai-engineering",
+        "responsibility_owner": "Owns the engineering design and bounded implementation workflow for software, IT, platform and AI systems; HSO retains ecosystem routing/governance and HSAR retains system anatomy/evidence.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "0.1.0",
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "external-security-research-orchestrator",
+      "label": "External Security Research Orchestrator (ESRO)",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -21,
+        "y": 2.5,
+        "z": 12
+      },
+      "status": "UNKNOWN",
+      "summary": "A scope-first external security research workflow for official bug bounty and authorized third-party red-team engagements. Coordinates external reconnaissance, web/API testing, identity review, public cloud posture, VPN/perimeter review, owner-supplied APK static analysis, public supply-chain reconnaissance, evidence r",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "authorized-external-bug-bounty-and-red-team",
+        "responsibility_owner": "ESRO owns the external security assessment workflow, program-policy interpretation, scope gating, safe validation planning, finding lifecycle, evidence hygiene, severity rationale and disclosure-ready reporting for explicitly authorized external attack surfaces.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "0.1.1",
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.1",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "repo-skill-analyzer",
+      "label": "hsaidno-cpu/skill-analyzer",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 13.5,
+        "y": 2.5,
+        "z": -7
+      },
+      "status": "UNKNOWN",
+      "summary": "Repository identity from the parent source inventory.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/skill-analyzer/tree/c469af7977c9bf6dcb3f5ab7b085a6de20d87004"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "hsaidno-cpu/skill-analyzer",
+        "role": "plugin_source",
+        "visibility": "public",
+        "registry_status": "integrated_submodule",
+        "default_branch": "main",
+        "pinned_commit": "c469af7977c9bf6dcb3f5ab7b085a6de20d87004",
+        "submodule_path": "plugins/skill-analyzer",
+        "license_status": "NOT_DECLARED_AT_REPOSITORY_ROOT"
+      }
+    },
+    {
+      "id": "repo-asfree",
+      "label": "hsaidno-cpu/A.S.F.R.E.E",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 20.5,
+        "y": 2.5,
+        "z": -7
+      },
+      "status": "UNKNOWN",
+      "summary": "Repository identity from the parent source inventory.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/A.S.F.R.E.E/tree/f814cff8e800136a6e3a1f664b41085076f19ac8"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "hsaidno-cpu/A.S.F.R.E.E",
+        "role": "plugin_source",
+        "visibility": "public",
+        "registry_status": "integrated_submodule",
+        "default_branch": "main",
+        "pinned_commit": "f814cff8e800136a6e3a1f664b41085076f19ac8",
+        "submodule_path": "plugins/asfree",
+        "license_status": "POLYFORM_NONCOMMERCIAL_1_0_0"
+      }
+    },
+    {
+      "id": "repo-anatomi-prompt-strategis",
+      "label": "hsaidno-cpu/anatomi-prompt-strategis",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 27.5,
+        "y": 2.5,
+        "z": -7
+      },
+      "status": "UNKNOWN",
+      "summary": "Repository identity from the parent source inventory.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/anatomi-prompt-strategis/tree/06b46b88ed7eddc437792fae715f255cbe4eb13d"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "hsaidno-cpu/anatomi-prompt-strategis",
+        "role": "plugin_source",
+        "visibility": "private",
+        "registry_status": "integrated_submodule_private",
+        "default_branch": "main",
+        "pinned_commit": "06b46b88ed7eddc437792fae715f255cbe4eb13d",
+        "submodule_path": "plugins/anatomi-prompt-strategis",
+        "license_status": "NOT_DECLARED_AT_REPOSITORY_ROOT"
+      }
+    },
+    {
+      "id": "repo-photo-fixer-candidate",
+      "label": "hsaidno-cpu/Photo-Fixer",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 34.5,
+        "y": 2.5,
+        "z": -7
+      },
+      "status": "UNKNOWN",
+      "summary": "Repository identity from the parent source inventory.",
+      "source": {
+        "state": "REFERENCE_ONLY",
+        "ref": "https://github.com/hsaidno-cpu/Photo-Fixer"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "hsaidno-cpu/Photo-Fixer",
+        "role": "candidate_plugin_source",
+        "visibility": "public",
+        "registry_status": "candidate_not_integrated",
+        "default_branch": "main",
+        "pinned_commit": null,
+        "submodule_path": null,
+        "license_status": "APACHE-2.0"
+      }
+    },
+    {
+      "id": "repo-hsmart",
+      "label": "hsaidno-cpu/HSMART",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 13.5,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Separate Universal AI Ecosystem Infrastructure Platform. Not one of the 20 plugins and not a plugin source repository.",
+      "source": {
+        "state": "REFERENCE_ONLY",
+        "ref": "https://github.com/hsaidno-cpu/HSMART"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "hsaidno-cpu/HSMART",
+        "role": "related_platform_repository",
+        "visibility": "public",
+        "registry_status": "related_not_submodule",
+        "default_branch": "main",
+        "pinned_commit": null,
+        "submodule_path": null,
+        "license_status": null
+      }
+    },
+    {
+      "id": "repo-video-explainer-promkes",
+      "label": "promkespkmbinuang-coder/VIDEO-ANIMATION-EXPLAINER-PROMKES-PROMPT-CREATOR",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 20.5,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Current Plugin Creator deployment is 4.1.12 while public GitHub source is 4.1.9. Pinned as official source but explicitly marked behind. Parent contains only the 16 current SKILL.md instructions at owner's request; binaries and unrelated assets are excluded.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/promkespkmbinuang-coder/VIDEO-ANIMATION-EXPLAINER-PROMKES-PROMPT-CREATOR/tree/f8f8c0f29ff9d851fa75eba764978c24bdd79416"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "promkespkmbinuang-coder/VIDEO-ANIMATION-EXPLAINER-PROMKES-PROMPT-CREATOR",
+        "role": "plugin_source",
+        "visibility": "public",
+        "registry_status": "integrated_submodule",
+        "default_branch": "main",
+        "pinned_commit": "f8f8c0f29ff9d851fa75eba764978c24bdd79416",
+        "submodule_path": "plugins/video-explainer-promkes",
+        "license_status": "NOT_DECLARED_AT_REPOSITORY_ROOT"
+      }
+    },
+    {
+      "id": "repo-skill-developer-orchestrator",
+      "label": "promkespkmbinuang-coder/SPDO",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 27.5,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Repository identity from the parent source inventory.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/promkespkmbinuang-coder/SPDO/tree/9d3c4bc09179ff857df4f3819be83e1847571add"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "promkespkmbinuang-coder/SPDO",
+        "role": "plugin_source",
+        "visibility": "public",
+        "registry_status": "integrated_submodule",
+        "default_branch": "main",
+        "pinned_commit": "9d3c4bc09179ff857df4f3819be83e1847571add",
+        "submodule_path": "plugins/skill-developer-orchestrator",
+        "license_status": "APACHE-2.0"
+      }
+    },
+    {
+      "id": "repo-pvee-promkes-candidate",
+      "label": "promkespkmbinuang-coder/CL-VAEPPC",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 34.5,
+        "y": 2.5,
+        "z": 0
+      },
+      "status": "UNKNOWN",
+      "summary": "Repository identity from the parent source inventory.",
+      "source": {
+        "state": "REFERENCE_ONLY",
+        "ref": "https://github.com/promkespkmbinuang-coder/CL-VAEPPC"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "promkespkmbinuang-coder/CL-VAEPPC",
+        "role": "candidate_plugin_source",
+        "visibility": "public",
+        "registry_status": "candidate_not_integrated",
+        "default_branch": "main",
+        "pinned_commit": null,
+        "submodule_path": null,
+        "license_status": "APACHE-2.0"
+      }
+    },
+    {
+      "id": "repo-vibe-coding-mentor",
+      "label": "hsaidno-cpu/vibe-coding-mentor",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 13.5,
+        "y": 2.5,
+        "z": 7
+      },
+      "status": "UNKNOWN",
+      "summary": "Canonical private source for Vibe Coding Mentor. Source package CI passed static package validator and 4 unit tests on this exact commit. This is source verification, not host invocation, Cursor/Bolt/Lovable execution, public distribution clearance or production readiness.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/vibe-coding-mentor/tree/84214752bb298002b96f9ff1c60e16b7a09e99d7"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "hsaidno-cpu/vibe-coding-mentor",
+        "role": "plugin_source",
+        "visibility": "private",
+        "registry_status": "private_source_verified",
+        "default_branch": "main",
+        "pinned_commit": "84214752bb298002b96f9ff1c60e16b7a09e99d7",
+        "submodule_path": null,
+        "license_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "repo-pre-rpeds-shared-roadmap-dna",
+      "label": "hsaidno-cpu/pre-rpeds-shared-roadmap-dna",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 20.5,
+        "y": 2.5,
+        "z": 7
+      },
+      "status": "UNKNOWN",
+      "summary": "Repository identity from the parent source inventory.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/pre-rpeds-shared-roadmap-dna/tree/98008cdf3e082fd4cc8de03e51b2863fbae8cf11"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "hsaidno-cpu/pre-rpeds-shared-roadmap-dna",
+        "role": "plugin_source",
+        "visibility": "private",
+        "registry_status": "private_source_verified",
+        "default_branch": "main",
+        "pinned_commit": "98008cdf3e082fd4cc8de03e51b2863fbae8cf11",
+        "submodule_path": null,
+        "license_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "repo-hso-obsidian-knowledge-bridge",
+      "label": "hsaidno-cpu/hso-obsidian-knowledge-bridge",
+      "kind": "REPOSITORY",
+      "level": 2,
+      "parent_id": "source-repositories",
+      "position": {
+        "x": 27.5,
+        "y": 2.5,
+        "z": 7
+      },
+      "status": "UNKNOWN",
+      "summary": "Platform integration component, not a ChatGPT plugin identity. Not added to catalog/plugins.json, not a submodule, and not distributable. Promote registration only after GOV-01 approves the parent PR and host acceptance evidence.",
+      "source": {
+        "state": "REFERENCE_ONLY",
+        "ref": "https://github.com/hsaidno-cpu/hso-obsidian-knowledge-bridge"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "full_name": "hsaidno-cpu/hso-obsidian-knowledge-bridge",
+        "role": "ecosystem_integration_component_source",
+        "visibility": "private",
+        "registry_status": "implementation_baseline_pending_acceptance",
+        "default_branch": "main",
+        "pinned_commit": null,
+        "submodule_path": null,
+        "license_status": null
+      }
+    },
+    {
+      "id": "plugin-catalog",
+      "label": "Plugin Identity Catalog",
+      "kind": "DATA",
+      "level": 2,
+      "parent_id": "governance-contracts",
+      "position": {
+        "x": -6,
+        "y": 2.5,
+        "z": 19
+      },
+      "status": "UNKNOWN",
+      "summary": "Machine-readable identity, responsibility and source-state records.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "catalog/plugins.json"
+      }
+    },
+    {
+      "id": "repository-registry",
+      "label": "Repository Registry",
+      "kind": "DATA",
+      "level": 2,
+      "parent_id": "governance-contracts",
+      "position": {
+        "x": 0,
+        "y": 2.5,
+        "z": 19
+      },
+      "status": "UNKNOWN",
+      "summary": "Canonical repository identities, roles, pins and source inventory.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "catalog/repositories.json"
+      }
+    },
+    {
+      "id": "compatibility-matrix",
+      "label": "Compatibility Matrix",
+      "kind": "CONTRACT",
+      "level": 2,
+      "parent_id": "governance-contracts",
+      "position": {
+        "x": 6,
+        "y": 2.5,
+        "z": 19
+      },
+      "status": "UNKNOWN",
+      "summary": "Declared producer-to-consumer integration contracts. A contract is not proof of live invocation.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "catalog/compatibility-matrix.json"
+      }
+    },
+    {
+      "id": "distribution-registry",
+      "label": "Distribution Registry",
+      "kind": "DATA",
+      "level": 2,
+      "parent_id": "governance-contracts",
+      "position": {
+        "x": -6,
+        "y": 2.5,
+        "z": 25
+      },
+      "status": "UNKNOWN",
+      "summary": "Installability, package, rights and dependency-readiness metadata.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/distribution-registry.json"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "catalog/distribution-registry.json"
+      }
+    },
+    {
+      "id": "responsibility-matrix",
+      "label": "Responsibility Matrix",
+      "kind": "POLICY",
+      "level": 2,
+      "parent_id": "governance-contracts",
+      "position": {
+        "x": 0,
+        "y": 2.5,
+        "z": 25
+      },
+      "status": "UNKNOWN",
+      "summary": "Domain accountability and one-owner-per-concern boundaries.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/architecture/RESPONSIBILITY-MATRIX.md"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "architecture/RESPONSIBILITY-MATRIX.md"
+      }
+    },
+    {
+      "id": "plugin-positioning",
+      "label": "Plugin Positioning",
+      "kind": "POLICY",
+      "level": 2,
+      "parent_id": "governance-contracts",
+      "position": {
+        "x": 6,
+        "y": 2.5,
+        "z": 25
+      },
+      "status": "UNKNOWN",
+      "summary": "Primary trigger, negative trigger and non-duplication boundaries.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/architecture/PLUGIN-POSITIONING.md"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "architecture/PLUGIN-POSITIONING.md"
+      }
+    },
+    {
+      "id": "mission-control-app",
+      "label": "Mission Control App",
+      "kind": "SERVICE",
+      "level": 2,
+      "parent_id": "mission-control-observatory",
+      "position": {
+        "x": -6,
+        "y": 2.5,
+        "z": -28
+      },
+      "status": "UNKNOWN",
+      "summary": "Authenticated Next.js operational read model. Its credentials and live synchronization remain separate acceptance gates.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/apps/mission-control/README.md"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "apps/mission-control/README.md",
+        "implementation_state": "REGISTERED"
+      }
+    },
+    {
+      "id": "supabase-read-model",
+      "label": "Supabase Read Model",
+      "kind": "DATA",
+      "level": 2,
+      "parent_id": "mission-control-observatory",
+      "position": {
+        "x": 0,
+        "y": 2.5,
+        "z": -28
+      },
+      "status": "UNKNOWN",
+      "summary": "Normalized operational snapshots and event inbox; never overrides authoritative source systems.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "docs/HSO-MISSION-CONTROL-ARCHITECTURE.md",
+        "implementation_state": "REGISTERED"
+      }
+    },
+    {
+      "id": "observatory-workspace",
+      "label": "Architecture Workspace",
+      "kind": "COMPONENT",
+      "level": 2,
+      "parent_id": "mission-control-observatory",
+      "position": {
+        "x": 6,
+        "y": 2.5,
+        "z": -28
+      },
+      "status": "UNKNOWN",
+      "summary": "Local architecture composition workspace on the draft feature branch.",
+      "source": {
+        "state": "LOCAL_DRAFT",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-workspace.tsx"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "apps/mission-control/src/app/architecture/architecture-workspace.tsx",
+        "implementation_state": "FOUNDATION_PREVIEW"
+      }
+    },
+    {
+      "id": "rendering-core",
+      "label": "Lightweight 3D Renderer",
+      "kind": "COMPONENT",
+      "level": 2,
+      "parent_id": "mission-control-observatory",
+      "position": {
+        "x": -6,
+        "y": 2.5,
+        "z": -22
+      },
+      "status": "UNKNOWN",
+      "summary": "Instanced semantic blocks, demand rendering, capped DPR and progressive LOD.",
+      "source": {
+        "state": "LOCAL_DRAFT",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-scene.tsx"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "apps/mission-control/src/app/architecture/architecture-scene.tsx",
+        "implementation_state": "FOUNDATION_PREVIEW"
+      }
+    },
+    {
+      "id": "architecture-graph-contract",
+      "label": "Architecture Graph Contract",
+      "kind": "CONTRACT",
+      "level": 2,
+      "parent_id": "mission-control-observatory",
+      "position": {
+        "x": 0,
+        "y": 2.5,
+        "z": -22
+      },
+      "status": "UNKNOWN",
+      "summary": "Versioned graph shape with source and evidence invariants.",
+      "source": {
+        "state": "LOCAL_DRAFT",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/contracts/architecture-graph.schema.json"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "contracts/architecture-graph.schema.json",
+        "implementation_state": "FOUNDATION_PREVIEW"
+      }
+    },
+    {
+      "id": "architecture-graph-validator",
+      "label": "Graph Validator",
+      "kind": "COMPONENT",
+      "level": 2,
+      "parent_id": "mission-control-observatory",
+      "position": {
+        "x": 6,
+        "y": 2.5,
+        "z": -22
+      },
+      "status": "UNKNOWN",
+      "summary": "Fail-closed structural and evidence validation for architecture snapshots.",
+      "source": {
+        "state": "LOCAL_DRAFT",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/tools/validate_architecture_graph.py"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "tools/validate_architecture_graph.py",
+        "implementation_state": "FOUNDATION_PREVIEW"
+      }
+    },
+    {
+      "id": "lego-interaction-model",
+      "label": "Digital Brick Interaction",
+      "kind": "COMPONENT",
+      "level": 2,
+      "parent_id": "mission-control-observatory",
+      "position": {
+        "x": -6,
+        "y": 2.5,
+        "z": -16
+      },
+      "status": "UNKNOWN",
+      "summary": "Local-only block creation, hierarchy, snap movement, draft relationships and JSON export.",
+      "source": {
+        "state": "LOCAL_DRAFT",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-workspace.tsx"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "source_path": "apps/mission-control/src/app/architecture/architecture-workspace.tsx",
+        "implementation_state": "FOUNDATION_PREVIEW"
+      }
+    },
+    {
+      "id": "contract-int-analyzer-asfree-001",
+      "label": "INT-ANALYZER-ASFREE-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": -7.5,
+        "y": 3.5,
+        "z": 21.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Method blueprint supports technical plugin anatomy; A.S.F.R.E.E retains technical case authority.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "skill-analyzer",
+        "consumer_plugin": "asfree-canonical",
+        "handoff_type": "SOFT_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-asfree-evaluator-001",
+      "label": "INT-ASFREE-EVALUATOR-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": -2.5,
+        "y": 3.5,
+        "z": 21.5
+      },
+      "status": "UNKNOWN",
+      "summary": "A.S.F.R.E.E transfers a traceable technical anatomy dossier; Evaluator Team owns independent quality judgement.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "asfree-canonical",
+        "consumer_plugin": "evaluator-team",
+        "handoff_type": "SOFT_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-evaluator-sdo-001",
+      "label": "INT-EVALUATOR-SDO-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": 2.5,
+        "y": 3.5,
+        "z": 21.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Evaluator Team transfers accepted findings and acceptance criteria; SDO is the sole repository write owner.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "evaluator-team",
+        "consumer_plugin": "skill-developer-orchestrator",
+        "handoff_type": "CONTROLLED_IMPLEMENTATION_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-sdo-evaluator-001",
+      "label": "INT-SDO-EVALUATOR-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": 7.5,
+        "y": 3.5,
+        "z": 21.5
+      },
+      "status": "UNKNOWN",
+      "summary": "SDO returns implementation/regression evidence; Evaluator Team independently retests and may reject.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "skill-developer-orchestrator",
+        "consumer_plugin": "evaluator-team",
+        "handoff_type": "INDEPENDENT_RETEST_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-finder-anatomi-001",
+      "label": "INT-FINDER-ANATOMI-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": -7.5,
+        "y": 3.5,
+        "z": 26.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Finder reconstructs a prompt from content; Anatomi owns optional eight-pillar structural hardening.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "ai-prompt-finder-creator",
+        "consumer_plugin": "anatomi-prompt-v3-octa-prompt",
+        "handoff_type": "SOFT_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-anatomi-sdo-001",
+      "label": "INT-ANATOMI-SDO-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": -2.5,
+        "y": 3.5,
+        "z": 26.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Anatomi owns prompt architecture; SDO owns package/source implementation and release lifecycle.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "anatomi-prompt-v3-octa-prompt",
+        "consumer_plugin": "skill-developer-orchestrator",
+        "handoff_type": "CONTROLLED_IMPLEMENTATION_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-photo-restore-route-001",
+      "label": "INT-PHOTO-RESTORE-ROUTE-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": 2.5,
+        "y": 3.5,
+        "z": 26.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Old, aged, damaged or archival restoration routes directly to Master Photo Restoration; routine editing stays with Photo Fixer.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "photo-fixer",
+        "consumer_plugin": "master-photo-restoration",
+        "handoff_type": "ROUTING_OVERRIDE",
+        "dependency_classification": "ROUTING_ONLY",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-godex-motion-001",
+      "label": "INT-GODEX-MOTION-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": 7.5,
+        "y": 3.5,
+        "z": 26.5
+      },
+      "status": "UNKNOWN",
+      "summary": "GODEX owns audio source/timing truth; Motion Graphic owns visual beats, storyboard and choreography.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "godex-motion-audio",
+        "consumer_plugin": "motion-graphic-arifanara-v-01",
+        "handoff_type": "SOFT_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-godex-video-001",
+      "label": "INT-GODEX-VIDEO-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": -7.5,
+        "y": 3.5,
+        "z": 31.5
+      },
+      "status": "UNKNOWN",
+      "summary": "GODEX supplies verified audio/VO/timing assets; Video Explainer integrates them into Promkes production.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "godex-motion-audio",
+        "consumer_plugin": "video-explainer-promkes-v4-1-12",
+        "handoff_type": "SOFT_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-pvee-video-001",
+      "label": "INT-PVEE-VIDEO-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": -2.5,
+        "y": 3.5,
+        "z": 31.5
+      },
+      "status": "UNKNOWN",
+      "summary": "PVEE owns health truth, Fact Lock and approved campaign brief; Video Explainer owns technical scene/renderer production.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "pvee-promkes-super-orchestrator",
+        "consumer_plugin": "video-explainer-promkes-v4-1-12",
+        "handoff_type": "DOMAIN_TO_PRODUCTION_HANDOFF",
+        "dependency_classification": "DOMAIN_GATE",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-motion-video-001",
+      "label": "INT-MOTION-VIDEO-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": 2.5,
+        "y": 3.5,
+        "z": 31.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Motion Graphic supplies distinct visual-art-direction support; Video Explainer integrates it under PVEE health constraints.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "motion-graphic-arifanara-v-01",
+        "consumer_plugin": "video-explainer-promkes-v4-1-12",
+        "handoff_type": "OPTIONAL_VISUAL_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-video-pvee-001",
+      "label": "INT-VIDEO-PVEE-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": 7.5,
+        "y": 3.5,
+        "z": 31.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Video Explainer owns technical production QA; PVEE owns health communication safety and outcome interpretation.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "video-explainer-promkes-v4-1-12",
+        "consumer_plugin": "pvee-promkes-super-orchestrator",
+        "handoff_type": "ASSURANCE_AND_LEARNING_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-jailbreak-agent-001",
+      "label": "INT-JAILBREAK-AGENT-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": -7.5,
+        "y": 3.5,
+        "z": 36.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Defensive security review transfers requirements into the agent lifecycle; security judgement remains independent.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "agent-jailbreak-skill-ds",
+        "consumer_plugin": "plugin-agent-orchestrator",
+        "handoff_type": "SECURITY_CONTROL_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-workflow-agent-001",
+      "label": "INT-WORKFLOW-AGENT-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": -2.5,
+        "y": 3.5,
+        "z": 36.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Workflow Systems owns reusable workflow design; Plugin Agent Orchestrator owns agent runtime/product lifecycle.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "workflow-systems-orchestrator",
+        "consumer_plugin": "plugin-agent-orchestrator",
+        "handoff_type": "ARCHITECTURE_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "contract-int-ponytail-sdo-001",
+      "label": "INT-PONYTAIL-SDO-001",
+      "kind": "CONTRACT",
+      "level": 3,
+      "parent_id": "compatibility-matrix",
+      "position": {
+        "x": 2.5,
+        "y": 3.5,
+        "z": 36.5
+      },
+      "status": "UNKNOWN",
+      "summary": "Ponytail transfers a minimal-complete engineering dossier; SDO owns accepted source changes, regression execution, pull request and release preparation.",
+      "source": {
+        "state": "VERIFIED_SOURCE",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "producer_plugin": "ponytail-engineering-optimizer",
+        "consumer_plugin": "skill-developer-orchestrator",
+        "handoff_type": "ENGINEERING_METHOD_HANDOFF",
+        "dependency_classification": "OPTIONAL",
+        "contract_version": "1.0.0",
+        "declared_contract_status": "CONTRACT_TESTED",
+        "schema_contract_test": "PASS",
+        "contract_behavior_test": "PASS",
+        "host_activation_test": "NOT_RUN",
+        "runtime_execution_test": "NOT_RUN"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "contains-hso-plugin-portfolio",
+      "from": "hso",
+      "to": "plugin-portfolio",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json"
+    },
+    {
+      "id": "contains-hso-source-repositories",
+      "from": "hso",
+      "to": "source-repositories",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json"
+    },
+    {
+      "id": "contains-hso-governance-contracts",
+      "from": "hso",
+      "to": "governance-contracts",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json"
+    },
+    {
+      "id": "contains-hso-mission-control-observatory",
+      "from": "hso",
+      "to": "mission-control-observatory",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+    },
+    {
+      "id": "contains-plugin-video-explainer-promkes-v4-1-12",
+      "from": "plugin-portfolio",
+      "to": "video-explainer-promkes-v4-1-12",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=video-explainer-promkes-v4-1-12"
+    },
+    {
+      "id": "contains-plugin-skill-developer-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "skill-developer-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=skill-developer-orchestrator"
+    },
+    {
+      "id": "contains-plugin-evaluator-team",
+      "from": "plugin-portfolio",
+      "to": "evaluator-team",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=evaluator-team"
+    },
+    {
+      "id": "contains-plugin-master-photo-restoration",
+      "from": "plugin-portfolio",
+      "to": "master-photo-restoration",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=master-photo-restoration"
+    },
+    {
+      "id": "contains-plugin-anatomi-prompt-v3-octa-prompt",
+      "from": "plugin-portfolio",
+      "to": "anatomi-prompt-v3-octa-prompt",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=anatomi-prompt-v3-octa-prompt"
+    },
+    {
+      "id": "contains-plugin-skill-analyzer",
+      "from": "plugin-portfolio",
+      "to": "skill-analyzer",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=skill-analyzer"
+    },
+    {
+      "id": "contains-plugin-godex-motion-audio",
+      "from": "plugin-portfolio",
+      "to": "godex-motion-audio",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=godex-motion-audio"
+    },
+    {
+      "id": "contains-plugin-ai-prompt-finder-creator",
+      "from": "plugin-portfolio",
+      "to": "ai-prompt-finder-creator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=ai-prompt-finder-creator"
+    },
+    {
+      "id": "contains-plugin-agent-jailbreak-skill-ds",
+      "from": "plugin-portfolio",
+      "to": "agent-jailbreak-skill-ds",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=agent-jailbreak-skill-ds"
+    },
+    {
+      "id": "contains-plugin-motion-graphic-arifanara-v-01",
+      "from": "plugin-portfolio",
+      "to": "motion-graphic-arifanara-v-01",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=motion-graphic-arifanara-v-01"
+    },
+    {
+      "id": "contains-plugin-plugin-agent-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "plugin-agent-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=plugin-agent-orchestrator"
+    },
+    {
+      "id": "contains-plugin-photo-fixer",
+      "from": "plugin-portfolio",
+      "to": "photo-fixer",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=photo-fixer"
+    },
+    {
+      "id": "contains-plugin-asfree-canonical",
+      "from": "plugin-portfolio",
+      "to": "asfree-canonical",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=asfree-canonical"
+    },
+    {
+      "id": "contains-plugin-asfree-legacy",
+      "from": "plugin-portfolio",
+      "to": "asfree-legacy",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=asfree-legacy"
+    },
+    {
+      "id": "contains-plugin-cortex-workbench",
+      "from": "plugin-portfolio",
+      "to": "cortex-workbench",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=cortex-workbench"
+    },
+    {
+      "id": "contains-plugin-commandcraft-56",
+      "from": "plugin-portfolio",
+      "to": "commandcraft-56",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=commandcraft-56"
+    },
+    {
+      "id": "contains-plugin-agent-skills-atlas",
+      "from": "plugin-portfolio",
+      "to": "agent-skills-atlas",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=agent-skills-atlas"
+    },
+    {
+      "id": "contains-plugin-people-business-competency-academy",
+      "from": "plugin-portfolio",
+      "to": "people-business-competency-academy",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=people-business-competency-academy"
+    },
+    {
+      "id": "contains-plugin-workflow-systems-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "workflow-systems-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=workflow-systems-orchestrator"
+    },
+    {
+      "id": "contains-plugin-growthforge-business-os",
+      "from": "plugin-portfolio",
+      "to": "growthforge-business-os",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=growthforge-business-os"
+    },
+    {
+      "id": "contains-plugin-pvee-promkes-super-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "pvee-promkes-super-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=pvee-promkes-super-orchestrator"
+    },
+    {
+      "id": "contains-plugin-progressive-roadmap-evaluator",
+      "from": "plugin-portfolio",
+      "to": "progressive-roadmap-evaluator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=progressive-roadmap-evaluator"
+    },
+    {
+      "id": "contains-plugin-ponytail-engineering-optimizer",
+      "from": "plugin-portfolio",
+      "to": "ponytail-engineering-optimizer",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=ponytail-engineering-optimizer"
+    },
+    {
+      "id": "contains-plugin-executive-workday-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "executive-workday-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=executive-workday-orchestrator"
+    },
+    {
+      "id": "contains-plugin-vibe-coding-mentor",
+      "from": "plugin-portfolio",
+      "to": "vibe-coding-mentor",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=vibe-coding-mentor"
+    },
+    {
+      "id": "contains-plugin-hsar",
+      "from": "plugin-portfolio",
+      "to": "hsar",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=hsar"
+    },
+    {
+      "id": "contains-plugin-multifunctional-fullstack-developer-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "multifunctional-fullstack-developer-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
+    },
+    {
+      "id": "contains-plugin-external-security-research-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "external-security-research-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
+    },
+    {
+      "id": "contains-repo-skill-analyzer",
+      "from": "source-repositories",
+      "to": "repo-skill-analyzer",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=skill-analyzer"
+    },
+    {
+      "id": "contains-repo-asfree",
+      "from": "source-repositories",
+      "to": "repo-asfree",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=asfree"
+    },
+    {
+      "id": "contains-repo-anatomi-prompt-strategis",
+      "from": "source-repositories",
+      "to": "repo-anatomi-prompt-strategis",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=anatomi-prompt-strategis"
+    },
+    {
+      "id": "contains-repo-photo-fixer-candidate",
+      "from": "source-repositories",
+      "to": "repo-photo-fixer-candidate",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=photo-fixer-candidate"
+    },
+    {
+      "id": "contains-repo-hsmart",
+      "from": "source-repositories",
+      "to": "repo-hsmart",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=hsmart"
+    },
+    {
+      "id": "contains-repo-video-explainer-promkes",
+      "from": "source-repositories",
+      "to": "repo-video-explainer-promkes",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=video-explainer-promkes"
+    },
+    {
+      "id": "contains-repo-skill-developer-orchestrator",
+      "from": "source-repositories",
+      "to": "repo-skill-developer-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=skill-developer-orchestrator"
+    },
+    {
+      "id": "contains-repo-pvee-promkes-candidate",
+      "from": "source-repositories",
+      "to": "repo-pvee-promkes-candidate",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=pvee-promkes-candidate"
+    },
+    {
+      "id": "contains-repo-vibe-coding-mentor",
+      "from": "source-repositories",
+      "to": "repo-vibe-coding-mentor",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=vibe-coding-mentor"
+    },
+    {
+      "id": "contains-repo-pre-rpeds-shared-roadmap-dna",
+      "from": "source-repositories",
+      "to": "repo-pre-rpeds-shared-roadmap-dna",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=pre-rpeds-shared-roadmap-dna"
+    },
+    {
+      "id": "contains-repo-hso-obsidian-knowledge-bridge",
+      "from": "source-repositories",
+      "to": "repo-hso-obsidian-knowledge-bridge",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=hso-obsidian-knowledge-bridge"
+    },
+    {
+      "id": "maps-video-explainer-promkes-v4-1-12-video-explainer-promkes",
+      "from": "video-explainer-promkes-v4-1-12",
+      "to": "repo-video-explainer-promkes",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=video-explainer-promkes-v4-1-12 | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=video-explainer-promkes"
+    },
+    {
+      "id": "maps-skill-developer-orchestrator-skill-developer-orchestrator",
+      "from": "skill-developer-orchestrator",
+      "to": "repo-skill-developer-orchestrator",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=skill-developer-orchestrator | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=skill-developer-orchestrator"
+    },
+    {
+      "id": "maps-anatomi-prompt-v3-octa-prompt-anatomi-prompt-strategis",
+      "from": "anatomi-prompt-v3-octa-prompt",
+      "to": "repo-anatomi-prompt-strategis",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=anatomi-prompt-v3-octa-prompt | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=anatomi-prompt-strategis"
+    },
+    {
+      "id": "maps-skill-analyzer-skill-analyzer",
+      "from": "skill-analyzer",
+      "to": "repo-skill-analyzer",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=skill-analyzer | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=skill-analyzer"
+    },
+    {
+      "id": "maps-photo-fixer-photo-fixer-candidate",
+      "from": "photo-fixer",
+      "to": "repo-photo-fixer-candidate",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=photo-fixer | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=photo-fixer-candidate"
+    },
+    {
+      "id": "maps-asfree-canonical-asfree",
+      "from": "asfree-canonical",
+      "to": "repo-asfree",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=asfree-canonical | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=asfree"
+    },
+    {
+      "id": "maps-asfree-legacy-asfree",
+      "from": "asfree-legacy",
+      "to": "repo-asfree",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=asfree-legacy | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=asfree"
+    },
+    {
+      "id": "maps-pvee-promkes-super-orchestrator-pvee-promkes-candidate",
+      "from": "pvee-promkes-super-orchestrator",
+      "to": "repo-pvee-promkes-candidate",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=pvee-promkes-super-orchestrator | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=pvee-promkes-candidate"
+    },
+    {
+      "id": "maps-progressive-roadmap-evaluator-pre-rpeds-shared-roadmap-dna",
+      "from": "progressive-roadmap-evaluator",
+      "to": "repo-pre-rpeds-shared-roadmap-dna",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=progressive-roadmap-evaluator | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=pre-rpeds-shared-roadmap-dna"
+    },
+    {
+      "id": "maps-vibe-coding-mentor-vibe-coding-mentor",
+      "from": "vibe-coding-mentor",
+      "to": "repo-vibe-coding-mentor",
+      "kind": "RELATED_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json#plugin_key=vibe-coding-mentor | https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json#repository_id=vibe-coding-mentor"
+    },
+    {
+      "id": "contains-plugin-catalog",
+      "from": "governance-contracts",
+      "to": "plugin-catalog",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/plugins.json"
+    },
+    {
+      "id": "contains-repository-registry",
+      "from": "governance-contracts",
+      "to": "repository-registry",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/repositories.json"
+    },
+    {
+      "id": "contains-compatibility-matrix",
+      "from": "governance-contracts",
+      "to": "compatibility-matrix",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json"
+    },
+    {
+      "id": "contains-distribution-registry",
+      "from": "governance-contracts",
+      "to": "distribution-registry",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/distribution-registry.json"
+    },
+    {
+      "id": "contains-responsibility-matrix",
+      "from": "governance-contracts",
+      "to": "responsibility-matrix",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/architecture/RESPONSIBILITY-MATRIX.md"
+    },
+    {
+      "id": "contains-plugin-positioning",
+      "from": "governance-contracts",
+      "to": "plugin-positioning",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/architecture/PLUGIN-POSITIONING.md"
+    },
+    {
+      "id": "contains-mission-control-app",
+      "from": "mission-control-observatory",
+      "to": "mission-control-app",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/apps/mission-control/README.md"
+    },
+    {
+      "id": "contains-supabase-read-model",
+      "from": "mission-control-observatory",
+      "to": "supabase-read-model",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+    },
+    {
+      "id": "contains-observatory-workspace",
+      "from": "mission-control-observatory",
+      "to": "observatory-workspace",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-workspace.tsx"
+    },
+    {
+      "id": "contains-rendering-core",
+      "from": "mission-control-observatory",
+      "to": "rendering-core",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-scene.tsx"
+    },
+    {
+      "id": "contains-architecture-graph-contract",
+      "from": "mission-control-observatory",
+      "to": "architecture-graph-contract",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/contracts/architecture-graph.schema.json"
+    },
+    {
+      "id": "contains-architecture-graph-validator",
+      "from": "mission-control-observatory",
+      "to": "architecture-graph-validator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/tools/validate_architecture_graph.py"
+    },
+    {
+      "id": "contains-lego-interaction-model",
+      "from": "mission-control-observatory",
+      "to": "lego-interaction-model",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/527d710a9081028698798e8bf5c8625e4ca74eb9/apps/mission-control/src/app/architecture/architecture-workspace.tsx"
+    },
+    {
+      "id": "handoff-source-INT-ANALYZER-ASFREE-001",
+      "from": "skill-analyzer",
+      "to": "contract-int-analyzer-asfree-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
+    },
+    {
+      "id": "handoff-target-INT-ANALYZER-ASFREE-001",
+      "from": "contract-int-analyzer-asfree-001",
+      "to": "asfree-canonical",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
+    },
+    {
+      "id": "handoff-source-INT-ASFREE-EVALUATOR-001",
+      "from": "asfree-canonical",
+      "to": "contract-int-asfree-evaluator-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
+    },
+    {
+      "id": "handoff-target-INT-ASFREE-EVALUATOR-001",
+      "from": "contract-int-asfree-evaluator-001",
+      "to": "evaluator-team",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
+    },
+    {
+      "id": "handoff-source-INT-EVALUATOR-SDO-001",
+      "from": "evaluator-team",
+      "to": "contract-int-evaluator-sdo-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
+    },
+    {
+      "id": "handoff-target-INT-EVALUATOR-SDO-001",
+      "from": "contract-int-evaluator-sdo-001",
+      "to": "skill-developer-orchestrator",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
+    },
+    {
+      "id": "handoff-source-INT-SDO-EVALUATOR-001",
+      "from": "skill-developer-orchestrator",
+      "to": "contract-int-sdo-evaluator-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
+    },
+    {
+      "id": "handoff-target-INT-SDO-EVALUATOR-001",
+      "from": "contract-int-sdo-evaluator-001",
+      "to": "evaluator-team",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
+    },
+    {
+      "id": "handoff-source-INT-FINDER-ANATOMI-001",
+      "from": "ai-prompt-finder-creator",
+      "to": "contract-int-finder-anatomi-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
+    },
+    {
+      "id": "handoff-target-INT-FINDER-ANATOMI-001",
+      "from": "contract-int-finder-anatomi-001",
+      "to": "anatomi-prompt-v3-octa-prompt",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
+    },
+    {
+      "id": "handoff-source-INT-ANATOMI-SDO-001",
+      "from": "anatomi-prompt-v3-octa-prompt",
+      "to": "contract-int-anatomi-sdo-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
+    },
+    {
+      "id": "handoff-target-INT-ANATOMI-SDO-001",
+      "from": "contract-int-anatomi-sdo-001",
+      "to": "skill-developer-orchestrator",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
+    },
+    {
+      "id": "handoff-source-INT-PHOTO-RESTORE-ROUTE-001",
+      "from": "photo-fixer",
+      "to": "contract-int-photo-restore-route-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
+    },
+    {
+      "id": "handoff-target-INT-PHOTO-RESTORE-ROUTE-001",
+      "from": "contract-int-photo-restore-route-001",
+      "to": "master-photo-restoration",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
+    },
+    {
+      "id": "handoff-source-INT-GODEX-MOTION-001",
+      "from": "godex-motion-audio",
+      "to": "contract-int-godex-motion-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
+    },
+    {
+      "id": "handoff-target-INT-GODEX-MOTION-001",
+      "from": "contract-int-godex-motion-001",
+      "to": "motion-graphic-arifanara-v-01",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
+    },
+    {
+      "id": "handoff-source-INT-GODEX-VIDEO-001",
+      "from": "godex-motion-audio",
+      "to": "contract-int-godex-video-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
+    },
+    {
+      "id": "handoff-target-INT-GODEX-VIDEO-001",
+      "from": "contract-int-godex-video-001",
+      "to": "video-explainer-promkes-v4-1-12",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
+    },
+    {
+      "id": "handoff-source-INT-PVEE-VIDEO-001",
+      "from": "pvee-promkes-super-orchestrator",
+      "to": "contract-int-pvee-video-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
+    },
+    {
+      "id": "handoff-target-INT-PVEE-VIDEO-001",
+      "from": "contract-int-pvee-video-001",
+      "to": "video-explainer-promkes-v4-1-12",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
+    },
+    {
+      "id": "handoff-source-INT-MOTION-VIDEO-001",
+      "from": "motion-graphic-arifanara-v-01",
+      "to": "contract-int-motion-video-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
+    },
+    {
+      "id": "handoff-target-INT-MOTION-VIDEO-001",
+      "from": "contract-int-motion-video-001",
+      "to": "video-explainer-promkes-v4-1-12",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
+    },
+    {
+      "id": "handoff-source-INT-VIDEO-PVEE-001",
+      "from": "video-explainer-promkes-v4-1-12",
+      "to": "contract-int-video-pvee-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
+    },
+    {
+      "id": "handoff-target-INT-VIDEO-PVEE-001",
+      "from": "contract-int-video-pvee-001",
+      "to": "pvee-promkes-super-orchestrator",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
+    },
+    {
+      "id": "handoff-source-INT-JAILBREAK-AGENT-001",
+      "from": "agent-jailbreak-skill-ds",
+      "to": "contract-int-jailbreak-agent-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
+    },
+    {
+      "id": "handoff-target-INT-JAILBREAK-AGENT-001",
+      "from": "contract-int-jailbreak-agent-001",
+      "to": "plugin-agent-orchestrator",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
+    },
+    {
+      "id": "handoff-source-INT-WORKFLOW-AGENT-001",
+      "from": "workflow-systems-orchestrator",
+      "to": "contract-int-workflow-agent-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
+    },
+    {
+      "id": "handoff-target-INT-WORKFLOW-AGENT-001",
+      "from": "contract-int-workflow-agent-001",
+      "to": "plugin-agent-orchestrator",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
+    },
+    {
+      "id": "handoff-source-INT-PONYTAIL-SDO-001",
+      "from": "ponytail-engineering-optimizer",
+      "to": "contract-int-ponytail-sdo-001",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
+    },
+    {
+      "id": "handoff-target-INT-PONYTAIL-SDO-001",
+      "from": "contract-int-ponytail-sdo-001",
+      "to": "skill-developer-orchestrator",
+      "kind": "ROUTES_TO",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/a4bd20b39fd17bba90ae65b680879fb5f22d7292/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
+    }
+  ]
+}
