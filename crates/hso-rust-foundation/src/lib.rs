@@ -7,11 +7,15 @@
 /// The implementation phase represented by this foundation crate.
 pub const FOUNDATION_STAGE: &str = "R0";
 
-/// Whether this crate has authority to approve or authorize an action.
-pub const HAS_AUTHORIZATION_AUTHORITY: bool = false;
+/// Reports whether this crate has authority to approve or authorize an action.
+pub fn has_authorization_authority() -> bool {
+    false
+}
 
-/// Whether this crate can initiate or supervise an execution.
-pub const EXECUTION_ENABLED: bool = false;
+/// Reports whether this crate can initiate or supervise an execution.
+pub fn execution_enabled() -> bool {
+    false
+}
 
 /// Returns a stable status line suitable for CI smoke checks.
 pub const fn status_line() -> &'static str {
@@ -29,12 +33,12 @@ mod tests {
 
     #[test]
     fn cannot_claim_authorization_authority() {
-        assert!(!HAS_AUTHORIZATION_AUTHORITY);
+        assert!(!has_authorization_authority());
     }
 
     #[test]
     fn execution_is_disabled() {
-        assert!(!EXECUTION_ENABLED);
+        assert!(!execution_enabled());
     }
 
     #[test]
