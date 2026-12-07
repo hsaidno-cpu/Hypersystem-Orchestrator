@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0",
+  "id": "hso-sentinel",
+  "name": "HSO Sentinel",
+  "displayName": "HSO Sentinel",
+  "type": "security-assurance-orchestrator",
+  "parentEcosystem": "HSMART-HSO",
+  "packageVersion": "0.1.1",
+  "registrationStatus": "PROPOSED_REGISTRATION",
+  "implementationStatus": "PARTIALLY_IMPLEMENTED",
+  "verificationStatus": "PARTIAL",
+  "masterSkill": "sentinel-orchestrator",
+  "capabilities": [
+    "security-assurance-intake-and-specialist-routing",
+    "source-and-license-provenance-assessment",
+    "read-only-static-repository-vulnerability-baseline",
+    "ai-agent-and-mcp-security-assessment",
+    "evidence-artifact-integrity-and-scope-binding-verification",
+    "hcap-governed-action-handoff"
+  ],
+  "source": {
+    "repositoryUrl": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator",
+    "candidatePath": "proposals/hso-sentinel",
+    "baseCommitSha": "bab0665e817487f68274cb6dc93b15be6bef9440",
+    "candidateHeadSha": null,
+    "canonicalChildRepository": "NOT_IDENTIFIED",
+    "sourceAuthority": "HSO_PARENT_REPOSITORY_CANDIDATE_SNAPSHOT"
+  },
+  "platform": {
+    "provider": "OpenAI Plugin Creator",
+    "pluginId": "plugins_6b16eccd49888191976e00484061647f",
+    "pluginUrl": "https://chatgpt.com/plugins/plugins_6b16eccd49888191976e00484061647f",
+    "version": "0.1.1",
+    "currentReleaseId": "pluginrel_6b16eea153e88191a1755d37abe0431d",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "sourcePackageParity": "NOT_COMPARED",
+    "hostInvocation": "NOT_VERIFIED"
+  },
+  "upstreamKnowledgeSources": [
+    {
+      "repositoryUrl": "https://github.com/SnailSploit/Claude-Red",
+      "commitSha": "6196ba7464662de34e8744d359f175d1a7bca530",
+      "usage": "Methodology and discovery reference only; original HSO-specific skills were authored for this package.",
+      "licenseAndContributionReview": "REQUIRED_BEFORE_ANY_VERBATIM_REUSE"
+    }
+  ],
+  "subskills": [
+    "sentinel-orchestrator",
+    "source-assurance",
+    "vulnerability-scanner",
+    "ai-agent-security",
+    "evidence-verifier",
+    "governed-execution"
+  ],
+  "runtime": {
+    "type": "local-python-cli",
+    "command": "hso-sentinel",
+    "version": "0.1.1",
+    "mcp": "NOT_PROVIDED",
+    "remoteEndpoint": null,
+    "hacpConnection": "NOT_CONNECTED",
+    "deployment": "NOT_DEPLOYED"
+  },
+  "evidence": {
+    "classes": ["EV1", "EV2", "EV3", "EV4", "EV5"],
+    "generationAuthority": "EFR_EVIDENCE_GENERATOR",
+    "verificationRole": "SEPARATE_EVIDENCE_VERIFIER_INVOCATION",
+    "semanticEvaluationAuthority": "INDEPENDENT_EVALUATOR",
+    "actionAndPolicyAuthority": "HACP",
+    "humanApprovalAuthority": "GOV-01"
+  },
+  "governance": {
+    "humanApprover": "GOV-01",
+    "operationalControlPlane": "HACP",
+    "autonomousMerge": false,
+    "autonomousDeployment": false,
+    "autonomousCredentialProvisioning": false,
+    "autonomousPolicyMutation": false,
+    "autonomousHacpDispatch": false,
+    "defaultExecutionMode": "READ_ONLY_STATIC"
+  },
+  "hsar": {
+    "proposedSuperheadId": "hso-sentinel-security-assurance-orchestrator",
+    "registrationStatus": "NOT_REGISTERED",
+    "capabilityGraphStatus": "CLAIMED_NOT_VERIFIED"
+  },
+  "registrationRequires": [
+    "canonical child repository or explicit GOV-01-approved parent-repository exception",
+    "immutable candidate source commit and source manifest",
+    "private Plugin Creator release archive read-back and one-to-one source/package parity",
+    "source/license/provenance evidence for every imported upstream artifact",
+    "CI execution and exact-commit test receipts",
+    "MCP/HACP adapter contract and negative authorization tests before remote dispatch",
+    "host indexing and real invocation evidence",
+    "HSAR registration evidence",
+    "explicit GOV-01 approval bound to exact PR head and scope digest"
+  ],
+  "prohibited": [
+    "active exploitation or remote network probing by the baseline scanner",
+    "credential collection or exfiltration",
+    "automatic merge/deployment/credential/policy mutation",
+    "creating a second HSO Action Ledger, policy engine or control plane",
+    "self-certification of semantic security claims by the generator or verifier"
+  ]
+}
