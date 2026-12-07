@@ -284,7 +284,8 @@
                     "target_type",
                     "repository",
                     "branch",
-                    "base_sha"
+                    "base_sha",
+                    "head_sha"
                   ]
                 }
               }
