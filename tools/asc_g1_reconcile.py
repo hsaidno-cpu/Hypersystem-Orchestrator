@@ -465,7 +465,17 @@ def build_reconciliation(root: Path = ROOT) -> dict[str, Any]:
             "scope": "hsar.release.0.6.8",
             "details": "The directive reports 173 package entries, but the exact path inventory, file SHA-256 values and archive digest are not computed/reconciled.",
         })
-    if hsar_root.get("Version") != package_version or data["plugin_catalog"].get("plugins"):
+    hsar_catalog_version = next((p.get("release_version") for p in data["plugin_catalog"]["plugins"] if p["plugin_key"] == "hsar"), None)
+    hsar_version_observations = {
+        str(value) for value in [
+            hsar_catalog_version,
+            hsar_root.get("Version"),
+            package_version,
+            hsar_analytics.get("Version"),
+            hsar_lineage.get("Version"),
+        ] if value is not None
+    }
+    if len(hsar_version_observations) > 1:
         blockers.append({
             "code": "HSAR_VERSION_METADATA_DRIFT",
             "scope": "hsar.identity",
