@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "mission_id": "ASC-EXAMPLE-HSO-ENGINEERING-REVIEW",
+  "objective": "Demonstrate governed specialist coordination for an HSO engineering review without assuming external specialist host activation.",
+  "requested_by": "GOV-01",
+  "action_authority": "S3",
+  "environment": "SANDBOX",
+  "evolution_intent": "INTEGRATE",
+  "success_criteria": [
+    "Resolve exactly one primary owner for each work package from the HSO routing policy.",
+    "Expose unavailable specialist invocation capabilities as explicit blockers.",
+    "Preserve dependency order and independent evidence read-back requirements.",
+    "Do not dispatch a specialist or execute a repository change."
+  ],
+  "work_packages": [
+    {
+      "package_id": "WP-ENGINEERING-METHOD",
+      "task_type": "plugin.engineering_method",
+      "depends_on": [],
+      "write_scope": "READ_ONLY",
+      "input_artifact_refs": [
+        "github://hsaidno-cpu/Hypersystem-Orchestrator/tree/main"
+      ],
+      "target": {
+        "target_type": "REPOSITORY",
+        "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+        "branch": "main",
+        "base_sha": "bab0665e817487f68274cb6dc93b15be6bef9440"
+      },
+      "expected_output": "Evidence-bound engineering change dossier with scope, impact, risk, and regression criteria.",
+      "acceptance_criteria": [
+        "One primary owner is resolved from the current route registry.",
+        "Supporting specialists have distinct responsibilities.",
+        "No write or release authority is inferred from the route."
+      ],
+      "independent_verification_required": true
+    },
+    {
+      "package_id": "WP-TECHNICAL-FORENSICS",
+      "task_type": "plugin.forensic_audit",
+      "depends_on": [],
+      "write_scope": "READ_ONLY",
+      "input_artifact_refs": [
+        "github://hsaidno-cpu/Hypersystem-Orchestrator/tree/main"
+      ],
+      "target": {
+        "target_type": "REPOSITORY",
+        "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+        "branch": "main",
+        "base_sha": "bab0665e817487f68274cb6dc93b15be6bef9440"
+      },
+      "expected_output": "Technical forensic inventory of repository contracts, routing, execution boundaries, and evidence gaps.",
+      "acceptance_criteria": [
+        "Source and registry claims are separated from verified host capability.",
+        "Missing source or host evidence is reported as unknown or blocked.",
+        "No private child-plugin source is copied into the parent repository."
+      ],
+      "independent_verification_required": true
+    },
+    {
+      "package_id": "WP-COORDINATION-ARTIFACT",
+      "task_type": "artifact.create",
+      "depends_on": [
+        "WP-ENGINEERING-METHOD",
+        "WP-TECHNICAL-FORENSICS"
+      ],
+      "write_scope": "SANDBOX_WRITE",
+      "input_artifact_refs": [
+        "asc://ASC-EXAMPLE-HSO-ENGINEERING-REVIEW/WP-ENGINEERING-METHOD",
+        "asc://ASC-EXAMPLE-HSO-ENGINEERING-REVIEW/WP-TECHNICAL-FORENSICS"
+      ],
+      "target": {
+        "target_type": "ARTIFACT",
+        "locator": "artifacts/asc/engineering-review.json"
+      },
+      "expected_output": "A coordination artifact containing the reconciled engineering and forensic handoff.",
+      "acceptance_criteria": [
+        "Artifact is written only to an isolated sandbox.",
+        "Source work package references and scope digests are retained.",
+        "No source repository, Notion page, or external system is modified."
+      ],
+      "independent_verification_required": true
+    },
+    {
+      "package_id": "WP-INDEPENDENT-READBACK",
+      "task_type": "artifact.verify",
+      "depends_on": [
+        "WP-COORDINATION-ARTIFACT"
+      ],
+      "write_scope": "READ_ONLY",
+      "input_artifact_refs": [
+        "asc://ASC-EXAMPLE-HSO-ENGINEERING-REVIEW/WP-COORDINATION-ARTIFACT"
+      ],
+      "target": {
+        "target_type": "ARTIFACT",
+        "locator": "artifacts/asc/engineering-review.json"
+      },
+      "expected_output": "Independent target read-back and SHA-256 verification receipt.",
+      "acceptance_criteria": [
+        "The target is reopened from the sandbox after write.",
+        "Observed digest matches the expected digest.",
+        "Verification is reported separately from specialist execution."
+      ],
+      "independent_verification_required": true
+    }
+  ]
+}
