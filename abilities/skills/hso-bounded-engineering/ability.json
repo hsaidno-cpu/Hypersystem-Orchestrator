@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "type": "skill",
+  "slug": "hso-bounded-engineering",
+  "name": "HSO Bounded Engineering",
+  "description": "Turn an approved HSMART–HSO request into a bounded engineering work package with exact repository, base SHA, allowed paths, verification plan and explicit non-goals.",
+  "version": "0.1.0",
+  "configVersion": 1,
+  "license": "Apache-2.0",
+  "author": "HSMART–HSO Project",
+  "category": "Engineering Governance",
+  "categoryI18n": {
+    "en": "Engineering Governance",
+    "zh": "工程治理"
+  },
+  "tags": [
+    "hsmart",
+    "hso",
+    "engineering",
+    "scope-control",
+    "pull-request"
+  ]
+}

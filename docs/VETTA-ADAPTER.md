@@ -3,7 +3,7 @@
 **Adapter ID:** `hso-vetta`  
 **Target:** Open Vetta desktop / CLI host  
 **Document version:** 0.1.0  
-**Status:** PLANNED — host activation and runtime NOT_RUN  
+**Status:** ADAPTER_IMPLEMENTED (skills-only package) — host activation and runtime NOT_RUN  
 **Assessment date:** 7 December 2026
 
 ## 1. Purpose and classification
@@ -171,10 +171,10 @@ The preferred development path is an isolated branch, auditable diff, CI, review
 
 | Phase | Scope | Exit evidence | State |
 |---|---|---|---|
-| V0 — Source and rights baseline | Pin release/commit; inspect LICENSE, NOTICE, dependency graph, build modes and release assets | Exact source manifest, SBOM, license review and provenance record | PARTIAL: metadata inspected; SBOM/build not run |
-| V1 — Adapter contract | HSO platform registry and this host-specific contract | Registry validation; responsibility, threat and feature-gap review | IN PROGRESS in this documentation PR |
-| V2 — Skills package | Build a minimal HSO-authored skills-only package | Package digest, manifest, static validator, no secret/private-source leakage | NOT_STARTED |
-| V3 — Host activation | Install into named Vetta build on a disposable profile; discover and invoke skills | Versioned host receipt, invocation transcript, lifecycle and rollback | NOT_RUN |
+| V0 — Source and rights baseline | Pin release/commit; inspect LICENSE, NOTICE, dependency graph, build modes and release assets | Exact source manifest, lockfile-derived CycloneDX BOM, license review and provenance record | PARTIAL: source pin/tag mapping and lockfile BOM recorded; unsigned commit, non-immutable release, asset re-hash and complete license scan remain open |
+| V1 — Adapter contract | HSO platform registry and this host-specific contract | Registry validation; responsibility, threat and feature-gap review | IMPLEMENTED in PR #103 |
+| V2 — Skills package | Build a minimal HSO-authored skills-only package | Package digest, manifest, static validator, no secret/private-source leakage | ADAPTER_IMPLEMENTED in this PR; 3 skills, manifest/frontmatter validator and tests |
+| V3 — Host activation | Install into named Vetta build on a disposable profile; discover and invoke skills | Versioned host receipt, invocation transcript, lifecycle and rollback | NOT_RUN — requires a live Vetta Desktop session |
 | V4 — Read-only MCP | Only after HSMART D06/D08 test endpoint exists | Authenticated discovery/read calls, scope denial, revocation and audit receipts | BLOCKED: endpoint not available |
 | V5 — Controlled RPC proof | Local disposable repository and isolated test data only | Versioned protocol contract, negative tests, cancellation, Action-envelope binding and complete receipts | BLOCKED: protocol/host acceptance pending |
 | V6 — Lifecycle and security | Update, disable, uninstall, rollback, process isolation and redaction | Independent security review and reproducible test evidence | NOT_RUN |
@@ -212,3 +212,17 @@ Not established:
 - no HSMART/HACP production deployment or runtime is implied.
 
 **Current disposition: PLANNED.** This document and the platform registry create an integration target and work plan only. They do not authorize installation, execution, credential provisioning, repository mutation or autonomy expansion.
+
+
+## WP-01 and WP-02 implementation receipts
+
+- WP-01 source report: [SOURCE-ASSURANCE.md](evidence/vetta-v0.6.42/SOURCE-ASSURANCE.md)
+- WP-01 machine-readable report: [source-assurance.json](evidence/vetta-v0.6.42/source-assurance.json)
+- WP-01 lockfile-derived SBOM: [bom.cdx.json](evidence/vetta-v0.6.42/bom.cdx.json)
+- WP-02 Vetta source manifest: .vetta/marketplace.source.json
+- WP-02 HSO skills: hso-ecosystem-audit, hso-bounded-engineering, hso-evidence-assurance
+- WP-02 static validator: tools/validate_vetta_adapter.py
+
+The source BOM is CycloneDX 1.6 and lockfile-derived (62 workspaces, 3,319 locked packages). It is not a binary SBOM. WP-01 remains PARTIAL until binary hashes, trusted provenance and a complete license report are available.
+
+See the Vetta host activation guide. The preview distribution lives on branch vetta-preview-20261207; it is not published to gh-pages.

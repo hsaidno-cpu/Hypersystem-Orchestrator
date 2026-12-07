@@ -1,6 +1,6 @@
 # Cross-Platform Adapter Matrix
 
-**Version:** 1.1.0 — 7 December 2026.  
+**Version:** 1.2.0 — 7 December 2026.  
 **Status:** Platform targets and adapter evidence. The Claude Code marketplace/skills adapter is implemented but not host-tested; Vetta is registered as a planned external development-host adapter; all other target states remain as recorded in the platform registry.
 
 ## Purpose
@@ -18,7 +18,7 @@ MCP is a common remote tool transport where supported. It is not a universal wra
 | Gemini CLI | Host MCP configuration | PLANNED | NOT_RUN | NOT_RUN |
 | VS Code / GitHub Copilot | Agent plugin bundle, MCP and/or skill package | PLANNED | NOT_RUN | NOT_RUN |
 | Generic MCP host | Remote/local MCP | PLANNED | NOT_RUN | NOT_RUN |
-| Open Vetta | Skills first; future read-only MCP; plugin SDK and Agent RPC are gated candidates | PLANNED | NOT_RUN | NOT_RUN |
+| Open Vetta | HSO marketplace skills implemented; MCP future read-only; plugin SDK and Agent RPC gated | ADAPTER_IMPLEMENTED | NOT_RUN | NOT_RUN |
 
 The machine-readable registry is catalog/platform-registry.json. Registration is not proof of host acceptance or user-plan availability.
 
@@ -71,7 +71,7 @@ The extension paths are deliberately staged:
 7. **Remote development:** useful for supervised repository work, but upstream documentation states that remote projects have no sandbox and commands run with the SSH account's permissions. Treat this as an elevated-risk host boundary.
 8. **Vetta Design:** a candidate visual prototyping surface for HSO Mission Control and Observatory. Exported designs become ordinary source artifacts and must enter the normal repository review and provenance flow.
 
-The current HSO adapter state remains **PLANNED / NOT_RUN / NOT_RUN**. No Vetta package is published, installed, activated or invoked by this registration.
+The HSO adapter state is **ADAPTER_IMPLEMENTED / NOT_RUN / NOT_RUN**: three skills and a schema-v3 marketplace source package are present in the PR; static manifest/frontmatter validation is included in CI. No Vetta Desktop host activation or skill invocation is claimed. A preview distribution is isolated on branch vetta-preview-20261207; it is not the published gh-pages channel.
 
 See [Vetta Adapter and Integration Contract](VETTA-ADAPTER.md) for the full responsibility map, security boundary, rollout and acceptance gates.
 

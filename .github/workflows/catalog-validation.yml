@@ -35,6 +35,8 @@ jobs:
         run: python tools/validate_catalog.py
       - name: Validate distribution eligibility and platform registry
         run: python tools/validate_distribution.py
+      - name: Validate Vetta skills-only adapter
+        run: python tools/validate_vetta_adapter.py
       - name: Validate plan-only workflow example
         run: python tools/plan_hso_workflow.py examples/hso-workflow-plan.example.json --output /tmp/hso-workflow-plan.json
       - name: Run unit and resolver tests
