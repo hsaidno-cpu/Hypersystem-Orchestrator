@@ -120,7 +120,7 @@ Each work package declares:
 
 The caller does **not** declare \`primary_owner\`, \`supporting_specialists\`, \`approval_status\`, \`approval_receipt\`, \`dispatch\` or \`invoke\`. Those values are either resolved by policy or are not accepted by ASC.
 
-Supported write scopes are \`READ_ONLY\`, \`SANDBOX_WRITE\`, \`PARENT_REPOSITORY_BRANCH_WRITE\`, \`CHILD_REPOSITORY_CHANGE\`, \`EXTERNAL_SIDE_EFFECT\` and \`PRODUCTION_RELEASE\`. ASC v0.1 only plans read-only work and the existing isolated sandbox actions. Higher scopes are blocked and require their own HACP contracts and GOV-01 authorization path.
+Supported write scopes are \`READ_ONLY\`, \`SANDBOX_WRITE\`, \`PARENT_REPOSITORY_BRANCH_WRITE\`, \`CHILD_REPOSITORY_CHANGE\`, \`EXTERNAL_SIDE_EFFECT\` and \`PRODUCTION_RELEASE\`. ASC v0.1 only plans read-only work and the existing isolated sandbox actions. Parent-repository branch writes, child-repository changes, external side effects and production release are blocked; parent/child repository writes require exact base and head SHA plus a bounded GOV-01 approval path. Higher scopes require their own HACP contracts and authorization evidence.
 
 ## 6. Routing and specialist assurance
 
@@ -130,7 +130,7 @@ Every assignment reports:
 
 - Identity and role: primary owner or supporting specialist.
 - Identity type: HSO control-plane component or plugin catalog identity.
-- Current source state and declared version where applicable.
+- Current source state, repository pointer, source classification, declared version, version-alignment and source-sync state where available.
 - \`invocation_status = NOT_ATTEMPTED\`.
 - An assurance label that distinguishes control-plane responsibility from catalog-only identity.
 
@@ -159,7 +159,7 @@ For each package ASC also checks:
 - Whether the declared write scope is compatible with the action's side-effect class.
 - Whether the action or requested scope requires scoped approval.
 
-An action requiring approval is reported as blocked for ASC v0.1. An ASC mission cannot include an approval assertion to clear that block. At a later dispatch boundary, HACP must verify the exact, unexpired, nonce-bound Action Contract and approval receipt against the target, operation, base/head SHA, scope digest and CI evidence.
+An action requiring approval, and every parent-repository branch write, is reported as blocked for ASC v0.1. An ASC mission cannot include an approval assertion to clear that block. At a later dispatch boundary, HACP must verify the exact, unexpired, nonce-bound Action Contract and approval receipt against the target, operation, base/head SHA, scope digest and CI evidence.
 
 ## 8. DAG, waves and failure semantics
 
