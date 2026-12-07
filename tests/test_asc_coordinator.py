@@ -229,7 +229,8 @@ class AscCoordinatorTests(unittest.TestCase):
         self.assertEqual(len(plan["work_packages"][0]["scope_digest"]), 64)
         self.assertEqual(set(plan["source_snapshot"]), {
             "routing_policy", "runtime_capability_registry", "execution_policy",
-            "plugin_catalog", "runtime_implementation",
+            "plugin_catalog", "runtime_implementation", "coordinator_implementation",
+            "mission_contract", "plan_contract",
         })
         self.assertTrue(all(len(item["sha256"]) == 64 for item in plan["source_snapshot"].values()))
 
