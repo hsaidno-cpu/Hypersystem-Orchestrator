@@ -19,6 +19,8 @@
     "mode",
     "disposition",
     "dispatch_status",
+    "authorization_status",
+    "authority_assurance",
     "generated_at",
     "mission_digest",
     "source_snapshot",
@@ -228,6 +230,12 @@
         "VERIFY",
         "DECOMPOSE_AND_RECOMPOSE"
       ]
+    },
+    "authorization_status": {
+      "const": "NOT_GRANTED"
+    },
+    "authority_assurance": {
+      "const": "DECLARED_ONLY_HACP_RECHECK_REQUIRED"
     }
   }
 }
