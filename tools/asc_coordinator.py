@@ -150,6 +150,7 @@ def _scope_digest(mission: dict[str, Any], package: dict[str, Any], route: dict[
         "mission_id": mission["mission_id"],
         "action_authority": mission["action_authority"],
         "environment": mission["environment"],
+        "evolution_intent": mission.get("evolution_intent", "VERIFY"),
         "package_id": package["package_id"],
         "task_type": package["task_type"],
         "depends_on": package["depends_on"],
@@ -242,6 +243,18 @@ def _capability_check(capability_id: str, cap_index: dict[str, dict[str, Any]]) 
             "probe_status": "NOT_RUN",
             "evidence_boundary": "REGISTRY_ENTRY_IS_NOT_LIVE_PROBE_EVIDENCE",
         }
+    if entry is not None:
+        metadata_fields = (
+            "plugin_id", "plugin_key", "source_repository", "source_version",
+            "source_commit", "remote_mcp_server_label", "remote_mcp_tool_name",
+            "transport", "allowed_tools",
+        )
+        source_metadata = {
+            key: entry[key] for key in metadata_fields
+            if key in entry and entry[key] is not None
+        }
+        if source_metadata:
+            check["source_metadata"] = source_metadata
     return check, blockers, warnings
 
 
@@ -305,6 +318,18 @@ def _evaluate_package(
         if action_policy.get("approval_required", False):
             blockers.append(f"SCOPED_APPROVAL_REQUIRED_AT_HACP:{action_id}")
     scope = package["write_scope"]
+    if scope == "SANDBOX_WRITE":
+        locator = package["target"].get("locator", "")
+        unsafe_locator = (
+            not isinstance(locator, str)
+            or not locator
+            or locator.startswith("/")
+            or "\\" in locator
+            or "\x00" in locator
+            or any(part in {".", ".."} for part in locator.split("/"))
+        )
+        if unsafe_locator:
+            blockers.append("SANDBOX_TARGET_PATH_INVALID")
     if AUTHORITY_RANK[mission["action_authority"]] < SCOPE_MINIMUM[scope]:
         blockers.append(f"MISSION_AUTHORITY_INSUFFICIENT_FOR_SCOPE:{scope}:S{SCOPE_MINIMUM[scope]}")
     if scope in MANDATORY_APPROVAL_SCOPES:
@@ -436,6 +461,8 @@ def build_coordination_plan(mission: dict[str, Any]) -> dict[str, Any]:
         "mode": "PLAN_ONLY",
         "disposition": "PLAN_VALIDATED_WITH_BLOCKERS" if has_blockers else "PLAN_VALIDATED_HOST_PROBE_REQUIRED",
         "dispatch_status": "NOT_ATTEMPTED",
+        "authorization_status": "NOT_GRANTED",
+        "authority_assurance": "DECLARED_ONLY_HACP_RECHECK_REQUIRED",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "mission_digest": _sha256_bytes(_canonical_json(mission).encode("utf-8")),
         "source_snapshot": _source_snapshot(registry_snapshot),
