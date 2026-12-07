@@ -108,6 +108,8 @@ class AscCoordinatorTests(unittest.TestCase):
         self.assertEqual(identities["ponytail-engineering-optimizer"]["source_state"], "pending_repository")
         self.assertEqual(identities["ponytail-engineering-optimizer"]["invocation_status"], "NOT_ATTEMPTED")
         self.assertEqual(identities["evaluator-team"]["assurance"], "CATALOG_IDENTITY_ONLY_NOT_HOST_VERIFIED")
+        self.assertEqual(identities["ponytail-engineering-optimizer"]["version_alignment_state"], "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED")
+        self.assertIsNone(identities["ponytail-engineering-optimizer"]["source_repository_id"])
 
     def test_missing_generic_plugin_adapter_blocks_dispatch_readiness(self):
         mission = mission_with({
@@ -197,6 +199,26 @@ class AscCoordinatorTests(unittest.TestCase):
         package = plan["work_packages"][0]
         self.assertIn("ACTION_AUTHORITY_INSUFFICIENT:sandbox.write_text:S3", package["blockers"])
         self.assertIn("MISSION_AUTHORITY_INSUFFICIENT_FOR_SCOPE:SANDBOX_WRITE:S3", package["blockers"])
+
+    def test_parent_repository_branch_write_requires_gov01_even_when_requested_by_label_says_gov01(self):
+        package = artifact_create()
+        package["write_scope"] = "PARENT_REPOSITORY_BRANCH_WRITE"
+        package["target"] = {
+            "target_type": "REPOSITORY",
+            "repository": "owner/repo",
+            "branch": "feature/asc",
+            "base_sha": "a" * 40,
+            "head_sha": "b" * 40,
+        }
+        plan = asc.build_coordination_plan(
+            mission_with(package, authority="S5")
+        )
+        blockers = plan["work_packages"][0]["blockers"]
+        self.assertIn(
+            "GOV01_APPROVAL_REQUIRED_FOR_SCOPE:PARENT_REPOSITORY_BRANCH_WRITE",
+            blockers,
+        )
+        self.assertEqual(plan["dispatch_status"], "NOT_ATTEMPTED")
 
     def test_sandbox_scope_cannot_be_planned_for_production(self):
         plan = asc.build_coordination_plan(mission_with(artifact_create(), authority="S5", environment="PRODUCTION"))
