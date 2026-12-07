@@ -1,0 +1,64 @@
+{
+  "record_type": "PROPOSED_HSAR_CANDIDATE",
+  "schema_version": "HSO-FEYNMAN-HSAR-CANDIDATE/0.1.0",
+  "identity": "hsar-research-intelligence-feynman",
+  "display_name": "Feynman Research Intelligence",
+  "upstream": {
+    "repository": "https://github.com/Companion-Inc/feynman",
+    "repository_full_name": "Companion-Inc/feynman",
+    "commit_sha": "334e3265291e200bff927f5408c9a44370b9b9ef",
+    "release": "v0.5.80",
+    "package": "@companion-ai/feynman",
+    "package_version": "0.5.80"
+  },
+  "category": "AI_RESEARCH_AGENT",
+  "primary_domain": "SCIENTIFIC_RESEARCH_INTELLIGENCE",
+  "implementation": "TypeScript",
+  "runtime": "Pi Coding Agent",
+  "interfaces": {
+    "upstream_cli": "PRESENT",
+    "upstream_rpc": "PRESENT_LOAD_CHECK_ONLY",
+    "mcp_surface": "USER_CONFIGURED_PI_MCP_CLIENT",
+    "hso_adapter": "NOT_IMPLEMENTED",
+    "hso_callable_endpoint": "NOT_EVIDENCED"
+  },
+  "integration_type": "EXTERNAL_SPECIALIST_ADAPTER",
+  "proposed_owner": "HSO Research Intelligence",
+  "proposed_capabilities": [
+    "scientific-literature-discovery",
+    "parallel-research",
+    "citation-verification",
+    "paper-review",
+    "repository-claim-audit",
+    "research-replication-planning",
+    "research-synthesis",
+    "benchmark-driven-autoresearch"
+  ],
+  "capability_evidence_state": "DOCUMENTED_CANDIDATES_NOT_RUNTIME_PROVEN",
+  "lifecycle": "DISCOVERED",
+  "verification": "NOT_VERIFIED",
+  "activation": "NOT_AUTHORIZED",
+  "distribution": "NOT_CLEARED",
+  "dependency_assurance": "PARTIAL",
+  "known_open_risk": [
+    "GHSA-3924-r96c-gp9w allowlisted by upstream npm audit helper for minimatch 11.0.9"
+  ],
+  "authority_boundary": {
+    "may_discover_research_sources": true,
+    "may_propose_claim_source_links": true,
+    "may_certify_evidence": false,
+    "may_approve_knowledge_promotion": false,
+    "may_authorize_hso_actions": false,
+    "may_write_hsmart_ecds": false,
+    "may_write_hso_registry": false,
+    "may_write_source_repositories": false,
+    "may_deploy_or_merge": false
+  },
+  "evidence_references": [
+    "https://github.com/Companion-Inc/feynman/commit/334e3265291e200bff927f5408c9a44370b9b9ef",
+    "https://github.com/Companion-Inc/feynman/releases/tag/v0.5.80",
+    "https://github.com/Companion-Inc/feynman/actions/runs/47662164750",
+    "SOURCE-ASSURANCE-REPORT.md"
+  ],
+  "record_semantics": "Proposal artifact only. Not a live HSAR registration, HSO plugin catalog entry, distribution authorization or executable route."
+}
