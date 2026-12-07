@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 3,
+  "name": "hso-governed-engineering-skills",
+  "displayName": "HSO Governed Engineering Skills",
+  "repository": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator",
+  "minAppVersion": "0.6.42",
+  "marketplaceVersion": "2026.12.07-preview.1",
+  "abilities": [
+    {
+      "type": "skill",
+      "slug": "hso-ecosystem-audit",
+      "name": "HSO Ecosystem Audit",
+      "description": "Audit HSMART and HSO repositories without changing source, permissions, or execution state. Report exact source authority, commit identity, evidence levels, blockers and next actions.",
+      "version": "0.1.0",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "HSMART–HSO Project",
+      "category": "Engineering Governance",
+      "categoryI18n": {
+        "en": "Engineering Governance",
+        "zh": "工程治理"
+      },
+      "tags": [
+        "hsmart",
+        "hso",
+        "ecosystem-audit",
+        "source-authority",
+        "read-only"
+      ],
+      "detail": {
+        "i18n": {
+          "en": {
+            "name": "HSO Ecosystem Audit",
+            "description": "Inspect source ownership, exact revisions, capability maturity and evidence gaps without mutating the workspace."
+          },
+          "zh": {
+            "name": "HSO 生态审计",
+            "description": "检查源所有权、精确版本、能力成熟度和证据缺口，不修改工作区。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/hso-ecosystem-audit"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "hso-bounded-engineering",
+      "name": "HSO Bounded Engineering",
+      "description": "Turn an approved HSMART–HSO request into a bounded engineering work package with exact repository, base SHA, allowed paths, verification plan and explicit non-goals.",
+      "version": "0.1.0",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "HSMART–HSO Project",
+      "category": "Engineering Governance",
+      "categoryI18n": {
+        "en": "Engineering Governance",
+        "zh": "工程治理"
+      },
+      "tags": [
+        "hsmart",
+        "hso",
+        "engineering",
+        "scope-control",
+        "pull-request"
+      ],
+      "detail": {
+        "i18n": {
+          "en": {
+            "name": "HSO Bounded Engineering",
+            "description": "Turn an approved task into a reviewable change packet with exact scope, base revision, tests and reserved actions."
+          },
+          "zh": {
+            "name": "HSO 有界工程",
+            "description": "将获批任务转化为具有精确范围、基础版本、测试和保留操作的可审查变更包。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/hso-bounded-engineering"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "hso-evidence-assurance",
+      "name": "HSO Evidence Assurance",
+      "description": "Evaluate HSMART–HSO claims against exact source, artifact, CI, host and runtime evidence. Preserve NOT_RUN and partial states whenever proof is missing.",
+      "version": "0.1.0",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "HSMART–HSO Project",
+      "category": "Engineering Governance",
+      "categoryI18n": {
+        "en": "Engineering Governance",
+        "zh": "工程治理"
+      },
+      "tags": [
+        "hsmart",
+        "hso",
+        "evidence",
+        "verification",
+        "provenance"
+      ],
+      "detail": {
+        "i18n": {
+          "en": {
+            "name": "HSO Evidence Assurance",
+            "description": "Check claims against exact commits, digests, CI receipts and real host/runtime evidence. Never infer verification from documentation."
+          },
+          "zh": {
+            "name": "HSO 证据保证",
+            "description": "根据精确提交、摘要、CI 回执和真实主机/运行时证据核验声明。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/hso-evidence-assurance"
+      }
+    }
+  ]
+}
