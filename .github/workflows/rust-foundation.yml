@@ -1,0 +1,129 @@
+name: Rust Foundation (R0)
+
+on:
+  pull_request:
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "deny.toml"
+      - "crates/hso-rust-foundation/**"
+      - "scripts/rust/**"
+      - "docs/engineering/RUST-FOUNDATION-R0.md"
+      - ".github/workflows/rust-foundation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "deny.toml"
+      - "crates/hso-rust-foundation/**"
+      - "scripts/rust/**"
+      - "docs/engineering/RUST-FOUNDATION-R0.md"
+      - ".github/workflows/rust-foundation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-foundation:
+    name: R0 toolchain, quality, security and provenance
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - name: Check out exact workflow revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30
+        with:
+          toolchain: 1.100.1
+          components: clippy,rustfmt
+
+      - name: Record toolchain versions
+        run: |
+          rustc --version --verbose
+          cargo --version
+          test "$(rustc --version | awk '{print $2}')" = "1.100.1"
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run lint
+        run: cargo clippy --workspace --all-targets --locked --offline -- -D warnings
+
+      - name: Run unit and integration tests
+        run: cargo test --workspace --all-targets --locked --offline
+
+      - name: Build release artifact
+        run: cargo build --workspace --locked --offline --release
+
+      - name: Verify two clean reproducible builds
+        run: bash scripts/rust/check-reproducible-build.sh
+
+      - name: Install pinned Rust dependency security tools
+        run: |
+          cargo install --locked --version 0.22.3 cargo-deny
+          cargo install --locked --version 0.22.2 cargo-audit
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Enforce dependency, license, source and advisory policy
+        run: cargo deny check
+
+      - name: Audit Cargo.lock against RustSec
+        run: cargo audit --file Cargo.lock
+
+      - name: Install pinned CycloneDX generator
+        run: cargo install --locked --version 0.5.10 cargo-cyclonedx
+
+      - name: Generate CycloneDX 1.7 SBOM
+        run: |
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct "$GITHUB_SHA")"
+          cargo cyclonedx \
+            --manifest-path crates/hso-rust-foundation/Cargo.toml \
+            --format json \
+            --spec-version 1.7
+          test -s crates/hso-rust-foundation/bom.json
+
+      - name: Record binary and SBOM digests
+        run: |
+          mkdir -p "$RUNNER_TEMP/hso-rust-r0"
+          sha256sum \
+            target/release/hso-rust-foundation \
+            crates/hso-rust-foundation/bom.json \
+            Cargo.lock \
+            > "$RUNNER_TEMP/hso-rust-r0/SHA256SUMS"
+
+      - name: Upload R0 build evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hso-rust-foundation-r0-${{ github.sha }}
+          path: |
+            target/release/hso-rust-foundation
+            crates/hso-rust-foundation/bom.json
+            ${{ runner.temp }}/hso-rust-r0/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Attest release binary provenance
+        if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: target/release/hso-rust-foundation
+
+      - name: Attest generated SBOM
+        if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          sbom-path: crates/hso-rust-foundation/bom.json
