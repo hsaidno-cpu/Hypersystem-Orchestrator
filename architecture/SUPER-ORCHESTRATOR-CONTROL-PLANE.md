@@ -132,6 +132,14 @@ The following are **logical responsibilities**, not separate deployed microservi
 
 Do not split these logical responsibilities into independent agents, services, or subskills until an observable bottleneck, repeated use case, clear interface, owner, and acceptance test justify the additional failure domains.
 
+### Autonomous Specialist Coordination (ASC) — bounded coordination layer
+
+ASC is an HSO-internal coordination service spanning the existing **CP-04 Route Arbitration**, **CP-05 Plan & Dependency Coordinator**, and **CP-06 Handoff & State Manager** responsibilities. It is not a tenth logical control-plane component, a plugin-catalog identity, or a replacement for the existing planner/runtime.
+
+The initial ASC v0.1.0 implementation is a **plan-only** service on a feature branch. It resolves one primary owner and bounded supporting specialists from \`catalog/hso-routing-policy.json\`, fingerprints the route/capability/policy/catalog inputs, orders work packages and parallel-ready waves, and emits scope-bound handoff contracts with blockers. It does not infer routes from natural language, invoke a specialist, run a host probe, approve an action, or dispatch runtime work.
+
+CP-03 remains responsible for actual capability/eligibility checks; HACP remains the authorization boundary; CP-07 remains the independent evidence/quality gate. A declared plugin identity or a registered adapter must not be promoted to host invocation proof. See [ASC Architecture and Operating Contract](../docs/ASC-ARCHITECTURE-AND-OPERATING-CONTRACT.md).
+
 ### CP-05 implementation: plan-only workflow compiler
 
 The parent now includes a deterministic plan-only workflow planner, its versioned JSON input contract, a worked example and regression tests:
