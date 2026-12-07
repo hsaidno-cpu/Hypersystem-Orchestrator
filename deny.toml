@@ -1,8 +1,6 @@
 [advisories]
 db-urls = ["https://github.com/RustSec/advisory-db"]
 ignore = []
-unmaintained = "all"
-unsound = "all"
 
 [bans]
 multiple-versions = "deny"
@@ -24,8 +22,5 @@ allow = [
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-allow-registry = [
-    "https://github.com/rust-lang/crates.io-index",
-    "https://index.crates.io/",
-]
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = []

@@ -28,7 +28,7 @@ cargo +1.100.1 build --workspace --locked --offline --release
 bash scripts/rust/check-reproducible-build.sh
 ```
 
-The CI additionally installs pinned releases of `cargo-deny`, `cargo-audit`, and `cargo-cyclonedx`; runs dependency-policy and RustSec checks; emits a CycloneDX 1.7 SBOM; records SHA-256 digests; and creates GitHub artifact attestations for the release binary and SBOM when the workflow runs in the source repository.
+The CI additionally installs pinned releases of `cargo-deny`, `cargo-audit`, and `cargo-cyclonedx`; runs dependency-policy and RustSec checks; emits a CycloneDX 1.5 SBOM; records SHA-256 digests; and creates GitHub artifact attestations for the release binary and SBOM when the workflow runs in the source repository.
 
 ## Reproducible-build boundary
 

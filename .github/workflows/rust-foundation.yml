@@ -89,13 +89,13 @@ jobs:
       - name: Install pinned CycloneDX generator
         run: cargo install --locked --version 0.5.10 cargo-cyclonedx
 
-      - name: Generate CycloneDX 1.7 SBOM
+      - name: Generate CycloneDX 1.5 SBOM
         run: |
           export SOURCE_DATE_EPOCH="$(git show -s --format=%ct "$GITHUB_SHA")"
           cargo cyclonedx \
             --manifest-path crates/hso-rust-foundation/Cargo.toml \
             --format json \
-            --spec-version 1.7
+            --spec-version 1.5
           test -s crates/hso-rust-foundation/bom.json
 
       - name: Record binary and SBOM digests
