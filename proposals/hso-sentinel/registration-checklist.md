@@ -48,3 +48,16 @@ HSO Sentinel is a proposal/source snapshot in `proposals/hso-sentinel/`. It is d
 - [Claude-Red](https://github.com/SnailSploit/Claude-Red) — methodology reference pinned to `6196ba7464662de34e8744d359f175d1a7bca530`.
 - [HSO repository](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator)
 - [Private HSO Sentinel plugin](https://chatgpt.com/plugins/plugins_6b16eccd49888191976e00484061647f)
+
+## v0.2.0 — executable skill expansion
+
+- [x] Plugin Creator private release updated to v0.2.0.
+- [x] Nine HSO-authored defensive capability skills added as real `SKILL.md` components.
+- [x] `claude-red-knowledge-base` added as a source-intake and ZERO WASTE transformation router.
+- [x] Master orchestrator routing updated to invoke the new skill set.
+- [x] Each priority skill records upstream file path, pinned commit, and Git blob object ID.
+- [ ] Complete 79-file provenance/rights register remains open (WP-01).
+- [ ] Remaining 70 source candidates are not yet transformed into HSO-authored skill files.
+- [ ] Plugin archive/source exact parity remains NOT_COMPARED (WP-02).
+- [ ] MCP endpoint, HACP connection/worker dispatch, DAST, comprehensive SCA/CVE, and semantic evaluator remain not implemented or not evidenced.
+- [ ] HSAR and active catalog registration remain NOT_REGISTERED / NOT_ADDED pending WP-06 and GOV-01.

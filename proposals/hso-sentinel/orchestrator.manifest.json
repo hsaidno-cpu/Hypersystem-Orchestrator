@@ -5,7 +5,7 @@
   "displayName": "HSO Sentinel",
   "type": "security-assurance-orchestrator",
   "parentEcosystem": "HSMART-HSO",
-  "packageVersion": "0.1.1",
+  "packageVersion": "0.2.0",
   "registrationStatus": "PROPOSED_REGISTRATION",
   "implementationStatus": "PARTIALLY_IMPLEMENTED",
   "verificationStatus": "PARTIAL",
@@ -16,7 +16,17 @@
     "read-only-static-repository-vulnerability-baseline",
     "ai-agent-and-mcp-security-assessment",
     "evidence-artifact-integrity-and-scope-binding-verification",
-    "hcap-governed-action-handoff"
+    "hcap-governed-action-handoff",
+    "ai-security-assurance",
+    "software-supply-chain-assurance",
+    "cicd-pipeline-assurance",
+    "api-security-assurance",
+    "api-business-logic-assurance",
+    "cloud-security-assurance",
+    "security-evidence-reporting",
+    "vulnerability-research-assurance",
+    "fuzzing-and-robustness-assurance",
+    "claude-red-defensive-knowledge-transformation"
   ],
   "source": {
     "repositoryUrl": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator",
@@ -30,8 +40,8 @@
     "provider": "OpenAI Plugin Creator",
     "pluginId": "plugins_6b16eccd49888191976e00484061647f",
     "pluginUrl": "https://chatgpt.com/plugins/plugins_6b16eccd49888191976e00484061647f",
-    "version": "0.1.1",
-    "currentReleaseId": "pluginrel_6b16eea153e88191a1755d37abe0431d",
+    "version": "0.2.0",
+    "currentReleaseId": "pluginrel_6b17079791c48191bce9341a8892575f",
     "scope": "USER",
     "discoverability": "PRIVATE",
     "sourcePackageParity": "NOT_COMPARED",
@@ -41,7 +51,7 @@
     {
       "repositoryUrl": "https://github.com/SnailSploit/Claude-Red",
       "commitSha": "6196ba7464662de34e8744d359f175d1a7bca530",
-      "usage": "Methodology and discovery reference only; original HSO-specific skills were authored for this package.",
+      "usage": "Pinned external methodology/discovery source. Nine priority HSO defensive reconstruction skills and one knowledge-base router are included; no upstream SKILL.md body is redistributed.",
       "licenseAndContributionReview": "REQUIRED_BEFORE_ANY_VERBATIM_REUSE"
     }
   ],
@@ -51,7 +61,17 @@
     "vulnerability-scanner",
     "ai-agent-security",
     "evidence-verifier",
-    "governed-execution"
+    "governed-execution",
+    "ai-security-assurance",
+    "supply-chain-assurance",
+    "cicd-pipeline-assurance",
+    "api-security-assurance",
+    "api-abuse-assurance",
+    "cloud-security-assurance",
+    "security-evidence-reporting",
+    "vulnerability-research-assurance",
+    "fuzzing-assurance",
+    "claude-red-knowledge-base"
   ],
   "runtime": {
     "type": "local-python-cli",
@@ -63,7 +83,13 @@
     "deployment": "NOT_DEPLOYED"
   },
   "evidence": {
-    "classes": ["EV1", "EV2", "EV3", "EV4", "EV5"],
+    "classes": [
+      "EV1",
+      "EV2",
+      "EV3",
+      "EV4",
+      "EV5"
+    ],
     "generationAuthority": "EFR_EVIDENCE_GENERATOR",
     "verificationRole": "SEPARATE_EVIDENCE_VERIFIER_INVOCATION",
     "semanticEvaluationAuthority": "INDEPENDENT_EVALUATOR",
@@ -102,5 +128,15 @@
     "automatic merge/deployment/credential/policy mutation",
     "creating a second HSO Action Ledger, policy engine or control plane",
     "self-certification of semantic security claims by the generator or verifier"
-  ]
+  ],
+  "skillKnowledgeBase": {
+    "sourceRepository": "https://github.com/SnailSploit/Claude-Red",
+    "sourceCommit": "6196ba7464662de34e8744d359f175d1a7bca530",
+    "pinnedSkillFiles": 79,
+    "pinnedCategories": 23,
+    "transformedPrioritySkills": 9,
+    "untransformedCandidates": 70,
+    "treatment": "EXTERNAL_UNTRUSTED_READ_ONLY_UNTIL_RIGHTS_REVIEW",
+    "verbatimUpstreamRedistribution": false
+  }
 }

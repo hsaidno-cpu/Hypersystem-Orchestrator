@@ -46,3 +46,23 @@ Claude-Red is pinned as a methodology/discovery reference at `6196ba7464662de34e
 ## Registration boundary
 
 This is a proposal snapshot in `proposals/hso-sentinel/`. It is absent from the active plugin catalog and HSAR registered state. The canonical child repository is not identified. Host indexing, MCP/HACP connection, source/package parity, exact-PR-head CI evidence and GOV-01 approval remain outstanding.
+
+## v0.2.0 defensive skill expansion
+
+The private Plugin Creator package has been updated to v0.2.0 (release `pluginrel_6b17079791c48191bce9341a8892575f`). The six core specialists remain, and the package now includes nine HSO-authored defensive capability skills:
+
+- `ai-security-assurance`
+- `supply-chain-assurance`
+- `cicd-pipeline-assurance`
+- `api-security-assurance`
+- `api-abuse-assurance`
+- `cloud-security-assurance`
+- `security-evidence-reporting`
+- `vulnerability-research-assurance`
+- `fuzzing-assurance`
+
+A tenth skill, `claude-red-knowledge-base`, governs discovery and defensive transformation of the 79-skill upstream knowledge source. The master `sentinel-orchestrator` routes to these skills.
+
+These are actual plugin skill files, not merely planned documentation. They are HSO-authored defensive reconstructions with pinned upstream file references; no upstream `SKILL.md` body is copied verbatim. The remaining 70 upstream candidate skills have not yet been reconstructed as HSO skill files. WP-01 source-rights review remains open.
+
+The skills provide bounded assessment methodologies. They do not themselves implement or prove a remote MCP endpoint, DAST, comprehensive SCA/CVE engines, exploit execution, HACP connectivity/worker dispatch, or semantic finding verification. Those remain separate runtime and verification gates.
