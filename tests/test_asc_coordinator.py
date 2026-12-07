@@ -62,6 +62,8 @@ class AscCoordinatorTests(unittest.TestCase):
         plan = asc.build_coordination_plan(mission)
         self.assertEqual(plan["mode"], "PLAN_ONLY")
         self.assertEqual(plan["dispatch_status"], "NOT_ATTEMPTED")
+        self.assertEqual(plan["authorization_status"], "NOT_GRANTED")
+        self.assertEqual(plan["authority_assurance"], "DECLARED_ONLY_HACP_RECHECK_REQUIRED")
         self.assertEqual(plan["disposition"], "PLAN_VALIDATED_WITH_BLOCKERS")
         engineering = next(item for item in plan["work_packages"] if item["package_id"] == "WP-ENGINEERING-METHOD")
         self.assertEqual(engineering["route"]["primary_owner"], "ponytail-engineering-optimizer")
@@ -140,6 +142,7 @@ class AscCoordinatorTests(unittest.TestCase):
         }, authority="S4")
         package = asc.build_coordination_plan(mission)["work_packages"][0]
         self.assertEqual(package["capability_checks"][0]["registry_state"], "REGISTERED_HOST_PROBE_REQUIRED")
+        self.assertEqual(package["capability_checks"][0]["source_metadata"]["source_commit"], "c469af7977c9bf6dcb3f5ab7b085a6de20d87004")
         self.assertIn("SCOPED_APPROVAL_REQUIRED_AT_HACP:plugin.skill.invoke.remote-mcp.skill-analyzer",
                       package["blockers"])
         self.assertEqual(package["dispatch_status"], "NOT_ATTEMPTED")
@@ -200,6 +203,12 @@ class AscCoordinatorTests(unittest.TestCase):
         self.assertIn("ACTION_AUTHORITY_INSUFFICIENT:sandbox.write_text:S3", package["blockers"])
         self.assertIn("MISSION_AUTHORITY_INSUFFICIENT_FOR_SCOPE:SANDBOX_WRITE:S3", package["blockers"])
 
+    def test_sandbox_target_rejects_path_traversal(self):
+        package = artifact_create()
+        package["target"]["locator"] = "artifacts/../../outside.txt"
+        plan = asc.build_coordination_plan(mission_with(package))
+        self.assertIn("SANDBOX_TARGET_PATH_INVALID", plan["work_packages"][0]["blockers"])
+
     def test_parent_repository_branch_write_requires_gov01_even_when_requested_by_label_says_gov01(self):
         package = artifact_create()
         package["write_scope"] = "PARENT_REPOSITORY_BRANCH_WRITE"
@@ -210,9 +219,9 @@ class AscCoordinatorTests(unittest.TestCase):
             "base_sha": "a" * 40,
             "head_sha": "b" * 40,
         }
-        plan = asc.build_coordination_plan(
-            mission_with(package, authority="S5")
-        )
+        mission = mission_with(package, authority="S5")
+        mission["requested_by"] = "GOV-01"
+        plan = asc.build_coordination_plan(mission)
         blockers = plan["work_packages"][0]["blockers"]
         self.assertIn(
             "GOV01_APPROVAL_REQUIRED_FOR_SCOPE:PARENT_REPOSITORY_BRANCH_WRITE",
