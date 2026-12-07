@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "registry_revision": "2026-11-30",
+  "registry_revision": "2026-12-07",
   "note": "Adapter targets only. Registration does not prove host support, plan entitlement, host activation or runtime execution.",
   "adapters": [
     {
@@ -98,6 +98,31 @@
       "runtime_execution_test": "NOT_RUN",
       "constraints": [
         "MCP compatibility does not imply identical host UI, discovery, authorization or user experience."
+      ]
+    },
+    {
+      "target_id": "vetta",
+      "display_name": "Open Vetta",
+      "adapter_status": "planned",
+      "integration_modes": [
+        "native_vetta_skills",
+        "mcp_connector",
+        "vetta_plugin_sdk",
+        "vetta_agent_rpc_cli"
+      ],
+      "authentication_models": [],
+      "host_activation_test": "NOT_RUN",
+      "runtime_execution_test": "NOT_RUN",
+      "constraints": [
+        "Assessment pin: openvetta/open-vetta v0.6.42 at commit 1b5b313b8b875d2f5c853170cb2fcdd8b99c8c3f. The upstream commit is unsigned; revalidate source and release provenance before build, installation or invocation.",
+        "Open Vetta is an external local-first development host, not the HSMART Control Plane, HSO orchestrator, canonical capability registry, persistent HACP worker or evidence authority.",
+        "Initial adapter scope is limited to reviewed skills and, only after an authenticated HSMART Distribution Gateway exists, read-only MCP access. No production HSMART gateway endpoint is currently claimed.",
+        "Vetta desktop plugins execute in the renderer and are curated code, not an arbitrary-code sandbox. Plugin SDK integration is blocked pending code review, least-privilege mapping and host-isolation tests.",
+        "Vetta remote projects have no sandbox; commands execute with the SSH login user's permissions. Privileged or production mutations are prohibited on this path.",
+        "Vetta automations and batch tasks run on the local host and require the application/computer to remain active; they are not a persistent HACP execution service.",
+        "The vetta-agent-rpc JSONL sidecar is an experimental integration candidate until its versioned protocol, cancellation, timeout, resource and policy-envelope semantics are independently validated.",
+        "GitHub Workbench requires a locally authenticated GitHub CLI. Its interactive confirmation is not a GOV-01 permit or HACP authorization.",
+        "No write, merge, deployment, ruleset, credential, secret, entitlement or policy action may bypass the HSMART/HACP authorization and evidence contracts."
       ]
     }
   ]
