@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_id": "ASC-G1-SOURCE-BASELINE-2026-12-07",
+  "snapshot_date": "2026-12-07",
+  "hso_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+  "hso_ref": "main",
+  "hso_commit": "bab0665e817487f68274cb6dc93b15be6bef9440",
+  "hso_files": [
+    {
+      "path": "catalog/plugins.json",
+      "github_blob_sha": "6383f69cba464c15e33276877f03ceddff4243c0"
+    },
+    {
+      "path": "catalog/repositories.json",
+      "github_blob_sha": "7407548df8573016e215a70ab6f1c636d5611b13"
+    },
+    {
+      "path": "catalog/plugin-descriptor-registry.json",
+      "github_blob_sha": "bc8f1ab78c184ab55b9641f79384ef3b99f28d10"
+    },
+    {
+      "path": "catalog/hso-runtime-capabilities.json",
+      "github_blob_sha": "ac83ba48edcb0a75cc7e7b4e9f12dcf66e7f323d"
+    },
+    {
+      "path": "catalog/hso-routing-policy.json",
+      "github_blob_sha": "c6e5aa5ff72b07994679524cdbb7428ecfc0077d"
+    },
+    {
+      "path": "governance/hso-execution-policy.json",
+      "github_blob_sha": "aad3d4fe3dc13d9256f359aa616a3cff9eda04ff"
+    },
+    {
+      "path": "docs/SOURCE-REPOSITORY-STATUS.md",
+      "github_blob_sha": "456b8ed273f58eb0a618c5d4c70207151abeb6e7"
+    }
+  ],
+  "hsmart_reference": {
+    "repository": "hsaidno-cpu/HSMART",
+    "ref": "main",
+    "commit": "26bf979401499b503fc33f1dbe3247f495ad5659",
+    "contract_path": "docs/hsar/HSAR-HSMART-CONSUMER-CONTRACT.md",
+    "contract_blob_sha": "1da82d20400773af82c1b859bd3d03927b1e84e9",
+    "contract_status": "PROPOSED_IN_CONSUMER_REPOSITORY; NOT_AN_AUTOMATIC_AUTHORIZATION"
+  },
+  "hsar_notion_reference": {
+    "page_url": "https://app.notion.com/p/42399868397f81429e8ac321bdc33957",
+    "component_registry_data_source": "collection://42399868-397f-816c-8142-000b164c0eee",
+    "readback_snapshot": "evidence/asc-g1/hsar-component-registry-snapshot-2026-12-07.json",
+    "rows": 83,
+    "observed_parent_page_as_of": "2026-12-06",
+    "authority": "KNOWLEDGE_PROJECTION_ONLY"
+  },
+  "hsar_release_reference": {
+    "page_url": "https://app.notion.com/p/42b99868397f81c5a669d9c1fdb9f221",
+    "record_date": "2026-12-03",
+    "readback_snapshot": "evidence/asc-g1/hsar-0.6.8-reconciliation-directive-2026-12-03.json",
+    "authority": "WORKING_DIRECTIVE_AND_EVIDENCE_REGISTER_NOT_CANONICAL_GITHUB_SOURCE"
+  },
+  "g0_dependency": {
+    "pull_request": 104,
+    "branch": "feat/asc-coordination-v0.1.0-20261207",
+    "exact_base_sha": "bab0665e817487f68274cb6dc93b15be6bef9440",
+    "exact_head_sha": "a1f7808f95bc2fae362f9ed78e65326f019b8e65",
+    "status": "OPEN_DRAFT_NOT_MERGED",
+    "note": "ASC-G1 is stacked on the G0 feature branch; it must not be treated as an independently mergeable main-based change before G0 is accepted."
+  }
+}
