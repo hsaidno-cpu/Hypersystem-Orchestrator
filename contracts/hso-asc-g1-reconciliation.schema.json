@@ -38,7 +38,8 @@
       "enum": [
         "RECONCILED_WITH_BLOCKERS",
         "INPUT_INTEGRITY_BLOCKED",
-        "SCHEMA_BLOCKED"
+        "SCHEMA_BLOCKED",
+        "RECONCILED_WITH_WARNINGS"
       ]
     },
     "mode": {
