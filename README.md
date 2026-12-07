@@ -175,7 +175,7 @@ Plugin Creator package versions, canonical Git source versions and embedded skil
 
 ## Source inventory
 
-Five official source repositories are pinned, two candidate/incomplete source repositories are tracked, eighteen plugin identities remain pending an accepted canonical Git source, two private source repositories are separately verified, and one identity is a legacy redirect. The new Fullstack Developer Orchestrator remains pending its own canonical repository; HSO stores a private-package pointer only. See [SOURCE-REPOSITORY-STATUS.md](docs/SOURCE-REPOSITORY-STATUS.md). An instruction snapshot is not a canonical source repository.
+Five official source repositories are pinned, two candidate/incomplete source repositories are tracked, eighteen plugin identities remain pending an accepted canonical Git source, two private source repositories are separately verified, and one identity is a legacy redirect. The new Fullstack Developer Orchestrator remains pending its own canonical repository; HSO stores a private-package pointer only. See [SOURCE-REPOSITORY-STATUS.md](docs/SOURCE-REPOSITORY-STATUS.md). An instruction snapshot is not a canonical source repository. The separate 2026-11-25, 23-identity UEDE baseline is preserved as a historical audit in [UEDE–HSO Capability Audit](architecture/UEDE-HSO-CAPABILITY-AUDIT-2026-11-25.md); its counts are not current catalog totals.
 
 ## Skill migration audit
 
@@ -221,9 +221,11 @@ The example intentionally reports blockers for capability states marked `NOT_CHE
 
 Read [docs/NOTION-DOCUMENTATION.md](docs/NOTION-DOCUMENTATION.md) for the Notion knowledge hub. GitHub remains authoritative for versioned engineering artifacts, schemas, tests, governance files and release history; Notion explains the architecture, decisions and operating procedures.
 
-## Related but separate platform
+## Unified HSMART–HSO ecosystem
 
-[HSMART](https://github.com/hsaidno-cpu/HSMART) is tracked as a related platform repository, not merged into this plugin portfolio. Any future integration requires an explicit interface contract and approved architecture decision record.
+[HSMART](https://github.com/hsaidno-cpu/HSMART) and Hypersystem Orchestrator are one mutually developing ecosystem with separate canonical repositories and explicit implementation boundaries. HSMART owns the shared platform foundation and each service only after its own acceptance gates pass; HSO owns the capability ecosystem, canonical plugin identities/catalog, source and rights boundaries. The repositories are intentionally not merged: source ownership, licensing, release lifecycles and independent verification remain modular.
+
+UEDE is the cross-ecosystem development capability and coordination model, not a second operational control plane. HSO-owned HACP is the single operational control plane for HSO's governed policy/decision handling, dispatch, action/event lifecycle, execution state, verification/closure and recovery. HACP's operational capability projection does not replace HSO's canonical capability catalog. This is the target ownership model; it does not claim that UEDE or all HACP modules are deployed. The shared architecture and integration contract are documented in [UNIFIED-HSMART-HSO-UEDE-CONTRACT.md](architecture/UNIFIED-HSMART-HSO-UEDE-CONTRACT.md).
 
 ## License and source rights
 
