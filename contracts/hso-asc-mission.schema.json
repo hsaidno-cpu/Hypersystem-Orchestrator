@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hso-asc-mission.schema.json",
+  "title": "HSO Autonomous Specialist Coordination Mission",
+  "description": "A bounded mission declaration. Owners and specialists are resolved from the HSO route registry, never caller-supplied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mission_id",
+    "objective",
+    "requested_by",
+    "action_authority",
+    "environment",
+    "success_criteria",
+    "work_packages"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "requested_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "action_authority": {
+      "enum": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    "environment": {
+      "enum": [
+        "SANDBOX",
+        "STAGING",
+        "PRODUCTION"
+      ]
+    },
+    "evolution_intent": {
+      "enum": [
+        "REUSE",
+        "COMPOSE",
+        "INTEGRATE",
+        "EXTEND",
+        "BUILD",
+        "VERIFY",
+        "DECOMPOSE_AND_RECOMPOSE"
+      ]
+    },
+    "success_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "work_packages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package_id",
+          "task_type",
+          "depends_on",
+          "write_scope",
+          "input_artifact_refs",
+          "target",
+          "expected_output",
+          "acceptance_criteria"
+        ],
+        "properties": {
+          "package_id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "task_type": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 128,
+            "pattern": "^[a-z][a-z0-9._-]*$"
+          },
+          "depends_on": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 49,
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 128
+            }
+          },
+          "write_scope": {
+            "enum": [
+              "READ_ONLY",
+              "SANDBOX_WRITE",
+              "PARENT_REPOSITORY_BRANCH_WRITE",
+              "CHILD_REPOSITORY_CHANGE",
+              "EXTERNAL_SIDE_EFFECT",
+              "PRODUCTION_RELEASE"
+            ]
+          },
+          "input_artifact_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target_type"
+            ],
+            "properties": {
+              "target_type": {
+                "enum": [
+                  "NONE",
+                  "REPOSITORY",
+                  "ARTIFACT",
+                  "FILE",
+                  "SERVICE"
+                ]
+              },
+              "repository": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 256
+              },
+              "branch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "base_sha": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{40,64}$"
+              },
+              "head_sha": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{40,64}$"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "service": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "target_type": {
+                      "const": "REPOSITORY"
+                    }
+                  },
+                  "required": [
+                    "target_type"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "repository",
+                    "branch",
+                    "base_sha"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "target_type": {
+                      "enum": [
+                        "ARTIFACT",
+                        "FILE"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "target_type"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "locator"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "target_type": {
+                      "const": "SERVICE"
+                    }
+                  },
+                  "required": [
+                    "target_type"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "service"
+                  ]
+                }
+              }
+            ]
+          },
+          "expected_output": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "independent_verification_required": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "write_scope": {
+                  "enum": [
+                    "PARENT_REPOSITORY_BRANCH_WRITE",
+                    "CHILD_REPOSITORY_CHANGE"
+                  ]
+                }
+              },
+              "required": [
+                "write_scope"
+              ]
+            },
+            "then": {
+              "properties": {
+                "target": {
+                  "properties": {
+                    "target_type": {
+                      "const": "REPOSITORY"
+                    }
+                  },
+                  "required": [
+                    "target_type",
+                    "repository",
+                    "branch",
+                    "base_sha"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "write_scope": {
+                  "enum": [
+                    "EXTERNAL_SIDE_EFFECT",
+                    "PRODUCTION_RELEASE"
+                  ]
+                }
+              },
+              "required": [
+                "write_scope"
+              ]
+            },
+            "then": {
+              "properties": {
+                "target": {
+                  "properties": {
+                    "target_type": {
+                      "const": "SERVICE"
+                    }
+                  },
+                  "required": [
+                    "target_type",
+                    "service"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "write_scope": {
+                  "const": "SANDBOX_WRITE"
+                }
+              },
+              "required": [
+                "write_scope"
+              ]
+            },
+            "then": {
+              "properties": {
+                "target": {
+                  "properties": {
+                    "target_type": {
+                      "enum": [
+                        "ARTIFACT",
+                        "FILE"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "target_type",
+                    "locator"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
