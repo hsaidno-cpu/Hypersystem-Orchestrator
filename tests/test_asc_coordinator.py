@@ -223,6 +223,18 @@ class AscCoordinatorTests(unittest.TestCase):
         with self.assertRaises(asc.AscError):
             asc.build_coordination_plan(mission_with(package, authority="S5"))
 
+    def test_repository_write_requires_exact_base_and_head_sha(self):
+        package = artifact_create()
+        package["write_scope"] = "PARENT_REPOSITORY_BRANCH_WRITE"
+        package["target"] = {
+            "target_type": "REPOSITORY",
+            "repository": "owner/repo",
+            "branch": "feature/change",
+            "base_sha": "a" * 40,
+        }
+        with self.assertRaises(asc.AscError):
+            asc.build_coordination_plan(mission_with(package, authority="S5"))
+
     def test_scope_digest_and_registry_snapshot_are_present(self):
         plan = asc.build_coordination_plan(mission_with(artifact_create()))
         self.assertEqual(len(plan["mission_digest"]), 64)
