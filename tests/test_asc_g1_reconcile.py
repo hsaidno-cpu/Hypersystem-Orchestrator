@@ -76,6 +76,15 @@ class AscG1ReconciliationTests(unittest.TestCase):
         self.assertEqual(desc["descriptor_pending_count"], 2)
         self.assertEqual(desc["hso_catalog_count"], 28)
         self.assertEqual(desc["descriptor_baseline_registered_count"], 26)
+        self.assertEqual(
+            desc["catalog_keys_missing_from_descriptor"],
+            ["external-security-research-orchestrator"],
+        )
+        self.assertEqual(
+            desc["descriptor_keys_missing_from_catalog"],
+            ["hso-rea-defense-orchestrator"],
+        )
+        self.assertEqual(desc["plugin_creator_id_mismatches"], [])
         codes = {x["code"] for x in self.report["warnings"]}
         self.assertIn("PLUGIN_DESCRIPTOR_BASELINE_STALE", codes)
 
