@@ -144,16 +144,27 @@ def _source_snapshot(registry_snapshot: dict[str, dict[str, str]]) -> dict[str, 
         }
     return result
 
-def _scope_digest(mission_id: str, package: dict[str, Any]) -> str:
+def _scope_digest(mission: dict[str, Any], package: dict[str, Any], route: dict[str, Any]) -> str:
     scoped = {
-        "mission_id": mission_id,
+        "mission_id": mission["mission_id"],
+        "action_authority": mission["action_authority"],
+        "environment": mission["environment"],
         "package_id": package["package_id"],
         "task_type": package["task_type"],
+        "depends_on": package["depends_on"],
+        "route": {
+            "rule_id": route["routing_rule"],
+            "primary_owner": route["primary_owner"],
+            "supporting_specialists": route["supporting_specialists"],
+            "action_id": route.get("action_id"),
+            "required_capabilities": route["required_capabilities"],
+        },
         "write_scope": package["write_scope"],
         "target": package["target"],
         "input_artifact_refs": package["input_artifact_refs"],
         "expected_output": package["expected_output"],
         "acceptance_criteria": package["acceptance_criteria"],
+        "independent_verification_required": package.get("independent_verification_required", True),
     }
     return _sha256_bytes(_canonical_json(scoped).encode("utf-8"))
 
@@ -314,7 +325,7 @@ def _evaluate_package(
         },
         "specialist_assignments": assignments,
         "capability_checks": capability_checks,
-        "scope_digest": _scope_digest(mission["mission_id"], package),
+        "scope_digest": _scope_digest(mission, package, route),
         "execution_gate": "BLOCKED" if blockers else "HOST_PROBE_REQUIRED",
         "dispatch_status": "NOT_ATTEMPTED",
         "blockers": sorted(set(blockers)),
@@ -385,6 +396,7 @@ def build_coordination_plan(mission: dict[str, Any]) -> dict[str, Any]:
         package = raw_by_id[package_id]
         route = hso.resolve_route(package["task_type"], routes, catalog)
         result = _evaluate_package(mission, package, route, cap_index, actions, components, plugins)
+        result["route"]["decision_rationale"] = routes["task_types"][package["task_type"]].get("decision_rationale")
         for dependency in package["depends_on"]:
             upstream = built[dependency]
             if upstream["execution_gate"] == "BLOCKED":
@@ -407,6 +419,11 @@ def build_coordination_plan(mission: dict[str, Any]) -> dict[str, Any]:
         "schema_version": "1.0.0",
         "coordination_id": f"ASC-{mission['mission_id']}",
         "mission_id": mission["mission_id"],
+        "objective": mission["objective"],
+        "requested_by": mission["requested_by"],
+        "action_authority": mission["action_authority"],
+        "environment": mission["environment"],
+        "evolution_intent": mission.get("evolution_intent", "VERIFY"),
         "coordinator_component_id": COORDINATOR_ID,
         "coordinator_version": COORDINATOR_VERSION,
         "mode": "PLAN_ONLY",
