@@ -70,7 +70,7 @@ def _sha256_bytes(value: bytes) -> str:
 def _validate_schema(payload: Any, schema_path: Path, label: str) -> None:
     schema = _read_json(schema_path)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
-    errors = sorted(validator.iter_errors(payload), key=lambda item: list(item.absolute_path))
+    errors = sorted(validator.iter_errors(payload), key=lambda item: tuple(str(part) for part in item.absolute_path))
     if errors:
         details = []
         for error in errors[:20]:
@@ -79,8 +79,37 @@ def _validate_schema(payload: Any, schema_path: Path, label: str) -> None:
         raise AscError(f"{label} schema validation failed: " + "; ".join(details))
 
 
-def _registry_indexes() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], set[str], dict[str, dict[str, Any]]]:
-    capabilities, routes, policy, catalog = hso._load_registries()
+def _registry_indexes() -> tuple[
+    dict[str, dict[str, Any]],
+    dict[str, dict[str, Any]],
+    set[str],
+    dict[str, dict[str, Any]],
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, dict[str, str]],
+]:
+    # Read the four registries once. Route resolution, policy evaluation and the
+    # recorded digests therefore refer to one in-memory snapshot.
+    paths = {
+        "routing_policy": hso.ROUTES_PATH,
+        "runtime_capability_registry": hso.CAPABILITIES_PATH,
+        "execution_policy": hso.POLICY_PATH,
+        "plugin_catalog": hso.CATALOG_PATH,
+    }
+    loaded: dict[str, Any] = {}
+    snapshot: dict[str, dict[str, str]] = {}
+    for key, path in paths.items():
+        try:
+            raw = path.read_bytes()
+            loaded[key] = json.loads(raw.decode("utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise AscError(f"Cannot load registry {path}: {exc}") from exc
+        snapshot[key] = {"path": path.relative_to(ROOT).as_posix(), "sha256": _sha256_bytes(raw)}
+
+    capabilities = loaded["runtime_capability_registry"]
+    routes = loaded["routing_policy"]
+    policy = loaded["execution_policy"]
+    catalog = loaded["plugin_catalog"]
     cap_index = {
         item["capability_id"]: item
         for item in capabilities.get("capabilities", [])
@@ -93,18 +122,17 @@ def _registry_indexes() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, 
     }
     components = set(routes.get("control_plane_components", []))
     actions = policy.get("actions", {})
-    return cap_index, actions, components, plugin_index
+    return cap_index, actions, components, plugin_index, routes, catalog, snapshot
 
 
-def _source_snapshot() -> dict[str, dict[str, str]]:
+def _source_snapshot(registry_snapshot: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
     sources = {
-        "routing_policy": hso.ROUTES_PATH,
-        "runtime_capability_registry": hso.CAPABILITIES_PATH,
-        "execution_policy": hso.POLICY_PATH,
-        "plugin_catalog": hso.CATALOG_PATH,
         "runtime_implementation": Path(hso.__file__).resolve(),
+        "coordinator_implementation": Path(__file__).resolve(),
+        "mission_contract": MISSION_SCHEMA_PATH,
+        "plan_contract": PLAN_SCHEMA_PATH,
     }
-    result: dict[str, dict[str, str]] = {}
+    result = dict(registry_snapshot)
     for key, path in sources.items():
         try:
             raw = path.read_bytes()
@@ -115,7 +143,6 @@ def _source_snapshot() -> dict[str, dict[str, str]]:
             "sha256": _sha256_bytes(raw),
         }
     return result
-
 
 def _scope_digest(mission_id: str, package: dict[str, Any]) -> str:
     scoped = {
@@ -247,7 +274,7 @@ def _evaluate_package(
         side_effect = action_policy.get("side_effect_class", "UNKNOWN")
         scope = package["write_scope"]
         if scope == "READ_ONLY":
-            read_only_action = side_effect == "READ_ONLY" or side_effect.endswith("READ_ONLY_DATA_SCOPE")
+            read_only_action = isinstance(side_effect, str) and (side_effect == "READ_ONLY" or side_effect.endswith("READ_ONLY_DATA_SCOPE"))
             if not read_only_action:
                 blockers.append(f"ACTION_SCOPE_MISMATCH:READ_ONLY:{action_id}:{side_effect}")
         elif scope == "SANDBOX_WRITE":
@@ -332,7 +359,7 @@ def _coordination_waves(packages: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def build_coordination_plan(mission: dict[str, Any]) -> dict[str, Any]:
     _validate_schema(mission, MISSION_SCHEMA_PATH, "Mission")
-    cap_index, actions, components, plugins = _registry_indexes()
+    cap_index, actions, components, plugins, routes, catalog, registry_snapshot = _registry_indexes()
 
     raw_packages = mission["work_packages"]
     by_id: dict[str, dict[str, Any]] = {}
@@ -356,7 +383,7 @@ def build_coordination_plan(mission: dict[str, Any]) -> dict[str, Any]:
     blocked_reasons: list[dict[str, str]] = []
     for package_id in ordered_ids:
         package = raw_by_id[package_id]
-        route = hso.resolve_route(package["task_type"], hso.load_json(hso.ROUTES_PATH), hso.load_json(hso.CATALOG_PATH))
+        route = hso.resolve_route(package["task_type"], routes, catalog)
         result = _evaluate_package(mission, package, route, cap_index, actions, components, plugins)
         for dependency in package["depends_on"]:
             upstream = built[dependency]
@@ -387,7 +414,7 @@ def build_coordination_plan(mission: dict[str, Any]) -> dict[str, Any]:
         "dispatch_status": "NOT_ATTEMPTED",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "mission_digest": _sha256_bytes(_canonical_json(mission).encode("utf-8")),
-        "source_snapshot": _source_snapshot(),
+        "source_snapshot": _source_snapshot(registry_snapshot),
         "coordination_waves": _coordination_waves(raw_packages),
         "work_packages": ordered_results,
         "blocked_reasons": blocked_reasons,
