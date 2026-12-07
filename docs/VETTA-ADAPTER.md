@@ -179,13 +179,13 @@ The preferred development path is an isolated branch, auditable diff, CI, review
 | V5 — Controlled RPC proof | Local disposable repository and isolated test data only | Versioned protocol contract, negative tests, cancellation, Action-envelope binding and complete receipts | BLOCKED: protocol/host acceptance pending |
 | V6 — Lifecycle and security | Update, disable, uninstall, rollback, process isolation and redaction | Independent security review and reproducible test evidence | NOT_RUN |
 
-The platform registry must remain `planned` until an adapter package is implemented. It may become `adapter_implemented` only when the package and repository evidence exist. It may become `host_tested` only after named-version host activation and invocation pass. It may become `runtime_verified` only after the end-to-end runtime and negative security tests pass.
+The lifecycle is evidence-driven: this adapter is now `adapter_implemented` because the three-skill source package, schema-v3 manifest, static validator, regression tests and activation contract exist on the reviewed PR branch. It must remain host activation `NOT_RUN` until a named Vetta Desktop build discovers, installs and invokes the skills on a disposable profile. It may become `host_tested` only after that host receipt and the non-mutation, reserved-action and lifecycle tests pass. `runtime_verified` remains a separate, later gate requiring authenticated end-to-end integration and negative security tests.
 
 ## 7. Initial work packages
 
-1. **VETTA-WP-01 — Upstream source assurance:** resolve the exact release source, produce a dependency/SBOM inventory, inspect build modes, verify release digests and complete the third-party license assessment.
-2. **VETTA-WP-02 — HSO skills adapter:** package a minimal, public, HSO-authored skills subset; add manifest validation, source pointers, versioning and update/rollback documentation.
-3. **VETTA-WP-03 — Host acceptance harness:** define disposable Vetta profile setup, exact host version capture, skill discovery/invocation and receipt schema.
+1. **VETTA-WP-01 — Upstream source assurance:** PARTIAL. Exact source/tag and lockfile-derived CycloneDX BOM are recorded; unsigned commit, mutable release, missing independent asset re-hash and incomplete license inventory remain open.
+2. **VETTA-WP-02 — HSO skills adapter:** IMPLEMENTED on the HSO PR branch. Three HSO-authored skills, schema-v3 source manifest, validator, regression tests and update/rollback/activation guidance are present.
+3. **VETTA-WP-03 — Host acceptance:** PREPARED / BLOCKED. Preview branch, host test plan and receipt template exist, but no verified Vetta binary has been installed and no named desktop host is available to this repository-side run. Host tests remain NOT_RUN.
 4. **VETTA-WP-04 — HSMART read-only gateway conformance:** wait for a real D06 test endpoint and D08 principal/scopes; exercise authorized reads and denied writes.
 5. **VETTA-WP-05 — RPC feasibility spike:** inspect the versioned JSONL protocol and run isolated negative tests; do not connect to production repositories or credentials.
 
@@ -193,25 +193,25 @@ WP-04 and WP-05 do not block the skills-only documentation/package track, but th
 
 ## 8. Current evidence and limitations
 
-Observed source facts:
-- Vetta repository: `openvetta/open-vetta`, public, Apache-2.0 at repository level.
-- Release: `v0.6.42`, published 7 December 2026.
-- Tag target and main commit at assessment: `1b5b313b8b875d2f5c853170cb2fcdd8b99c8c3f`.
-- GitHub commit verification: unsigned.
-- Desktop app version: `0.6.42`.
-- CLI host exposes `vetta`, `vetta-agent` and `vetta-agent-rpc` entrypoints in its package manifest.
-- Upstream SECURITY.md distinguishes the public client repository from the separately maintained Vetta Serv backend.
+Observed source and implementation facts:
+- Vetta repository: `openvetta/open-vetta`, public, Apache-2.0 at repository level, with separate NOTICE obligations.
+- Release: `v0.6.42`, published 7 December 2026; tag target and commit `1b5b313b8b875d2f5c853170cb2fcdd8b99c8c3f`.
+- GitHub reports the pinned commit unsigned and the release `immutable=false`.
+- GitHub lists publisher-declared SHA-256 digests for 25 release assets; no asset bytes were downloaded and independently re-hashed.
+- The Bun lockfile records 62 workspaces, 3,319 packages, 3,257 SHA-512 integrity values, 3,155 tarball URLs, and 3,154 URLs from `registry.npmmirror.com`.
+- The `package.json` root name (`open-vetta`) differs from the Bun lock root name (`pi-monorepo`); 60 peer dependency references are unresolved in the lock graph.
+- A CycloneDX 1.6 lockfile-derived source BOM and third-party NOTICE inventory are preserved under `docs/evidence/vetta-v0.6.42/`; this is not a binary SBOM or a complete license report.
+- HSO has three HSO-authored Skills (`hso-ecosystem-audit`, `hso-bounded-engineering`, `hso-evidence-assurance`) and a schema-v3 source manifest on the proposed PR branch. Exact-head static validation and the repository's 266-test suite passed.
+- The preview marketplace branch is `vetta-preview-20261207`, containing only the three Skill entries and a preview index.
 
 Not established:
-- no HSO Vetta package has been built or published;
-- no Vetta desktop/CLI installation or host activation was run;
-- no Vetta skill was imported or invoked;
-- no HSMART MCP gateway endpoint was connected;
-- no Vetta RPC session was launched or tested;
-- no live authorization-denial, rollback or isolation test was run;
+- no Vetta binary has been installed based on this partial provenance evidence;
+- no Vetta Desktop host was activated, no marketplace source was added to a live host, and no skill was invoked;
+- no live authorization-denial, disable/uninstall, rollback or isolation test was run;
+- no HSMART MCP gateway endpoint was connected and no Agent RPC session was tested;
 - no HSMART/HACP production deployment or runtime is implied.
 
-**Current disposition: PLANNED.** This document and the platform registry create an integration target and work plan only. They do not authorize installation, execution, credential provisioning, repository mutation or autonomy expansion.
+**Current disposition: ADAPTER_IMPLEMENTED / SOURCE_ASSURANCE_PARTIAL / HOST_ACTIVATION_NOT_RUN.** The three-skill package is ready for a controlled host acceptance test only after the Vetta binary source/provenance gate is independently closed. This proposal does not authorize installation of unverified binaries, credential provisioning, repository mutation, merge, deployment or autonomy expansion.
 
 
 ## WP-01 and WP-02 implementation receipts
