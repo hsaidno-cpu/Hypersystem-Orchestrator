@@ -114,7 +114,7 @@ Each work package declares:
 - Explicit dependency IDs.
 - A requested write scope.
 - References to input artifacts, not embedded secrets or unrestricted payloads.
-- A target. Repository targets require repository, branch and exact baseline SHA.
+- A target. Repository targets require repository, branch and exact baseline SHA; repository-write scopes additionally require the exact proposed head SHA.
 - Expected output and acceptance criteria.
 - Whether independent verification is required before closure.
 
