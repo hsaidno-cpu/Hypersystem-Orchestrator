@@ -1,0 +1,199 @@
+{
+  "schema_version": "HSO-FEYNMAN-SOURCE-PIN/0.1.0",
+  "record_status": "DOCUMENTATION_BASELINE_ONLY",
+  "captured_at": "2026-12-08",
+  "upstream": {
+    "repository": "https://github.com/Companion-Inc/feynman",
+    "repository_full_name": "Companion-Inc/feynman",
+    "default_branch": "main",
+    "ref": "refs/heads/main",
+    "commit_sha": "334e3265291e200bff927f5408c9a44370b9b9ef",
+    "commit_signature": {
+      "provider": "GitHub",
+      "verified": true,
+      "reason": "valid"
+    }
+  },
+  "release": {
+    "tag": "v0.5.80",
+    "package_version": "0.5.80",
+    "target_commit_sha": "334e3265291e200bff927f5408c9a44370b9b9ef",
+    "published_at_utc": "2026-12-06T14:53:24Z",
+    "url": "https://github.com/Companion-Inc/feynman/releases/tag/v0.5.80"
+  },
+  "package": {
+    "name": "@companion-ai/feynman",
+    "version": "0.5.80",
+    "license_declared": "MIT",
+    "node_engine": ">=22.22.0",
+    "preferred_node_version": "24.21.0",
+    "lockfile_version": 3,
+    "package_lock_blob_sha": "571e492767583a9c4a0130fbe811b9dd9544097e",
+    "package_nodes_excluding_root": 409,
+    "distinct_package_names": 382,
+    "lockfile_entries_missing_license_metadata": 0,
+    "lockfile_entries_missing_integrity": 0,
+    "non_registry_resolved_entries": 0,
+    "install_script_entries": [
+      {
+        "package": "esbuild",
+        "version": "0.28.2"
+      },
+      {
+        "package": "fsevents",
+        "version": "2.3.3"
+      },
+      {
+        "package": "protobufjs",
+        "version": "7.6.6"
+      }
+    ],
+    "license_metadata_counts": {
+      "MIT": 282,
+      "Apache-2.0": 68,
+      "BSD-3-Clause": 15,
+      "ISC": 20,
+      "BlueOak-1.0.0": 3,
+      "BSD-2-Clause": 19,
+      "Unlicense": 1,
+      "0BSD": 1
+    },
+    "npm_integrity": "sha512-AXQ+nNRzKbviyHP+EWiZtvXmdDrlgAYBSZxTePadwOzdbAKLkzLuG5ihe+CSAE991ZEGmWMhXpCY4fBtEFhqFQ=="
+  },
+  "release_assets": [
+    {
+      "name": "feynman-0.5.80-darwin-arm64.tar.gz",
+      "size_bytes": 126686411,
+      "github_reported_sha256": "6db64b0d127c6d6030f4922d75a1242109b4eb9879a1cbe883a6d42bd10d28b3",
+      "independently_rehashed": false
+    },
+    {
+      "name": "feynman-0.5.80-darwin-x64.tar.gz",
+      "size_bytes": 128313008,
+      "github_reported_sha256": "9e92110b0214e142b1288ab9851917af12fad3cdf5730b58fd1194d23b4050c5",
+      "independently_rehashed": false
+    },
+    {
+      "name": "feynman-0.5.80-linux-arm64.tar.gz",
+      "size_bytes": 133518640,
+      "github_reported_sha256": "25ae762de6b793c5c69c7bbaa395ecf769c16e189862582b12bf73bd671bf2c1",
+      "independently_rehashed": false
+    },
+    {
+      "name": "feynman-0.5.80-linux-x64.tar.gz",
+      "size_bytes": 149858907,
+      "github_reported_sha256": "126cac327918512a9083e784fa31ffd6f88040a0463c5595faba17cdc3f34e42",
+      "independently_rehashed": false
+    },
+    {
+      "name": "feynman-0.5.80-win32-x64.zip",
+      "size_bytes": 132007699,
+      "github_reported_sha256": "6e5b98a90760dbbdc0c1f4154b31b33749b8e82c6092b2ee2d744764a4ce26ed",
+      "independently_rehashed": false
+    },
+    {
+      "name": "SHA256SUMS",
+      "size_bytes": 493,
+      "github_reported_sha256": "3e5b40e6d68853bbd2327ec55a6fc7e0d71fe6e1430a6d34c4bd825098466931",
+      "independently_rehashed": false
+    }
+  ],
+  "upstream_ci": {
+    "workflow": "Publish and Release",
+    "run_id": 47662164750,
+    "run_url": "https://github.com/Companion-Inc/feynman/actions/runs/47662164750",
+    "head_sha": "334e3265291e200bff927f5408c9a44370b9b9ef",
+    "conclusion": "success",
+    "evidence_scope": [
+      "npm provenance verification",
+      "npm integrity comparison",
+      "published consumer installation",
+      "multi-platform consumer verification",
+      "native bundle build and smoke checks",
+      "release verification"
+    ],
+    "hso_independent_reproduction": "NOT_RUN"
+  },
+  "security": {
+    "independent_vulnerability_scan": "NOT_RUN",
+    "sbom_generation": "NOT_RUN",
+    "known_upstream_allowlisted_advisories": [
+      {
+        "id": "GHSA-3924-r96c-gp9w",
+        "package": "minimatch",
+        "locked_version": "11.0.9",
+        "severity": "LOW",
+        "cvss": 3.7,
+        "affected_range": ">=11.0.6 <=11.0.9",
+        "fixed_version": "11.0.10",
+        "upstream_allowlist_reason": "minimatch 11.0.9 pinned by Pi 1.8.0",
+        "risk_acceptance_by_gov01": false,
+        "status": "OPEN_REQUIRES_REMEDIATION_OR_SCOPED_RISK_ACCEPTANCE",
+        "advisory_url": "https://osv.dev/vulnerability/GHSA-3924-r96c-gp9w"
+      }
+    ]
+  },
+  "privacy": {
+    "telemetry_default_enabled": true,
+    "opt_out_controls": [
+      "FEYNMAN_TELEMETRY=off",
+      "DO_NOT_TRACK=1"
+    ],
+    "documented_fields_include": [
+      "commands",
+      "workflows",
+      "tool_names",
+      "model_and_provider_metadata",
+      "token_counts",
+      "error_messages",
+      "stack_traces",
+      "tail_of_pi_stderr",
+      "failed_tool_error_text"
+    ],
+    "documented_exclusions": [
+      "prompts",
+      "model_output",
+      "paper_or_document_content",
+      "tool_arguments"
+    ],
+    "hso_host_opt_out_test": "NOT_RUN"
+  },
+  "interfaces": {
+    "upstream_cli": "PRESENT",
+    "pi_rpc_mode": "PRESENT; upstream load check covers get_commands, not HSO research task invocation",
+    "mcp_configuration": "USER_CONFIGURED_PI_MCP_CLIENT_SURFACE",
+    "upstream_hso_callable_mcp_server": "NOT_EVIDENCED",
+    "hso_adapter": "NOT_IMPLEMENTED"
+  },
+  "assessment": {
+    "source_identity": "PASS",
+    "commit_signature": "PASS_PROVIDER_VERIFIED",
+    "upstream_publish_provenance": "PASS_UPSTREAM_CI",
+    "direct_license_declaration": "PASS",
+    "transitive_license_review": "PARTIAL",
+    "dependency_inventory": "PARTIAL_METADATA_ONLY",
+    "sbom": "NOT_RUN",
+    "vulnerability_assessment": "PARTIAL_OPEN_ADVISORY",
+    "installer_and_lifecycle_review": "PARTIAL",
+    "mcp_permission_review": "PARTIAL",
+    "telemetry_review": "SOURCE_REVIEWED_HOST_NOT_TESTED",
+    "reproducibility": "UPSTREAM_CI_PASS_HSO_REPRODUCTION_NOT_RUN",
+    "overall": "PARTIAL_NOT_CLEARED_FOR_INSTALLATION_OR_ACTIVATION"
+  },
+  "hso_parent_baseline": {
+    "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+    "branch": "main",
+    "commit_sha": "bab0665e817487f68274cb6dc93b15be6bef9440",
+    "execution_policy_blob_sha": "aad3d4fe3dc13d9256f359aa616a3cff9eda04ff",
+    "plugin_descriptor_standard_blob_sha": "37a3d2bacb917363b73e2c21e998ed6039128d20",
+    "hsar_contract_blob_sha": "cbf83c77f5f1753b811ec01c9760efa4b87f02fd",
+    "plugin_package_schema_blob_sha": "3ea8beee23eb61c0d582bd00f984c62b38617014"
+  },
+  "activation": {
+    "status": "NOT_AUTHORIZED",
+    "runtime_invocation": "NOT_RUN",
+    "distribution_clearance": false,
+    "hsar_live_registration": false,
+    "hsmart_ecds_write": false
+  }
+}
