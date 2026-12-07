@@ -123,7 +123,13 @@ These reads establish repository visibility, default branch and existence of the
 
 ### 5.3 Descriptor and catalog identity drift
 
-The descriptor registry records audit date 30 November 2026 and an HSO baseline revision of 28 November with 26 registered identities and two pending. HSO catalog/plugins.json now contains 28 identities.
+The descriptor registry records audit date 30 November 2026 and an HSO baseline revision of 28 November with 26 registered identities and two pending. HSO catalog/plugins.json now contains 28 identities. The union count is also 28, but the exact identity sets differ:
+
+- HSO catalog identity missing from the descriptor registry: external-security-research-orchestrator.
+- Descriptor identity absent from the HSO catalog: hso-rea-defense-orchestrator (the descriptor records it as proposed/not registered).
+- Exact Plugin Creator ID mismatches among common keys: none observed in this snapshot.
+
+These two identities must not be merged or aliased based on naming similarity. ESRO has its own current HSO catalog identity; REA Defense remains a separate pending proposal until its canonical identity, source, owner, rights and approval are reconciled. No registration or deletion is authorized by this report.
 
 Even where the descriptor union has the same total, registered and pending are different states. A pending descriptor is not an accepted source registration, distributable package or host capability. ASC-G1 compares exact plugin keys and Plugin Creator IDs without promoting pending entries.
 
