@@ -9,6 +9,11 @@
     "schema_version",
     "coordination_id",
     "mission_id",
+    "objective",
+    "requested_by",
+    "action_authority",
+    "environment",
+    "evolution_intent",
     "coordinator_component_id",
     "coordinator_version",
     "mode",
@@ -189,6 +194,40 @@
       "items": {
         "type": "string"
       }
+    },
+    "objective": {
+      "type": "string"
+    },
+    "requested_by": {
+      "type": "string"
+    },
+    "action_authority": {
+      "enum": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    "environment": {
+      "enum": [
+        "SANDBOX",
+        "STAGING",
+        "PRODUCTION"
+      ]
+    },
+    "evolution_intent": {
+      "enum": [
+        "REUSE",
+        "COMPOSE",
+        "INTEGRATE",
+        "EXTEND",
+        "BUILD",
+        "VERIFY",
+        "DECOMPOSE_AND_RECOMPOSE"
+      ]
     }
   }
 }
