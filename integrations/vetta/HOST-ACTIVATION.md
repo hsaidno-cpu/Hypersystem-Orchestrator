@@ -20,9 +20,9 @@ This adapter contains HSO-authored Skill Markdown and metadata only. It contains
 ## Add the preview marketplace
 
 1. Open Capabilities / Abilities in Vetta Desktop.
-2. Choose Add ability, then Add external repository / marketplace source. Exact wording may vary by version/language.
+2. Open Marketplace sources and add a GitHub repository source.
 3. Repository: hsaidno-cpu/Hypersystem-Orchestrator.
-4. Branch: vetta-preview-20261207.
+4. Branch: vetta-preview-20261207 (do not select main or gh-pages).
 5. Sync/refresh the source. Confirm marketplace HSO Governed Engineering Skills appears.
 6. Confirm exactly three Skill entries are discovered: hso-ecosystem-audit, hso-bounded-engineering and hso-evidence-assurance.
 7. Do not install an MCP server, plugin or bundle from this adapter; none is included.
