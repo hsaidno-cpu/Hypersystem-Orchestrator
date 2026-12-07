@@ -12,7 +12,9 @@ on:
       - "docs/engineering/RUST-FOUNDATION-R0.md"
       - ".github/workflows/rust-foundation.yml"
   push:
-    branches: [main]
+    branches:
+      - main
+      - feat/rust-foundation-r0
     paths:
       - "Cargo.toml"
       - "Cargo.lock"
