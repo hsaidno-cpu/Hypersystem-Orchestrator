@@ -34,6 +34,7 @@ SCOPE_MINIMUM = {
     "PRODUCTION_RELEASE": 5,
 }
 MANDATORY_APPROVAL_SCOPES = {
+    "PARENT_REPOSITORY_BRANCH_WRITE",
     "CHILD_REPOSITORY_CHANGE",
     "EXTERNAL_SIDE_EFFECT",
     "PRODUCTION_RELEASE",
@@ -185,7 +186,13 @@ def _assignment(identity: str, role: str, components: set[str], plugins: dict[st
         "identity_type": "PLUGIN_CATALOG_IDENTITY",
         "role": role,
         "source_state": plugin.get("source_state", "UNKNOWN"),
+        "source_repository_id": plugin.get("source_repository_id"),
+        "source_classification": plugin.get("source_classification"),
         "declared_version": plugin.get("release_version"),
+        "version_alignment_state": plugin.get("version_alignment_state"),
+        "version_reconciliation_status": plugin.get("version_reconciliation_status"),
+        "source_sync_status": plugin.get("source_sync_status"),
+        "source_commit": plugin.get("source_commit"),
         "invocation_status": "NOT_ATTEMPTED",
         "assurance": "CATALOG_IDENTITY_ONLY_NOT_HOST_VERIFIED",
     }
