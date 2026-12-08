@@ -264,7 +264,7 @@ class SandboxFailClosedTests(unittest.TestCase):
             provider.execute("unit-economics", {}, Path("."))
 
     def test_action_approval_is_bound_to_exact_scope_and_ci_head(self):
-        payload = {"action_id": "FSK-EXEC-001", "capability_id": "founder-cfo", "numbers": {"price": 1}}
+        payload = {"action_id": "FSK-EXEC-001", "skill_id": "founder-cfo", "numbers": {"price": 1}}
         head = "a" * 40
         image = "ghcr.io/example/founder-skill-runner@sha256:" + "c" * 64
         host_id = "hso-sandbox-host-01"
@@ -273,7 +273,7 @@ class SandboxFailClosedTests(unittest.TestCase):
             "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
             "target_path": "plugins/founder-skill/skills/founder-cfo/unit_economics.py",
             "target_executor": "unit-economics",
-            "capability_id": "founder-cfo",
+            "skill_id": "founder-cfo",
             "source_commit_sha": adapter.UPSTREAM_COMMIT,
             "hso_branch": "feat/founder-skill-adoption-20261208",
             "hso_head_sha": head,
@@ -293,7 +293,7 @@ class SandboxFailClosedTests(unittest.TestCase):
             adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: True, image, host_id)
 
     def test_approval_verifier_failure_is_fail_closed(self):
-        payload = {"action_id": "FSK-EXEC-002", "capability_id": "founder-cfo"}
+        payload = {"action_id": "FSK-EXEC-002", "skill_id": "founder-cfo"}
         head = "a" * 40
         image = "ghcr.io/example/founder-skill-runner@sha256:" + "c" * 64
         host_id = "hso-sandbox-host-01"
@@ -302,7 +302,7 @@ class SandboxFailClosedTests(unittest.TestCase):
             "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
             "target_path": "plugins/founder-skill/skills/founder-cfo/unit_economics.py",
             "target_executor": "unit-economics",
-            "capability_id": "founder-cfo",
+            "skill_id": "founder-cfo",
             "source_commit_sha": adapter.UPSTREAM_COMMIT,
             "hso_branch": "feat/founder-skill-adoption-20261208",
             "hso_head_sha": head,
