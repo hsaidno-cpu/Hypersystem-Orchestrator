@@ -237,6 +237,8 @@ class SandboxFailClosedTests(unittest.TestCase):
     def test_action_approval_is_bound_to_exact_scope_and_ci_head(self):
         payload = {"action_id": "FSK-EXEC-001", "numbers": {"price": 1}}
         head = "a" * 40
+        image = "ghcr.io/example/founder-skill-runner@sha256:" + "c" * 64
+        host_id = "hso-sandbox-host-01"
         approval = {
             "action_id": "FSK-EXEC-001",
             "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
@@ -246,20 +248,25 @@ class SandboxFailClosedTests(unittest.TestCase):
             "hso_branch": "feat/founder-skill-adoption-20261208",
             "hso_head_sha": head,
             "hso_base_sha": "b" * 40,
-            "scope_digest": adapter.execution_scope_digest("unit-economics", payload),
+            "scope_digest": adapter.execution_scope_digest("unit-economics", payload, image, host_id),
             "ci_evidence": {"run_id": 123, "conclusion": "success", "head_sha": head},
             "expires_at": "2026-12-08T23:59:59Z",
             "nonce": "0123456789abcdef",
             "approved_by": "GOV-01",
+            "runner_image": image,
+            "execution_host_id": host_id,
         }
-        self.assertEqual(adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: True), "FSK-EXEC-001")
+        approval["scope_digest"] = adapter.execution_scope_digest("unit-economics", payload, image, host_id)
+        self.assertEqual(adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: True, image, host_id), "FSK-EXEC-001")
         approval["scope_digest"] = "0" * 64
         with self.assertRaisesRegex(adapter.AdapterError, "scope digest"):
-            adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: True)
+            adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: True, image, host_id)
 
     def test_approval_verifier_failure_is_fail_closed(self):
         payload = {"action_id": "FSK-EXEC-002"}
         head = "a" * 40
+        image = "ghcr.io/example/founder-skill-runner@sha256:" + "c" * 64
+        host_id = "hso-sandbox-host-01"
         approval = {
             "action_id": "FSK-EXEC-002",
             "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
@@ -276,7 +283,7 @@ class SandboxFailClosedTests(unittest.TestCase):
             "approved_by": "GOV-01",
         }
         with self.assertRaisesRegex(adapter.AdapterError, "did not accept"):
-            adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: False)
+            adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: False, image, host_id)
 
     def test_non_allowlisted_executor_is_rejected(self):
         provider = adapter.OciSandboxProvider()
