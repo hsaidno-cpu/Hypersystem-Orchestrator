@@ -96,7 +96,8 @@
         "nonce",
         "approved_by",
         "runner_image",
-        "execution_host_id"
+        "execution_host_id",
+        "capability_id"
       ],
       "properties": {
         "action_id": {
@@ -175,8 +176,94 @@
         "execution_host_id": {
           "type": "string",
           "minLength": 1
+        },
+        "capability_id": {
+          "enum": [
+            "founder-cfo",
+            "founder-consumer",
+            "founder-pricing",
+            "founder-plan"
+          ]
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capability_id": {
+            "const": "founder-cfo"
+          }
+        },
+        "required": [
+          "capability_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "executor_id": {
+            "const": "unit-economics"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capability_id": {
+            "const": "founder-consumer"
+          }
+        },
+        "required": [
+          "capability_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "executor_id": {
+            "const": "consumer-panel"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capability_id": {
+            "const": "founder-pricing"
+          }
+        },
+        "required": [
+          "capability_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "executor_id": {
+            "const": "van-westendorp"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capability_id": {
+            "const": "founder-plan"
+          }
+        },
+        "required": [
+          "capability_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "executor_id": {
+            "const": "business-plan-compiler"
+          }
+        }
+      }
+    }
+  ]
 }
