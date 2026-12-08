@@ -183,11 +183,20 @@ def normalize_price_answers(answers: Any, locale: str) -> list[dict[str, Any]]:
         values = [_as_float(answer.get("price_" + key), locale, "answers[%d].price_%s" % (index, key), minimum=Decimal("0"), exclusive=True) for key in fields]
         if not values[0] <= values[1] <= values[2] <= values[3]:
             raise AdapterError("answers[%d] price thresholds must be ordered too_cheap <= cheap <= expensive <= too_expensive" % index)
+        buys = answer.get("buys")
+        reason_code = answer.get("reason_code", "other")
+        reason = answer.get("reason", "")
+        if not isinstance(buys, bool):
+            raise AdapterError("answers[%d].buys must be an explicit boolean" % index)
+        if reason_code not in {"price", "habit", "need", "trust", "quality", "convenience", "timing", "values", "other"}:
+            raise AdapterError("answers[%d].reason_code is invalid" % index)
+        if not isinstance(reason, str) or len(reason) > 2000:
+            raise AdapterError("answers[%d].reason must be text of at most 2000 characters" % index)
         normalized.append({
             "id": identifier,
-            "buys": bool(answer.get("buys", False)),
-            "reason_code": answer.get("reason_code", "other") if answer.get("reason_code", "other") in {"price", "habit", "need", "trust", "quality", "convenience", "timing", "values", "other"} else "other",
-            "reason": str(answer.get("reason", ""))[:2000],
+            "buys": buys,
+            "reason_code": reason_code,
+            "reason": reason,
             **{"price_" + key: value for key, value in zip(fields, values)},
         })
     if len(normalized) < 5:
@@ -343,6 +352,8 @@ def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
     action_id = approval_receipt["action_id"]
     if not isinstance(action_id, str) or not action_id.strip():
         raise AdapterError("approval action_id is invalid")
+    if payload.get("action_id") != action_id:
+        raise AdapterError("payload Action ID does not match the approval receipt")
     return action_id
 
 
@@ -415,22 +426,26 @@ class SandboxProvider(Protocol):
     @property
     def configured(self) -> bool: ...
 
-    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path, approval_receipt: Mapping[str, Any] | None = None, approval_verifier: Callable[[Mapping[str, Any]], bool] | None = None) -> dict[str, Any]: ...
+    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path, approval_receipt: Mapping[str, Any] | None = None) -> dict[str, Any]: ...
 
 
 class OciSandboxProvider:
     """Run only the four allowlisted upstream Python tools in a locked OCI sandbox."""
 
     def __init__(self, image: str | None = None, engine: str | None = None,
-                 timeout_seconds: int = 90, max_output_bytes: int = 1_000_000):
+                 timeout_seconds: int = 90, max_output_bytes: int = 1_000_000,
+                 approval_verifier: Callable[[Mapping[str, Any]], bool] | None = None):
         if image is not None and not _IMAGE.fullmatch(image):
             raise AdapterError("runner image must be pinned as image@sha256:<64 lowercase hex>")
         if timeout_seconds < 1 or timeout_seconds > 600:
             raise AdapterError("timeout_seconds must be in [1, 600]")
+        if max_output_bytes < 1024 or max_output_bytes > 10_000_000:
+            raise AdapterError("max_output_bytes must be in [1024, 10000000]")
         self.image = image
         self.engine = engine or shutil.which("podman") or shutil.which("docker")
         self.timeout_seconds = timeout_seconds
         self.max_output_bytes = max_output_bytes
+        self.approval_verifier = approval_verifier
 
     @property
     def configured(self) -> bool:
@@ -475,10 +490,10 @@ class OciSandboxProvider:
             raise AdapterError("sandbox executor failed (%d): %s" % (completed.returncode, completed.stderr[-4000:]))
         return completed
 
-    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path, approval_receipt: Mapping[str, Any] | None = None, approval_verifier: Callable[[Mapping[str, Any]], bool] | None = None) -> dict[str, Any]:
+    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path, approval_receipt: Mapping[str, Any] | None = None) -> dict[str, Any]:
         if executor_id not in EXECUTORS:
             raise AdapterError("executor is not allowlisted")
-        action_id = validate_scoped_approval(executor_id, payload, approval_receipt, approval_verifier)
+        action_id = validate_scoped_approval(executor_id, payload, approval_receipt, self.approval_verifier)
         run_id = create_run_id()
         with tempfile.TemporaryDirectory(prefix="hso-fsk-" + run_id[:8] + "-") as temp:
             root = Path(temp)
