@@ -106,6 +106,23 @@
     "oci_source_and_input_mounts": "READ_ONLY",
     "oci_root_filesystem": "READ_ONLY",
     "host_python_fallback": false,
-    "scope_bound_approval": "HACP_VERIFIER_REQUIRED_GOV01"
+    "scope_bound_approval": "HACP_VERIFIER_REQUIRED_GOV01",
+    "approval_scope_bound_fields": [
+      "action_id",
+      "hso_repository",
+      "hso_branch",
+      "hso_head_sha",
+      "hso_base_sha",
+      "ci_evidence_head_sha",
+      "source_commit_sha",
+      "executor_path",
+      "input_digest",
+      "runner_image_digest",
+      "execution_host_id",
+      "expiry",
+      "nonce",
+      "approved_by_GOV-01"
+    ],
+    "source_worktree_must_be_clean": true
   }
 }
