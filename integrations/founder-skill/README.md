@@ -27,6 +27,11 @@ The source remains at `plugins/founder-skill`; do not copy or edit upstream file
 - An MCP server, HTTP API, host activation or execution receipt.
 - Permission to execute arbitrary public review text or imported skill instructions.
 
+## Notion content synchronization
+
+- [Eleven imported Notion skill pages and supporting-file parity](docs/NOTION-CONTENT-SYNC.md)
+- [Notion adoption record FSK-ADP-001](https://app.notion.com/p/43099868397f8125a879c8cbd797a0b1)
+
 ## Source and verification
 
 - [Source pin and file inventory](source-pin.json)
