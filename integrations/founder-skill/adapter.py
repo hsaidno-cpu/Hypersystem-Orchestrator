@@ -420,6 +420,16 @@ def aggregate_simulated_panel(run_manifest: Mapping[str, Any], responses: Any) -
     }
 
 
+def mask_upstream_compiler_verdict(report_text: str) -> str:
+    """Do not present the upstream compiler's incomplete-input verdict as HSO acceptance."""
+    return re.sub(
+        r"(?m)^\*\*Verdict: .*?\*\*$",
+        "**HSO status: UPSTREAM VERDICT UNTRUSTED; review the evidence gates below.**",
+        report_text,
+        count=1,
+    )
+
+
 class SandboxProvider(Protocol):
     """Provider-neutral execution contract; provider choices stay behind this boundary."""
 
@@ -601,9 +611,7 @@ class OciSandboxProvider:
                 report_text = report_path.read_text(encoding="utf-8")
                 # The upstream compiler's verdict can be positive when required inputs
                 # are missing. Never propagate that verdict as HSO readiness.
-                report_text = re.sub(r"(?m)^\*\*Verdict: .*?\*\*$",
-                    "**HSO status: UPSTREAM VERDICT UNTRUSTED; review the evidence gates below.**",
-                    report_text, count=1)
+                report_text = mask_upstream_compiler_verdict(report_text)
                 result = {
                     "report_markdown": report_text,
                     "upstream_verdict_trust": "UNTRUSTED_PROJECTION_ONLY",
