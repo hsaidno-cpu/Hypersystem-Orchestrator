@@ -196,7 +196,12 @@ class VerdictAndRoutingTests(unittest.TestCase):
         self.assertEqual(result["evidence_class"], "SIMULATED")
 
     def test_compiler_verdict_is_replaced_not_trusted(self):
-        source = "# Plan\\n\\n**Verdict: Profitable**\\n\\nSome projected numbers.\\n"
+        source = """# Plan
+
+**Verdict: Profitable**
+
+Some projected numbers.
+"""
         masked = adapter.mask_upstream_compiler_verdict(source)
         self.assertNotIn("Verdict: Profitable", masked)
         self.assertIn("UPSTREAM VERDICT UNTRUSTED", masked)
