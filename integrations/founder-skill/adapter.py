@@ -206,6 +206,47 @@ def normalize_price_answers(answers: Any, locale: str) -> list[dict[str, Any]]:
     return normalized
 
 
+def verify_simulated_price_provenance(answers: Any, run_manifest: Mapping[str, Any]) -> dict[str, Any]:
+    """Require every price response to belong to the exact synthetic panel run."""
+    if not isinstance(answers, list) or len(answers) < 5:
+        raise AdapterError("at least five simulated price responses are required")
+    required = ("run_id", "persona_ids", "pitch_sha256", "customer_sha256")
+    if any(key not in run_manifest for key in required):
+        raise AdapterError("price-analysis panel run manifest is incomplete")
+    run_id = run_manifest["run_id"]
+    persona_ids = run_manifest["persona_ids"]
+    if not isinstance(run_id, str) or not _RUN_ID.fullmatch(run_id):
+        raise AdapterError("price-analysis run_id must be a UUID")
+    if not isinstance(persona_ids, list) or not persona_ids:
+        raise AdapterError("price-analysis persona manifest is empty")
+    for key in ("pitch_sha256", "customer_sha256"):
+        if not isinstance(run_manifest[key], str) or not re.fullmatch(r"[a-f0-9]{64}", run_manifest[key]):
+            raise AdapterError("price-analysis %s is invalid" % key)
+    seen = set()
+    for index, answer in enumerate(answers):
+        if not isinstance(answer, Mapping):
+            raise AdapterError("price response %d must be an object" % index)
+        identifier = answer.get("id")
+        if identifier not in persona_ids:
+            raise AdapterError("price response references a persona outside the prepared simulation")
+        if identifier in seen:
+            raise AdapterError("duplicate price response persona ID")
+        if answer.get("simulation_run_id") != run_id:
+            raise AdapterError("stale or cross-run price response rejected")
+        if answer.get("pitch_sha256") != run_manifest["pitch_sha256"] or answer.get("customer_sha256") != run_manifest["customer_sha256"]:
+            raise AdapterError("price response pitch/customer hash does not match the prepared simulation")
+        seen.add(identifier)
+    return {
+        "simulation_run_id": run_id,
+        "pitch_sha256": run_manifest["pitch_sha256"],
+        "customer_sha256": run_manifest["customer_sha256"],
+        "sample_count": len(seen),
+        "real_customer_count": 0,
+        "observed_customer_count": 0,
+        "evidence_class": "SIMULATED",
+    }
+
+
 def create_run_id() -> str:
     return str(uuid.uuid4())
 
@@ -396,6 +437,10 @@ class OciSandboxProvider:
                  approval_verifier: Callable[[Mapping[str, Any]], bool] | None = None):
         if image is not None and not _IMAGE.fullmatch(image):
             raise AdapterError("runner image must be pinned as image@sha256:<64 lowercase hex>")
+        if host_id is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}", host_id):
+            raise AdapterError("host_id must be a stable, non-secret host identifier")
+        if approval_verifier is not None and not callable(approval_verifier):
+            raise AdapterError("approval_verifier must be a trusted callable")
         if timeout_seconds < 1 or timeout_seconds > 600:
             raise AdapterError("timeout_seconds must be in [1, 600]")
         if max_output_bytes < 1024 or max_output_bytes > 10_000_000:
@@ -409,7 +454,7 @@ class OciSandboxProvider:
 
     @property
     def configured(self) -> bool:
-        return bool(self.image and self.engine and Path(self.engine).exists() and self.host_id and self.host_id.strip())
+        return bool(self.image and self.engine and Path(self.engine).is_file() and os.access(self.engine, os.X_OK) and self.host_id and self.host_id.strip())
 
     def _run_container(self, executor_id: str, source_root: Path, input_dir: Path,
                        output_dir: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
@@ -523,6 +568,7 @@ class OciSandboxProvider:
                 if len(canonical_json(result)) > self.max_output_bytes:
                     raise AdapterError("prepared panel output exceeds the configured result limit")
             elif executor_id == "van-westendorp":
+                run_provenance = verify_simulated_price_provenance(payload.get("answers"), payload.get("run_manifest", {}))
                 answers = normalize_price_answers(payload.get("answers"), locale)
                 folder = input_dir / "answers"
                 folder.mkdir()
@@ -533,9 +579,7 @@ class OciSandboxProvider:
                 result = json.loads(completed.stdout)
                 if payload.get("evidence_class", "SIMULATED") != "SIMULATED":
                     raise AdapterError("v1 pricing executor accepts SIMULATED data only; observed customer evidence must enter through an independently verified HSMART evidence channel")
-                result["evidence_class"] = "SIMULATED"
-                result["observed_customer_count"] = 0
-                result["real_customer_count"] = 0
+                result.update(run_provenance)
             else:
                 files = payload.get("files")
                 if not isinstance(files, Mapping):
