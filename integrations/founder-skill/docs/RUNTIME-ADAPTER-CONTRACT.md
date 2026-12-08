@@ -26,7 +26,7 @@ The machine-readable request contract is `contracts/invocation.schema.json`. Eac
 - JSON input payload and deterministic input SHA-256;
 - a separate GOV-01 scope-bound approval receipt.
 
-The approval receipt must bind the HSO repository, feature branch, exact HSO head and base SHAs, exact source path/executor, source commit, input/executor scope digest, successful CI evidence for that exact head, expiry, nonce and GOV-01 approver. A trusted HACP approval verifier must check its signature, freshness, nonce/replay state and exact scope before the provider can run. The adapter does not implement or store HACP signing keys.
+The approval receipt must bind the HSO repository, feature branch, exact HSO head and base SHAs, exact source path/executor, source commit, input/executor scope digest, exact OCI image digest, named execution host, successful CI evidence for that exact head, expiry, nonce and GOV-01 approver. The OCI image and host ID are included in the scope digest; changing either invalidates the approval. A trusted HACP approval verifier must check its signature, freshness, nonce/replay state and exact scope before the provider can run. The adapter does not implement or store HACP signing keys.
 
 The approved `scope_digest` is:
 
@@ -34,7 +34,9 @@ The approved `scope_digest` is:
 SHA256(canonical_json({
   executor_id,
   source_commit_sha,
-  input_sha256
+  input_sha256,
+  runner_image,
+  execution_host_id
 }))
 ```
 
