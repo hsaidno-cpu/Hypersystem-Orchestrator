@@ -235,6 +235,13 @@ Some projected numbers.
         self.assertFalse(route["runtime_callable"])
         self.assertEqual(route["execution_mode"], "INSTRUCTION_ROUTING_ONLY")
 
+    def test_only_four_skills_resolve_to_python_executors(self):
+        self.assertEqual(adapter.resolve_executor("founder-cfo"), "unit-economics")
+        self.assertEqual(adapter.resolve_executor("founder-consumer"), "consumer-panel")
+        self.assertEqual(adapter.resolve_executor("founder-pricing"), "van-westendorp")
+        self.assertEqual(adapter.resolve_executor("founder-plan"), "business-plan-compiler")
+        self.assertIsNone(adapter.resolve_executor("founder-board"))
+
     def test_unknown_skill_cannot_be_routed(self):
         with self.assertRaises(adapter.AdapterError):
             adapter.route_skill("made-up-skill")
@@ -257,7 +264,7 @@ class SandboxFailClosedTests(unittest.TestCase):
             provider.execute("unit-economics", {}, Path("."))
 
     def test_action_approval_is_bound_to_exact_scope_and_ci_head(self):
-        payload = {"action_id": "FSK-EXEC-001", "numbers": {"price": 1}}
+        payload = {"action_id": "FSK-EXEC-001", "capability_id": "founder-cfo", "numbers": {"price": 1}}
         head = "a" * 40
         image = "ghcr.io/example/founder-skill-runner@sha256:" + "c" * 64
         host_id = "hso-sandbox-host-01"
@@ -266,6 +273,7 @@ class SandboxFailClosedTests(unittest.TestCase):
             "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
             "target_path": "plugins/founder-skill/skills/founder-cfo/unit_economics.py",
             "target_executor": "unit-economics",
+            "capability_id": "founder-cfo",
             "source_commit_sha": adapter.UPSTREAM_COMMIT,
             "hso_branch": "feat/founder-skill-adoption-20261208",
             "hso_head_sha": head,
@@ -285,7 +293,7 @@ class SandboxFailClosedTests(unittest.TestCase):
             adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: True, image, host_id)
 
     def test_approval_verifier_failure_is_fail_closed(self):
-        payload = {"action_id": "FSK-EXEC-002"}
+        payload = {"action_id": "FSK-EXEC-002", "capability_id": "founder-cfo"}
         head = "a" * 40
         image = "ghcr.io/example/founder-skill-runner@sha256:" + "c" * 64
         host_id = "hso-sandbox-host-01"
