@@ -368,6 +368,16 @@ def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
         raise AdapterError("payload Action ID does not match the approval receipt")
     return action_id
 
+def mask_upstream_compiler_verdict(report_text: str) -> str:
+    """Do not present the upstream compiler's incomplete-input verdict as HSO acceptance."""
+    return re.sub(
+        r"(?m)^\*\*Verdict: .*?\*\*$",
+        "**HSO status: UPSTREAM VERDICT UNTRUSTED; review the evidence gates below.**",
+        report_text,
+        count=1,
+    )
+
+
 class SandboxProvider(Protocol):
     """Provider-neutral execution contract; provider choices stay behind this boundary."""
 
