@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_inventory_date": "2026-11-27",
+  "last_inventory_date": "2026-12-08",
   "repositories": [
     {
       "repository_id": "hypersystem-orchestrator",
@@ -220,6 +220,28 @@
       ],
       "verified_artifact": "Private standalone TypeScript engineering component. Exact feature branch head de70b0042c4147e86c60e1e8a4563d06e47cfafb passed GitHub Actions typecheck, 6 test files / 24 tests, and build on 2026-12-01. PR #1 is draft. Live Obsidian vault connectivity, host acceptance, Supabase provisioning, canonical HSAR API conformance and release status remain unverified.",
       "notes": "Platform integration component, not a ChatGPT plugin identity. Not added to catalog/plugins.json, not a submodule, and not distributable. Promote registration only after GOV-01 approves the parent PR and host acceptance evidence."
+    },
+    {
+      "repository_id": "founder-skill",
+      "full_name": "Jakeschincariol/founder-skill",
+      "url": "https://github.com/Jakeschincariol/founder-skill",
+      "visibility": "public",
+      "default_branch": "main",
+      "role": "plugin_source",
+      "status": "integrated_submodule",
+      "pinned_commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "submodule_path": "plugins/founder-skill",
+      "verified_artifact": "Exact upstream main commit inspected. Manifest declares package version 1.0.0 and MIT. Recursive tree contains 30 file blobs / 44 entries, including eleven skills, four Python executors, example inputs, five test modules, README and LICENSE.",
+      "source_classification": "OFFICIAL_PUBLIC_SOURCE",
+      "license_status": "MIT",
+      "license_url": "https://opensource.org/license/mit",
+      "required_notice": "Copyright (c) 2026 Jake Schincariol. Preserve upstream LICENSE and copyright notice in copies and substantial portions.",
+      "package_version": "1.0.0",
+      "package_version_evidence": [
+        ".claude-plugin/plugin.json",
+        "README.md"
+      ],
+      "notes": "Third-party methodology source and candidate extension for the existing GrowthForge Business OS. Not a second top-level Business OS and not the canonical Git source for GrowthForge. GrowthForge source_state remains pending_repository. Upstream issues #1/#20 and open PRs #13/#16/#18 remain unresolved; fixes are not assumed to exist in pinned main."
     }
   ],
   "search_scope": {

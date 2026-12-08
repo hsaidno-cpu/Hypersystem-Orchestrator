@@ -1,0 +1,188 @@
+{
+  "source": {
+    "repository": "Jakeschincariol/founder-skill",
+    "url": "https://github.com/Jakeschincariol/founder-skill",
+    "default_branch": "main",
+    "commit_sha": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+    "package_version": "1.0.0",
+    "manifest_path": ".claude-plugin/plugin.json",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "copyright_notice": "Copyright (c) 2026 Jake Schincariol",
+    "recursive_tree_entry_count": 44,
+    "file_blob_count": 30,
+    "files": [
+      {
+        "path": ".claude-plugin/marketplace.json",
+        "git_blob_sha": "24d10ebd0812a84e53a87774aeec55457dd8a725",
+        "size_bytes": 678
+      },
+      {
+        "path": ".claude-plugin/plugin.json",
+        "git_blob_sha": "08e63d6916668b764c5b191aae0dd229c3475ac6",
+        "size_bytes": 665
+      },
+      {
+        "path": ".gitignore",
+        "git_blob_sha": "4b0e230ead6088cacdb2f118f36a41827d733e37",
+        "size_bytes": 42
+      },
+      {
+        "path": "LICENSE",
+        "git_blob_sha": "ac31f09aba721de8d139c7bef3d5024421426472",
+        "size_bytes": 1073
+      },
+      {
+        "path": "README.md",
+        "git_blob_sha": "64adc623990471947c5bd01dc51341285575bee4",
+        "size_bytes": 10131
+      },
+      {
+        "path": "skills/founder-board/SKILL.md",
+        "git_blob_sha": "7a11afb60931919249814d6cf97c83d76edca1ea",
+        "size_bytes": 4538
+      },
+      {
+        "path": "skills/founder-board/lenses.md",
+        "git_blob_sha": "09edf0f146833093ed39c65266e127a9ff54c182",
+        "size_bytes": 3934
+      },
+      {
+        "path": "skills/founder-brand/SKILL.md",
+        "git_blob_sha": "80bbd98ed0de42e695b09c065377e089868bc366",
+        "size_bytes": 3149
+      },
+      {
+        "path": "skills/founder-cfo/SKILL.md",
+        "git_blob_sha": "4f58c502465f3a32aab45b0aff3c9d07287aa3d7",
+        "size_bytes": 4567
+      },
+      {
+        "path": "skills/founder-cfo/example.json",
+        "git_blob_sha": "456e7f2bff9c3547bc59c8181b05f749eee51ad5",
+        "size_bytes": 865
+      },
+      {
+        "path": "skills/founder-cfo/unit_economics.py",
+        "git_blob_sha": "2221d37b0352b818995e885f893397b63249e556",
+        "size_bytes": 12065
+      },
+      {
+        "path": "skills/founder-competitors/SKILL.md",
+        "git_blob_sha": "8bb02d09f19d106048f9789defaf971f037c5125",
+        "size_bytes": 3373
+      },
+      {
+        "path": "skills/founder-consumer/SKILL.md",
+        "git_blob_sha": "790de6c3f4a7c5fec9d794c4f528c450dcdd6638",
+        "size_bytes": 5767
+      },
+      {
+        "path": "skills/founder-consumer/customer.example.json",
+        "git_blob_sha": "beaaad3a40722aa6fe57a3fe65e0b15ec1870b15",
+        "size_bytes": 1702
+      },
+      {
+        "path": "skills/founder-consumer/panel.py",
+        "git_blob_sha": "b59d0a7f88687911e62b7ff221a3757ed5d65eb9",
+        "size_bytes": 19194
+      },
+      {
+        "path": "skills/founder-consumer/pitch.example.md",
+        "git_blob_sha": "eb91908a2713430e3708498cf217ae6050d91a8b",
+        "size_bytes": 238
+      },
+      {
+        "path": "skills/founder-launch/SKILL.md",
+        "git_blob_sha": "81342f836aa5493718de40946e169f3a38402c18",
+        "size_bytes": 2844
+      },
+      {
+        "path": "skills/founder-marketing/SKILL.md",
+        "git_blob_sha": "c61a4544b07c72071b7028dcc22ed22d6a8ca4cc",
+        "size_bytes": 3356
+      },
+      {
+        "path": "skills/founder-offer/SKILL.md",
+        "git_blob_sha": "d5e12c9b9400493cce2cfec74827578f873a2255",
+        "size_bytes": 3576
+      },
+      {
+        "path": "skills/founder-ops/SKILL.md",
+        "git_blob_sha": "649d56cd238e37f4d2faa408e1a3be4fa189cbe1",
+        "size_bytes": 3035
+      },
+      {
+        "path": "skills/founder-plan/SKILL.md",
+        "git_blob_sha": "a774c944dfcefd5c0f4c450ee8a89aec2d8a8207",
+        "size_bytes": 3430
+      },
+      {
+        "path": "skills/founder-plan/compile.py",
+        "git_blob_sha": "dd8b60b0ff98a811829d129127640f744313ace7",
+        "size_bytes": 7785
+      },
+      {
+        "path": "skills/founder-pricing/SKILL.md",
+        "git_blob_sha": "3f8ba70a47e9dc3665c509f258b1cfa8cd52b012",
+        "size_bytes": 3528
+      },
+      {
+        "path": "skills/founder-pricing/van_westendorp.py",
+        "git_blob_sha": "618e605a8926e72b597d5451a6788a18a7457c37",
+        "size_bytes": 6952
+      },
+      {
+        "path": "tests/_load.py",
+        "git_blob_sha": "9b140804df895fb2c6630ac027163511508a6b44",
+        "size_bytes": 548
+      },
+      {
+        "path": "tests/test_compile.py",
+        "git_blob_sha": "98d0eff16018579e0ba820eb452bbceb6dff94a5",
+        "size_bytes": 2095
+      },
+      {
+        "path": "tests/test_panel.py",
+        "git_blob_sha": "0ef2346ca56f2216224551674d91f0f251ad4df3",
+        "size_bytes": 4421
+      },
+      {
+        "path": "tests/test_pricing.py",
+        "git_blob_sha": "ad8a9baf32e2c6e62843e56a008e4916f1a849b3",
+        "size_bytes": 1707
+      },
+      {
+        "path": "tests/test_repo.py",
+        "git_blob_sha": "cc365f594d0c0830b534f09642b8ef2ff2d94f07",
+        "size_bytes": 4374
+      },
+      {
+        "path": "tests/test_unit_economics.py",
+        "git_blob_sha": "e203c15d987005ba9130610a2b5d58ca51589702",
+        "size_bytes": 2476
+      }
+    ]
+  },
+  "hso_integration": {
+    "submodule_path": "plugins/founder-skill",
+    "source_role": "third-party methodology source",
+    "target_business_owner": "growthforge-business-os",
+    "hso_plugin_registration": "NOT_CREATED",
+    "hsar_superhead_registration": "NOT_CREATED",
+    "host_activation": "NOT_CONFIGURED"
+  },
+  "upstream_open_findings": {
+    "issues": [
+      1,
+      20
+    ],
+    "pull_requests": [
+      13,
+      16,
+      18
+    ],
+    "note": "Open upstream findings/proposals are tracked but are not part of the pinned main commit unless the exact pinned tree contains the change."
+  },
+  "capture_date": "2026-12-08"
+}

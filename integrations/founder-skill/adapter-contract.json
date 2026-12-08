@@ -1,0 +1,78 @@
+{
+  "schema_version": "HSO-EXTERNAL-METHODOLOGY-ADAPTER/1.0.0",
+  "adapter_id": "growthforge-founder-skill-methodology-source",
+  "status": "SOURCE_PINNED_ADAPTER_NOT_IMPLEMENTED",
+  "ownership": {
+    "primary_hso_owner": "growthforge-business-os",
+    "create_new_top_level_business_orchestrator": false,
+    "growthforge_remains_primary_owner": true,
+    "founder_skill_is_canonical_growthforge_source": false,
+    "upstream_files_immutable_from_parent_adapter": true
+  },
+  "source": {
+    "repository": "Jakeschincariol/founder-skill",
+    "url": "https://github.com/Jakeschincariol/founder-skill",
+    "branch": "main",
+    "commit_sha": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+    "package_version": "1.0.0",
+    "license": "MIT",
+    "submodule_path": "plugins/founder-skill"
+  },
+  "capability_inventory": [
+    "founder-board",
+    "founder-competitors",
+    "founder-consumer",
+    "founder-pricing",
+    "founder-offer",
+    "founder-cfo",
+    "founder-marketing",
+    "founder-brand",
+    "founder-ops",
+    "founder-launch",
+    "founder-plan"
+  ],
+  "executors": [
+    "skills/founder-cfo/unit_economics.py",
+    "skills/founder-consumer/panel.py",
+    "skills/founder-pricing/van_westendorp.py",
+    "skills/founder-plan/compile.py"
+  ],
+  "interfaces": {
+    "upstream_skill_format": "Claude Code plugin skills",
+    "python_runtime_requirement": "Python 3.8+ according to upstream README",
+    "python_dependencies": "Python standard library only according to upstream README",
+    "hso_cli": "NOT_PROVIDED",
+    "mcp": "NOT_PROVIDED",
+    "http_api": "NOT_PROVIDED",
+    "host_skill_invocation": "NOT_CONFIGURED"
+  },
+  "evidence_contract": {
+    "synthetic_buyer_panel": "SIMULATED",
+    "deterministic_executor_result": "COMPUTED",
+    "retrieved_competitor_fact": "SOURCE_BACKED",
+    "founder_assumption": "USER_SUPPLIED_OR_ESTIMATED",
+    "real_customer_experiment": "OBSERVED_CUSTOMER_EVIDENCE_OR_REAL_WORLD_EXPERIMENT",
+    "unknown": "UNKNOWN_NOT_INFERRED"
+  },
+  "activation": {
+    "active": false,
+    "host_indexing": "NOT_CONFIGURED",
+    "live_invocation": "NOT_RUN",
+    "independent_acceptance": "NOT_RUN",
+    "production_ready": false
+  },
+  "blockers": [
+    "Known upstream reliability reports and open remediation PRs require independent review.",
+    "Review/web/repository content must be treated as untrusted data against prompt injection.",
+    "GrowthForge child capability ownership and overlap mapping remain to be reconciled.",
+    "Provider-neutral HSO adapter and contracts are not implemented.",
+    "No named-host indexing, invocation, target read-back or independent acceptance evidence exists."
+  ],
+  "governance": {
+    "human_approver": "GOV-01",
+    "autonomous_merge": false,
+    "autonomous_deployment": false,
+    "autonomous_credential_provisioning": false,
+    "runtime_activation_requires_separate_approval": true
+  }
+}
