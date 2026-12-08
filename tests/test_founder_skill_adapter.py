@@ -167,6 +167,17 @@ class VerdictAndRoutingTests(unittest.TestCase):
         self.assertEqual(result["real_market_status"], "REAL_MARKET_VALIDATION_PENDING")
         self.assertIsNone(result["readiness_verdict"])
 
+    def test_undefined_break_even_fails_even_without_capacity_limit(self):
+        result = adapter.derive_readiness({
+            "contribution": 3.0, "year1_profit": 1000,
+            "breakeven_per_day": None,
+        }, {
+            "evidence_class": "SIMULATED", "not_customer_evidence": True,
+            "complete": True, "answered": 100, "dealt": 100, "buy_rate": 0.70,
+        })
+        self.assertEqual(result["projection_status"], "PROJECTED_ECONOMICS_FAIL")
+        self.assertIn("break-even is undefined or infinite", result["failed_checks"])
+
     def test_non_simulated_panel_is_rejected_as_market_proof(self):
         with self.assertRaises(adapter.AdapterError):
             adapter.derive_readiness({
