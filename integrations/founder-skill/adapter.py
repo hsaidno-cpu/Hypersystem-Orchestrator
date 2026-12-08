@@ -230,6 +230,9 @@ def simulated_evidence(panel_result: Mapping[str, Any], run_id: str, input_diges
 def derive_readiness(cfo_result: Mapping[str, Any] | None, panel_result: Mapping[str, Any] | None,
                      min_buy_rate: float = 0.25) -> dict[str, Any]:
     """Derive projections without trusting the upstream compiler's verdict."""
+    threshold = parse_number(min_buy_rate, "en-US")
+    if threshold < 0 or threshold > 1:
+        raise AdapterError("min_buy_rate must be between 0 and 1")
     if cfo_result is None or panel_result is None:
         return {
             "projection_status": "INCOMPLETE_INPUTS",
@@ -241,20 +244,30 @@ def derive_readiness(cfo_result: Mapping[str, Any] | None, panel_result: Mapping
     required_cfo = ("contribution", "year1_profit", "breakeven_per_day")
     if any(key not in cfo_result for key in required_cfo):
         raise AdapterError("CFO output is missing required projection fields")
+    try:
+        contribution = float(cfo_result["contribution"])
+        year1_profit = float(cfo_result["year1_profit"])
+        breakeven = float(cfo_result["breakeven_per_day"])
+        capacity = None if cfo_result.get("capacity_per_day") is None else float(cfo_result["capacity_per_day"])
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise AdapterError("CFO projection fields must be numeric") from exc
+    if not all(math.isfinite(v) for v in (contribution, year1_profit, breakeven)):
+        raise AdapterError("CFO projection fields must be finite")
+    if capacity is not None and (not math.isfinite(capacity) or capacity <= 0):
+        raise AdapterError("capacity_per_day must be finite and positive")
     if panel_result.get("evidence_class") != "SIMULATED" or panel_result.get("not_customer_evidence") is not True:
         raise AdapterError("panel evidence must be explicitly tagged SIMULATED")
     buy_rate = parse_number(panel_result.get("buy_rate"), "en-US")
-    if not buy_rate.is_finite() or buy_rate < 0 or buy_rate > 1:
+    if buy_rate < 0 or buy_rate > 1:
         raise AdapterError("panel buy_rate must be between 0 and 1")
     failed = []
-    if float(cfo_result["contribution"]) <= 0:
+    if contribution <= 0:
         failed.append("unit contribution is not positive")
-    if float(cfo_result["year1_profit"]) <= 0:
+    if year1_profit <= 0:
         failed.append("year-one operating projection is not positive")
-    capacity = cfo_result.get("capacity_per_day")
-    if capacity is not None and (not math.isfinite(float(cfo_result["breakeven_per_day"])) or float(cfo_result["breakeven_per_day"]) > float(capacity)):
+    if capacity is not None and breakeven > capacity:
         failed.append("break-even exceeds declared capacity")
-    if float(buy_rate) < min_buy_rate:
+    if buy_rate < threshold:
         failed.append("simulated panel buy-rate is below the declared threshold")
     return {
         "projection_status": "PROJECTED_ECONOMICS_FAIL" if failed else "PROJECTED_ECONOMICS_PASS",
@@ -265,7 +278,6 @@ def derive_readiness(cfo_result: Mapping[str, Any] | None, panel_result: Mapping
         "readiness_verdict": None,
         "statement": "No business profitability, customer demand or operational outcome is established by this projection.",
     }
-
 
 class OciSandboxProvider:
     """Run only the four allowlisted upstream Python tools in a locked OCI sandbox."""
