@@ -17,7 +17,7 @@ import tempfile
 import uuid
 from decimal import Decimal, InvalidOperation
 from pathlib import Path, PurePosixPath
-from typing import Any, Mapping
+from typing import Any, Mapping, Protocol
 
 UPSTREAM_REPOSITORY = "Jakeschincariol/founder-skill"
 UPSTREAM_COMMIT = "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"
@@ -278,6 +278,15 @@ def derive_readiness(cfo_result: Mapping[str, Any] | None, panel_result: Mapping
         "readiness_verdict": None,
         "statement": "No business profitability, customer demand or operational outcome is established by this projection.",
     }
+
+class SandboxProvider(Protocol):
+    """Provider-neutral execution contract; provider choices stay behind this boundary."""
+
+    @property
+    def configured(self) -> bool: ...
+
+    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path) -> dict[str, Any]: ...
+
 
 class OciSandboxProvider:
     """Run only the four allowlisted upstream Python tools in a locked OCI sandbox."""
