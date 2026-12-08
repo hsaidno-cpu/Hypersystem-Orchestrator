@@ -1,0 +1,181 @@
+"""Regression tests for the HSO Founder Skill adapter contract (stdlib only)."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "integrations" / "founder-skill"))
+
+import adapter
+
+
+def financial_spec():
+    return {
+        "business": "Example business",
+        "unit": "unit",
+        "price": "6,50",
+        "variable": [{"label": "materials", "cost": "1,25"}],
+        "fixed_monthly": [{"label": "rent", "cost": "1.000,00"}],
+        "startup": [],
+        "days_per_month": 30,
+        "capacity_per_day": 100,
+        "plan_per_day": 50,
+    }
+
+
+class LocaleAndFinanceTests(unittest.TestCase):
+    def test_id_locale_parses_decimal_and_thousands_separators(self):
+        self.assertEqual(adapter.parse_number("6,50", "id-ID"), adapter.Decimal("6.50"))
+        self.assertEqual(adapter.parse_number("1.234,56", "id-ID"), adapter.Decimal("1234.56"))
+
+    def test_en_locale_parses_decimal_and_thousands_separators(self):
+        self.assertEqual(adapter.parse_number("6.50", "en-US"), adapter.Decimal("6.50"))
+        self.assertEqual(adapter.parse_number("1,234.56", "en-US"), adapter.Decimal("1234.56"))
+
+    def test_comma_decimal_cannot_be_silently_interpreted_as_thousands(self):
+        with self.assertRaises(adapter.AdapterError):
+            adapter.parse_number("6,50", "en-US")
+
+    def test_nan_infinity_and_boolean_are_rejected(self):
+        for value in ("NaN", "Infinity", "-Infinity", True):
+            with self.subTest(value=value):
+                with self.assertRaises(adapter.AdapterError):
+                    adapter.parse_number(value, "id-ID")
+
+    def test_all_cost_categories_must_be_explicit(self):
+        spec = financial_spec()
+        del spec["startup"]
+        with self.assertRaisesRegex(adapter.AdapterError, "startup"):
+            adapter.canonicalize_financial_spec(spec, "id-ID", "IDR")
+
+    def test_explicit_empty_startup_costs_are_allowed_but_not_inferred(self):
+        got = adapter.canonicalize_financial_spec(financial_spec(), "id-ID", "IDR")
+        self.assertEqual(got["price"], 6.5)
+        self.assertEqual(got["variable"][0]["cost"], 1.25)
+        self.assertEqual(got["fixed_monthly"][0]["cost"], 1000.0)
+        self.assertEqual(got["startup"], [])
+
+    def test_negative_cost_is_rejected(self):
+        spec = financial_spec()
+        spec["variable"][0]["cost"] = "-0,01"
+        with self.assertRaises(adapter.AdapterError):
+            adapter.canonicalize_financial_spec(spec, "id-ID", "IDR")
+
+    def test_missing_cost_value_is_not_zero_filled(self):
+        spec = financial_spec()
+        del spec["fixed_monthly"][0]["cost"]
+        with self.assertRaises(adapter.AdapterError):
+            adapter.canonicalize_financial_spec(spec, "id-ID", "IDR")
+
+    def test_ramp_requires_twelve_values_and_finite_nonnegative_values(self):
+        spec = financial_spec()
+        spec.pop("plan_per_day")
+        spec["ramp_per_day"] = [1] * 11
+        with self.assertRaises(adapter.AdapterError):
+            adapter.canonicalize_financial_spec(spec, "id-ID", "IDR")
+        spec["ramp_per_day"] = [1] * 11 + ["Infinity"]
+        with self.assertRaises(adapter.AdapterError):
+            adapter.canonicalize_financial_spec(spec, "id-ID", "IDR")
+
+
+class SimulationAndPricingTests(unittest.TestCase):
+    def test_panel_evidence_never_becomes_real_customer_evidence(self):
+        panel = adapter.simulated_evidence({"buy_rate": 0.7}, "run-1", "a" * 64)
+        self.assertEqual(panel["evidence_class"], "SIMULATED")
+        self.assertEqual(panel["real_customer_count"], 0)
+        self.assertTrue(panel["not_customer_evidence"])
+
+    def test_panel_runs_receive_unique_run_ids(self):
+        self.assertNotEqual(adapter.create_run_id(), adapter.create_run_id())
+
+    def test_price_answers_use_locale_normalization_and_ordering(self):
+        rows = [{
+            "id": "P%03d" % i,
+            "price_too_cheap": "2,00",
+            "price_cheap": "3,50",
+            "price_expensive": "5,00",
+            "price_too_expensive": "7,00",
+        } for i in range(1, 6)]
+        normalized = adapter.normalize_price_answers(rows, "id-ID")
+        self.assertEqual(normalized[0]["price_cheap"], 3.5)
+        self.assertEqual(len(normalized), 5)
+
+    def test_price_answers_reject_out_of_order_and_duplicate_ids(self):
+        rows = [{
+            "id": "P%03d" % i,
+            "price_too_cheap": 5,
+            "price_cheap": 4,
+            "price_expensive": 6,
+            "price_too_expensive": 7,
+        } for i in range(1, 6)]
+        with self.assertRaises(adapter.AdapterError):
+            adapter.normalize_price_answers(rows, "en-US")
+        rows = [{
+            "id": "P001",
+            "price_too_cheap": 1,
+            "price_cheap": 2,
+            "price_expensive": 3,
+            "price_too_expensive": 4,
+        } for _ in range(5)]
+        with self.assertRaises(adapter.AdapterError):
+            adapter.normalize_price_answers(rows, "en-US")
+
+
+class VerdictAndRoutingTests(unittest.TestCase):
+    def test_missing_panel_means_incomplete_not_profitable(self):
+        result = adapter.derive_readiness({
+            "contribution": 3.0, "year1_profit": 1000, "breakeven_per_day": 10,
+            "capacity_per_day": 100,
+        }, None)
+        self.assertEqual(result["projection_status"], "INCOMPLETE_INPUTS")
+        self.assertIsNone(result["readiness_verdict"])
+
+    def test_simulated_pass_is_only_projected_pass_and_market_validation_pending(self):
+        result = adapter.derive_readiness({
+            "contribution": 3.0, "year1_profit": 1000, "breakeven_per_day": 10,
+            "capacity_per_day": 100,
+        }, {
+            "evidence_class": "SIMULATED", "not_customer_evidence": True,
+            "buy_rate": 0.70,
+        })
+        self.assertEqual(result["projection_status"], "PROJECTED_ECONOMICS_PASS")
+        self.assertEqual(result["real_market_status"], "REAL_MARKET_VALIDATION_PENDING")
+        self.assertIsNone(result["readiness_verdict"])
+
+    def test_non_simulated_panel_is_rejected_as_market_proof(self):
+        with self.assertRaises(adapter.AdapterError):
+            adapter.derive_readiness({
+                "contribution": 3.0, "year1_profit": 1000, "breakeven_per_day": 10,
+            }, {"evidence_class": "OBSERVED_CUSTOMER_EVIDENCE", "buy_rate": 0.9})
+
+    def test_growthforge_route_has_single_existing_owner_and_no_runtime_claim(self):
+        route = adapter.route_skill("founder-cfo")
+        self.assertEqual(route["growthforge_owner"], "growthforge-business-os")
+        self.assertEqual(route["primary_owner"], "financial-modeling-unit-economics")
+        self.assertFalse(route["runtime_callable"])
+        self.assertEqual(route["execution_mode"], "INSTRUCTION_ROUTING_ONLY")
+
+    def test_unknown_skill_cannot_be_routed(self):
+        with self.assertRaises(adapter.AdapterError):
+            adapter.route_skill("made-up-skill")
+
+
+class SandboxFailClosedTests(unittest.TestCase):
+    def test_unpinned_image_is_rejected(self):
+        with self.assertRaises(adapter.AdapterError):
+            adapter.OciSandboxProvider(image="python:3.12")
+
+    def test_unconfigured_provider_has_no_host_fallback(self):
+        provider = adapter.OciSandboxProvider()
+        self.assertFalse(provider.configured)
+        with self.assertRaisesRegex(adapter.AdapterError, "host execution fallback is forbidden"):
+            provider._run_container("unit-economics", Path("."), Path("/tmp/input"), Path("/tmp/output"), [])
+
+    def test_non_allowlisted_executor_is_rejected(self):
+        provider = adapter.OciSandboxProvider()
+        with self.assertRaises(adapter.AdapterError):
+            provider.execute("arbitrary-python", {}, Path("."))
+
+
+if __name__ == "__main__":
+    unittest.main()
