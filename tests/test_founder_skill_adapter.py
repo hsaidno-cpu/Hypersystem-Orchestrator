@@ -195,6 +195,12 @@ class VerdictAndRoutingTests(unittest.TestCase):
         self.assertEqual(result["real_customer_count"], 0)
         self.assertEqual(result["evidence_class"], "SIMULATED")
 
+    def test_compiler_verdict_is_replaced_not_trusted(self):
+        source = "# Plan\\n\\n**Verdict: Profitable**\\n\\nSome projected numbers.\\n"
+        masked = adapter.mask_upstream_compiler_verdict(source)
+        self.assertNotIn("Verdict: Profitable", masked)
+        self.assertIn("UPSTREAM VERDICT UNTRUSTED", masked)
+
     def test_growthforge_route_has_single_existing_owner_and_no_runtime_claim(self):
         route = adapter.route_skill("founder-cfo")
         self.assertEqual(route["growthforge_owner"], "growthforge-business-os")
