@@ -4,8 +4,8 @@
 **Observed source inventory:** 30 file blobs / 44 tree entries  
 **Upstream test modules present:** 5  
 **Adapter implementation:** IMPLEMENTED_IN_FEATURE_BRANCH  
-**Adapter regression suite:** ADDED_TO_HSO_UNITTEST_DISCOVERY / EXACT_HEAD_CI_PENDING  
-**Upstream test suite:** NOT_EXECUTED_IN_THIS_ACCEPTANCE_PASS  
+**Adapter regression suite:** PASS — 293 HSO tests on exact CI head  
+**Upstream test suite:** PASS — 29 tests on exact pinned commit  
 **OCI host/image configuration:** NOT_CONFIGURED  
 **HACP approval verifier:** NOT_CONNECTED  
 **HACP durable receipt write-back:** NOT_CONNECTED  
@@ -21,7 +21,7 @@
 - Four executor sources and five upstream test modules were fetched/reviewed at the exact pinned commit.
 - HSO adapter regression tests were added to the existing `tests/` discovery path. They require exact-head CI evidence before being marked PASS.
 - The HSO catalog-validation workflow checks out the parent repository with submodules disabled; its CI does not execute the upstream submodule test suite.
-- No upstream Python test suite has been executed in an isolated environment in this acceptance pass.
+- The five upstream test modules were executed by GitHub Actions on the exact pinned submodule in an isolated Ubuntu runner; 29 tests passed.
 - No host, OCI runner, HSO CLI, MCP server, HTTP API or runtime workflow has been invoked.
 - No real customer, survey, preorder, paid pilot or market outcome was observed.
 
@@ -38,7 +38,7 @@
 1. Run all five upstream test modules against exact commit `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d` in an isolated Python 3.8+ environment.
 2. Read exact-head HSO adapter regression and catalog validation CI results.
 3. Recompute and record a reproducible upstream source archive SHA-256.
-4. Independently reproduce reported defects and add host-level adversarial tests for prompt-injection/untrusted content.
+4. Independently reproduce reported defects and add host-level adversarial tests for prompt-injection/untrusted content (not yet done).
 5. Configure the named OCI host and immutable image digest.
 6. Connect the trusted HACP approval verifier and durable Action Ledger/Event Manager receipt write-back.
 7. Index the correct skills at the host, perform a scope-bound host-native invocation, read back the exact target artifact and obtain independent acceptance.
