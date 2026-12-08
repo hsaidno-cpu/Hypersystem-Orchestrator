@@ -408,6 +408,8 @@ def derive_readiness(cfo_result: Mapping[str, Any] | None, panel_result: Mapping
         failed.append("unit contribution is not positive")
     if year1_profit <= 0:
         failed.append("year-one operating projection is not positive")
+    if not math.isfinite(breakeven):
+        failed.append("break-even is undefined or infinite")
     if capacity is not None and breakeven > capacity:
         failed.append("break-even exceeds declared capacity")
     if buy_rate < threshold:
