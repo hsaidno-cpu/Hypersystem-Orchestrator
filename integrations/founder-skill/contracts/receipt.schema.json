@@ -20,7 +20,7 @@
     "execution_host_id",
     "runner_image",
     "approval",
-    "capability_id"
+    "skill_id"
   ],
   "properties": {
     "receipt_version": {
@@ -186,7 +186,7 @@
         }
       }
     },
-    "capability_id": {
+    "skill_id": {
       "enum": [
         "founder-cfo",
         "founder-consumer",
