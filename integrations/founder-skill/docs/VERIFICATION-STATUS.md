@@ -3,7 +3,12 @@
 **Pinned source:** `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d`  
 **Observed source inventory:** 30 file blobs / 44 tree entries  
 **Upstream test modules present:** 5  
-**HSO adapter execution:** NOT_RUN  
+**Adapter implementation:** IMPLEMENTED_IN_FEATURE_BRANCH  
+**Adapter regression suite:** ADDED_TO_HSO_UNITTEST_DISCOVERY / EXACT_HEAD_CI_PENDING  
+**Upstream test suite:** NOT_EXECUTED_IN_THIS_ACCEPTANCE_PASS  
+**OCI host/image configuration:** NOT_CONFIGURED  
+**HACP approval verifier:** NOT_CONNECTED  
+**HACP durable receipt write-back:** NOT_CONNECTED  
 **Host indexing:** NOT_CONFIGURED  
 **Callability:** NOT_CONFIGURED  
 **Live invocation:** NOT_RUN  
@@ -12,27 +17,28 @@
 
 ## Evidence distinction
 
-- Repository metadata, manifest, LICENSE and recursive tree were inspected statically.
-- Upstream test-file presence is not a test result.
-- Open upstream PR descriptions report their own test claims; none is accepted as HSO evidence.
-- No Python test suite has been executed in this HSO task environment.
-- No host, CLI adapter, MCP server, HTTP API or runtime workflow has been invoked.
+- Repository metadata, manifest, MIT LICENSE and recursive tree were inspected statically.
+- Four executor sources and five upstream test modules were fetched/reviewed at the exact pinned commit.
+- HSO adapter regression tests were added to the existing `tests/` discovery path. They require exact-head CI evidence before being marked PASS.
+- The HSO catalog-validation workflow checks out the parent repository with submodules disabled; its CI does not execute the upstream submodule test suite.
+- No upstream Python test suite has been executed in an isolated environment in this acceptance pass.
+- No host, OCI runner, HSO CLI, MCP server, HTTP API or runtime workflow has been invoked.
 - No real customer, survey, preorder, paid pilot or market outcome was observed.
 
 ## Known upstream findings
 
 - Issue #1: https://github.com/Jakeschincariol/founder-skill/issues/1
 - Issue #20: https://github.com/Jakeschincariol/founder-skill/issues/20
-- PR #13: https://github.com/Jakeschincariol/founder-skill/pull/13 (open)
-- PR #16: https://github.com/Jakeschincariol/founder-skill/pull/16 (open)
-- PR #18: https://github.com/Jakeschincariol/founder-skill/pull/18 (open)
+- PR #13: https://github.com/Jakeschincariol/founder-skill/pull/13 (open; not adopted)
+- PR #16: https://github.com/Jakeschincariol/founder-skill/pull/16 (open; not adopted)
+- PR #18: https://github.com/Jakeschincariol/founder-skill/pull/18 (open; not adopted)
 
-## Required HSO acceptance sequence
+## Required acceptance sequence
 
-1. Re-run upstream tests against the pinned commit in an isolated Python 3.8+ environment.
-2. Independently reproduce/test reported defects; add regression and negative tests.
-3. Add untrusted-source/prompt-injection tests for competitor reviews and web material.
-4. Validate financial input completeness, finite values, currency/locale parsing and independent golden outputs.
-5. Validate consumer-panel run isolation, pitch identity, seed reuse, invalid-answer rejection and explicit simulated evidence.
-6. Validate compiler behavior for missing, malformed, stale and insufficient data; no positive readiness verdict when required evidence is missing.
-7. Test the HSO adapter on a named host, capture host-native invocation and target read-back, and obtain independent evaluator acceptance.
+1. Run all five upstream test modules against exact commit `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d` in an isolated Python 3.8+ environment.
+2. Read exact-head HSO adapter regression and catalog validation CI results.
+3. Recompute and record a reproducible upstream source archive SHA-256.
+4. Independently reproduce reported defects and add host-level adversarial tests for prompt-injection/untrusted content.
+5. Configure the named OCI host and immutable image digest.
+6. Connect the trusted HACP approval verifier and durable Action Ledger/Event Manager receipt write-back.
+7. Index the correct skills at the host, perform a scope-bound host-native invocation, read back the exact target artifact and obtain independent acceptance.
