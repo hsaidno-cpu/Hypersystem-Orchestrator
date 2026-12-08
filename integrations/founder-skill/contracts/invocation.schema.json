@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hsmart.local/contracts/founder-skill/invocation.schema.json",
+  "title": "HSO Founder Skill Invocation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "action_id", "run_id", "capability_id", "executor_id", "source_commit", "number_locale", "currency", "input"],
+  "properties": {
+    "contract_version": {"const": "HSO-FSK-INVOCATION/1.0.0"},
+    "action_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "format": "uuid"},
+    "capability_id": {"type": "string", "enum": ["founder-board", "founder-competitors", "founder-consumer", "founder-pricing", "founder-offer", "founder-cfo", "founder-marketing", "founder-brand", "founder-ops", "founder-launch", "founder-plan"]},
+    "executor_id": {"type": "string", "enum": ["unit-economics", "consumer-panel", "van-westendorp", "business-plan-compiler"]},
+    "source_commit": {"const": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"},
+    "number_locale": {"enum": ["id-ID", "en-US"]},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "input": {"type": "object"},
+    "evidence_class": {"enum": ["USER_SUPPLIED", "SOURCE_BACKED", "ESTIMATED", "SIMULATED", "OBSERVED_CUSTOMER_EVIDENCE"]}
+  }
+}
