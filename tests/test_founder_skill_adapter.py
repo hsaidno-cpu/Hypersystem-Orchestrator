@@ -91,6 +91,7 @@ class SimulationAndPricingTests(unittest.TestCase):
     def test_price_answers_use_locale_normalization_and_ordering(self):
         rows = [{
             "id": "P%03d" % i,
+            "buys": True,
             "price_too_cheap": "2,00",
             "price_cheap": "3,50",
             "price_expensive": "5,00",
@@ -103,6 +104,7 @@ class SimulationAndPricingTests(unittest.TestCase):
     def test_price_answers_reject_out_of_order_and_duplicate_ids(self):
         rows = [{
             "id": "P%03d" % i,
+            "buys": False,
             "price_too_cheap": 5,
             "price_cheap": 4,
             "price_expensive": 6,
@@ -112,6 +114,7 @@ class SimulationAndPricingTests(unittest.TestCase):
             adapter.normalize_price_answers(rows, "en-US")
         rows = [{
             "id": "P001",
+            "buys": True,
             "price_too_cheap": 1,
             "price_cheap": 2,
             "price_expensive": 3,
