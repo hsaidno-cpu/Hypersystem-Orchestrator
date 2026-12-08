@@ -31,7 +31,7 @@ Upstream Issue [#1](https://github.com/Jakeschincariol/founder-skill/issues/1) d
 3. **Run isolation:** consumer panel execution writes into a unique run-scoped temporary directory; no previous run's answers are visible to the current run.
 4. **Evidence tagging:** panel output is tagged `SIMULATED`, with `real_customer_count = 0`; the pricing executor v1 accepts simulated answers only. Real observations must arrive through a separate HSMART evidence-ingestion path.
 5. **Verdict firewall:** the upstream compiler verdict is retained only as untrusted display content and replaced in the adapter report. HSO projection states are `INCOMPLETE_INPUTS`, `PROJECTED_ECONOMICS_FAIL` or `PROJECTED_ECONOMICS_PASS`; even a projected pass retains `REAL_MARKET_VALIDATION_PENDING`.
-6. **Execution isolation:** OCI container execution only; exact pinned source checkout; digest-pinned image; `--network=none`, read-only root/source/input mounts, ephemeral writable output, dropped Linux capabilities, no-new-privileges, process/memory/CPU/wall-clock/output limits. No host-Python fallback.
+6. **Execution isolation:** OCI container execution only; exact pinned and clean source checkout; digest-pinned image bound to a named host and approval scope; `--network=none`, read-only root/source/input mounts, ephemeral writable output, dropped Linux capabilities, no-new-privileges, process/memory/CPU/wall-clock/output limits. No host-Python fallback.
 7. **Receipts:** input and result SHA-256, source commit, executor ID, sandbox posture, evidence class and explicit independent-verification/host-acceptance states.
 
 ## Regression coverage added
