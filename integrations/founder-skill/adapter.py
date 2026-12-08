@@ -17,7 +17,7 @@ import tempfile
 import uuid
 from decimal import Decimal, InvalidOperation
 from pathlib import Path, PurePosixPath
-from typing import Any, Mapping, Protocol
+from typing import Any, Callable, Mapping, Protocol
 
 UPSTREAM_REPOSITORY = "Jakeschincariol/founder-skill"
 UPSTREAM_COMMIT = "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"
@@ -279,13 +279,72 @@ def derive_readiness(cfo_result: Mapping[str, Any] | None, panel_result: Mapping
         "statement": "No business profitability, customer demand or operational outcome is established by this projection.",
     }
 
+def execution_scope_digest(executor_id: str, payload: Mapping[str, Any]) -> str:
+    """Digest the exact executor/input scope; no broad or wildcard grants."""
+    if executor_id not in EXECUTORS:
+        raise AdapterError("executor is not allowlisted")
+    return sha256_hex(canonical_json({
+        "executor_id": executor_id,
+        "source_commit_sha": UPSTREAM_COMMIT,
+        "input_sha256": sha256_hex(canonical_json(payload)),
+    }))
+
+
+def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
+                             approval_receipt: Mapping[str, Any] | None,
+                             approval_verifier: Callable[[Mapping[str, Any]], bool] | None) -> str:
+    """Require HACP's verifier and a narrow GOV-01 receipt before any OCI call."""
+    if not isinstance(approval_receipt, Mapping) or not callable(approval_verifier):
+        raise AdapterError("HACP scope-bound GOV-01 approval verifier is required; runtime execution is blocked")
+    required = {
+        "action_id", "target_repository", "target_path", "target_executor",
+        "source_commit_sha", "hso_branch", "hso_head_sha", "hso_base_sha",
+        "scope_digest", "ci_evidence", "expires_at", "nonce", "approved_by",
+    }
+    missing = sorted(required - set(approval_receipt))
+    if missing:
+        raise AdapterError("approval receipt is missing: " + ", ".join(missing))
+    expected_path = "plugins/founder-skill/" + EXECUTORS[executor_id]["path"]
+    if approval_receipt["target_repository"] != "hsaidno-cpu/Hypersystem-Orchestrator":
+        raise AdapterError("approval target repository does not match HSO")
+    if approval_receipt["target_path"] != expected_path or approval_receipt["target_executor"] != executor_id:
+        raise AdapterError("approval target path/executor does not match this invocation")
+    if approval_receipt["source_commit_sha"] != UPSTREAM_COMMIT:
+        raise AdapterError("approval is bound to a different upstream source commit")
+    if approval_receipt["approved_by"] != "GOV-01":
+        raise AdapterError("approval must be issued by GOV-01")
+    for field in ("hso_head_sha", "hso_base_sha"):
+        if not isinstance(approval_receipt[field], str) or not re.fullmatch(r"[a-f0-9]{40}", approval_receipt[field]):
+            raise AdapterError("approval %s must be an exact 40-character commit SHA" % field)
+    if not isinstance(approval_receipt["hso_branch"], str) or not approval_receipt["hso_branch"].strip():
+        raise AdapterError("approval must bind an exact HSO feature branch")
+    if not isinstance(approval_receipt["nonce"], str) or len(approval_receipt["nonce"]) < 16:
+        raise AdapterError("approval nonce is missing or too short")
+    evidence = approval_receipt["ci_evidence"]
+    if not isinstance(evidence, Mapping) or evidence.get("conclusion") != "success" or evidence.get("head_sha") != approval_receipt["hso_head_sha"]:
+        raise AdapterError("approval must bind successful CI evidence to the exact approved HSO head")
+    expected_scope = execution_scope_digest(executor_id, payload)
+    if approval_receipt["scope_digest"] != expected_scope:
+        raise AdapterError("approval scope digest does not match this exact input and executor")
+    try:
+        verified = approval_verifier(approval_receipt)
+    except Exception as exc:
+        raise AdapterError("HACP approval verification failed closed") from exc
+    if verified is not True:
+        raise AdapterError("HACP approval verifier did not accept the scoped GOV-01 receipt")
+    action_id = approval_receipt["action_id"]
+    if not isinstance(action_id, str) or not action_id.strip():
+        raise AdapterError("approval action_id is invalid")
+    return action_id
+
+
 class SandboxProvider(Protocol):
     """Provider-neutral execution contract; provider choices stay behind this boundary."""
 
     @property
     def configured(self) -> bool: ...
 
-    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path) -> dict[str, Any]: ...
+    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path, approval_receipt: Mapping[str, Any] | None = None, approval_verifier: Callable[[Mapping[str, Any]], bool] | None = None) -> dict[str, Any]: ...
 
 
 class OciSandboxProvider:
@@ -345,9 +404,10 @@ class OciSandboxProvider:
             raise AdapterError("sandbox executor failed (%d): %s" % (completed.returncode, completed.stderr[-4000:]))
         return completed
 
-    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path) -> dict[str, Any]:
+    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path, approval_receipt: Mapping[str, Any] | None = None, approval_verifier: Callable[[Mapping[str, Any]], bool] | None = None) -> dict[str, Any]:
         if executor_id not in EXECUTORS:
             raise AdapterError("executor is not allowlisted")
+        action_id = validate_scoped_approval(executor_id, payload, approval_receipt, approval_verifier)
         run_id = create_run_id()
         with tempfile.TemporaryDirectory(prefix="hso-fsk-" + run_id[:8] + "-") as temp:
             root = Path(temp)
@@ -447,6 +507,7 @@ class OciSandboxProvider:
             receipt = {
                 "receipt_version": "HSO-FSK-EXECUTION-RECEIPT/1.0.0",
                 "adapter_id": ADAPTER_ID,
+                "action_id": action_id,
                 "run_id": run_id,
                 "executor_id": executor_id,
                 "source": {"repository": UPSTREAM_REPOSITORY, "commit_sha": UPSTREAM_COMMIT},
@@ -475,8 +536,11 @@ def build_invocation_receipt(executor_id: str, input_payload: Mapping[str, Any],
         raise AdapterError("executor is not allowlisted")
     if provider_state != "OCI_SANDBOX_EXECUTED":
         raise AdapterError("a receipt cannot claim execution without a completed OCI sandbox run")
+    if not isinstance(input_payload.get("action_id"), str) or not input_payload["action_id"].strip():
+        raise AdapterError("invocation receipt requires the approved Action ID")
     return {
         "receipt_version": "HSO-FSK-INVOCATION-RECEIPT/1.0.0",
+        "action_id": input_payload["action_id"],
         "executor_id": executor_id,
         "source_commit": UPSTREAM_COMMIT,
         "input_sha256": sha256_hex(canonical_json(input_payload)),
