@@ -4,7 +4,7 @@
 **Observed source inventory:** 30 file blobs / 44 tree entries  
 **Upstream test modules present:** 5  
 **Adapter implementation:** IMPLEMENTED_IN_FEATURE_BRANCH  
-**Adapter regression suite:** PASS — 293 HSO tests on exact CI head  
+**Adapter regression suite:** PASS — 301 HSO tests on exact head `fed884a2387698b52c1319f8aef27cb47a22db15` (run [#702](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/47979869304))  
 **Upstream test suite:** PASS — 29 tests on exact pinned commit  
 **OCI host/image configuration:** NOT_CONFIGURED  
 **HACP approval verifier:** NOT_CONNECTED  
