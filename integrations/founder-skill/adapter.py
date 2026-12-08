@@ -64,6 +64,16 @@ def canonical_json(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 
 
+def strict_json_loads(value: str) -> Any:
+    """Reject JavaScript NaN/Infinity extensions instead of accepting non-JSON numbers."""
+    def reject_constant(token: str) -> Any:
+        raise AdapterError("non-finite JSON constant is forbidden: " + token)
+    try:
+        return json.loads(value, parse_constant=reject_constant)
+    except json.JSONDecodeError as exc:
+        raise AdapterError("invalid JSON output from executor") from exc
+
+
 def sha256_hex(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
@@ -433,7 +443,7 @@ class OciSandboxProvider:
 
     def __init__(self, image: str | None = None, engine: str | None = None,
                  host_id: str | None = None, timeout_seconds: int = 90,
-                 max_output_bytes: int = 1_000_000,
+                 max_output_bytes: int = 1_000_000, max_input_bytes: int = 5_000_000,
                  approval_verifier: Callable[[Mapping[str, Any]], bool] | None = None):
         if image is not None and not _IMAGE.fullmatch(image):
             raise AdapterError("runner image must be pinned as image@sha256:<64 lowercase hex>")
@@ -445,11 +455,14 @@ class OciSandboxProvider:
             raise AdapterError("timeout_seconds must be in [1, 600]")
         if max_output_bytes < 1024 or max_output_bytes > 10_000_000:
             raise AdapterError("max_output_bytes must be in [1024, 10000000]")
+        if max_input_bytes < 1024 or max_input_bytes > 20_000_000:
+            raise AdapterError("max_input_bytes must be in [1024, 20000000]")
         self.image = image
         self.engine = engine or shutil.which("podman") or shutil.which("docker")
         self.host_id = host_id
         self.timeout_seconds = timeout_seconds
         self.max_output_bytes = max_output_bytes
+        self.max_input_bytes = max_input_bytes
         self.approval_verifier = approval_verifier
 
     @property
@@ -510,13 +523,16 @@ class OciSandboxProvider:
             input_dir.mkdir()
             output_dir.mkdir()
             locale = payload.get("number_locale")
-            input_digest = sha256_hex(canonical_json(payload))
+            payload_bytes = canonical_json(payload)
+            if len(payload_bytes) > self.max_input_bytes:
+                raise AdapterError("invocation payload exceeds the configured input limit")
+            input_digest = sha256_hex(payload_bytes)
             if executor_id == "unit-economics":
                 spec = canonicalize_financial_spec(payload.get("numbers", {}), locale, payload.get("currency"))
                 (input_dir / "numbers.json").write_text(json.dumps(spec, allow_nan=False), encoding="utf-8")
                 completed = self._run_container(executor_id, source_root, input_dir, output_dir,
                                                 ["/input/numbers.json", "--json"])
-                result = json.loads(completed.stdout)
+                result = strict_json_loads(completed.stdout)
                 result["evidence_class"] = "COMPUTED"
                 result["currency"] = spec["currency"]
             elif executor_id == "consumer-panel":
@@ -530,8 +546,8 @@ class OciSandboxProvider:
                     raise AdapterError("panel size and seed must be integers")
                 n = n_value
                 seed = seed_value
-                if not 1 <= n <= 5000:
-                    raise AdapterError("panel size must be in [1, 5000]")
+                if not 1 <= n <= 500:
+                    raise AdapterError("panel size must be in [1, 500]")
                 (input_dir / "customer.json").write_text(json.dumps(customer, allow_nan=False), encoding="utf-8")
                 (input_dir / "pitch.md").write_text(pitch, encoding="utf-8")
                 panel_dir = "/output/panel-" + run_id
@@ -541,8 +557,8 @@ class OciSandboxProvider:
                 completed = self._run_container(executor_id, source_root, input_dir, output_dir,
                     ["--dir", panel_dir, "prompts", "--wave", str(n)])
                 panel_root = output_dir / ("panel-" + run_id)
-                state = json.loads((panel_root / "panel.json").read_text(encoding="utf-8"))
-                personas = json.loads((panel_root / "personas.json").read_text(encoding="utf-8"))
+                state = strict_json_loads((panel_root / "panel.json").read_text(encoding="utf-8"))
+                personas = strict_json_loads((panel_root / "personas.json").read_text(encoding="utf-8"))
                 briefs_dir = panel_root / "briefs"
                 briefs = [{"id": card["id"], "prompt": (briefs_dir / (card["id"] + ".md")).read_text(encoding="utf-8")}
                           for card in personas]
@@ -598,7 +614,7 @@ class OciSandboxProvider:
                 if not numbers_path.exists():
                     raise AdapterError("compiler requires numbers.json")
                 try:
-                    financial = json.loads(numbers_path.read_text(encoding="utf-8"))
+                    financial = strict_json_loads(numbers_path.read_text(encoding="utf-8"))
                 except json.JSONDecodeError as exc:
                     raise AdapterError("compiler numbers.json is not valid JSON") from exc
                 financial = canonicalize_financial_spec(financial, locale, payload.get("currency"))
@@ -621,6 +637,16 @@ class OciSandboxProvider:
                 "action_id": action_id,
                 "execution_host_id": self.host_id,
                 "runner_image": self.image,
+                "approval": {
+                    "approved_by": approval_receipt["approved_by"],
+                    "hso_branch": approval_receipt["hso_branch"],
+                    "hso_head_sha": approval_receipt["hso_head_sha"],
+                    "hso_base_sha": approval_receipt["hso_base_sha"],
+                    "ci_run_id": approval_receipt["ci_evidence"]["run_id"],
+                    "scope_digest": approval_receipt["scope_digest"],
+                    "expires_at": approval_receipt["expires_at"],
+                    "nonce_sha256": sha256_hex(approval_receipt["nonce"].encode("utf-8")),
+                },
                 "run_id": run_id,
                 "executor_id": executor_id,
                 "source": {"repository": UPSTREAM_REPOSITORY, "commit_sha": UPSTREAM_COMMIT},
