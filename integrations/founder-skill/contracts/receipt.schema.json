@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hsmart.local/contracts/founder-skill/receipt.schema.json",
+  "title": "HSO Founder Skill Execution Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["receipt_version", "adapter_id", "run_id", "executor_id", "source", "input_sha256", "result_sha256", "evidence_class", "sandbox", "independent_verification", "host_native_acceptance"],
+  "properties": {
+    "receipt_version": {"const": "HSO-FSK-EXECUTION-RECEIPT/1.0.0"},
+    "adapter_id": {"const": "growthforge-founder-skill-methodology-source"},
+    "run_id": {"type": "string", "format": "uuid"},
+    "executor_id": {"enum": ["unit-economics", "consumer-panel", "van-westendorp", "business-plan-compiler"]},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit_sha"],
+      "properties": {
+        "repository": {"const": "Jakeschincariol/founder-skill"},
+        "commit_sha": {"const": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"}
+      }
+    },
+    "input_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "result_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "evidence_class": {"enum": ["COMPUTED", "SIMULATED", "SOURCE_BACKED", "USER_SUPPLIED", "ESTIMATED", "OBSERVED_CUSTOMER_EVIDENCE"]},
+    "sandbox": {
+      "type": "object",
+      "required": ["provider", "network", "source_mount", "input_mount", "output_mount", "capabilities", "no_new_privileges", "host_fallback"],
+      "properties": {
+        "provider": {"const": "OCI"},
+        "network": {"const": "NONE"},
+        "source_mount": {"const": "READ_ONLY"},
+        "input_mount": {"const": "READ_ONLY"},
+        "output_mount": {"const": "WRITABLE_EPHEMERAL"},
+        "capabilities": {"const": "DROPPED_ALL"},
+        "no_new_privileges": {"const": true},
+        "host_fallback": {"const": false}
+      }
+    },
+    "independent_verification": {"enum": ["NOT_RUN", "PASS", "FAIL"]},
+    "host_native_acceptance": {"enum": ["NOT_RUN", "PASS", "FAIL"]}
+  }
+}
