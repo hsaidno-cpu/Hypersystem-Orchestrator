@@ -136,7 +136,7 @@ class VerdictAndRoutingTests(unittest.TestCase):
             "capacity_per_day": 100,
         }, {
             "evidence_class": "SIMULATED", "not_customer_evidence": True,
-            "buy_rate": 0.70,
+            "complete": True, "answered": 100, "dealt": 100, "buy_rate": 0.70,
         })
         self.assertEqual(result["projection_status"], "PROJECTED_ECONOMICS_PASS")
         self.assertEqual(result["real_market_status"], "REAL_MARKET_VALIDATION_PENDING")
@@ -147,6 +147,50 @@ class VerdictAndRoutingTests(unittest.TestCase):
             adapter.derive_readiness({
                 "contribution": 3.0, "year1_profit": 1000, "breakeven_per_day": 10,
             }, {"evidence_class": "OBSERVED_CUSTOMER_EVIDENCE", "buy_rate": 0.9})
+
+    def test_partial_panel_cannot_pass_projection_gate(self):
+        result = adapter.derive_readiness({
+            "contribution": 3.0, "year1_profit": 1000, "breakeven_per_day": 10,
+        }, {
+            "evidence_class": "SIMULATED", "not_customer_evidence": True,
+            "complete": False, "answered": 90, "dealt": 100, "buy_rate": 0.95,
+        })
+        self.assertEqual(result["projection_status"], "INCOMPLETE_INPUTS")
+
+    def test_panel_aggregator_rejects_stale_run_and_pitch(self):
+        manifest = {
+            "run_id": "00000000-0000-4000-8000-000000000001",
+            "persona_ids": ["P001", "P002"],
+            "pitch_sha256": "a" * 64,
+            "customer_sha256": "b" * 64,
+            "dealt": 2,
+        }
+        stale = [{
+            "id": "P001", "simulation_run_id": "00000000-0000-4000-8000-000000000002",
+            "pitch_sha256": "a" * 64, "customer_sha256": "b" * 64,
+            "buys": True, "reason_code": "need", "reason": "relevant",
+        }]
+        with self.assertRaisesRegex(adapter.AdapterError, "stale or cross-run"):
+            adapter.aggregate_simulated_panel(manifest, stale)
+
+    def test_panel_aggregator_tags_full_results_simulated_and_never_customers(self):
+        manifest = {
+            "run_id": "00000000-0000-4000-8000-000000000001",
+            "persona_ids": ["P001", "P002"],
+            "pitch_sha256": "a" * 64,
+            "customer_sha256": "b" * 64,
+            "dealt": 2,
+        }
+        answers = [{
+            "id": pid, "simulation_run_id": manifest["run_id"],
+            "pitch_sha256": manifest["pitch_sha256"], "customer_sha256": manifest["customer_sha256"],
+            "buys": yes, "reason_code": "need", "reason": "relevant",
+        } for pid, yes in (("P001", True), ("P002", False))]
+        result = adapter.aggregate_simulated_panel(manifest, answers)
+        self.assertTrue(result["complete"])
+        self.assertEqual(result["buy_rate"], 0.5)
+        self.assertEqual(result["real_customer_count"], 0)
+        self.assertEqual(result["evidence_class"], "SIMULATED")
 
     def test_growthforge_route_has_single_existing_owner_and_no_runtime_claim(self):
         route = adapter.route_skill("founder-cfo")
