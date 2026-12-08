@@ -171,6 +171,55 @@ class SandboxFailClosedTests(unittest.TestCase):
         with self.assertRaisesRegex(adapter.AdapterError, "host execution fallback is forbidden"):
             provider._run_container("unit-economics", Path("."), Path("/tmp/input"), Path("/tmp/output"), [])
 
+    def test_executor_requires_scoped_gov01_approval_verifier(self):
+        provider = adapter.OciSandboxProvider()
+        with self.assertRaisesRegex(adapter.AdapterError, "GOV-01 approval verifier is required"):
+            provider.execute("unit-economics", {}, Path("."))
+
+    def test_action_approval_is_bound_to_exact_scope_and_ci_head(self):
+        payload = {"action_id": "FSK-EXEC-001", "numbers": {"price": 1}}
+        head = "a" * 40
+        approval = {
+            "action_id": "FSK-EXEC-001",
+            "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+            "target_path": "plugins/founder-skill/skills/founder-cfo/unit_economics.py",
+            "target_executor": "unit-economics",
+            "source_commit_sha": adapter.UPSTREAM_COMMIT,
+            "hso_branch": "feat/founder-skill-adoption-20261208",
+            "hso_head_sha": head,
+            "hso_base_sha": "b" * 40,
+            "scope_digest": adapter.execution_scope_digest("unit-economics", payload),
+            "ci_evidence": {"run_id": 123, "conclusion": "success", "head_sha": head},
+            "expires_at": "2026-12-08T23:59:59Z",
+            "nonce": "0123456789abcdef",
+            "approved_by": "GOV-01",
+        }
+        self.assertEqual(adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: True), "FSK-EXEC-001")
+        approval["scope_digest"] = "0" * 64
+        with self.assertRaisesRegex(adapter.AdapterError, "scope digest"):
+            adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: True)
+
+    def test_approval_verifier_failure_is_fail_closed(self):
+        payload = {"action_id": "FSK-EXEC-002"}
+        head = "a" * 40
+        approval = {
+            "action_id": "FSK-EXEC-002",
+            "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+            "target_path": "plugins/founder-skill/skills/founder-cfo/unit_economics.py",
+            "target_executor": "unit-economics",
+            "source_commit_sha": adapter.UPSTREAM_COMMIT,
+            "hso_branch": "feat/founder-skill-adoption-20261208",
+            "hso_head_sha": head,
+            "hso_base_sha": "b" * 40,
+            "scope_digest": adapter.execution_scope_digest("unit-economics", payload),
+            "ci_evidence": {"run_id": 123, "conclusion": "success", "head_sha": head},
+            "expires_at": "2026-12-08T23:59:59Z",
+            "nonce": "0123456789abcdef",
+            "approved_by": "GOV-01",
+        }
+        with self.assertRaisesRegex(adapter.AdapterError, "did not accept"):
+            adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: False)
+
     def test_non_allowlisted_executor_is_rejected(self):
         provider = adapter.OciSandboxProvider()
         with self.assertRaises(adapter.AdapterError):
