@@ -8,7 +8,7 @@
     "contract_version",
     "action_id",
     "run_id",
-    "capability_id",
+    "skill_id",
     "executor_id",
     "source_commit",
     "number_locale",
@@ -28,7 +28,7 @@
       "type": "string",
       "format": "uuid"
     },
-    "capability_id": {
+    "skill_id": {
       "type": "string",
       "enum": [
         "founder-board",
@@ -97,7 +97,7 @@
         "approved_by",
         "runner_image",
         "execution_host_id",
-        "capability_id"
+        "skill_id"
       ],
       "properties": {
         "action_id": {
@@ -177,7 +177,7 @@
           "type": "string",
           "minLength": 1
         },
-        "capability_id": {
+        "skill_id": {
           "enum": [
             "founder-cfo",
             "founder-consumer",
@@ -192,12 +192,12 @@
     {
       "if": {
         "properties": {
-          "capability_id": {
+          "skill_id": {
             "const": "founder-cfo"
           }
         },
         "required": [
-          "capability_id"
+          "skill_id"
         ]
       },
       "then": {
@@ -211,12 +211,12 @@
     {
       "if": {
         "properties": {
-          "capability_id": {
+          "skill_id": {
             "const": "founder-consumer"
           }
         },
         "required": [
-          "capability_id"
+          "skill_id"
         ]
       },
       "then": {
@@ -230,12 +230,12 @@
     {
       "if": {
         "properties": {
-          "capability_id": {
+          "skill_id": {
             "const": "founder-pricing"
           }
         },
         "required": [
-          "capability_id"
+          "skill_id"
         ]
       },
       "then": {
@@ -249,12 +249,12 @@
     {
       "if": {
         "properties": {
-          "capability_id": {
+          "skill_id": {
             "const": "founder-plan"
           }
         },
         "required": [
-          "capability_id"
+          "skill_id"
         ]
       },
       "then": {
