@@ -276,11 +276,13 @@ class SandboxFailClosedTests(unittest.TestCase):
             "hso_branch": "feat/founder-skill-adoption-20261208",
             "hso_head_sha": head,
             "hso_base_sha": "b" * 40,
-            "scope_digest": adapter.execution_scope_digest("unit-economics", payload),
+            "scope_digest": adapter.execution_scope_digest("unit-economics", payload, image, host_id),
             "ci_evidence": {"run_id": 123, "conclusion": "success", "head_sha": head},
             "expires_at": "2026-12-08T23:59:59Z",
             "nonce": "0123456789abcdef",
             "approved_by": "GOV-01",
+            "runner_image": image,
+            "execution_host_id": host_id,
         }
         with self.assertRaisesRegex(adapter.AdapterError, "did not accept"):
             adapter.validate_scoped_approval("unit-economics", payload, approval, lambda _: False, image, host_id)
