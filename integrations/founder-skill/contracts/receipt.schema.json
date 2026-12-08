@@ -16,7 +16,9 @@
     "evidence_class",
     "sandbox",
     "independent_verification",
-    "host_native_acceptance"
+    "host_native_acceptance",
+    "execution_host_id",
+    "runner_image"
   ],
   "properties": {
     "receipt_version": {
@@ -127,6 +129,14 @@
     "action_id": {
       "type": "string",
       "minLength": 1
+    },
+    "execution_host_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runner_image": {
+      "type": "string",
+      "pattern": "^.+@sha256:[a-f0-9]{64}$"
     }
   }
 }
