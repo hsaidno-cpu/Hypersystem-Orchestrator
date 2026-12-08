@@ -302,6 +302,7 @@ class SandboxFailClosedTests(unittest.TestCase):
             "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
             "target_path": "plugins/founder-skill/skills/founder-cfo/unit_economics.py",
             "target_executor": "unit-economics",
+            "capability_id": "founder-cfo",
             "source_commit_sha": adapter.UPSTREAM_COMMIT,
             "hso_branch": "feat/founder-skill-adoption-20261208",
             "hso_head_sha": head,
