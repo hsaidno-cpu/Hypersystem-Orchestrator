@@ -257,6 +257,69 @@ def verify_simulated_price_provenance(answers: Any, run_manifest: Mapping[str, A
     }
 
 
+def aggregate_simulated_panel(run_manifest: Mapping[str, Any], responses: Any) -> dict[str, Any]:
+    """Aggregate buyer-agent responses only when they bind to the exact prepared run."""
+    required_manifest = ("run_id", "persona_ids", "pitch_sha256", "customer_sha256", "dealt")
+    if any(key not in run_manifest for key in required_manifest):
+        raise AdapterError("panel run manifest is incomplete")
+    run_id = run_manifest["run_id"]
+    if not isinstance(run_id, str) or not _RUN_ID.fullmatch(run_id):
+        raise AdapterError("panel run_id must be a UUID")
+    persona_ids = run_manifest["persona_ids"]
+    if not isinstance(persona_ids, list) or not persona_ids or len(set(persona_ids)) != len(persona_ids):
+        raise AdapterError("panel manifest persona_ids must be a non-empty unique list")
+    if run_manifest["dealt"] != len(persona_ids):
+        raise AdapterError("panel manifest dealt count does not match persona IDs")
+    for digest_key in ("pitch_sha256", "customer_sha256"):
+        if not isinstance(run_manifest[digest_key], str) or not re.fullmatch(r"[a-f0-9]{64}", run_manifest[digest_key]):
+            raise AdapterError("panel manifest %s is invalid" % digest_key)
+    if not isinstance(responses, list):
+        raise AdapterError("panel responses must be an array")
+    seen = set()
+    valid = []
+    reason_codes = {"price", "habit", "need", "trust", "quality", "convenience", "timing", "values", "other"}
+    for index, response in enumerate(responses):
+        if not isinstance(response, Mapping):
+            raise AdapterError("panel response %d must be an object" % index)
+        identifier = response.get("id")
+        if identifier not in persona_ids:
+            raise AdapterError("panel response %d references an unknown persona" % index)
+        if identifier in seen:
+            raise AdapterError("duplicate panel response for %s" % identifier)
+        if response.get("simulation_run_id") != run_id:
+            raise AdapterError("stale or cross-run panel response rejected for %s" % identifier)
+        if response.get("pitch_sha256") != run_manifest["pitch_sha256"] or response.get("customer_sha256") != run_manifest["customer_sha256"]:
+            raise AdapterError("panel response provenance does not match the current pitch/customer input")
+        if not isinstance(response.get("buys"), bool):
+            raise AdapterError("panel response buys field must be boolean")
+        if response.get("reason_code") not in reason_codes:
+            raise AdapterError("panel response reason_code is invalid")
+        reason = response.get("reason", "")
+        if not isinstance(reason, str) or len(reason) > 2000:
+            raise AdapterError("panel response reason must be text of at most 2000 characters")
+        seen.add(identifier)
+        valid.append({"id": identifier, "buys": response["buys"], "reason_code": response["reason_code"], "reason": reason})
+    buys = sum(1 for row in valid if row["buys"])
+    answered = len(valid)
+    return {
+        "evidence_class": "SIMULATED",
+        "not_customer_evidence": True,
+        "not_a_forecast": True,
+        "real_customer_count": 0,
+        "observed_customer_count": 0,
+        "simulation_run_id": run_id,
+        "pitch_sha256": run_manifest["pitch_sha256"],
+        "customer_sha256": run_manifest["customer_sha256"],
+        "dealt": len(persona_ids),
+        "answered": answered,
+        "buys": buys,
+        "passes": answered - buys,
+        "buy_rate": (buys / answered) if answered else None,
+        "complete": answered == len(persona_ids),
+        "missing_persona_ids": sorted(set(persona_ids) - seen),
+    }
+
+
 def create_run_id() -> str:
     return str(uuid.uuid4())
 
