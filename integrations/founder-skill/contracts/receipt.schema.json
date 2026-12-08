@@ -19,7 +19,8 @@
     "host_native_acceptance",
     "execution_host_id",
     "runner_image",
-    "approval"
+    "approval",
+    "capability_id"
   ],
   "properties": {
     "receipt_version": {
@@ -184,6 +185,14 @@
           "pattern": "^[a-f0-9]{64}$"
         }
       }
+    },
+    "capability_id": {
+      "enum": [
+        "founder-cfo",
+        "founder-consumer",
+        "founder-pricing",
+        "founder-plan"
+      ]
     }
   }
 }
