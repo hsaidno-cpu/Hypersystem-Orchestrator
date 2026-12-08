@@ -94,7 +94,7 @@ No merge, deployment, credential provisioning, permission expansion, host instal
 
 ## 8. Notion content synchronization checkpoint — 8 December 2026
 
-The existing Notion record [FSK-ADP-001](https://app.notion.com/p/43099868397f8125a879c8cbd797a0b1) and [ChatGPT Plugin Skill Registry — HSO Migration](https://app.notion.com/p/42599868397f819c82fc-e68c70a5f5c0) remain the canonical documentation records.
+The existing Notion record [FSK-ADP-001](https://app.notion.com/p/43099868397f8125a879c8cbd797a0b1) and [ChatGPT Plugin Skill Registry — HSO Migration](https://app.notion.com/p/42599868397f819c82fce68c70a5f5c0) remain the canonical documentation records.
 
 All eleven existing Founder Skill registry pages are now populated from the pinned source commit and marked `Migration State = Imported`. Each page was designated as a reusable Notion Skill and read back with non-empty content. Five per-skill supporting-file packs were uploaded and attached: board lenses; CFO example plus unit-economics executor; consumer customer example, panel executor and pitch example; pricing executor; and plan compiler. The other six skill directories contain only their `SKILL.md` file. The full page-to-source-blob and attachment map is recorded in [NOTION-CONTENT-SYNC.md](../integrations/founder-skill/docs/NOTION-CONTENT-SYNC.md).
 
