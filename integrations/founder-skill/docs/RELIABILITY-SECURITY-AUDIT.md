@@ -4,7 +4,7 @@
 **Source:** `Jakeschincariol/founder-skill`  
 **Pinned revision:** `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d`  
 **Audit basis:** direct source inspection plus HSO adapter regression implementation  
-**Status:** `REMEDIATIONS_IMPLEMENTED_IN_FEATURE_BRANCH / UPSTREAM_SUITE_NOT_EXECUTED / HOST_SECURITY_ACCEPTANCE_NOT_RUN`
+**Status:** `RELIABILITY_TESTED_PASS / ADAPTER_SECURITY_CONTROLS_IMPLEMENTED / HOST_ADVERSARIAL_ACCEPTANCE_PENDING`
 
 ## Executive finding
 
@@ -38,7 +38,7 @@ Upstream Issue [#1](https://github.com/Jakeschincariol/founder-skill/issues/1) d
 
 `tests/test_founder_skill_adapter.py` covers locale parsing, decimal-comma handling, non-finite and negative values, explicit cost inputs, panel SIMULATED labelling, unique run identifiers, respondent ordering/uniqueness, missing-panel fail-closed verdicts, simulation-versus-market separation, GrowthForge owner routing and no-host-fallback sandbox behavior.
 
-The adapter regression suite has been added to the existing HSO unittest discovery path. Its exact PR-head CI result must be read before it is marked PASS.
+The adapter regression suite has been added to the existing HSO unittest discovery path. Exact-head workflow run [#693](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/47979042018) passed: 293 HSO tests, including the Founder Skill adapter tests. The workflow also initialized the exact pinned Founder Skill submodule, verified SHA `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d`, and ran all five upstream test modules: 29 tests PASS.
 
 ## Test execution boundary
 
@@ -50,4 +50,4 @@ The adapter regression suite has been added to the existing HSO unittest discove
 
 ## Exit decision
 
-FSK-WP-02 is **implemented at the adapter boundary but not fully closed**. Final closure requires: exact-head CI PASS for the new HSO regression tests; independent execution of the five upstream test modules against the exact pinned checkout; reproducible source archive SHA-256; adversarial untrusted-input tests on the selected host; and independent acceptance. Until then reliability/security state is `PARTIAL_VERIFIED`, not `VERIFIED` or `PRODUCTION_READY`.
+FSK-WP-02 reliability acceptance is **PASS for the pinned upstream test suite and HSO adapter regression suite**: upstream 29/29 and HSO 293/293 passed on the exact CI run cited above. Security acceptance remains **PARTIAL**. Adapter-level fail-closed controls and negative tests exist, but the suspected prompt-injection path in upstream Issue #20 has not been independently reproduced or adversarially tested on the eventual AI host. Reproducible source-archive SHA-256 and independent security acceptance are also pending. Do not translate the reliability PASS into `PRODUCTION_READY`.
