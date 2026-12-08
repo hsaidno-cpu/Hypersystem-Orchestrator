@@ -1,0 +1,447 @@
+"""Provider-neutral, fail-closed HSO adapter for the pinned Founder Skill source.
+
+This module is deliberately inactive until an operator supplies a named OCI host,
+a digest-pinned runner image, the exact upstream checkout, and a scoped GOV-01
+activation decision. It never falls back to host Python execution.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import uuid
+from decimal import Decimal, InvalidOperation
+from pathlib import Path, PurePosixPath
+from typing import Any, Mapping
+
+UPSTREAM_REPOSITORY = "Jakeschincariol/founder-skill"
+UPSTREAM_COMMIT = "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"
+ADAPTER_ID = "growthforge-founder-skill-methodology-source"
+
+# GrowthForge remains the sole HSO business-domain owner. Founder Skill methods
+# are child extensions, not independent top-level orchestrators.
+SKILL_ROUTES: dict[str, dict[str, Any]] = {
+    "founder-board": {"primary_owner": "business-strategy", "supporting": ["growthforge-orchestrator"], "boundary": "Advisory decision lenses; no approval authority."},
+    "founder-competitors": {"primary_owner": "market-customer-intelligence", "supporting": ["data-decision-intelligence"], "boundary": "Public-source facts require URL, date, geography and provenance."},
+    "founder-consumer": {"primary_owner": "market-customer-intelligence", "supporting": ["growth-experimentation-optimization"], "boundary": "Synthetic panel only; never real customer evidence."},
+    "founder-pricing": {"primary_owner": "product-offer-innovation", "supporting": ["financial-modeling-unit-economics", "growth-experimentation-optimization"], "boundary": "Price outputs are hypotheses until a real experiment is observed."},
+    "founder-offer": {"primary_owner": "product-offer-innovation", "supporting": ["copywriting-conversion", "financial-modeling-unit-economics"], "boundary": "Offers must be feasible, costed and substantiated."},
+    "founder-cfo": {"primary_owner": "financial-modeling-unit-economics", "supporting": ["data-decision-intelligence"], "boundary": "Computed projections only; not tax/accounting certification."},
+    "founder-marketing": {"primary_owner": "marketing-campaigns", "supporting": ["content-studio", "copywriting-conversion", "brand-positioning"], "boundary": "No fabricated proof, outcomes, reach or conversion."},
+    "founder-brand": {"primary_owner": "brand-positioning", "supporting": ["copywriting-conversion"], "boundary": "Creative direction is not trademark clearance."},
+    "founder-ops": {"primary_owner": "operations-automation", "supporting": ["customer-lifecycle-crm"], "boundary": "An SOP is not evidence that operations were executed."},
+    "founder-launch": {"primary_owner": "marketing-campaigns", "supporting": ["growth-experimentation-optimization", "operations-automation"], "boundary": "A launch plan is not an observed launch or experiment."},
+    "founder-plan": {"primary_owner": "business-strategy", "supporting": ["financial-modeling-unit-economics", "business-documents-presentations"], "boundary": "Compilation is not independent evaluation or proof of profitability."},
+}
+
+EXECUTORS: dict[str, dict[str, str]] = {
+    "unit-economics": {"path": "skills/founder-cfo/unit_economics.py", "kind": "financial"},
+    "consumer-panel": {"path": "skills/founder-consumer/panel.py", "kind": "simulation"},
+    "van-westendorp": {"path": "skills/founder-pricing/van_westendorp.py", "kind": "pricing"},
+    "business-plan-compiler": {"path": "skills/founder-plan/compile.py", "kind": "document"},
+}
+SUPPORTED_LOCALES = {"id-ID", "en-US"}
+_CURRENCY = re.compile(r"^[A-Z]{3}$")
+_RUN_ID = re.compile(r"^[a-f0-9-]{36}$")
+_IMAGE = re.compile(r"^[^\s@]+@sha256:[a-f0-9]{64}$")
+_ALLOWED_PLAN_FILES = {
+    "idea.md", "summary.md", "board.md", "competitors.md", "panel/results.md",
+    "pricing.md", "offer.md", "cfo.md", "marketing.md", "brand.md", "ops.md",
+    "launch.md", "numbers.json",
+}
+
+
+class AdapterError(ValueError):
+    """Raised when a request violates the adapter contract."""
+
+
+def canonical_json(value: Any) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def sha256_hex(value: bytes) -> str:
+    return hashlib.sha256(value).hexdigest()
+
+
+def parse_number(value: Any, locale: str) -> Decimal:
+    """Parse a finite number with an explicitly declared locale.
+
+    Ambiguous strings are rejected when no locale is supplied. Supported locale
+    forms are strict: id-ID uses 1.234,56 and en-US uses 1,234.56.
+    """
+    if locale not in SUPPORTED_LOCALES:
+        raise AdapterError("number_locale must be explicitly set to id-ID or en-US")
+    if isinstance(value, bool) or value is None:
+        raise AdapterError("numeric value must not be boolean or null")
+    if isinstance(value, (int, float, Decimal)):
+        try:
+            number = Decimal(str(value))
+        except InvalidOperation as exc:
+            raise AdapterError("invalid numeric value") from exc
+    elif isinstance(value, str):
+        raw = value.strip().replace(" ", "")
+        raw = raw.replace("Rp", "").replace("$", "").replace("€", "")
+        if not raw:
+            raise AdapterError("numeric string is empty")
+        if locale == "id-ID":
+            valid = re.fullmatch(r"[+-]?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?", raw)
+            if not valid:
+                raise AdapterError("invalid id-ID number; expected 1.234,56 or 1234,56")
+            raw = raw.replace(".", "").replace(",", ".")
+        else:
+            valid = re.fullmatch(r"[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?", raw)
+            if not valid:
+                raise AdapterError("invalid en-US number; expected 1,234.56 or 1234.56")
+            raw = raw.replace(",", "")
+        try:
+            number = Decimal(raw)
+        except InvalidOperation as exc:
+            raise AdapterError("invalid numeric value") from exc
+    else:
+        raise AdapterError("numeric value must be a number or locale-formatted string")
+    if not number.is_finite():
+        raise AdapterError("NaN and Infinity are forbidden")
+    return number
+
+
+def _as_float(value: Any, locale: str, field: str, *, minimum: Decimal | None = None, exclusive: bool = False) -> float:
+    number = parse_number(value, locale)
+    if minimum is not None and (number <= minimum if exclusive else number < minimum):
+        relation = ">" if exclusive else ">="
+        raise AdapterError("%s must be %s %s" % (field, relation, minimum))
+    converted = float(number)
+    if not math.isfinite(converted):
+        raise AdapterError("%s is outside finite float range" % field)
+    return converted
+
+
+def canonicalize_financial_spec(spec: Mapping[str, Any], locale: str, currency: str) -> dict[str, Any]:
+    if locale not in SUPPORTED_LOCALES:
+        raise AdapterError("unsupported or missing number_locale")
+    if not isinstance(currency, str) or not _CURRENCY.fullmatch(currency):
+        raise AdapterError("currency must be an explicit ISO-4217-style three-letter code")
+    if not isinstance(spec, Mapping):
+        raise AdapterError("numbers must be a JSON object")
+    if not isinstance(spec.get("business"), str) or not spec["business"].strip():
+        raise AdapterError("business is required")
+    if not isinstance(spec.get("unit"), str) or not spec["unit"].strip():
+        raise AdapterError("unit is required")
+
+    result = dict(spec)
+    for key in ("variable", "fixed_monthly", "startup"):
+        if key not in spec or not isinstance(spec[key], list):
+            raise AdapterError("%s must be explicitly supplied as an array; use [] only when the cost category is truly empty" % key)
+        clean_items = []
+        for index, item in enumerate(spec[key]):
+            if not isinstance(item, Mapping) or "cost" not in item:
+                raise AdapterError("%s[%d] must contain an explicit cost" % (key, index))
+            clean = dict(item)
+            clean["cost"] = _as_float(item["cost"], locale, "%s[%d].cost" % (key, index), minimum=Decimal("0"))
+            clean_items.append(clean)
+        result[key] = clean_items
+
+    if "price" not in spec:
+        raise AdapterError("price is required")
+    result["price"] = _as_float(spec["price"], locale, "price", minimum=Decimal("0"), exclusive=True)
+    result["days_per_month"] = _as_float(spec.get("days_per_month", 30), locale, "days_per_month", minimum=Decimal("0"), exclusive=True)
+    if result["days_per_month"] > 31:
+        raise AdapterError("days_per_month cannot exceed 31")
+    if "plan_per_day" in spec:
+        result["plan_per_day"] = _as_float(spec["plan_per_day"], locale, "plan_per_day", minimum=Decimal("0"))
+    if "ramp_per_day" in spec:
+        ramp = spec["ramp_per_day"]
+        if not isinstance(ramp, list) or len(ramp) != 12:
+            raise AdapterError("ramp_per_day must contain exactly 12 monthly values")
+        result["ramp_per_day"] = [_as_float(v, locale, "ramp_per_day[%d]" % i, minimum=Decimal("0")) for i, v in enumerate(ramp)]
+    if "plan_per_day" not in result and "ramp_per_day" not in result:
+        raise AdapterError("plan_per_day or ramp_per_day is required")
+    if result.get("plan_per_day", 0) == 0 and not any(result.get("ramp_per_day", [])):
+        raise AdapterError("planned volume must contain at least one positive value")
+    if "capacity_per_day" in spec and spec["capacity_per_day"] is not None:
+        result["capacity_per_day"] = _as_float(spec["capacity_per_day"], locale, "capacity_per_day", minimum=Decimal("0"), exclusive=True)
+    result["currency"] = currency
+    result["number_locale"] = locale
+    return result
+
+
+def normalize_price_answers(answers: Any, locale: str) -> list[dict[str, Any]]:
+    if not isinstance(answers, list):
+        raise AdapterError("answers must be an array")
+    normalized = []
+    for index, answer in enumerate(answers):
+        if not isinstance(answer, Mapping):
+            raise AdapterError("answers[%d] must be an object" % index)
+        identifier = answer.get("id")
+        if not isinstance(identifier, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", identifier):
+            raise AdapterError("answers[%d].id is invalid" % index)
+        fields = ("too_cheap", "cheap", "expensive", "too_expensive")
+        values = [_as_float(answer.get("price_" + key), locale, "answers[%d].price_%s" % (index, key), minimum=Decimal("0"), exclusive=True) for key in fields]
+        if not values[0] <= values[1] <= values[2] <= values[3]:
+            raise AdapterError("answers[%d] price thresholds must be ordered too_cheap <= cheap <= expensive <= too_expensive" % index)
+        normalized.append({
+            "id": identifier,
+            "buys": bool(answer.get("buys", False)),
+            "reason_code": answer.get("reason_code", "other") if answer.get("reason_code", "other") in {"price", "habit", "need", "trust", "quality", "convenience", "timing", "values", "other"} else "other",
+            "reason": str(answer.get("reason", ""))[:2000],
+            **{"price_" + key: value for key, value in zip(fields, values)},
+        })
+    if len(normalized) < 5:
+        raise AdapterError("Van Westendorp requires at least five complete valid responses")
+    if len({row["id"] for row in normalized}) != len(normalized):
+        raise AdapterError("answer IDs must be unique within an execution")
+    return normalized
+
+
+def create_run_id() -> str:
+    return str(uuid.uuid4())
+
+
+def route_skill(skill_id: str) -> dict[str, Any]:
+    if skill_id not in SKILL_ROUTES:
+        raise AdapterError("unknown Founder Skill identity: %s" % skill_id)
+    return {
+        "skill_id": skill_id,
+        "growthforge_owner": "growthforge-business-os",
+        **SKILL_ROUTES[skill_id],
+        "execution_mode": "INSTRUCTION_ROUTING_ONLY",
+        "runtime_callable": False,
+    }
+
+
+def simulated_evidence(panel_result: Mapping[str, Any], run_id: str, input_digest: str) -> dict[str, Any]:
+    result = dict(panel_result)
+    result.update({
+        "evidence_class": "SIMULATED",
+        "observed_customer_count": 0,
+        "real_customer_count": 0,
+        "simulation_run_id": run_id,
+        "input_sha256": input_digest,
+        "not_customer_evidence": True,
+        "not_a_forecast": True,
+    })
+    return result
+
+
+def derive_readiness(cfo_result: Mapping[str, Any] | None, panel_result: Mapping[str, Any] | None,
+                     min_buy_rate: float = 0.25) -> dict[str, Any]:
+    """Derive projections without trusting the upstream compiler's verdict."""
+    if cfo_result is None or panel_result is None:
+        return {
+            "projection_status": "INCOMPLETE_INPUTS",
+            "real_market_status": "REAL_MARKET_VALIDATION_PENDING",
+            "evidence_class": "COMPUTED",
+            "failed_checks": ["CFO and complete panel results are both required"],
+            "readiness_verdict": None,
+        }
+    required_cfo = ("contribution", "year1_profit", "breakeven_per_day")
+    if any(key not in cfo_result for key in required_cfo):
+        raise AdapterError("CFO output is missing required projection fields")
+    if panel_result.get("evidence_class") != "SIMULATED" or panel_result.get("not_customer_evidence") is not True:
+        raise AdapterError("panel evidence must be explicitly tagged SIMULATED")
+    buy_rate = parse_number(panel_result.get("buy_rate"), "en-US")
+    if not buy_rate.is_finite() or buy_rate < 0 or buy_rate > 1:
+        raise AdapterError("panel buy_rate must be between 0 and 1")
+    failed = []
+    if float(cfo_result["contribution"]) <= 0:
+        failed.append("unit contribution is not positive")
+    if float(cfo_result["year1_profit"]) <= 0:
+        failed.append("year-one operating projection is not positive")
+    capacity = cfo_result.get("capacity_per_day")
+    if capacity is not None and (not math.isfinite(float(cfo_result["breakeven_per_day"])) or float(cfo_result["breakeven_per_day"]) > float(capacity)):
+        failed.append("break-even exceeds declared capacity")
+    if float(buy_rate) < min_buy_rate:
+        failed.append("simulated panel buy-rate is below the declared threshold")
+    return {
+        "projection_status": "PROJECTED_ECONOMICS_FAIL" if failed else "PROJECTED_ECONOMICS_PASS",
+        "real_market_status": "REAL_MARKET_VALIDATION_PENDING",
+        "evidence_class": "COMPUTED",
+        "demand_signal_class": "SIMULATED",
+        "failed_checks": failed,
+        "readiness_verdict": None,
+        "statement": "No business profitability, customer demand or operational outcome is established by this projection.",
+    }
+
+
+class OciSandboxProvider:
+    """Run only the four allowlisted upstream Python tools in a locked OCI sandbox."""
+
+    def __init__(self, image: str | None = None, engine: str | None = None,
+                 timeout_seconds: int = 90, max_output_bytes: int = 1_000_000):
+        if image is not None and not _IMAGE.fullmatch(image):
+            raise AdapterError("runner image must be pinned as image@sha256:<64 lowercase hex>")
+        if timeout_seconds < 1 or timeout_seconds > 600:
+            raise AdapterError("timeout_seconds must be in [1, 600]")
+        self.image = image
+        self.engine = engine or shutil.which("podman") or shutil.which("docker")
+        self.timeout_seconds = timeout_seconds
+        self.max_output_bytes = max_output_bytes
+
+    @property
+    def configured(self) -> bool:
+        return bool(self.image and self.engine and Path(self.engine).exists())
+
+    def _run_container(self, executor_id: str, source_root: Path, input_dir: Path,
+                       output_dir: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
+        if executor_id not in EXECUTORS:
+            raise AdapterError("executor is not allowlisted")
+        if not self.configured:
+            raise AdapterError("OCI sandbox is not configured; host execution fallback is forbidden")
+        source = source_root.resolve(strict=True)
+        expected = subprocess.run(["git", "-C", str(source), "rev-parse", "HEAD"],
+                                  text=True, capture_output=True, timeout=10, check=False)
+        if expected.returncode != 0 or expected.stdout.strip() != UPSTREAM_COMMIT:
+            raise AdapterError("source checkout does not match the exact approved Founder Skill commit")
+        for folder in (input_dir, output_dir):
+            folder.mkdir(parents=True, exist_ok=True)
+            os.chmod(folder, 0o755 if folder == input_dir else 0o777)
+        script = "/opt/founder-skill/" + EXECUTORS[executor_id]["path"]
+        command = [
+            self.engine, "run", "--rm",
+            "--network=none", "--read-only", "--cap-drop=ALL",
+            "--security-opt=no-new-privileges", "--pids-limit=128",
+            "--memory=512m", "--cpus=1", "--user=65532:65532",
+            "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m",
+            "-v", str(source) + ":/opt/founder-skill:ro",
+            "-v", str(input_dir.resolve()) + ":/input:ro",
+            "-v", str(output_dir.resolve()) + ":/output:rw",
+            "--workdir=/opt/founder-skill", self.image,
+            "python3", script, *args,
+        ]
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": "/tmp"}
+        try:
+            completed = subprocess.run(command, text=True, capture_output=True,
+                                       timeout=self.timeout_seconds, check=False, env=env)
+        except subprocess.TimeoutExpired as exc:
+            raise AdapterError("executor exceeded the sandbox wall-clock limit") from exc
+        if len(completed.stdout.encode("utf-8")) + len(completed.stderr.encode("utf-8")) > self.max_output_bytes:
+            raise AdapterError("executor output exceeded the configured output limit")
+        if completed.returncode != 0:
+            raise AdapterError("sandbox executor failed (%d): %s" % (completed.returncode, completed.stderr[-4000:]))
+        return completed
+
+    def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path) -> dict[str, Any]:
+        if executor_id not in EXECUTORS:
+            raise AdapterError("executor is not allowlisted")
+        run_id = create_run_id()
+        with tempfile.TemporaryDirectory(prefix="hso-fsk-" + run_id[:8] + "-") as temp:
+            root = Path(temp)
+            input_dir, output_dir = root / "input", root / "output"
+            input_dir.mkdir()
+            output_dir.mkdir()
+            locale = payload.get("number_locale")
+            input_digest = sha256_hex(canonical_json(payload))
+            if executor_id == "unit-economics":
+                spec = canonicalize_financial_spec(payload.get("numbers", {}), locale, payload.get("currency"))
+                (input_dir / "numbers.json").write_text(json.dumps(spec, allow_nan=False), encoding="utf-8")
+                completed = self._run_container(executor_id, source_root, input_dir, output_dir,
+                                                ["/input/numbers.json", "--json"])
+                result = json.loads(completed.stdout)
+                result["evidence_class"] = "COMPUTED"
+                result["currency"] = spec["currency"]
+            elif executor_id == "consumer-panel":
+                customer = payload.get("customer")
+                pitch = payload.get("pitch")
+                if not isinstance(customer, Mapping) or not isinstance(pitch, str) or not pitch.strip():
+                    raise AdapterError("consumer-panel requires customer object and non-empty pitch")
+                n = int(payload.get("n", 100))
+                seed = int(payload.get("seed", 7))
+                if not 1 <= n <= 5000:
+                    raise AdapterError("panel size must be in [1, 5000]")
+                (input_dir / "customer.json").write_text(json.dumps(customer, allow_nan=False), encoding="utf-8")
+                (input_dir / "pitch.md").write_text(pitch, encoding="utf-8")
+                panel_dir = "/output/panel-" + run_id
+                completed = self._run_container(executor_id, source_root, input_dir, output_dir,
+                    ["--dir", panel_dir, "init", "--customer", "/input/customer.json",
+                     "--pitch", "/input/pitch.md", "--n", str(n), "--seed", str(seed)])
+                state_path = output_dir / ("panel-" + run_id) / "panel.json"
+                persona_path = output_dir / ("panel-" + run_id) / "personas.json"
+                state = json.loads(state_path.read_text(encoding="utf-8"))
+                personas = json.loads(persona_path.read_text(encoding="utf-8"))
+                result = simulated_evidence({
+                    "dealt": len(personas), "seed": state["seed"],
+                    "persona_count": len(personas), "answers_count": 0,
+                    "panel_directory": "isolated:" + run_id,
+                    "executor_stdout": completed.stdout.strip(),
+                }, run_id, input_digest)
+            elif executor_id == "van-westendorp":
+                answers = normalize_price_answers(payload.get("answers"), locale)
+                folder = input_dir / "answers"
+                folder.mkdir()
+                for answer in answers:
+                    (folder / (answer["id"] + ".json")).write_text(json.dumps(answer, allow_nan=False), encoding="utf-8")
+                completed = self._run_container(executor_id, source_root, input_dir, output_dir,
+                                                ["/input/answers", "--json"])
+                result = json.loads(completed.stdout)
+                result["evidence_class"] = payload.get("evidence_class", "SIMULATED")
+                if result["evidence_class"] not in {"SIMULATED", "OBSERVED_CUSTOMER_EVIDENCE"}:
+                    raise AdapterError("pricing evidence_class is not permitted")
+                if result["evidence_class"] == "OBSERVED_CUSTOMER_EVIDENCE" and not payload.get("observation_receipt"):
+                    raise AdapterError("observed pricing data requires an observation receipt")
+            else:
+                files = payload.get("files")
+                if not isinstance(files, Mapping):
+                    raise AdapterError("business-plan-compiler requires a files object")
+                project = input_dir / "project"
+                project.mkdir()
+                for name, contents in files.items():
+                    if name not in _ALLOWED_PLAN_FILES or not isinstance(contents, str):
+                        raise AdapterError("compiler input contains an unsupported file or non-text content")
+                    target = project / PurePosixPath(name)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text(contents, encoding="utf-8")
+                if not (project / "numbers.json").exists():
+                    raise AdapterError("compiler requires numbers.json")
+                completed = self._run_container(executor_id, source_root, input_dir, output_dir,
+                    ["--dir", "/input/project", "--out", "/output/business-plan.md"])
+                report_path = output_dir / "business-plan.md"
+                result = {
+                    "report_markdown": report_path.read_text(encoding="utf-8"),
+                    "upstream_verdict_trust": "UNTRUSTED_PROJECTION_ONLY",
+                    "readiness_verdict": None,
+                }
+            receipt = {
+                "receipt_version": "HSO-FSK-EXECUTION-RECEIPT/1.0.0",
+                "adapter_id": ADAPTER_ID,
+                "run_id": run_id,
+                "executor_id": executor_id,
+                "source": {"repository": UPSTREAM_REPOSITORY, "commit_sha": UPSTREAM_COMMIT},
+                "input_sha256": input_digest,
+                "result_sha256": sha256_hex(canonical_json(result)),
+                "evidence_class": result.get("evidence_class", "COMPUTED"),
+                "sandbox": {
+                    "provider": "OCI",
+                    "network": "NONE",
+                    "source_mount": "READ_ONLY",
+                    "input_mount": "READ_ONLY",
+                    "output_mount": "WRITABLE_EPHEMERAL",
+                    "capabilities": "DROPPED_ALL",
+                    "no_new_privileges": True,
+                    "host_fallback": False,
+                },
+                "independent_verification": "NOT_RUN",
+                "host_native_acceptance": "NOT_RUN",
+            }
+            return {"result": result, "receipt": receipt}
+
+
+def build_invocation_receipt(executor_id: str, input_payload: Mapping[str, Any],
+                             result: Mapping[str, Any], provider_state: str) -> dict[str, Any]:
+    if executor_id not in EXECUTORS:
+        raise AdapterError("executor is not allowlisted")
+    if provider_state != "OCI_SANDBOX_EXECUTED":
+        raise AdapterError("a receipt cannot claim execution without a completed OCI sandbox run")
+    return {
+        "receipt_version": "HSO-FSK-INVOCATION-RECEIPT/1.0.0",
+        "executor_id": executor_id,
+        "source_commit": UPSTREAM_COMMIT,
+        "input_sha256": sha256_hex(canonical_json(input_payload)),
+        "result_sha256": sha256_hex(canonical_json(result)),
+        "evidence_class": result.get("evidence_class", "COMPUTED"),
+        "provider_state": provider_state,
+        "independent_verification": "NOT_RUN",
+    }
