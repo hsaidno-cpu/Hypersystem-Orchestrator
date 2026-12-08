@@ -431,11 +431,11 @@ def execution_scope_digest(executor_id: str, payload: Mapping[str, Any],
         raise AdapterError("scope digest requires a digest-pinned OCI image")
     if not isinstance(execution_host_id, str) or not execution_host_id.strip():
         raise AdapterError("scope digest requires a named execution host")
-    capability_id = payload.get("capability_id")
-    if capability_id != EXECUTOR_SKILLS[executor_id]:
+    skill_id = payload.get("skill_id")
+    if skill_id != EXECUTOR_SKILLS[executor_id]:
         raise AdapterError("executor does not match the requested Founder Skill capability")
     return sha256_hex(canonical_json({
-        "capability_id": capability_id,
+        "skill_id": skill_id,
         "executor_id": executor_id,
         "source_commit_sha": UPSTREAM_COMMIT,
         "input_sha256": sha256_hex(canonical_json(payload)),
@@ -451,7 +451,7 @@ def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
     if not isinstance(approval_receipt, Mapping) or not callable(approval_verifier):
         raise AdapterError("HACP scope-bound GOV-01 approval verifier is required; runtime execution is blocked")
     required = {
-        "action_id", "target_repository", "target_path", "target_executor", "capability_id",
+        "action_id", "target_repository", "target_path", "target_executor", "skill_id",
         "source_commit_sha", "hso_branch", "hso_head_sha", "hso_base_sha",
         "scope_digest", "ci_evidence", "expires_at", "nonce", "approved_by",
         "runner_image", "execution_host_id",
@@ -464,9 +464,9 @@ def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
         raise AdapterError("approval target repository does not match HSO")
     if approval_receipt["target_path"] != expected_path or approval_receipt["target_executor"] != executor_id:
         raise AdapterError("approval target path/executor does not match this invocation")
-    capability_id = payload.get("capability_id")
-    if capability_id != EXECUTOR_SKILLS[executor_id] or approval_receipt["capability_id"] != capability_id:
-        raise AdapterError("approval capability_id does not match the executor-to-skill ownership map")
+    skill_id = payload.get("skill_id")
+    if skill_id != EXECUTOR_SKILLS[executor_id] or approval_receipt["skill_id"] != skill_id:
+        raise AdapterError("approval skill_id does not match the executor-to-skill ownership map")
     if approval_receipt["source_commit_sha"] != UPSTREAM_COMMIT:
         raise AdapterError("approval is bound to a different upstream source commit")
     if approval_receipt["approved_by"] != "GOV-01":
@@ -759,12 +759,12 @@ def build_invocation_receipt(executor_id: str, input_payload: Mapping[str, Any],
         raise AdapterError("a receipt cannot claim execution without a completed OCI sandbox run")
     if not isinstance(input_payload.get("action_id"), str) or not input_payload["action_id"].strip():
         raise AdapterError("invocation receipt requires the approved Action ID")
-    if input_payload.get("capability_id") != EXECUTOR_SKILLS[executor_id]:
+    if input_payload.get("skill_id") != EXECUTOR_SKILLS[executor_id]:
         raise AdapterError("invocation receipt capability does not match its executor")
     return {
         "receipt_version": "HSO-FSK-INVOCATION-RECEIPT/1.0.0",
         "action_id": input_payload["action_id"],
-        "capability_id": input_payload["capability_id"],
+        "skill_id": input_payload["skill_id"],
         "executor_id": executor_id,
         "source_commit": UPSTREAM_COMMIT,
         "input_sha256": sha256_hex(canonical_json(input_payload)),
