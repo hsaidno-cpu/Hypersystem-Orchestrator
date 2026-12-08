@@ -296,20 +296,27 @@ def derive_readiness(cfo_result: Mapping[str, Any] | None, panel_result: Mapping
         "statement": "No business profitability, customer demand or operational outcome is established by this projection.",
     }
 
-def execution_scope_digest(executor_id: str, payload: Mapping[str, Any]) -> str:
-    """Digest the exact executor/input scope; no broad or wildcard grants."""
+def execution_scope_digest(executor_id: str, payload: Mapping[str, Any],
+                           runner_image: str, execution_host_id: str) -> str:
+    """Digest exact executor, input, source, OCI image and named host scope."""
     if executor_id not in EXECUTORS:
         raise AdapterError("executor is not allowlisted")
+    if not _IMAGE.fullmatch(runner_image or ""):
+        raise AdapterError("scope digest requires a digest-pinned OCI image")
+    if not isinstance(execution_host_id, str) or not execution_host_id.strip():
+        raise AdapterError("scope digest requires a named execution host")
     return sha256_hex(canonical_json({
         "executor_id": executor_id,
         "source_commit_sha": UPSTREAM_COMMIT,
         "input_sha256": sha256_hex(canonical_json(payload)),
+        "runner_image": runner_image,
+        "execution_host_id": execution_host_id,
     }))
-
 
 def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
                              approval_receipt: Mapping[str, Any] | None,
-                             approval_verifier: Callable[[Mapping[str, Any]], bool] | None) -> str:
+                             approval_verifier: Callable[[Mapping[str, Any]], bool] | None,
+                             runner_image: str, execution_host_id: str) -> str:
     """Require HACP's verifier and a narrow GOV-01 receipt before any OCI call."""
     if not isinstance(approval_receipt, Mapping) or not callable(approval_verifier):
         raise AdapterError("HACP scope-bound GOV-01 approval verifier is required; runtime execution is blocked")
@@ -317,6 +324,7 @@ def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
         "action_id", "target_repository", "target_path", "target_executor",
         "source_commit_sha", "hso_branch", "hso_head_sha", "hso_base_sha",
         "scope_digest", "ci_evidence", "expires_at", "nonce", "approved_by",
+        "runner_image", "execution_host_id",
     }
     missing = sorted(required - set(approval_receipt))
     if missing:
@@ -330,6 +338,10 @@ def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
         raise AdapterError("approval is bound to a different upstream source commit")
     if approval_receipt["approved_by"] != "GOV-01":
         raise AdapterError("approval must be issued by GOV-01")
+    if approval_receipt["runner_image"] != runner_image or not _IMAGE.fullmatch(runner_image or ""):
+        raise AdapterError("approval runner image digest does not match the configured OCI image")
+    if approval_receipt["execution_host_id"] != execution_host_id or not execution_host_id:
+        raise AdapterError("approval execution host does not match the named provider host")
     for field in ("hso_head_sha", "hso_base_sha"):
         if not isinstance(approval_receipt[field], str) or not re.fullmatch(r"[a-f0-9]{40}", approval_receipt[field]):
             raise AdapterError("approval %s must be an exact 40-character commit SHA" % field)
@@ -340,9 +352,9 @@ def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
     evidence = approval_receipt["ci_evidence"]
     if not isinstance(evidence, Mapping) or evidence.get("conclusion") != "success" or evidence.get("head_sha") != approval_receipt["hso_head_sha"]:
         raise AdapterError("approval must bind successful CI evidence to the exact approved HSO head")
-    expected_scope = execution_scope_digest(executor_id, payload)
+    expected_scope = execution_scope_digest(executor_id, payload, runner_image, execution_host_id)
     if approval_receipt["scope_digest"] != expected_scope:
-        raise AdapterError("approval scope digest does not match this exact input and executor")
+        raise AdapterError("approval scope digest does not match this exact input, executor, image and host")
     try:
         verified = approval_verifier(approval_receipt)
     except Exception as exc:
@@ -355,80 +367,6 @@ def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
     if payload.get("action_id") != action_id:
         raise AdapterError("payload Action ID does not match the approval receipt")
     return action_id
-
-
-def aggregate_simulated_panel(run_manifest: Mapping[str, Any], responses: Any) -> dict[str, Any]:
-    """Aggregate buyer-agent responses only when they bind to the exact prepared run."""
-    required_manifest = ("run_id", "persona_ids", "pitch_sha256", "customer_sha256", "dealt")
-    if any(key not in run_manifest for key in required_manifest):
-        raise AdapterError("panel run manifest is incomplete")
-    run_id = run_manifest["run_id"]
-    if not isinstance(run_id, str) or not _RUN_ID.fullmatch(run_id):
-        raise AdapterError("panel run_id must be a UUID")
-    persona_ids = run_manifest["persona_ids"]
-    if not isinstance(persona_ids, list) or not persona_ids or len(set(persona_ids)) != len(persona_ids):
-        raise AdapterError("panel manifest persona_ids must be a non-empty unique list")
-    if run_manifest["dealt"] != len(persona_ids):
-        raise AdapterError("panel manifest dealt count does not match persona IDs")
-    for digest_key in ("pitch_sha256", "customer_sha256"):
-        if not isinstance(run_manifest[digest_key], str) or not re.fullmatch(r"[a-f0-9]{64}", run_manifest[digest_key]):
-            raise AdapterError("panel manifest %s is invalid" % digest_key)
-    if not isinstance(responses, list):
-        raise AdapterError("panel responses must be an array")
-    seen = set()
-    valid = []
-    reason_codes = {"price", "habit", "need", "trust", "quality", "convenience", "timing", "values", "other"}
-    for index, response in enumerate(responses):
-        if not isinstance(response, Mapping):
-            raise AdapterError("panel response %d must be an object" % index)
-        identifier = response.get("id")
-        if identifier not in persona_ids:
-            raise AdapterError("panel response %d references an unknown persona" % index)
-        if identifier in seen:
-            raise AdapterError("duplicate panel response for %s" % identifier)
-        if response.get("simulation_run_id") != run_id:
-            raise AdapterError("stale or cross-run panel response rejected for %s" % identifier)
-        if response.get("pitch_sha256") != run_manifest["pitch_sha256"] or response.get("customer_sha256") != run_manifest["customer_sha256"]:
-            raise AdapterError("panel response provenance does not match the current pitch/customer input")
-        if not isinstance(response.get("buys"), bool):
-            raise AdapterError("panel response buys field must be boolean")
-        if response.get("reason_code") not in reason_codes:
-            raise AdapterError("panel response reason_code is invalid")
-        reason = response.get("reason", "")
-        if not isinstance(reason, str) or len(reason) > 2000:
-            raise AdapterError("panel response reason must be text of at most 2000 characters")
-        seen.add(identifier)
-        valid.append({"id": identifier, "buys": response["buys"], "reason_code": response["reason_code"], "reason": reason})
-    buys = sum(1 for row in valid if row["buys"])
-    answered = len(valid)
-    return {
-        "evidence_class": "SIMULATED",
-        "not_customer_evidence": True,
-        "not_a_forecast": True,
-        "real_customer_count": 0,
-        "observed_customer_count": 0,
-        "simulation_run_id": run_id,
-        "pitch_sha256": run_manifest["pitch_sha256"],
-        "customer_sha256": run_manifest["customer_sha256"],
-        "dealt": len(persona_ids),
-        "answered": answered,
-        "buys": buys,
-        "passes": answered - buys,
-        "buy_rate": (buys / answered) if answered else None,
-        "complete": answered == len(persona_ids),
-        "missing_persona_ids": sorted(set(persona_ids) - seen),
-    }
-
-
-def mask_upstream_compiler_verdict(report_text: str) -> str:
-    """Do not present the upstream compiler's incomplete-input verdict as HSO acceptance."""
-    return re.sub(
-        r"(?m)^\*\*Verdict: .*?\*\*$",
-        "**HSO status: UPSTREAM VERDICT UNTRUSTED; review the evidence gates below.**",
-        report_text,
-        count=1,
-    )
-
 
 class SandboxProvider(Protocol):
     """Provider-neutral execution contract; provider choices stay behind this boundary."""
@@ -443,7 +381,8 @@ class OciSandboxProvider:
     """Run only the four allowlisted upstream Python tools in a locked OCI sandbox."""
 
     def __init__(self, image: str | None = None, engine: str | None = None,
-                 timeout_seconds: int = 90, max_output_bytes: int = 1_000_000,
+                 host_id: str | None = None, timeout_seconds: int = 90,
+                 max_output_bytes: int = 1_000_000,
                  approval_verifier: Callable[[Mapping[str, Any]], bool] | None = None):
         if image is not None and not _IMAGE.fullmatch(image):
             raise AdapterError("runner image must be pinned as image@sha256:<64 lowercase hex>")
@@ -453,13 +392,14 @@ class OciSandboxProvider:
             raise AdapterError("max_output_bytes must be in [1024, 10000000]")
         self.image = image
         self.engine = engine or shutil.which("podman") or shutil.which("docker")
+        self.host_id = host_id
         self.timeout_seconds = timeout_seconds
         self.max_output_bytes = max_output_bytes
         self.approval_verifier = approval_verifier
 
     @property
     def configured(self) -> bool:
-        return bool(self.image and self.engine and Path(self.engine).exists())
+        return bool(self.image and self.engine and Path(self.engine).exists() and self.host_id and self.host_id.strip())
 
     def _run_container(self, executor_id: str, source_root: Path, input_dir: Path,
                        output_dir: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
@@ -472,6 +412,10 @@ class OciSandboxProvider:
                                   text=True, capture_output=True, timeout=10, check=False)
         if expected.returncode != 0 or expected.stdout.strip() != UPSTREAM_COMMIT:
             raise AdapterError("source checkout does not match the exact approved Founder Skill commit")
+        dirty = subprocess.run(["git", "-C", str(source), "status", "--porcelain", "--untracked-files=all"],
+                                text=True, capture_output=True, timeout=10, check=False)
+        if dirty.returncode != 0 or dirty.stdout.strip():
+            raise AdapterError("source checkout must be clean; modified or untracked files are forbidden")
         for folder in (input_dir, output_dir):
             folder.mkdir(parents=True, exist_ok=True)
             os.chmod(folder, 0o755 if folder == input_dir else 0o777)
@@ -503,7 +447,7 @@ class OciSandboxProvider:
     def execute(self, executor_id: str, payload: Mapping[str, Any], source_root: Path, approval_receipt: Mapping[str, Any] | None = None) -> dict[str, Any]:
         if executor_id not in EXECUTORS:
             raise AdapterError("executor is not allowlisted")
-        action_id = validate_scoped_approval(executor_id, payload, approval_receipt, self.approval_verifier)
+        action_id = validate_scoped_approval(executor_id, payload, approval_receipt, self.approval_verifier, self.image or "", self.host_id or "")
         run_id = create_run_id()
         with tempfile.TemporaryDirectory(prefix="hso-fsk-" + run_id[:8] + "-") as temp:
             root = Path(temp)
@@ -621,6 +565,8 @@ class OciSandboxProvider:
                 "receipt_version": "HSO-FSK-EXECUTION-RECEIPT/1.0.0",
                 "adapter_id": ADAPTER_ID,
                 "action_id": action_id,
+                "execution_host_id": self.host_id,
+                "runner_image": self.image,
                 "run_id": run_id,
                 "executor_id": executor_id,
                 "source": {"repository": UPSTREAM_REPOSITORY, "commit_sha": UPSTREAM_COMMIT},
