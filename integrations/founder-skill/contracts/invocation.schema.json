@@ -94,7 +94,9 @@
         "ci_evidence",
         "expires_at",
         "nonce",
-        "approved_by"
+        "approved_by",
+        "runner_image",
+        "execution_host_id"
       ],
       "properties": {
         "action_id": {
@@ -165,6 +167,14 @@
         },
         "approved_by": {
           "const": "GOV-01"
+        },
+        "runner_image": {
+          "type": "string",
+          "pattern": "^.+@sha256:[a-f0-9]{64}$"
+        },
+        "execution_host_id": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }
