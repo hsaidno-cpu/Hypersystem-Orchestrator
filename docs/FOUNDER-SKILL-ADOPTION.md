@@ -1,7 +1,7 @@
 # Founder Skill — Controlled HSO Adoption
 
 **Record:** FSK-ADP-001  
-**Status:** IN_PROGRESS — source pin proposed in this branch; adapter/host activation not established  
+**Status:** SOURCE_PINNED / NOTION_CONTENT_IMPORTED / ADAPTER_NOT_IMPLEMENTED / HOST_NOT_CONFIGURED  
 **Upstream:** https://github.com/Jakeschincariol/founder-skill  
 **Pinned commit:** `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d`  
 **License:** MIT  
@@ -90,3 +90,25 @@ Required safeguards:
 A source pin, documentation page, registry row or successful static check is not an executable capability. Do not promote to active/callable until the source and adapter pass reliability/security tests, a named host indexes the intended skills, HSO invokes the correct specialist, target artifacts are read back, and an independent evaluator accepts the evidence.
 
 No merge, deployment, credential provisioning, permission expansion, host installation or autonomy escalation is included in this branch. Those actions require separate GOV-01 authorization.
+
+
+## 8. Notion content synchronization checkpoint — 8 December 2026
+
+The existing Notion record [FSK-ADP-001](https://app.notion.com/p/43099868397f8125a879c8cbd797a0b1) and [ChatGPT Plugin Skill Registry — HSO Migration](https://app.notion.com/p/42599868397f819c82fc-e68c70a5f5c0) remain the canonical documentation records.
+
+All eleven existing Founder Skill registry pages are now populated from the pinned source commit and marked `Migration State = Imported`. Each page was designated as a reusable Notion Skill and read back with non-empty content. Five per-skill supporting-file packs were uploaded and attached: board lenses; CFO example plus unit-economics executor; consumer customer example, panel executor and pitch example; pricing executor; and plan compiler. The other six skill directories contain only their `SKILL.md` file. The full page-to-source-blob and attachment map is recorded in [NOTION-CONTENT-SYNC.md](../integrations/founder-skill/docs/NOTION-CONTENT-SYNC.md).
+
+Imported means the instructions and supporting files are present in Notion. No automatic-use or enabled-skill setting was changed. No runtime activation, host indexing, CLI/MCP/HTTP implementation or production invocation is implied.
+
+### GitHub review state
+
+- HSO implementation PR: [#107](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/pull/107), draft/open. Pinned submodule and source/ownership documentation are present.
+- HSMART contract PR: [#43](https://github.com/hsaidno-cpu/HSMART/pull/43), draft/open. The HSMART contract remains documentation only.
+- At the previously checked HSO branch head `5de1f06e1f1f7352e2af6ed483acf8f7ba985e92`, catalog/distribution validation, Claude marketplace validation, HSAR-SOM source attestation and Mission Control sync passed. Mission Control browser acceptance failed three assertions expecting stale object-count strings; type check and application build passed. The documentation-only commits following that checkpoint require their own CI rerun.
+- HSMART PR #43's AI Reviewer Evidence check failed because the exact-head independent review artifact `docs/reviews/PR-43-AI-ASSURANCE.json` is absent. It must be supplied by a legitimate independent reviewer; do not fabricate it.
+
+### Remaining exit criteria
+
+FSK-WP-05 is complete for the eleven Notion skill pages and their skill-directory support files. FSK-WP-02 reliability/security testing, FSK-WP-03 provider-neutral adapter and GrowthForge overlap reconciliation, FSK-WP-04 contract acceptance, and FSK-WP-06 host invocation/independent verification remain open. The upstream test suite has not been independently executed in this adoption pass.
+
+No main merge, release, deployment, credential provisioning, permission change, host activation, production invocation, or autonomy escalation has occurred.
