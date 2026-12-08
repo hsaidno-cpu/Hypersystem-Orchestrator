@@ -360,8 +360,12 @@ class OciSandboxProvider:
                 pitch = payload.get("pitch")
                 if not isinstance(customer, Mapping) or not isinstance(pitch, str) or not pitch.strip():
                     raise AdapterError("consumer-panel requires customer object and non-empty pitch")
-                n = int(payload.get("n", 100))
-                seed = int(payload.get("seed", 7))
+                n_value = payload.get("n", 100)
+                seed_value = payload.get("seed", 7)
+                if type(n_value) is not int or type(seed_value) is not int:
+                    raise AdapterError("panel size and seed must be integers")
+                n = n_value
+                seed = seed_value
                 if not 1 <= n <= 5000:
                     raise AdapterError("panel size must be in [1, 5000]")
                 (input_dir / "customer.json").write_text(json.dumps(customer, allow_nan=False), encoding="utf-8")
@@ -389,11 +393,11 @@ class OciSandboxProvider:
                 completed = self._run_container(executor_id, source_root, input_dir, output_dir,
                                                 ["/input/answers", "--json"])
                 result = json.loads(completed.stdout)
-                result["evidence_class"] = payload.get("evidence_class", "SIMULATED")
-                if result["evidence_class"] not in {"SIMULATED", "OBSERVED_CUSTOMER_EVIDENCE"}:
-                    raise AdapterError("pricing evidence_class is not permitted")
-                if result["evidence_class"] == "OBSERVED_CUSTOMER_EVIDENCE" and not payload.get("observation_receipt"):
-                    raise AdapterError("observed pricing data requires an observation receipt")
+                if payload.get("evidence_class", "SIMULATED") != "SIMULATED":
+                    raise AdapterError("v1 pricing executor accepts SIMULATED data only; observed customer evidence must enter through an independently verified HSMART evidence channel")
+                result["evidence_class"] = "SIMULATED"
+                result["observed_customer_count"] = 0
+                result["real_customer_count"] = 0
             else:
                 files = payload.get("files")
                 if not isinstance(files, Mapping):
@@ -403,16 +407,31 @@ class OciSandboxProvider:
                 for name, contents in files.items():
                     if name not in _ALLOWED_PLAN_FILES or not isinstance(contents, str):
                         raise AdapterError("compiler input contains an unsupported file or non-text content")
+                    if len(contents.encode("utf-8")) > 1_000_000:
+                        raise AdapterError("compiler input file exceeds the 1 MB per-file limit")
                     target = project / PurePosixPath(name)
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_text(contents, encoding="utf-8")
-                if not (project / "numbers.json").exists():
+                numbers_path = project / "numbers.json"
+                if not numbers_path.exists():
                     raise AdapterError("compiler requires numbers.json")
+                try:
+                    financial = json.loads(numbers_path.read_text(encoding="utf-8"))
+                except json.JSONDecodeError as exc:
+                    raise AdapterError("compiler numbers.json is not valid JSON") from exc
+                financial = canonicalize_financial_spec(financial, locale, payload.get("currency"))
+                numbers_path.write_text(json.dumps(financial, allow_nan=False), encoding="utf-8")
                 completed = self._run_container(executor_id, source_root, input_dir, output_dir,
                     ["--dir", "/input/project", "--out", "/output/business-plan.md"])
                 report_path = output_dir / "business-plan.md"
+                report_text = report_path.read_text(encoding="utf-8")
+                # The upstream compiler's verdict can be positive when required inputs
+                # are missing. Never propagate that verdict as HSO readiness.
+                report_text = re.sub(r"(?m)^\\*\\*Verdict: .*?\\*\\*$",
+                    "**HSO status: UPSTREAM VERDICT UNTRUSTED; review the evidence gates below.**",
+                    report_text, count=1)
                 result = {
-                    "report_markdown": report_path.read_text(encoding="utf-8"),
+                    "report_markdown": report_text,
                     "upstream_verdict_trust": "UNTRUSTED_PROJECTION_ONLY",
                     "readiness_verdict": None,
                 }
