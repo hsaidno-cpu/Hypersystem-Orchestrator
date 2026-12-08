@@ -1348,7 +1348,7 @@
         "z": 7
       },
       "status": "UNKNOWN",
-      "summary": "Third-party MIT methodology source and candidate extension for GrowthForge; not a separate top-level Business OS and not the canonical GrowthForge source. Known upstream defects remain under review.",
+      "summary": "Third-party methodology source and candidate extension for the existing GrowthForge Business OS. Not a second top-level Business OS and not the canonical Git source for GrowthForge. GrowthForge source_state remains pending_repository. Upstream issues #1/#20 and open PRs #13/#16/#18 remain unresolved",
       "source": {
         "state": "VERIFIED_SOURCE",
         "ref": "https://github.com/Jakeschincariol/founder-skill/tree/fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"
