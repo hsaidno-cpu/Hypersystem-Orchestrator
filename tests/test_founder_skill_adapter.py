@@ -101,6 +101,28 @@ class SimulationAndPricingTests(unittest.TestCase):
         self.assertEqual(normalized[0]["price_cheap"], 3.5)
         self.assertEqual(len(normalized), 5)
 
+    def test_pricing_requires_exact_simulation_run_provenance(self):
+        manifest = {
+            "run_id": "00000000-0000-4000-8000-000000000001",
+            "persona_ids": ["P%03d" % i for i in range(1, 6)],
+            "pitch_sha256": "a" * 64,
+            "customer_sha256": "b" * 64,
+        }
+        answers = [{
+            "id": pid,
+            "simulation_run_id": manifest["run_id"],
+            "pitch_sha256": manifest["pitch_sha256"],
+            "customer_sha256": manifest["customer_sha256"],
+            "buys": True,
+            "price_too_cheap": 2, "price_cheap": 3, "price_expensive": 4, "price_too_expensive": 5,
+        } for pid in manifest["persona_ids"]]
+        result = adapter.verify_simulated_price_provenance(answers, manifest)
+        self.assertEqual(result["evidence_class"], "SIMULATED")
+        self.assertEqual(result["sample_count"], 5)
+        answers[0]["simulation_run_id"] = "00000000-0000-4000-8000-000000000002"
+        with self.assertRaisesRegex(adapter.AdapterError, "stale or cross-run"):
+            adapter.verify_simulated_price_provenance(answers, manifest)
+
     def test_price_answers_reject_out_of_order_and_duplicate_ids(self):
         rows = [{
             "id": "P%03d" % i,
