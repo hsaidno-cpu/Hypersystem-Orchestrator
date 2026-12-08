@@ -2,7 +2,7 @@
 
 **Adapter ID:** `growthforge-founder-skill-methodology-source`  
 **Parent owner:** `growthforge-business-os`  
-**State:** SOURCE_PINNED / ADAPTER_NOT_IMPLEMENTED / HOST_NOT_CONFIGURED  
+**State:** SOURCE_PINNED / ADAPTER_IMPLEMENTED_IN_FEATURE_BRANCH / HOST_NOT_CONFIGURED  
 **Upstream version:** `1.0.0`  
 **Upstream commit:** `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d`  
 **License:** MIT
@@ -17,20 +17,31 @@ The source remains at `plugins/founder-skill`; do not copy or edit upstream file
 
 - A provenance and source-pin record.
 - A capability mapping to existing GrowthForge responsibility.
-- A future provider-neutral integration boundary.
+- A provider-neutral integration boundary implemented by `adapter.py` and backed by a fail-closed OCI provider.
 - A place to record compatibility tests, invocation state and evidence.
 
 ## This adapter is not
 
 - A second Business OS or replacement for GrowthForge.
 - A Claude Code runtime inside HSO.
-- An MCP server, HTTP API, host activation or execution receipt.
+- An MCP server, HTTP API or host activation. The adapter returns a structured receipt, but HACP persistence/read-back is not yet connected.
 - Permission to execute arbitrary public review text or imported skill instructions.
 
 ## Notion content synchronization
 
 - [Eleven imported Notion skill pages and supporting-file parity](docs/NOTION-CONTENT-SYNC.md)
 - [Notion adoption record FSK-ADP-001](https://app.notion.com/p/43099868397f8125a879c8cbd797a0b1)
+
+## Adapter implementation and acceptance
+
+- [Provider-neutral runtime adapter contract](docs/RUNTIME-ADAPTER-CONTRACT.md)
+- [Reliability and security audit](docs/RELIABILITY-SECURITY-AUDIT.md)
+- [GrowthForge ownership reconciliation](docs/OWNERSHIP-MAPPING.md)
+- [Invocation schema](contracts/invocation.schema.json)
+- [Execution receipt schema](contracts/receipt.schema.json)
+- Regression tests: `tests/test_founder_skill_adapter.py`
+
+The provider contract and OCI runner implementation are present on the feature branch. The OCI engine/image, HACP approval verifier, Action Ledger write-back and named host are not configured. Exact-head CI, upstream test-suite execution and independent acceptance are still required. No runtime activation or production readiness is claimed.
 
 ## Source and verification
 
