@@ -247,16 +247,24 @@ def derive_readiness(cfo_result: Mapping[str, Any] | None, panel_result: Mapping
     try:
         contribution = float(cfo_result["contribution"])
         year1_profit = float(cfo_result["year1_profit"])
-        breakeven = float(cfo_result["breakeven_per_day"])
+        breakeven = math.inf if cfo_result["breakeven_per_day"] is None else float(cfo_result["breakeven_per_day"])
         capacity = None if cfo_result.get("capacity_per_day") is None else float(cfo_result["capacity_per_day"])
     except (TypeError, ValueError, OverflowError) as exc:
         raise AdapterError("CFO projection fields must be numeric") from exc
-    if not all(math.isfinite(v) for v in (contribution, year1_profit, breakeven)):
-        raise AdapterError("CFO projection fields must be finite")
+    if not math.isfinite(contribution) or not math.isfinite(year1_profit) or math.isnan(breakeven):
+        raise AdapterError("CFO projection fields must be finite, except an explicit null break-even representing infinity")
     if capacity is not None and (not math.isfinite(capacity) or capacity <= 0):
         raise AdapterError("capacity_per_day must be finite and positive")
     if panel_result.get("evidence_class") != "SIMULATED" or panel_result.get("not_customer_evidence") is not True:
         raise AdapterError("panel evidence must be explicitly tagged SIMULATED")
+    if panel_result.get("complete") is not True or panel_result.get("answered") != panel_result.get("dealt"):
+        return {
+            "projection_status": "INCOMPLETE_INPUTS",
+            "real_market_status": "REAL_MARKET_VALIDATION_PENDING",
+            "evidence_class": "COMPUTED",
+            "failed_checks": ["the simulated panel has unanswered or unverified persona responses"],
+            "readiness_verdict": None,
+        }
     buy_rate = parse_number(panel_result.get("buy_rate"), "en-US")
     if buy_rate < 0 or buy_rate > 1:
         raise AdapterError("panel buy_rate must be between 0 and 1")
@@ -336,6 +344,69 @@ def validate_scoped_approval(executor_id: str, payload: Mapping[str, Any],
     if not isinstance(action_id, str) or not action_id.strip():
         raise AdapterError("approval action_id is invalid")
     return action_id
+
+
+def aggregate_simulated_panel(run_manifest: Mapping[str, Any], responses: Any) -> dict[str, Any]:
+    """Aggregate buyer-agent responses only when they bind to the exact prepared run."""
+    required_manifest = ("run_id", "persona_ids", "pitch_sha256", "customer_sha256", "dealt")
+    if any(key not in run_manifest for key in required_manifest):
+        raise AdapterError("panel run manifest is incomplete")
+    run_id = run_manifest["run_id"]
+    if not isinstance(run_id, str) or not _RUN_ID.fullmatch(run_id):
+        raise AdapterError("panel run_id must be a UUID")
+    persona_ids = run_manifest["persona_ids"]
+    if not isinstance(persona_ids, list) or not persona_ids or len(set(persona_ids)) != len(persona_ids):
+        raise AdapterError("panel manifest persona_ids must be a non-empty unique list")
+    if run_manifest["dealt"] != len(persona_ids):
+        raise AdapterError("panel manifest dealt count does not match persona IDs")
+    for digest_key in ("pitch_sha256", "customer_sha256"):
+        if not isinstance(run_manifest[digest_key], str) or not re.fullmatch(r"[a-f0-9]{64}", run_manifest[digest_key]):
+            raise AdapterError("panel manifest %s is invalid" % digest_key)
+    if not isinstance(responses, list):
+        raise AdapterError("panel responses must be an array")
+    seen = set()
+    valid = []
+    reason_codes = {"price", "habit", "need", "trust", "quality", "convenience", "timing", "values", "other"}
+    for index, response in enumerate(responses):
+        if not isinstance(response, Mapping):
+            raise AdapterError("panel response %d must be an object" % index)
+        identifier = response.get("id")
+        if identifier not in persona_ids:
+            raise AdapterError("panel response %d references an unknown persona" % index)
+        if identifier in seen:
+            raise AdapterError("duplicate panel response for %s" % identifier)
+        if response.get("simulation_run_id") != run_id:
+            raise AdapterError("stale or cross-run panel response rejected for %s" % identifier)
+        if response.get("pitch_sha256") != run_manifest["pitch_sha256"] or response.get("customer_sha256") != run_manifest["customer_sha256"]:
+            raise AdapterError("panel response provenance does not match the current pitch/customer input")
+        if not isinstance(response.get("buys"), bool):
+            raise AdapterError("panel response buys field must be boolean")
+        if response.get("reason_code") not in reason_codes:
+            raise AdapterError("panel response reason_code is invalid")
+        reason = response.get("reason", "")
+        if not isinstance(reason, str) or len(reason) > 2000:
+            raise AdapterError("panel response reason must be text of at most 2000 characters")
+        seen.add(identifier)
+        valid.append({"id": identifier, "buys": response["buys"], "reason_code": response["reason_code"], "reason": reason})
+    buys = sum(1 for row in valid if row["buys"])
+    answered = len(valid)
+    return {
+        "evidence_class": "SIMULATED",
+        "not_customer_evidence": True,
+        "not_a_forecast": True,
+        "real_customer_count": 0,
+        "observed_customer_count": 0,
+        "simulation_run_id": run_id,
+        "pitch_sha256": run_manifest["pitch_sha256"],
+        "customer_sha256": run_manifest["customer_sha256"],
+        "dealt": len(persona_ids),
+        "answered": answered,
+        "buys": buys,
+        "passes": answered - buys,
+        "buy_rate": (buys / answered) if answered else None,
+        "complete": answered == len(persona_ids),
+        "missing_persona_ids": sorted(set(persona_ids) - seen),
+    }
 
 
 class SandboxProvider(Protocol):
@@ -440,19 +511,38 @@ class OciSandboxProvider:
                 (input_dir / "customer.json").write_text(json.dumps(customer, allow_nan=False), encoding="utf-8")
                 (input_dir / "pitch.md").write_text(pitch, encoding="utf-8")
                 panel_dir = "/output/panel-" + run_id
-                completed = self._run_container(executor_id, source_root, input_dir, output_dir,
+                self._run_container(executor_id, source_root, input_dir, output_dir,
                     ["--dir", panel_dir, "init", "--customer", "/input/customer.json",
                      "--pitch", "/input/pitch.md", "--n", str(n), "--seed", str(seed)])
-                state_path = output_dir / ("panel-" + run_id) / "panel.json"
-                persona_path = output_dir / ("panel-" + run_id) / "personas.json"
-                state = json.loads(state_path.read_text(encoding="utf-8"))
-                personas = json.loads(persona_path.read_text(encoding="utf-8"))
+                completed = self._run_container(executor_id, source_root, input_dir, output_dir,
+                    ["--dir", panel_dir, "prompts", "--wave", str(n)])
+                panel_root = output_dir / ("panel-" + run_id)
+                state = json.loads((panel_root / "panel.json").read_text(encoding="utf-8"))
+                personas = json.loads((panel_root / "personas.json").read_text(encoding="utf-8"))
+                briefs_dir = panel_root / "briefs"
+                briefs = [{"id": card["id"], "prompt": (briefs_dir / (card["id"] + ".md")).read_text(encoding="utf-8")}
+                          for card in personas]
+                customer_digest = sha256_hex(canonical_json(customer))
+                pitch_digest = sha256_hex(pitch.encode("utf-8"))
+                run_manifest = {
+                    "run_id": run_id,
+                    "persona_ids": [card["id"] for card in personas],
+                    "pitch_sha256": pitch_digest,
+                    "customer_sha256": customer_digest,
+                    "dealt": len(personas),
+                    "input_sha256": input_digest,
+                }
                 result = simulated_evidence({
                     "dealt": len(personas), "seed": state["seed"],
                     "persona_count": len(personas), "answers_count": 0,
-                    "panel_directory": "isolated:" + run_id,
+                    "run_manifest": run_manifest,
+                    "persona_cards": personas,
+                    "briefs": briefs,
+                    "answers_received": False,
                     "executor_stdout": completed.stdout.strip(),
                 }, run_id, input_digest)
+                if len(canonical_json(result)) > self.max_output_bytes:
+                    raise AdapterError("prepared panel output exceeds the configured result limit")
             elif executor_id == "van-westendorp":
                 answers = normalize_price_answers(payload.get("answers"), locale)
                 folder = input_dir / "answers"
@@ -496,7 +586,7 @@ class OciSandboxProvider:
                 report_text = report_path.read_text(encoding="utf-8")
                 # The upstream compiler's verdict can be positive when required inputs
                 # are missing. Never propagate that verdict as HSO readiness.
-                report_text = re.sub(r"(?m)^\\*\\*Verdict: .*?\\*\\*$",
+                report_text = re.sub(r"(?m)^\*\*Verdict: .*?\*\*$",
                     "**HSO status: UPSTREAM VERDICT UNTRUSTED; review the evidence gates below.**",
                     report_text, count=1)
                 result = {
