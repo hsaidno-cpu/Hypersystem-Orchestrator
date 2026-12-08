@@ -18,7 +18,8 @@
     "independent_verification",
     "host_native_acceptance",
     "execution_host_id",
-    "runner_image"
+    "runner_image",
+    "approval"
   ],
   "properties": {
     "receipt_version": {
@@ -137,6 +138,52 @@
     "runner_image": {
       "type": "string",
       "pattern": "^.+@sha256:[a-f0-9]{64}$"
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approved_by",
+        "hso_branch",
+        "hso_head_sha",
+        "hso_base_sha",
+        "ci_run_id",
+        "scope_digest",
+        "expires_at",
+        "nonce_sha256"
+      ],
+      "properties": {
+        "approved_by": {
+          "const": "GOV-01"
+        },
+        "hso_branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hso_head_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "hso_base_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "ci_run_id": {
+          "type": "integer"
+        },
+        "scope_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nonce_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
     }
   }
 }
