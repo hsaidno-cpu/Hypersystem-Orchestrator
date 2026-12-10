@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hso-asc-g1-reconciliation.schema.json",
+  "title": "ASC G1 Registry Reconciliation Report",
+  "description": "Evidence-labelled reconciliation of HSO plugin identities, HSAR component records, source lineage, version metadata, descriptor state, routes and runtime capabilities. It does not authorize invocation or state promotion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "reconciliation_id",
+    "gate",
+    "disposition",
+    "mode",
+    "generated_at",
+    "source_baseline",
+    "input_digests",
+    "summary",
+    "plugin_reconciliation",
+    "hsar_component_summary",
+    "descriptor_reconciliation",
+    "capability_reconciliation",
+    "route_reconciliation",
+    "blockers",
+    "warnings",
+    "promotion_invariants"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "reconciliation_id": {
+      "type": "string"
+    },
+    "gate": {
+      "const": "ASC-G1"
+    },
+    "disposition": {
+      "enum": [
+        "RECONCILED_WITH_BLOCKERS",
+        "INPUT_INTEGRITY_BLOCKED",
+        "SCHEMA_BLOCKED",
+        "RECONCILED_WITH_WARNINGS"
+      ]
+    },
+    "mode": {
+      "const": "READ_ONLY_RECONCILIATION"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_baseline": {
+      "type": "object"
+    },
+    "input_digests": {
+      "type": "object",
+      "minProperties": 8,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "summary": {
+      "type": "object"
+    },
+    "plugin_reconciliation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object"
+      }
+    },
+    "hsar_component_summary": {
+      "type": "object"
+    },
+    "descriptor_reconciliation": {
+      "type": "object"
+    },
+    "capability_reconciliation": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "route_reconciliation": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "scope",
+          "details"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "scope",
+          "details"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "promotion_invariants": {
+      "type": "object",
+      "required": [
+        "host_activation_promoted",
+        "invocation_promoted",
+        "capability_verified_promoted",
+        "approval_granted",
+        "repository_written",
+        "notion_written"
+      ],
+      "properties": {
+        "host_activation_promoted": {
+          "const": false
+        },
+        "invocation_promoted": {
+          "const": false
+        },
+        "capability_verified_promoted": {
+          "const": false
+        },
+        "approval_granted": {
+          "const": false
+        },
+        "repository_written": {
+          "const": false
+        },
+        "notion_written": {
+          "const": false
+        }
+      }
+    }
+  }
+}

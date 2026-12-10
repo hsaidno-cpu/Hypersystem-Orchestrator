@@ -2,9 +2,13 @@ name: Catalog and distribution validation
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feat/asc-g1-registry-reconciliation-20261207
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - feat/asc-coordination-v0.1.0-20261207
   workflow_dispatch:
     inputs:
       approve_single_billable_invocation:
@@ -72,6 +76,40 @@ jobs:
               "specialist_invocation_performed": False
           }, indent=2))
           PY
+      - name: Build and validate ASC-G1 source/identity/capability reconciliation
+        run: |
+          python tools/asc_g1_reconcile.py --output /tmp/hso-asc-g1-reconciliation.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/hso-asc-g1-reconciliation.json").read_text(encoding="utf-8"))
+          assert report["gate"] == "ASC-G1"
+          assert report["mode"] == "READ_ONLY_RECONCILIATION"
+          assert report["summary"]["hso_plugin_identities"] == 28
+          assert report["summary"]["hsar_component_records"] == 83
+          assert report["disposition"] == "RECONCILED_WITH_BLOCKERS"
+          assert report["summary"]["gate_acceptance"] == "BLOCKED_NOT_ACCEPTED"
+          assert report["blockers"]
+          assert all(value is False for value in report["promotion_invariants"].values())
+          assert all(item["host_activation"] == "NOT_VERIFIED"
+                     for item in report["capability_reconciliation"])
+          assert all(item["dispatch_authorized"] is False
+                     for item in report["route_reconciliation"])
+          print(json.dumps({
+              "reconciliation_id": report["reconciliation_id"],
+              "disposition": report["disposition"],
+              "hso_plugin_identities": report["summary"]["hso_plugin_identities"],
+              "hsar_component_records": report["summary"]["hsar_component_records"],
+              "hsar_identity_mapping_counts": report["summary"]["hsar_identity_mapping_counts"],
+              "descriptor_identity_disposition": report["summary"]["descriptor_identity_disposition"],
+              "registered_runtime_capabilities": report["summary"]["registered_runtime_capability_records"],
+              "route_capability_references_not_registered": report["summary"]["route_capability_references_not_registered"],
+              "blocker_count": report["summary"]["blocker_count"],
+              "warning_count": report["summary"]["warning_count"],
+              "host_activation_or_invocation_performed": False
+          }, indent=2))
+          PY
       - name: Run unit and resolver tests
         run: python -m unittest discover -s tests -v
       - name: Probe real sandbox capabilities
@@ -104,6 +142,7 @@ jobs:
           path: |
             /tmp/hso-capability-receipt.json
             /tmp/hso-asc-plan.json
+            /tmp/hso-asc-g1-reconciliation.json
             /tmp/hso-runtime-target
             /tmp/hso-runtime-ledger.sqlite
             /tmp/hso-runtime-audit.jsonl

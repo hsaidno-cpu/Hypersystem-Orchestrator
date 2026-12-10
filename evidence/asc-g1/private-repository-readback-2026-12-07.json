@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "ASC-G1-PRIVATE-REPOSITORY-READBACK-2026-12-07",
+  "snapshot_date": "2026-12-07",
+  "evidence_class": "GITHUB_REPOSITORY_METADATA_AND_EXACT_COMMIT_READBACK",
+  "limitation": "Repository metadata and commit object read-back prove repository visibility/default branch and existence of the named commit. They do not prove source/package byte parity, license/rights clearance, host indexing, invocation, or production readiness.",
+  "repositories": [
+    {
+      "repository_id": "executive-workday-orchestrator",
+      "full_name": "hsaidno-cpu/executive-workday-orchestrator",
+      "visibility": "private",
+      "default_branch": "main",
+      "exact_commit": "388e59d58a96096effb4999c019e92b3c38539ed",
+      "commit_message": "chore: mirror private EWO Plugin Creator source v0.1.0",
+      "committed_at": "2026-11-25T21:10:45Z",
+      "hsar_component_id": 17,
+      "hso_catalog_mapping": "NOT_RECONCILED_SOURCE_REPOSITORY_ID_MISSING_OR_PENDING",
+      "package_version_observed_in_hsar": "0.1.0",
+      "rights_status": "HOLD_IN_HSAR_REGISTRY",
+      "invocation_status": "NOT_RUN"
+    },
+    {
+      "repository_id": "vibe-coding-mentor",
+      "full_name": "hsaidno-cpu/vibe-coding-mentor",
+      "visibility": "private",
+      "default_branch": "main",
+      "exact_commit": "84214752bb298002b96f9ff1c60e16b7a09e99d7",
+      "commit_message": "fix(vcm): align validator phrase with master skill wording",
+      "committed_at": "2026-11-25T21:05:06Z",
+      "hsar_component_id": 32,
+      "hso_catalog_mapping": "PRIVATE_REPOSITORY_SOURCE_PRESENT_IN_CATALOG; CROSSWALK_TO_HSAR_COMPONENT",
+      "package_version_observed_in_hsar": "0.1.0",
+      "rights_status": "LICENSE_NOT_ASSESSED_IN_HSO_CATALOG",
+      "invocation_status": "NOT_RUN"
+    },
+    {
+      "repository_id": "multifunctional-fullstack-developer-orchestrator",
+      "full_name": "hsaidno-cpu/multifunctional-fullstack-developer-orchestrator",
+      "visibility": "private",
+      "default_branch": "main",
+      "exact_commit": "28aae5b621bb7aa70965e5aff5f9efb1817ebeb0",
+      "commit_message": "feat(source): import exact current Plugin Creator release with provenance",
+      "committed_at": "2026-11-30T13:59:37Z",
+      "hsar_component_id": 63,
+      "hso_catalog_mapping": "SOURCE_REPOSITORY_ID_MISSING_AND_CATALOG_SOURCE_STATE_STALE",
+      "package_version_observed_in_hsar": "0.1.0",
+      "rights_status": "PRIVATE_SOURCE; PACKAGE/REPOSITORY RIGHTS REVIEW STILL REQUIRED",
+      "invocation_status": "NOT_RUN"
+    }
+  ]
+}
