@@ -1,12 +1,12 @@
 # Founder Skill — Controlled HSO Adoption
 
 **Record:** FSK-ADP-001  
-**Status:** SOURCE_PINNED / NOTION_CONTENT_IMPORTED / ADAPTER_NOT_IMPLEMENTED / HOST_NOT_CONFIGURED  
+**Status:** SOURCE_PINNED / NOTION_CONTENT_IMPORTED / ADAPTER_IMPLEMENTED_IN_MAIN / RELIABILITY_CI_PASS / INDEPENDENT_ACCEPTANCE_PENDING / HOST_NOT_ACTIVATED  
 **Upstream:** https://github.com/Jakeschincariol/founder-skill  
 **Pinned commit:** `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d`  
 **License:** MIT  
 **Primary HSO domain owner:** GrowthForge Business OS (`growthforge-business-os`)  
-**HSO baseline:** `bab0665e817487f68274cb6dc93b15be6bef9440`
+**HSO baseline at 10 Dec 2026 checkpoint:** `1621d62eabb30678621def19203749d5aec64ba4`
 
 ## 1. Adoption decision
 
@@ -112,3 +112,49 @@ Imported means the instructions and supporting files are present in Notion. No a
 FSK-WP-05 is complete for the eleven Notion skill pages and their skill-directory support files. FSK-WP-02 reliability/security testing, FSK-WP-03 provider-neutral adapter and GrowthForge overlap reconciliation, FSK-WP-04 contract acceptance, and FSK-WP-06 host invocation/independent verification remain open. The upstream test suite has not been independently executed in this adoption pass.
 
 No main merge, release, deployment, credential provisioning, permission change, host activation, production invocation, or autonomy escalation has occurred.
+
+## 9. 10 December 2026 — merged implementation and runtime acceptance checkpoint
+
+This section supersedes earlier status statements in this document when they say the adapter is not implemented or that PR #107 is open. Earlier sections remain historical checkpoints.
+
+### 9.1 HSO adapter merge and reliability evidence
+
+HSO PR [#107](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/pull/107) was merged to `main` on 10 December 2026 at 03:24:09 UTC. Merge commit: `0d370eebd123fdd86fe5fbcbe64237db6af38a69`. The implementation was tested at PR head `f473f7cdaf26bc0de1bb637da4cee70a8d8602b8` before the subsequent documentation-only commits.
+
+Exact-head [Catalog/Distribution Validation run #709](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/47980815226) passed:
+- HSO unit, resolver, adapter and contract-schema suite: 302/302.
+- Exact pinned Founder Skill submodule verification: PASS.
+- Upstream Founder Skill test modules: 29/29.
+- Sandbox, audit, retry/recovery and receipt-preservation steps in that HSO workflow: PASS.
+
+This is reliability CI evidence for the tested adapter and pinned source. It is not independent security acceptance or host invocation.
+
+### 9.2 WP-02 and WP-04 acceptance status
+
+- WP-02 reliability tests: PASS. Security acceptance remains pending because the public-review prompt-injection concern (upstream Issue #20) has not been independently reproduced/adversarially tested against the final host, the reproducible archive SHA-256 is not recorded, and no independent security reviewer has accepted the scope.
+- HSMART PR [#43](https://github.com/hsaidno-cpu/HSMART/pull/43) remains OPEN / DRAFT at head `651eba699da8779a524b06b03d001335229697a6`.
+- Latest HSMART [Specification Validation run #170](https://github.com/hsaidno-cpu/HSMART/actions/runs/47980595809) passed on Ubuntu 24.04, macOS 15 and Windows 2025: 70 passed, 3 skipped, 1 warning.
+- HSMART [AI Reviewer Evidence run #123](https://github.com/hsaidno-cpu/HSMART/actions/runs/47980595775) failed because `docs/reviews/PR-43-AI-ASSURANCE.json` is missing. No GitHub review is recorded for PR #43. The implementation author cannot supply their own independent acceptance.
+
+### 9.3 Host and OCI status
+
+HSO host/evaluator PR [#89](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/pull/89) merged on 10 December 2026 into the integration branch `feat/hyper-orchestrator-hsar-forensic-spearhead-20261203`, not `main`. Its associated Vercel Preview host/evaluator deployments report build state READY, but read-only `/api/healthz` requests to both services returned HTTP 500. Vercel runtime/build-log APIs returned 403, so the underlying runtime error could not be read back. The host manifest contains six Hyper-Orchestrator forensic skill documents, not the eleven Founder Skill capabilities. Its receipt mode is context dispatch, not semantic execution.
+
+OCI Cloud Pilot PR [#81](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/pull/81) merged to main at `16311f5ab7faf3a7ecc05ce089fc3cd3fd446a73`, but is design-only. No OCI tenancy/account, VM, VCN, credentials, quota/capacity report, image OCID, OpenTofu apply, or deployed OCI host exists.
+
+### 9.4 HACP dependency and activation boundary
+
+The HSO main HACP Implementation Roadmap remains PROPOSED / NOT-IMPLEMENTED:
+- F0 P0.1 baseline/integration acceptance: BLOCKED.
+- P0.2 canonical HACP contract freeze: NOT STARTED.
+- P0.3 PostgreSQL 16 Action Ledger, transactional inbox/outbox, idempotency and leases/fencing: NOT STARTED.
+- P0.4 policy/approval service and durable nonce consumption: NOT STARTED.
+- P0.5 verified non-production execution/receipt/read-back slice: NOT STARTED.
+
+The physical PostgreSQL 16 target is not selected or provisioned. No canonical HACP verifier or Action Ledger endpoint currently exists to connect to the Founder Skill adapter.
+
+### 9.5 WP-06 disposition
+
+**BLOCKED / NOT ACTIVATED.** No Founder Skill host-native invocation, signed execution receipt, HACP ledger write-back, target artifact read-back, or independent runtime acceptance has been observed. No OCI resource, deployment, credential, permission or autonomy change was performed in this checkpoint.
+
+The adapter is implemented in HSO main, but it remains non-callable until a named OCI host and immutable image are provisioned, HACP P0.2–P0.5 prerequisites are accepted, an exact-scope GOV-01 approval is validated, and host-native invocation plus independent read-back are proven.
