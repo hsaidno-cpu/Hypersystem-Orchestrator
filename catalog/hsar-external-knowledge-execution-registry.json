@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "HSAR-EXTKNOW-EXEC-REGISTRY-001",
+  "status": "EMPTY_BY_DESIGN",
+  "entries": [],
+  "admission_policy": {
+    "default_decision": "DENY",
+    "require_technical_validation": "VERIFIED",
+    "require_resource_rights": "CLEARED",
+    "require_security_review": "PASSED",
+    "require_runtime_test": "PASSED",
+    "require_action_contract": true,
+    "require_source_digest_binding": true,
+    "require_scoped_human_approval": true,
+    "require_audit_receipt": true,
+    "automatic_promotion": false,
+    "pipeline_may_grant_execution": false
+  }
+}

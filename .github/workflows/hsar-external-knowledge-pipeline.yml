@@ -1,0 +1,104 @@
+name: HSAR external technical knowledge pipeline
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "catalog/hsar-external-knowledge-*"
+      - "contracts/hsar-external-knowledge-*"
+      - "tools/hsar_external_knowledge_pipeline.py"
+      - "tests/test_hsar_external_knowledge_pipeline.py"
+      - "tests/fixtures/tbsk-readme-fixture.md"
+      - "docs/hsar/HSAR-EXTERNAL-TECHNICAL-KNOWLEDGE-PIPELINE.md"
+      - ".github/workflows/hsar-external-knowledge-pipeline.yml"
+  workflow_dispatch:
+    inputs:
+      run_live_ingestion:
+        description: "Fetch the exact pinned public source and produce pilot evidence."
+        required: true
+        type: boolean
+        default: false
+      verify_priority_resources:
+        description: "Check current GitHub metadata for the ten pinned priority resources."
+        required: true
+        type: boolean
+        default: true
+      check_external_links:
+        description: "Run HEAD-only public URL checks."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hsar-external-knowledge-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  contract-tests:
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deterministic parser, data-quality, governance and evidence tests
+        run: python -m unittest tests.test_hsar_external_knowledge_pipeline -v
+      - name: Run fixture-only pipeline
+        run: |
+          python tools/hsar_external_knowledge_pipeline.py \
+            --readme tests/fixtures/tbsk-readme-fixture.md \
+            --out "$RUNNER_TEMP/hsar-external-knowledge-fixture"
+      - name: Preserve fixture receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsar-external-knowledge-fixture-${{ github.run_id }}
+          path: ${{ runner.temp }}/hsar-external-knowledge-fixture/
+          if-no-files-found: error
+          retention-days: 7
+
+  live-pilot:
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'hsaidno-cpu' && inputs.run_live_ingestion == true) }}
+    needs: [contract-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the reviewed pipeline revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact-pinned source ingestion
+        shell: bash
+        run: |
+          ARGS=(--live --out "$RUNNER_TEMP/hsar-external-knowledge-live")
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" || "${{ inputs.verify_priority_resources }}" == "true" ]]; then
+            ARGS+=(--verify-priority)
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "${{ inputs.check_external_links }}" == "true" ]]; then
+            ARGS+=(--check-links --link-limit 1200)
+          fi
+          python tools/hsar_external_knowledge_pipeline.py "${ARGS[@]}"
+      - name: Upload live pilot receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsar-external-knowledge-live-${{ github.run_id }}
+          path: ${{ runner.temp }}/hsar-external-knowledge-live/
+          if-no-files-found: warn
+          retention-days: 30
