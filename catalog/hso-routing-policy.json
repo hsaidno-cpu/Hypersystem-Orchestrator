@@ -115,6 +115,16 @@
       ],
       "decision_rationale": "Single primary owner for fullstack software, IT/platform, cloud/reliability/security and AI engineering. Declarative route only: package is USER/PRIVATE, there is no authenticated HSO host adapter or invocation receipt, and this exact capability is intentionally absent from hso-runtime-capabilities.json. HSO must return BLOCKED_CAPABILITY until host indexing, auth scope, exact-version invocation and a host-native receipt are verified. Delegate distinct artifacts to SDO, SKILL ANALYZER, A.S.F.R.E.E, Evaluator Team or HSAR Data Analytics."
     },
+    "plugin.logo_analysis": {
+      "rule_id": "ROUTE-PLUGIN-LOGO-001",
+      "primary_owner": "logo-analyzer",
+      "supporting_specialists": [],
+      "action_id": "plugin.skill.invoke.logo-analyzer",
+      "required_capabilities": [
+        "plugin.skill.invoke.logo-analyzer"
+      ],
+      "decision_rationale": "Logo Analyzer is the single primary owner for logo-specific visual, semiotic, geometric/golden-ratio, bounded similarity and brand-fit analysis. General methods may be supplied by SKILL ANALYZER and a separate independent judgement may be requested from Evaluator Team, but neither replaces the logo-domain owner. This route is declarative only: the USER/PRIVATE package has no registered authenticated host adapter or invocation capability. HSO must return BLOCKED_CAPABILITY until host indexing, scope-bound authorization, exact-version invocation and a host-native receipt are verified."
+    },
     "security.external_assessment": {
       "rule_id": "ROUTE-SECURITY-EXTERNAL-001",
       "primary_owner": "external-security-research-orchestrator",

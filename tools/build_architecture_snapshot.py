@@ -13,7 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER_REPO = "hsaidno-cpu/Hypersystem-Orchestrator"
-DEFAULT_SOURCE_COMMIT = "2ac810a5d91f471d350d31d7bb33c86b4b2962f0"
+DEFAULT_SOURCE_COMMIT = "790d71c08a99bf850e1cd481f49ff305817f3fc9"
 
 def read_json(root: Path, relative: str) -> dict[str, Any]:
     path = root / relative
@@ -86,6 +86,7 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
         node_id: str, label: str, kind: str, level: int, parent_id: str | None,
         position: dict[str, float], summary: str, source_state: str,
         source_ref: str | None, attributes: dict[str, Any] | None = None,
+        evidence_ref: str | None = None,
     ) -> None:
         if node_id in node_ids:
             raise ValueError(f"Duplicate generated node id: {node_id}")
@@ -100,7 +101,7 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
             "status": "UNKNOWN",
             "summary": summary,
             "source": {"state": source_state, "ref": source_ref},
-            "evidence_ref": None,
+            "evidence_ref": evidence_ref,
             "attributes": attributes or {},
         })
 
@@ -164,14 +165,23 @@ def build_graph(root: Path = ROOT, source_commit: str = DEFAULT_SOURCE_COMMIT) -
             "distribution_status": dist.get("distribution_status"),
             "source_version": dist.get("source_version"),
             "platform_package_version": dist.get("platform_package_version"),
+            "platform_current_release_id": plugin.get("platform_current_release_id"),
+            "platform_scope": plugin.get("platform_scope"),
+            "platform_discoverability": plugin.get("platform_discoverability"),
             "dependency_metadata_status": dependency_status,
             "hard_dependency_count": dependency_count,
         }
+        plugin_creator_id = plugin.get("plugin_creator_id")
+        package_evidence_ref = (
+            f"https://chatgpt.com/plugins/{plugin_creator_id}"
+            if isinstance(plugin_creator_id, str) and plugin_creator_id
+            else None
+        )
         add_node(
             key, plugin.get("display_name") or key, "PLUGIN", 2, "plugin-portfolio",
             grid_position(-24, 0, index, 6, 6, 2, len(plugins)),
             (plugin.get("purpose") or "Plugin identity from the parent registry.")[:320],
-            state, source_ref, attributes,
+            state, source_ref, attributes, package_evidence_ref,
         )
         add_edge(
             f"contains-plugin-{key}", "plugin-portfolio", key, "CONTAINS",
