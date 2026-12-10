@@ -1,0 +1,12 @@
+[package]
+name = "hso-rust-foundation"
+version = "0.1.0"
+description = "Non-authoritative R0 Rust foundation for the HSO systems and verification stack."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository = "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator"
+publish = false
+
+[lints]
+workspace = true
