@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hsmart.local/contracts/founder-skill/invocation.schema.json",
+  "title": "HSO Founder Skill Invocation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "action_id",
+    "run_id",
+    "skill_id",
+    "executor_id",
+    "source_commit",
+    "number_locale",
+    "currency",
+    "input",
+    "approval_receipt"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "HSO-FSK-INVOCATION/1.0.0"
+    },
+    "action_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "skill_id": {
+      "type": "string",
+      "enum": [
+        "founder-board",
+        "founder-competitors",
+        "founder-consumer",
+        "founder-pricing",
+        "founder-offer",
+        "founder-cfo",
+        "founder-marketing",
+        "founder-brand",
+        "founder-ops",
+        "founder-launch",
+        "founder-plan"
+      ]
+    },
+    "executor_id": {
+      "type": "string",
+      "enum": [
+        "unit-economics",
+        "consumer-panel",
+        "van-westendorp",
+        "business-plan-compiler"
+      ]
+    },
+    "source_commit": {
+      "const": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"
+    },
+    "number_locale": {
+      "enum": [
+        "id-ID",
+        "en-US"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "input": {
+      "type": "object"
+    },
+    "evidence_class": {
+      "enum": [
+        "USER_SUPPLIED",
+        "SOURCE_BACKED",
+        "ESTIMATED",
+        "SIMULATED",
+        "OBSERVED_CUSTOMER_EVIDENCE"
+      ]
+    },
+    "approval_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "target_repository",
+        "target_path",
+        "target_executor",
+        "source_commit_sha",
+        "hso_branch",
+        "hso_head_sha",
+        "hso_base_sha",
+        "scope_digest",
+        "ci_evidence",
+        "expires_at",
+        "nonce",
+        "approved_by",
+        "runner_image",
+        "execution_host_id",
+        "skill_id"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_repository": {
+          "const": "hsaidno-cpu/Hypersystem-Orchestrator"
+        },
+        "target_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_executor": {
+          "enum": [
+            "unit-economics",
+            "consumer-panel",
+            "van-westendorp",
+            "business-plan-compiler"
+          ]
+        },
+        "source_commit_sha": {
+          "const": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"
+        },
+        "hso_branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hso_head_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "hso_base_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "scope_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ci_evidence": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "conclusion",
+            "head_sha"
+          ],
+          "properties": {
+            "run_id": {
+              "type": "integer"
+            },
+            "conclusion": {
+              "const": "success"
+            },
+            "head_sha": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          }
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 16
+        },
+        "approved_by": {
+          "const": "GOV-01"
+        },
+        "runner_image": {
+          "type": "string",
+          "pattern": "^.+@sha256:[a-f0-9]{64}$"
+        },
+        "execution_host_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skill_id": {
+          "enum": [
+            "founder-cfo",
+            "founder-consumer",
+            "founder-pricing",
+            "founder-plan"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "founder-cfo"
+          }
+        },
+        "required": [
+          "skill_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "executor_id": {
+            "const": "unit-economics"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "founder-consumer"
+          }
+        },
+        "required": [
+          "skill_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "executor_id": {
+            "const": "consumer-panel"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "founder-pricing"
+          }
+        },
+        "required": [
+          "skill_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "executor_id": {
+            "const": "van-westendorp"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "founder-plan"
+          }
+        },
+        "required": [
+          "skill_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "executor_id": {
+            "const": "business-plan-compiler"
+          }
+        }
+      }
+    }
+  ]
+}

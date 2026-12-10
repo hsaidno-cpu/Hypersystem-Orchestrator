@@ -1,0 +1,128 @@
+{
+  "schema_version": "HSO-EXTERNAL-METHODOLOGY-ADAPTER/1.0.0",
+  "adapter_id": "growthforge-founder-skill-methodology-source",
+  "status": "ADAPTER_IMPLEMENTED_IN_FEATURE_BRANCH_NOT_ACTIVATED",
+  "ownership": {
+    "primary_hso_owner": "growthforge-business-os",
+    "create_new_top_level_business_orchestrator": false,
+    "growthforge_remains_primary_owner": true,
+    "founder_skill_is_canonical_growthforge_source": false,
+    "upstream_files_immutable_from_parent_adapter": true
+  },
+  "source": {
+    "repository": "Jakeschincariol/founder-skill",
+    "url": "https://github.com/Jakeschincariol/founder-skill",
+    "branch": "main",
+    "commit_sha": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+    "package_version": "1.0.0",
+    "license": "MIT",
+    "submodule_path": "plugins/founder-skill"
+  },
+  "capability_inventory": [
+    "founder-board",
+    "founder-competitors",
+    "founder-consumer",
+    "founder-pricing",
+    "founder-offer",
+    "founder-cfo",
+    "founder-marketing",
+    "founder-brand",
+    "founder-ops",
+    "founder-launch",
+    "founder-plan"
+  ],
+  "executors": [
+    "skills/founder-cfo/unit_economics.py",
+    "skills/founder-consumer/panel.py",
+    "skills/founder-pricing/van_westendorp.py",
+    "skills/founder-plan/compile.py"
+  ],
+  "interfaces": {
+    "upstream_skill_format": "Claude Code plugin skills",
+    "python_runtime_requirement": "Python 3.8+ according to upstream README",
+    "python_dependencies": "Python standard library only according to upstream README",
+    "hso_cli": "NOT_IMPLEMENTED",
+    "mcp": "NOT_IMPLEMENTED",
+    "http_api": "NOT_IMPLEMENTED",
+    "host_skill_invocation": "NOT_CONFIGURED",
+    "provider_neutral_contract": "IMPLEMENTED",
+    "provider_interface": "SandboxProvider",
+    "current_execution_backend": "OciSandboxProvider",
+    "OCI_runner_image": "NOT_CONFIGURED_REQUIRES_SHA256_DIGEST",
+    "approval_verifier": "HACP_SCOPE_BOUND_GOV01_CALLBACK_REQUIRED_NOT_CONNECTED",
+    "durable_action_ledger_writeback": "NOT_CONNECTED"
+  },
+  "evidence_contract": {
+    "synthetic_buyer_panel": "SIMULATED",
+    "deterministic_executor_result": "COMPUTED",
+    "retrieved_competitor_fact": "SOURCE_BACKED",
+    "founder_assumption": "USER_SUPPLIED_OR_ESTIMATED",
+    "real_customer_experiment": "OBSERVED_CUSTOMER_EVIDENCE_OR_REAL_WORLD_EXPERIMENT",
+    "unknown": "UNKNOWN_NOT_INFERRED"
+  },
+  "activation": {
+    "active": false,
+    "host_indexing": "NOT_CONFIGURED",
+    "live_invocation": "NOT_RUN",
+    "independent_acceptance": "NOT_RUN",
+    "production_ready": false,
+    "approval_verifier": "NOT_CONNECTED",
+    "runner_image_digest": "NOT_CONFIGURED",
+    "named_host": "NOT_SELECTED",
+    "target_readback": "NOT_RUN"
+  },
+  "blockers": [
+    "Upstream Python test modules have not yet been independently executed against the pinned submodule tree.",
+    "The HSO adapter is implemented on the feature branch; exact-head CI and independent security acceptance remain pending.",
+    "No digest-pinned OCI runner image or named execution host is configured.",
+    "HACP approval-verifier and durable Action Ledger/Event Manager receipt write-back are not connected.",
+    "The eleven non-Python skill instruction routes require host indexing and host-native invocation.",
+    "No target read-back or independent runtime acceptance evidence exists."
+  ],
+  "governance": {
+    "human_approver": "GOV-01",
+    "autonomous_merge": false,
+    "autonomous_deployment": false,
+    "autonomous_credential_provisioning": false,
+    "runtime_activation_requires_separate_approval": true
+  },
+  "execution_contract": {
+    "allowed_executors": [
+      "unit-economics",
+      "consumer-panel",
+      "van-westendorp",
+      "business-plan-compiler"
+    ],
+    "source_commit_enforced": true,
+    "number_locale_required": [
+      "id-ID",
+      "en-US"
+    ],
+    "currency_required_for_finance": true,
+    "consumer_panel_workspace": "EPHEMERAL_UNIQUE_RUN",
+    "real_customer_ingestion_in_pricing_v1": "PROHIBITED_SEPARATE_HSMART_EVIDENCE_CHANNEL_REQUIRED",
+    "compiler_verdict": "UNTRUSTED_REPLACED",
+    "oci_network": "NONE",
+    "oci_source_and_input_mounts": "READ_ONLY",
+    "oci_root_filesystem": "READ_ONLY",
+    "host_python_fallback": false,
+    "scope_bound_approval": "HACP_VERIFIER_REQUIRED_GOV01",
+    "approval_scope_bound_fields": [
+      "action_id",
+      "hso_repository",
+      "hso_branch",
+      "hso_head_sha",
+      "hso_base_sha",
+      "ci_evidence_head_sha",
+      "source_commit_sha",
+      "executor_path",
+      "input_digest",
+      "runner_image_digest",
+      "execution_host_id",
+      "expiry",
+      "nonce",
+      "approved_by_GOV-01"
+    ],
+    "source_worktree_must_be_clean": true
+  }
+}

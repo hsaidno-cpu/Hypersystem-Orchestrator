@@ -21,7 +21,12 @@ class CatalogValidationTests(unittest.TestCase):
         catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
         snapshots = json.loads((ROOT / "catalog" / "instruction-snapshots.json").read_text(encoding="utf-8"))
         self.assertIn(f"PASS: {len(catalog['plugins'])} unique plugin identities", result.stdout)
-        self.assertIn("PASS: 5 declared and pinned source submodules", result.stdout)
+        repositories = json.loads((ROOT / "catalog" / "repositories.json").read_text(encoding="utf-8"))
+        expected_source_pins = sum(
+            1 for item in repositories["repositories"]
+            if item.get("status") in {"integrated_submodule", "integrated_submodule_private"}
+        )
+        self.assertIn(f"PASS: {expected_source_pins} declared and pinned source submodules", result.stdout)
         self.assertIn(f"PASS: {snapshots['total_skill_records']} indexed skill instruction records", result.stdout)
 
     def test_private_submodule_is_declared(self):

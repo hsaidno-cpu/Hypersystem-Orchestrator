@@ -39,6 +39,23 @@ jobs:
         run: python tools/plan_hso_workflow.py examples/hso-workflow-plan.example.json --output /tmp/hso-workflow-plan.json
       - name: Run unit and resolver tests
         run: python -m unittest discover -s tests -v
+      - name: Initialize the exact pinned Founder Skill submodule
+        run: |
+          git submodule update --init plugins/founder-skill
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+
+          path = Path("plugins/founder-skill")
+          actual = subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+          expected = "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"
+          if actual != expected:
+              raise SystemExit(f"Founder Skill source pin mismatch: {actual} != {expected}")
+          print(f"PASS: Founder Skill submodule pinned to {actual}")
+          PY
+      - name: Run upstream Founder Skill test suite at the pinned commit
+        working-directory: plugins/founder-skill
+        run: python -m unittest discover -s tests -v
       - name: Probe real sandbox capabilities
         run: python tools/hso_super_orchestrator.py discover --output /tmp/hso-capability-receipt.json
       - name: Execute dependency-ordered sandbox workflow

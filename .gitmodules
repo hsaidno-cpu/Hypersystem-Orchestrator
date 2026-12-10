@@ -14,3 +14,6 @@
 	path = plugins/skill-developer-orchestrator
 	url = https://github.com/promkespkmbinuang-coder/SPDO.git
 
+[submodule "plugins/founder-skill"]
+	path = plugins/founder-skill
+	url = https://github.com/Jakeschincariol/founder-skill.git

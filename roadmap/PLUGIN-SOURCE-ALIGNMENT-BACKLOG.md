@@ -151,3 +151,27 @@ Review submodule updates through PRs, changelogs, immutable SHAs and compatibili
 ## Global completion rule
 
 A task is complete only when the source or snapshot, catalog, version/commit provenance, ownership boundary, validation evidence and Notion record agree. A roadmap row marked PLANNED or BLOCKED is not complete merely because its plan exists.
+
+
+### FSK-ADP-001 — Pin Founder Skill as an external methodology source for GrowthForge
+**Status:** IN_PROGRESS  
+**Source:** [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill)  
+**Pinned source commit:** `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d`  
+**License:** MIT (retain upstream copyright/license notice)  
+**HSO submodule:** `plugins/founder-skill`
+
+The upstream repository contains eleven Claude skills, four Python executors, examples and five test modules. It is adopted as a methodology source and candidate extension for the existing GrowthForge Business OS. It is **not** registered as a second top-level Business OS and is **not** the canonical Git source for the current GrowthForge package.
+
+**Known source concerns:** Issue #1 reports missing-cost defaults, buyer-panel answer reuse after re-test, decimal-comma parsing and a missing `--quick` option. Issue #20 reports a possible prompt-injection exposure through public review content and additional script bug classes; this security report has not been independently reproduced here. PRs #13, #16 and #18 are open upstream proposals and are not part of the pinned main source.
+
+**Acceptance**
+- Exact upstream commit, 30-file inventory, MIT notice and submodule gitlink agree.
+- Existing GrowthForge responsibility ownership remains singular; no new top-level business orchestrator is introduced.
+- Each source skill is mapped to an existing GrowthForge capability or a non-overlapping specialist role.
+- Synthetic buyer simulation, computed financial results, estimates, source-backed facts and real customer experiments have distinct evidence labels.
+- Deterministic executors pass independent regression tests, including known negative cases, before they become eligible for execution.
+- Public review/web content is treated as untrusted data and cannot inject instructions into HSO agent execution.
+- Host indexing/callability remains blocked until a provider-neutral interface, negative tests, target read-back and independent host evidence exist.
+- Notion's eleven skill rows remain `Needs Review` until supporting-file import and source parity are actually complete.
+
+**Non-activation rule:** source pinning and documentation do not authorize host installation, runtime invocation, release, deployment, or capability promotion.

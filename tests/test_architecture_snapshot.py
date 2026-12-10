@@ -27,7 +27,12 @@ class ArchitectureSnapshotTests(unittest.TestCase):
             if node["id"].startswith("contract-int-")
         ]
         self.assertEqual(len(plugin_nodes), 28)
-        self.assertEqual(len(repository_nodes), 11)
+        repositories_doc = json.loads((ROOT / "catalog/repositories.json").read_text(encoding="utf-8"))
+        external_repository_count = sum(
+            1 for repository in repositories_doc["repositories"]
+            if repository.get("role") != "central_ecosystem_repository"
+        )
+        self.assertEqual(len(repository_nodes), external_repository_count)
         self.assertEqual(len(integration_nodes), 15)
 
     def test_registry_evidence_uses_a_commit_that_contains_the_registry_records(self) -> None:
