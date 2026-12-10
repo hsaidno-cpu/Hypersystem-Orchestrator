@@ -1,0 +1,90 @@
+name: HSMART-HSO decision reconciliation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/governance/decision-registry.json"
+      - "contracts/decision-registry.schema.json"
+      - "tools/reconcile_decision_registry.py"
+      - "tests/test_decision_reconciliation.py"
+      - ".github/workflows/reconcile-decisions.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/governance/decision-registry.json"
+      - "contracts/decision-registry.schema.json"
+      - "tools/reconcile_decision_registry.py"
+      - "tests/test_decision_reconciliation.py"
+      - ".github/workflows/reconcile-decisions.yml"
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: decision-reconciliation
+  cancel-in-progress: true
+
+jobs:
+  reconcile:
+    name: Reconcile HSMART and HSO decision sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact HSO revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned JSON Schema test dependencies
+        run: python -m pip install -r requirements-test.txt
+
+      - name: Check out public HSMART main as read-only source
+        env:
+          HSMART_REF: main
+        run: |
+          git clone --no-tags --depth 1 --branch "$HSMART_REF" \
+            https://github.com/hsaidno-cpu/HSMART.git "$RUNNER_TEMP/HSMART"
+          git -C "$RUNNER_TEMP/HSMART" rev-parse HEAD
+          git -C "$RUNNER_TEMP/HSMART" status --short
+
+      - name: Validate registry contract
+        run: python -m unittest discover -s tests -p 'test_decision_reconciliation.py' -v
+
+      - name: Reconcile immutable source snapshots
+        id: reconcile
+        run: |
+          set +e
+          python tools/reconcile_decision_registry.py \
+            --hsmart-root "$RUNNER_TEMP/HSMART" \
+            --hso-root "$GITHUB_WORKSPACE" \
+            --report-dir "reports/decision-reconciliation"
+          status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          if [ -f "reports/decision-reconciliation/decision-reconciliation.md" ]; then
+            cat "reports/decision-reconciliation/decision-reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
+
+      - name: Preserve exact-source reconciliation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hso-decision-reconciliation
+          path: reports/decision-reconciliation/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Enforce reconciliation gate
+        if: steps.reconcile.outputs.exit_code != '0'
+        run: |
+          echo "Decision sources do not reconcile. Review the report artifact and resolve source drift through a governed PR."
+          exit 1

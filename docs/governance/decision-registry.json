@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "HSO-GOVERNANCE-DECISION-REGISTRY",
+  "registry_version": "0.1.0",
+  "purpose": "Cross-ecosystem index and source-reconciliation contract for HSMART architectural ADRs and HSO governance decisions.",
+  "authority": {
+    "hsmart": "HSMART repository is canonical for HSMART ADR content and approval evidence.",
+    "hso": "HSO control-plane governance records remain governed by HSO decision authority. This first HSO JSON contains traceable snapshots of four existing Notion records, not new decisions.",
+    "registry_role": "Versioned cross-system index. It is not a new approval authority.",
+    "notion": "Notion databases are operational review surfaces. They do not override source revisions or manufacture approval."
+  },
+  "sources": {
+    "hsmart": {
+      "repository": "https://github.com/hsaidno-cpu/HSMART",
+      "decision_index_path": "docs/architecture/DECISION-LOG.md",
+      "adr_011_detail_path": "docs/architecture/adr/ADR-011-implementation-stack-and-infrastructure.md"
+    },
+    "hso": {
+      "repository": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator",
+      "registry_path": "docs/governance/decision-registry.json",
+      "notion_adr_data_source_url": "collection://42299868-397f-816f-8fad-000bbef96bbe",
+      "notion_outcome_data_source_url": "collection://42a99868-397f-8125-af35-000b711cc5ee",
+      "notion_dispute_data_source_url": "collection://42a99868-397f-81e0-bbb7-000b097c8087",
+      "notion_reconciliation_data_source_url": "collection://42a99868-397f-8101-ae43-000badfa76ea"
+    }
+  },
+  "hsmart_architectural_decisions": [
+    {
+      "adr_id": "ADR-001",
+      "title": "Modular monolith first; extract services by evidence",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-002",
+      "title": "Logical separation of Control, Execution, and Data Planes",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-003",
+      "title": "Canonical Universal Capability Manifest",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-004",
+      "title": "MCP-native with REST/SDK interoperability",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-005",
+      "title": "Hybrid managed-cloud and self-hosted runtime",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-006",
+      "title": "Risk-adaptive desired/observed-state synchronization",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-007",
+      "title": "Zero Trust and workload identity",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-008",
+      "title": "Tenant isolation and domain-owned data",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG.md summary",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-009",
+      "title": "Governed multi-publisher marketplace",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-010",
+      "title": "Immutable release artifacts and provenance",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
+    },
+    {
+      "adr_id": "ADR-011",
+      "title": "MVP application stack and infrastructure direction",
+      "expected_status": "ACCEPTED",
+      "status_authority": "HSMART_ADR_DETAIL_AND_GOV01_APPROVAL_RECORD",
+      "source_path": "docs/architecture/adr/ADR-011-implementation-stack-and-infrastructure.md",
+      "source_version": "1.2.0",
+      "approval_record_id": "HSMART-GOV-DEC-2026-11-22-002",
+      "approval_date": "2026-11-22",
+      "approval_authority": "GOV-01",
+      "acceptance_scope": "Internal KM1 application-stack baseline only; provider/procurement choices, KM1 exit acceptance, production readiness and spending remain separate gates."
+    }
+  ],
+  "hso_governance_decisions": [
+    {
+      "record_id": "HSO-DC-0001",
+      "title": "Adopt split system-of-record: GitHub engineering truth, Notion project control, PRE roadmap governance",
+      "decision_status": "ACCEPTED",
+      "decision_type": "Architecture",
+      "decision_date": "2026-11-24",
+      "owner": "Human decision owner",
+      "source_kind": "NOTION_DECISION_LOG_SNAPSHOT",
+      "notion_page_url": "https://app.notion.com/p/42299868397f813c8356f81951f7213d",
+      "rationale_summary": "Separates engineering facts, project-control metadata and roadmap decision logic. GitHub is canonical for source and CI; Notion hosts project-control registers; PRE governs R0-R9 lifecycle."
+    },
+    {
+      "record_id": "HSO-DC-0002",
+      "title": "Keep Ponytail Engineering System as a separate sub-roadmap linked to HSO",
+      "decision_status": "ACCEPTED",
+      "decision_type": "Scope",
+      "decision_date": "2026-11-24",
+      "owner": "Human decision owner",
+      "source_kind": "NOTION_DECISION_LOG_SNAPSHOT",
+      "notion_page_url": "https://app.notion.com/p/42299868397f81d6ababdc4f574a0dc1",
+      "rationale_summary": "Preserves specialist ownership and detail while HSO tracks parent-level integration outcomes and cross-project dependencies."
+    },
+    {
+      "record_id": "HSO-DC-0003",
+      "title": "Clarify whether PR #13's live Remote MCP P0 pilot gates all HSO P1 control-plane work",
+      "decision_status": "PROPOSED",
+      "decision_type": "Scope",
+      "decision_date": null,
+      "owner": "Human decision owner",
+      "source_kind": "NOTION_DECISION_LOG_SNAPSHOT",
+      "notion_page_url": "https://app.notion.com/p/42299868397f812d9ee8ff018e201077",
+      "rationale_summary": "P0 acceptance evidence was incomplete; the scope boundary remained explicitly undecided and no P1 gate was activated."
+    },
+    {
+      "record_id": "HSO-DC-0004",
+      "title": "HSO GOV-01-only human approval and bypass control",
+      "decision_status": "ACCEPTED",
+      "decision_type": "Security & Permission",
+      "decision_date": "2026-11-24",
+      "owner": "Human decision owner",
+      "source_kind": "NOTION_DECISION_LOG_SNAPSHOT",
+      "notion_page_url": "https://app.notion.com/p/42299868397f81399411eea0d5179df7",
+      "rationale_summary": "GOV-01 is the sole human decision authority. AI technical/security evidence supports but cannot approve; decisions bind to exact head SHA. Bypass residual risks remain explicit."
+    }
+  ],
+  "identifier_contract": {
+    "TERM_ID": "Canonical SDGDS terminology key.",
+    "ADR_ID": "Stable HSMART architectural decision identity.",
+    "RESULT_ID": "Stable decision outcome identity.",
+    "DISPUTE_ID": "Stable internal dispute case identity.",
+    "ACTION_ID": "HACP-controlled execution/action identity.",
+    "EVIDENCE_ID": "Immutable or versioned evidence reference.",
+    "RECONCILIATION_ID": "One exact-source reconciliation run identifier."
+  },
+  "reconciliation_policy": {
+    "statuses": [
+      "MATCH",
+      "DRIFT",
+      "CONFLICT",
+      "MISSING_SOURCE",
+      "BLOCKED",
+      "FAILED"
+    ],
+    "fail_closed": true,
+    "approval_mutation_allowed": false,
+    "automatic_conflict_resolution_allowed": false,
+    "unknown_or_missing_evidence_is_not_promoted_to_accepted": true
+  }
+}
