@@ -1,0 +1,40 @@
+name: OCI Cloud Pilot IaC
+
+on:
+  pull_request:
+    paths:
+      - "infrastructure/cloud-pilot/**"
+      - ".github/workflows/oci-cloud-pilot-iac.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oci-cloud-pilot-iac-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: OpenTofu format and provider validation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infrastructure/cloud-pilot/oci
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install OpenTofu
+        uses: opentofu/setup-opentofu@v2.0.2
+        with:
+          tofu_version: 1.13.11
+          tofu_wrapper: false
+
+      - name: Check formatting
+        run: tofu fmt -check -recursive
+
+      - name: Initialize providers without backend
+        run: tofu init -backend=false -input=false
+
+      - name: Validate module
+        run: tofu validate -no-color
