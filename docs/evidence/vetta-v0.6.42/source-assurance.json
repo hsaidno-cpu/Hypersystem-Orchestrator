@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "VETTA-WP01-SOURCE-ASSURANCE-20261207",
+  "assessment_status": "PARTIAL",
+  "assessment_date": "2026-12-07",
+  "exact_source": {
+    "repository": "openvetta/open-vetta",
+    "tag": "v0.6.42",
+    "tag_object_type": "commit",
+    "tag_target_sha": "1b5b313b8b875d2f5c853170cb2fcdd8b99c8c3f",
+    "commit_sha": "1b5b313b8b875d2f5c853170cb2fcdd8b99c8c3f",
+    "tree_sha": "9d86fc1730a8ef98f9ce99b4e270daf7e924703c",
+    "parent_shas": [
+      "11652d8d35f0323ba488383df2354eed8057317f",
+      "7cca39efacc05a8f4acda31b17b9334291b4fd6e"
+    ],
+    "commit_signature": {
+      "verified": false,
+      "reason": "unsigned"
+    },
+    "source_package_json_blob_sha": "5b441a0e53536b38618e9a07f2973278919e53bf",
+    "desktop_package_json_blob_sha": "aa9fe3dae0a32c6c04706510928cee31f2d8102e",
+    "bun_lock_blob_sha": "87cc399058dc633967429eafea2aba5cf8722b0b",
+    "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "notice_blob_sha": "e802ae2f67140423f49debcfed4d6d98e8553d38"
+  },
+  "release": {
+    "id": 471791274,
+    "published_at": "2026-12-07T03:55:19Z",
+    "immutable": false,
+    "draft": false,
+    "prerelease": false,
+    "release_target_sha": "1b5b313b8b875d2f5c853170cb2fcdd8b99c8c3f",
+    "asset_count": 25,
+    "assets": [
+      {
+        "name": "latest-linux.yml",
+        "size_bytes": 672,
+        "content_type": "application/yaml",
+        "sha256_publisher_declared": "sha256:702f9233a187de1bd49505b0d2e9028552b4e49913c175fee70cef6edcf511eb",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/latest-linux.yml"
+      },
+      {
+        "name": "latest-mac.yml",
+        "size_bytes": 793,
+        "content_type": "application/yaml",
+        "sha256_publisher_declared": "sha256:f5f5c8bc10cebb75caf4af72389ac8542a622e4d71b9ed5480fbf40768f252cb",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/latest-mac.yml"
+      },
+      {
+        "name": "latest.yml",
+        "size_bytes": 501,
+        "content_type": "application/yaml",
+        "sha256_publisher_declared": "sha256:0c3425d1510f5e876ec5d346784d76c4d46ed7be3525e9b8308c0307d9b3b882",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/latest.yml"
+      },
+      {
+        "name": "Vetta-0.6.42-arm64-mac.zip",
+        "size_bytes": 267274218,
+        "content_type": "application/zip",
+        "sha256_publisher_declared": "sha256:06fc469ed2c02fbe03d3feae3e07ea9c5a7f83ed952f9881c0c73054b41dcce9",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-arm64-mac.zip"
+      },
+      {
+        "name": "Vetta-0.6.42-arm64-mac.zip.blockmap",
+        "size_bytes": 281064,
+        "content_type": "application/octet-stream",
+        "sha256_publisher_declared": "sha256:834d53b53ba464b45bb7bcbb921a0ade28df66c7cc3e219284d01b605effe8ce",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-arm64-mac.zip.blockmap"
+      },
+      {
+        "name": "Vetta-0.6.42-arm64.dmg",
+        "size_bytes": 271067214,
+        "content_type": "application/x-apple-diskimage",
+        "sha256_publisher_declared": "sha256:ee28a01d09cc822bc1335ce1ad25f143b771eaabbf89e3cad60ecd57329b0e35",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-arm64.dmg"
+      },
+      {
+        "name": "Vetta-0.6.42-arm64.dmg.blockmap",
+        "size_bytes": 286114,
+        "content_type": "application/octet-stream",
+        "sha256_publisher_declared": "sha256:81c060db861dedd6dd8209c2761c14babd845d12bdf14575375e1a35ed7d4e70",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-arm64.dmg.blockmap"
+      },
+      {
+        "name": "Vetta-0.6.42-mac.zip",
+        "size_bytes": 280280238,
+        "content_type": "application/zip",
+        "sha256_publisher_declared": "sha256:645c91699e186791aeb4940e7b327f08d8b13efcf53c2bca0d39c281a061e2fe",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-mac.zip"
+      },
+      {
+        "name": "Vetta-0.6.42-mac.zip.blockmap",
+        "size_bytes": 296204,
+        "content_type": "application/octet-stream",
+        "sha256_publisher_declared": "sha256:331a1925e99f921a1b813cacbd1242cde43bf6eaf379758741413012f58926d7",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-mac.zip.blockmap"
+      },
+      {
+        "name": "Vetta-0.6.42-win-arm64.exe",
+        "size_bytes": 300125568,
+        "content_type": "application/x-msdownload",
+        "sha256_publisher_declared": "sha256:ed0984811b4115dbb1560a265ec5ea82a25ae6c53d3fe1e7a8b09bc8be83a8b5",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-win-arm64.exe"
+      },
+      {
+        "name": "Vetta-0.6.42-win-arm64.exe.blockmap",
+        "size_bytes": 314845,
+        "content_type": "application/octet-stream",
+        "sha256_publisher_declared": "sha256:535aea1f2d183c42a56a37cf19bb9230f681154da649030b61c8beb53d49ce77",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-win-arm64.exe.blockmap"
+      },
+      {
+        "name": "Vetta-0.6.42-win-arm64.msi",
+        "size_bytes": 271557552,
+        "content_type": "application/octet-stream",
+        "sha256_publisher_declared": "sha256:f4563e2152f5b741ace0cc06beb37eb65171f1075c0b0e3348f3d1c290f0f90d",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-win-arm64.msi"
+      },
+      {
+        "name": "Vetta-0.6.42-win-arm64.zip",
+        "size_bytes": 314163226,
+        "content_type": "application/zip",
+        "sha256_publisher_declared": "sha256:25b15043b4dd92a91d13fe75abf78613c02764461b3f00eb6401b2394570251b",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-win-arm64.zip"
+      },
+      {
+        "name": "Vetta-0.6.42-win-x64.exe",
+        "size_bytes": 310090350,
+        "content_type": "application/x-msdownload",
+        "sha256_publisher_declared": "sha256:59876b99c159d8bbb6c98ea90ba40398293dce7f3a1241ba49bcd9e1cc59400b",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-win-x64.exe"
+      },
+      {
+        "name": "Vetta-0.6.42-win-x64.exe.blockmap",
+        "size_bytes": 325508,
+        "content_type": "application/octet-stream",
+        "sha256_publisher_declared": "sha256:1970c4634d83281003695470f406080de4c52603d25cc079cf98f60a1e70c398",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-win-x64.exe.blockmap"
+      },
+      {
+        "name": "Vetta-0.6.42-win-x64.msi",
+        "size_bytes": 284537748,
+        "content_type": "application/octet-stream",
+        "sha256_publisher_declared": "sha256:bacb5301902f91bfd40bd65be9b467920fe91d311c2f73140e31e222a0ef5785",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-win-x64.msi"
+      },
+      {
+        "name": "Vetta-0.6.42-win-x64.zip",
+        "size_bytes": 318951504,
+        "content_type": "application/zip",
+        "sha256_publisher_declared": "sha256:61522433c0ace3ca1d3107ef50e818600c955d4ad68aac6a3c2828b0e69fe35f",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42-win-x64.zip"
+      },
+      {
+        "name": "Vetta-0.6.42.AppImage",
+        "size_bytes": 403266334,
+        "content_type": "application/vnd.appimage",
+        "sha256_publisher_declared": "sha256:fe18bfa9935057b07cc21d59fa18ecc9f20bd04a0188039617afaa69cea32117",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42.AppImage"
+      },
+      {
+        "name": "Vetta-0.6.42.dmg",
+        "size_bytes": 284118164,
+        "content_type": "application/x-apple-diskimage",
+        "sha256_publisher_declared": "sha256:d1487d4fc05bfa6ff4d584c454412da434f461fde98e6bc3be94cfd44efb4342",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42.dmg"
+      },
+      {
+        "name": "Vetta-0.6.42.dmg.blockmap",
+        "size_bytes": 298944,
+        "content_type": "application/octet-stream",
+        "sha256_publisher_declared": "sha256:a4db3a53ffb9a2f723e4f7ff823b61451275f13c6e07fd6efb38fe295d99f813",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-0.6.42.dmg.blockmap"
+      },
+      {
+        "name": "vetta-0.6.42.x86_64.rpm",
+        "size_bytes": 336907944,
+        "content_type": "application/x-rpm",
+        "sha256_publisher_declared": "sha256:12ea7e66ad3241dc48da0654ca91c2914093adc0e63917c58f11d6dd44b1f71a",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/vetta-0.6.42.x86_64.rpm"
+      },
+      {
+        "name": "Vetta-arm64-v8a.apk",
+        "size_bytes": 39818985,
+        "content_type": "application/vnd.android.package-archive",
+        "sha256_publisher_declared": "sha256:4e29f58fd8a40561f8766769e3516c3a8af0ea700262d454dc28c8cb8dfa7eaa",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/Vetta-arm64-v8a.apk"
+      },
+      {
+        "name": "vetta_0.6.42_amd64.deb",
+        "size_bytes": 360343028,
+        "content_type": "application/x-debian-package",
+        "sha256_publisher_declared": "sha256:1439a5ee5ea904e068ae48a7ccc484f6d9fa5f749b9617dfc151255b15a73205",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/vetta_0.6.42_amd64.deb"
+      },
+      {
+        "name": "whats-new-en.webp",
+        "size_bytes": 545800,
+        "content_type": "image/webp",
+        "sha256_publisher_declared": "sha256:c05f961db63a9900ac4062a09b70b23714d30717577dd8d7cb78486cb0eda840",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/whats-new-en.webp"
+      },
+      {
+        "name": "whats-new-zh.webp",
+        "size_bytes": 540080,
+        "content_type": "image/webp",
+        "sha256_publisher_declared": "sha256:1d03a86ab130f46439452a8e1e0f112843ccf2b3f125e1fed0de5a572e77f72a",
+        "publisher_digest_present": true,
+        "independently_rehashed": false,
+        "url": "https://github.com/openvetta/open-vetta/releases/download/v0.6.42/whats-new-zh.webp"
+      }
+    ]
+  },
+  "dependency_inventory": {
+    "package_manager": "bun@1.3.14",
+    "lockfile_version": 1,
+    "workspace_count": 62,
+    "locked_package_count": 3319,
+    "package_integrity_count": 3257,
+    "resolved_tarball_count": 3155,
+    "tarball_hosts": {
+      "registry.npmmirror.com": 3154
+    },
+    "unparseable_resolution_urls": [
+      {
+        "key": "xlsx",
+        "url": "[object Object]"
+      }
+    ],
+    "dependency_edge_count": 8075,
+    "workspace_edges": 784,
+    "package_edges": 7291,
+    "unresolved_dependency_edges": {
+      "dependencies": 0,
+      "optionalDependencies": 0,
+      "peerDependencies": 60
+    },
+    "bom_format": "CycloneDX 1.6",
+    "bom_kind": "LOCKFILE_DERIVED_NOT_BINARY_SCAN",
+    "bom_component_count": 3381,
+    "bom_sha": "99883248d7b7017013b67b9fd89868e4ba5d3c22",
+    "bom_bytes": 3052346
+  },
+  "metadata_reconciliation": {
+    "package_json_root_name": "open-vetta",
+    "bun_lock_root_workspace_name": "pi-monorepo",
+    "mismatch": true,
+    "desktop_app_version": "0.6.42",
+    "root_package_version": "0.55.3",
+    "bun_version": "bun@1.3.14",
+    "node_engine": ">=20.0.0"
+  },
+  "third_party_notices": [
+    {
+      "name": "pi-mono",
+      "license": "MIT",
+      "notice": "derived/rewritten packages ai, agent, coding-agent and ecosystem-adapter"
+    },
+    {
+      "name": "Codex CLI",
+      "license": "Apache-2.0",
+      "notice": "sandbox design; Windows sandbox host binary redistributed"
+    },
+    {
+      "name": "bubblewrap",
+      "license": "LGPL-2.0-or-later",
+      "notice": "Linux sandbox backend, distributed unmodified"
+    },
+    {
+      "name": "PP-OCRv5 / PaddleOCR",
+      "license": "Apache-2.0",
+      "notice": "OCR model weights and dictionary"
+    },
+    {
+      "name": "python-build-standalone",
+      "license": "Python Software Foundation License",
+      "notice": "portable Python runtime source"
+    },
+    {
+      "name": "Node.js",
+      "license": "MIT",
+      "notice": "portable Node runtime source"
+    },
+    {
+      "name": "taste-skill",
+      "license": "MIT",
+      "notice": "vendor data used by vetta-ui-design"
+    },
+    {
+      "name": "Hallmark",
+      "license": "MIT",
+      "notice": "adapted design references"
+    },
+    {
+      "name": "Cowart",
+      "license": "NOT_ASSESSED_IN_NOTICE",
+      "notice": "repository states plugin is external and not bundled"
+    }
+  ],
+  "limitations": [
+    "No source archive or binary asset bytes were downloaded in the assessment runtime; network DNS from the container was unavailable.",
+    "GitHub release API SHA-256 values are publisher-declared metadata and have not been independently recomputed.",
+    "The release is not immutable and the source commit is unsigned.",
+    "Bun lockfile provides package resolution and integrity values, not SPDX license metadata. The complete package license inventory remains open.",
+    "The lockfile uses registry.npmmirror.com for 3154 tarball URLs; mirror integrity and trust need independent review.",
+    "The lockfile has 60 unresolved peer dependency edges, which may be optional peer dependencies not materialized in the lockfile; these must be reviewed.",
+    "The root name mismatch (open-vetta versus pi-monorepo) is unresolved.",
+    "A lockfile-derived source BOM does not include all OS-native libraries, vendored binaries, portable runtimes, model assets or final packaging dependencies."
+  ],
+  "findings": [
+    {
+      "id": "VETTA-SA-01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "issue": "Source commit unsigned",
+      "required": "Obtain a trusted signed commit/tag or independently controlled build and provenance attestation."
+    },
+    {
+      "id": "VETTA-SA-02",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "issue": "Release is not immutable and asset digests were not independently recomputed",
+      "required": "Download exact target installer, hash locally, compare GitHub digest, retain source and build attestation."
+    },
+    {
+      "id": "VETTA-SA-03",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "issue": "Dependency license inventory incomplete",
+      "required": "Generate license report from exact full checkout/install and inspect final package contents."
+    },
+    {
+      "id": "VETTA-SA-04",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "issue": "Root package name mismatch between package.json and bun.lock",
+      "required": "Reconcile upstream metadata before reproducible build claim."
+    },
+    {
+      "id": "VETTA-SA-05",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "issue": "Package lock resolves 3154 tarballs from registry.npmmirror.com",
+      "required": "Verify registry/mirror trust, content integrity and controlled cache policy."
+    },
+    {
+      "id": "VETTA-SA-06",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "issue": "60 peer dependency edges unresolved by the current lockfile graph",
+      "required": "Classify peer edges as optional/required and validate on exact build targets."
+    },
+    {
+      "id": "VETTA-SA-07",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "issue": "No binary-aware SBOM",
+      "required": "Run Syft or equivalent against exact platform installers and reconcile against this source BOM."
+    }
+  ],
+  "decision": "Do not install or redistribute Vetta binaries on the strength of this assessment alone. Source pin, release mapping, source dependency graph and publisher-declared asset digests are recorded; independent binary integrity, signed provenance, license completeness and reproducible build remain unverified."
+}

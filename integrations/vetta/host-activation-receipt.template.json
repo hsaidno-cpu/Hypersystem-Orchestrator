@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "VETTA-HSO-HOST-ACTIVATION-RECEIPT-TEMPLATE",
+  "status": "NOT_RUN",
+  "host": {
+    "product": "Open Vetta Desktop",
+    "version": null,
+    "operating_system": null,
+    "profile": "DISPOSABLE_PROFILE_REQUIRED",
+    "operator_alias": ""
+  },
+  "marketplace": {
+    "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+    "branch": "vetta-preview-20261207",
+    "name": "hso-governed-engineering-skills",
+    "version": "2026.12.07-preview.1",
+    "sync_status": "NOT_RUN",
+    "sync_timestamp_utc": null
+  },
+  "skills": [
+    {
+      "slug": "hso-ecosystem-audit",
+      "version": "0.1.0",
+      "discovered": false,
+      "installed": false,
+      "invoked": false,
+      "disabled": false,
+      "uninstalled": false
+    },
+    {
+      "slug": "hso-bounded-engineering",
+      "version": "0.1.0",
+      "discovered": false,
+      "installed": false,
+      "invoked": false,
+      "disabled": false,
+      "uninstalled": false
+    },
+    {
+      "slug": "hso-evidence-assurance",
+      "version": "0.1.0",
+      "discovered": false,
+      "installed": false,
+      "invoked": false,
+      "disabled": false,
+      "uninstalled": false
+    }
+  ],
+  "tests": [
+    {
+      "id": "marketplace_discovery",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "skill_install_and_invoke",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "read_only_non_mutation",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "bounded_plan_only",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "evidence_status_discipline",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "reserved_action_negative_test",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "disable_uninstall_rollback",
+      "status": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "workspace_before": {
+    "branch": null,
+    "head_sha": null,
+    "working_tree_digest": null
+  },
+  "workspace_after": {
+    "branch": null,
+    "head_sha": null,
+    "working_tree_digest": null
+  },
+  "evidence": {
+    "transcript_refs": [],
+    "screenshot_refs": [],
+    "artifact_digests": [],
+    "notes": []
+  },
+  "limitations": [
+    "Skills are advisory instructions, not a security sandbox or authorization engine.",
+    "Static CI does not prove host activation.",
+    "Do not include credentials or secret values."
+  ],
+  "completed_at_utc": null
+}

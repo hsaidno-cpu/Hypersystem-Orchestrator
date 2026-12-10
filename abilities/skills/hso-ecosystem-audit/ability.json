@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "type": "skill",
+  "slug": "hso-ecosystem-audit",
+  "name": "HSO Ecosystem Audit",
+  "description": "Audit HSMART and HSO repositories without changing source, permissions, or execution state. Report exact source authority, commit identity, evidence levels, blockers and next actions.",
+  "version": "0.1.0",
+  "configVersion": 1,
+  "license": "Apache-2.0",
+  "author": "HSMART–HSO Project",
+  "category": "Engineering Governance",
+  "categoryI18n": {
+    "en": "Engineering Governance",
+    "zh": "工程治理"
+  },
+  "tags": [
+    "hsmart",
+    "hso",
+    "ecosystem-audit",
+    "source-authority",
+    "read-only"
+  ]
+}
