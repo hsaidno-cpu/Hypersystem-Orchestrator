@@ -8,3 +8,11 @@ verify_jwt = false
 
 [functions.hso-reconcile]
 verify_jwt = false
+
+# The deployed handlers perform their own constant-time/signed-token checks.
+# Platform JWT verification is disabled by design; never publish service-role keys.
+[functions.hso-atlas-reconcile]
+verify_jwt = false
+
+[functions.hso-migration-watchdog]
+verify_jwt = false
