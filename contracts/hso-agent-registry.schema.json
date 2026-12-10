@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hso-agent-registry.schema.json",
+  "title": "HSO Agent Registry",
+  "description": "Source-referenced, read-only projection of HSO plugin identities, runtime adapters, orchestrator runtime and human authority. Registry membership does not imply invocation qualification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "contract_binding", "generation_mode", "sources", "source_baseline", "counts", "subjects", "pending_descriptor_records"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "registry_id": { "const": "hso-agent-registry" },
+    "contract_binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["contract_id", "adr_id", "version", "approved_sha256"],
+      "properties": {
+        "contract_id": { "const": "HSO-AVO-CC-001" },
+        "adr_id": { "const": "HSO-ADR-AVO-001" },
+        "version": { "const": "1.0.0" },
+        "approved_sha256": { "const": "982993bf1048adee582d796d989f1d040be94e051994681d78264d609da713b7" }
+      }
+    },
+    "generation_mode": { "const": "DERIVED_READ_ONLY_PROJECTION" },
+    "sources": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plugin_catalog", "repository_registry", "descriptor_registry", "runtime_capability_registry", "execution_policy"],
+      "properties": {
+        "plugin_catalog": { "const": "catalog/plugins.json" },
+        "repository_registry": { "const": "catalog/repositories.json" },
+        "descriptor_registry": { "const": "catalog/plugin-descriptor-registry.json" },
+        "runtime_capability_registry": { "const": "catalog/hso-runtime-capabilities.json" },
+        "execution_policy": { "const": "governance/hso-execution-policy.json" }
+      }
+    },
+    "source_baseline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plugin_catalog_revision", "expected_plugin_count", "descriptor_registry_baseline", "descriptor_registered_count", "descriptor_pending_count", "runtime_capability_schema_version", "repository_inventory_date"],
+      "properties": {
+        "plugin_catalog_revision": { "type": "string", "format": "date" },
+        "expected_plugin_count": { "type": "integer", "minimum": 1 },
+        "descriptor_registry_baseline": { "type": "string" },
+        "descriptor_registered_count": { "type": "integer", "minimum": 0 },
+        "descriptor_pending_count": { "type": "integer", "minimum": 0 },
+        "runtime_capability_schema_version": { "type": "string" },
+        "repository_inventory_date": { "type": "string", "format": "date" }
+      }
+    },
+    "counts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plugin_subjects", "execution_adapters", "orchestrator_runtimes", "human_authorities", "runtime_capabilities", "pending_descriptor_records"],
+      "properties": {
+        "plugin_subjects": { "type": "integer", "minimum": 0 },
+        "execution_adapters": { "type": "integer", "minimum": 0 },
+        "orchestrator_runtimes": { "type": "integer", "minimum": 0 },
+        "human_authorities": { "type": "integer", "minimum": 0 },
+        "runtime_capabilities": { "type": "integer", "minimum": 0 },
+        "pending_descriptor_records": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "subjects": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/subject" } },
+    "pending_descriptor_records": { "type": "array", "items": { "$ref": "#/$defs/pendingDescriptorRecord" } }
+  },
+  "$defs": {
+    "sourceBinding": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["repository_id", "full_name", "visibility", "status", "pinned_commit", "submodule_path", "package_version"],
+      "properties": {
+        "repository_id": { "type": "string", "minLength": 1 },
+        "full_name": { "type": "string", "minLength": 1 },
+        "visibility": { "enum": ["public", "private", "internal", "unknown"] },
+        "status": { "type": "string", "minLength": 1 },
+        "pinned_commit": { "type": ["string", "null"], "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$" },
+        "submodule_path": { "type": ["string", "null"] },
+        "package_version": { "type": ["string", "null"] }
+      }
+    },
+    "descriptorBinding": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["record_present", "identity_match_status", "hsar_registration_status", "proposed_superhead_id"],
+      "properties": {
+        "record_present": { "type": "boolean" },
+        "identity_match_status": { "enum": ["MATCH", "MISMATCH", "NO_DESCRIPTOR_RECORD"] },
+        "hsar_registration_status": { "type": "string", "minLength": 1 },
+        "proposed_superhead_id": { "type": ["string", "null"] }
+      }
+    },
+    "versionReconciliation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "catalog_release_version", "descriptor_plugin_creator_version", "repository_package_version", "version_authority"],
+      "properties": {
+        "status": { "enum": ["MATCH", "DRIFT_DETECTED", "NOT_COMPARABLE"] },
+        "catalog_release_version": { "type": ["string", "null"] },
+        "descriptor_plugin_creator_version": { "type": ["string", "null"] },
+        "repository_package_version": { "type": ["string", "null"] },
+        "version_authority": { "type": "string", "minLength": 1 }
+      }
+    },
+    "executionProfile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dispatch_eligibility", "qualification_status", "capability_probe_required", "reason", "qualification_evidence"],
+      "properties": {
+        "dispatch_eligibility": { "enum": ["NOT_CONFIGURED", "REQUIRES_RUNTIME_PROBE", "BLOCKED", "TEST_ONLY", "NOT_APPLICABLE"] },
+        "qualification_status": { "enum": ["NOT_CHECKED", "NOT_QUALIFIED", "BLOCKED", "TEST_ONLY", "QUALIFIED", "NOT_APPLICABLE"] },
+        "capability_probe_required": { "type": "boolean" },
+        "reason": { "type": "string", "minLength": 1 },
+        "qualification_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["evidence_id", "evidence_type", "locator", "sha256"],
+            "properties": {
+              "evidence_id": { "type": "string", "minLength": 1 },
+              "evidence_type": { "type": "string", "minLength": 1 },
+              "locator": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "observed_at": { "type": ["string", "null"], "format": "date-time" },
+              "host": { "type": ["string", "null"] },
+              "source_version": { "type": ["string", "null"] },
+              "source_commit": { "type": ["string", "null"], "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$" },
+              "adapter_version": { "type": ["string", "null"] }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "qualification_status": { "const": "QUALIFIED" } }, "required": ["qualification_status"] },
+          "then": { "properties": { "qualification_evidence": { "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "dispatch_eligibility": { "const": "TEST_ONLY" } }, "required": ["dispatch_eligibility"] },
+          "then": { "properties": { "qualification_status": { "const": "TEST_ONLY" } } }
+        }
+      ]
+    },
+    "permissionProfile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "policy_path", "action_refs", "minimum_authority_levels", "approval_required", "allowed_environments"],
+      "properties": {
+        "state": { "enum": ["DENY_BY_DEFAULT", "POLICY_BOUND", "TEST_ONLY", "HUMAN_GOVERNANCE_AUTHORITY", "NOT_APPLICABLE"] },
+        "policy_path": { "type": ["string", "null"] },
+        "action_refs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "minimum_authority_levels": { "type": "array", "uniqueItems": true, "items": { "enum": ["S0", "S1", "S2", "S3", "S4", "S5"] } },
+        "approval_required": { "type": "boolean" },
+        "allowed_environments": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "subject": {
+      "type": "object", "additionalProperties": false,
+      "required": ["subject_id", "subject_kind", "display_name", "identity_status", "identity_source", "catalog_source_state", "catalog_source_repository_id", "distribution_status", "source_binding", "descriptor_binding", "version_reconciliation", "capability_refs", "execution_profile", "permission_profile", "health_state"],
+      "properties": {
+        "subject_id": { "type": "string", "pattern": "^(plugin|adapter|engine|authority):[a-zA-Z0-9._/-]+$" },
+        "subject_kind": { "enum": ["PLUGIN_SPECIALIST", "EXECUTION_ADAPTER", "ORCHESTRATOR_RUNTIME", "HUMAN_AUTHORITY"] },
+        "display_name": { "type": "string", "minLength": 1 },
+        "identity_status": { "enum": ["REGISTERED_IN_CATALOG", "REGISTERED_RUNTIME_ADAPTER", "REGISTERED_RUNTIME_ENGINE", "DECLARED_GOVERNANCE_ROLE"] },
+        "identity_source": {
+          "type": "object", "additionalProperties": false,
+          "required": ["source_file", "source_key", "source_value", "authority"],
+          "properties": {
+            "source_file": { "type": "string", "minLength": 1 },
+            "source_key": { "type": "string", "minLength": 1 },
+            "source_value": { "type": "string", "minLength": 1 },
+            "authority": { "type": "string", "minLength": 1 }
+          }
+        },
+        "catalog_source_state": { "type": ["string", "null"] },
+        "catalog_source_repository_id": { "type": ["string", "null"] },
+        "distribution_status": { "type": ["string", "null"] },
+        "source_binding": { "$ref": "#/$defs/sourceBinding" },
+        "descriptor_binding": { "$ref": "#/$defs/descriptorBinding" },
+        "version_reconciliation": { "$ref": "#/$defs/versionReconciliation" },
+        "capability_refs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "execution_profile": { "$ref": "#/$defs/executionProfile" },
+        "permission_profile": { "$ref": "#/$defs/permissionProfile" },
+        "health_state": { "enum": ["NOT_PROBED", "HEALTHY", "DEGRADED", "UNAVAILABLE", "NOT_APPLICABLE"] }
+      }
+    },
+    "pendingDescriptorRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["subject_id", "plugin_key", "display_name", "hso_catalog_status", "plugin_creator_id", "plugin_creator_version", "hsar_registration_status", "plugin_catalog_overlap_status"],
+      "properties": {
+        "subject_id": { "type": "string", "minLength": 1 },
+        "plugin_key": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string", "minLength": 1 },
+        "hso_catalog_status": { "type": "string", "minLength": 1 },
+        "plugin_creator_id": { "type": "string", "minLength": 1 },
+        "plugin_creator_version": { "type": "string", "minLength": 1 },
+        "hsar_registration_status": { "type": "string", "minLength": 1 },
+        "plugin_catalog_overlap_status": { "enum": ["MATCHES_CATALOG_IDENTITY", "NOT_IN_PLUGIN_CATALOG"] }
+      }
+    }
+  }
+}
