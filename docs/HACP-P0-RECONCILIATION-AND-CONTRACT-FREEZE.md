@@ -1,10 +1,10 @@
 # HACP P0 Reconciliation & Contract Freeze
 
 **Document ID:** HSO-P0-HACP-001  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **Status:** BASELINE CAPTURED / P0 ACCEPTANCE NOT PASSED  
 **Owner:** HSO / GOV-01  
-**Architecture:** HSO Autonomous Control Plane (HACP) v1.3  
+**Architecture:** HSO Autonomous Control Plane (HACP) v1.4  
 **Inspection date:** 2026-12-06
 
 > This document locks the order and evidence required for HACP P0. It records a read-only reconciliation snapshot. It does not authorize merge, production changes, credential provisioning, Kestra deployment, or autonomy expansion.
@@ -19,7 +19,7 @@ The five gates below are strictly sequential. A later gate cannot compensate for
 | P0.2 — Contract freeze | Freeze versioned Action, Plan, ExecutionReceipt, State, Approval and PolicyDecision contracts | One canonical schema for each entity; version rules, state transitions, positive/negative tests and compatibility mapping pass | NOT STARTED |
 | P0.3 — Durable PostgreSQL Action Ledger | Implement HSO PostgreSQL 16 models/migrations, inbox/outbox, distributed idempotency, leases/fencing and state transitions | Atomic state + outbox, duplicate/replay/concurrency/crash/recovery tests, read-back and migration rollback pass | NOT STARTED |
 | P0.4 — Policy and GOV-01 adapter | Implement A0-A3 action-risk decisions together with S0-S5 authority enforcement and exact-scope GOV-01 approval | Deny-by-default; two dimensions evaluated independently; stale, mismatched, expired, replayed and widened approvals rejected | NOT STARTED |
-| P0.5 — Non-production vertical slice | HSO FastAPI → private Kestra → isolated worker → execution receipt → HSO independent verification → HSO PostgreSQL | A real non-production run is independently read back, evidence/audit persisted, and final VERIFIED state is assigned only by HSO | NOT STARTED |
+| P0.5 — Non-production engineering automation slice | HSO FastAPI → PostgreSQL/outbox → Temporal Action Workflow → LangGraph → OpenHands disposable workspace → Dagger pipeline → Kestra operational child flow → engine-neutral receipts → HSO CP-07 independent verification → PostgreSQL read-back | One fixture run exercises all five capabilities, handles duplicates/restarts/lost receipts, and assigns VERIFIED only after independent HSO read-back | NOT STARTED |
 
 **Sequence status:** LOCKED BY OWNER.  
 **Implementation status:** NOT STARTED.  
@@ -199,22 +199,20 @@ P0.2 must also define canonical status enums, error codes, event envelope, idemp
 - PolicyDecision must preserve the complete reason chain and return `DENY`, `REQUIRES_APPROVAL`, `BLOCKED_CAPABILITY`, `BLOCKED_POLICY` or `ALLOW` with a deterministic receipt.
 - Test allow, deny, wrong authority, A3 hard-deny, missing capability, wrong environment, stale SHA, changed digest, expired approval, replayed nonce and policy-version change.
 
-## 9. P0.5 non-production vertical-slice acceptance
+## 9. P0.5 engineering automation acceptance (revised by ADR-001)
 
-The first slice must prove one real workflow end to end, without production targets:
+The former Kestra-primary sequence is superseded. The normative acceptance flow, preconditions, five-tool composition, failure-injection matrix and evidence checklist are defined in [HACP P0.5 Engineering Automation Pilot Design](HACP-P0.5-ENGINEERING-AUTOMATION-PILOT-DESIGN.md). That design is the sole current P0.5 proposal.
 
-1. HSO FastAPI accepts a bounded request and creates an immutable Action + Plan in PostgreSQL before dispatch.
-2. HSO evaluates PolicyDecision and confirms the required GOV-01 approval; a non-approval sandbox action still passes the same policy engine.
-3. HSO submits an exact execution envelope to a private Kestra instance through the HSO adapter.
-4. Kestra runs one isolated worker against a disposable workspace with fixed allow-listed capability; no arbitrary shell/import/URL.
-5. Worker and Kestra return an ExecutionReceipt tied to Action ID, Plan digest, attempt and input/output digests.
-6. HSO CP-07/HACP Verification Engine independently reads back the actual target from outside the worker's self-report and verifies the expected digest and acceptance criteria.
-7. HSO persists verification evidence and audit events; only then may HSO transition the Action to `VERIFIED`.
-8. HSO may transition to `CLOSED` only after the audit/receipt chain is durably committed and independently verifiable.
-9. Replay the same event/action and prove deduplication/no duplicate side effect.
-10. Inject a failure at submit, worker execution, receipt delivery, verification and audit commit. Preserve `OUTCOME_UNKNOWN` or blocked/failed state when the outcome cannot be proven.
+At minimum, P0.5 must prove a disposable non-production Action across:
+1. Temporal durable parent Action lifecycle coordination with deterministic workflow replay and stable Workflow ID reconciliation.
+2. LangGraph bounded proposal generation with persistent PostgreSQL checkpoint and restart/resume.
+3. OpenHands isolated patch generation in a disposable workspace with strict path/tool/network scope.
+4. Dagger reproducible validation, security scanning, SBOM and artifact digest against immutable input.
+5. Kestra harmless, version-pinned operational child flow with stable correlation and the approved colocated OSS pilot profile.
+6. Normalized adapter receipts and recovery tests for duplicate delivery, worker crash, lost response and ambiguous result.
+7. Independent HSO CP-07 read-back of the actual target and all required evidence, followed by durable PostgreSQL state/audit read-back.
 
-**The critical rule:** Kestra `SUCCESS` is execution evidence only. LLM self-report is not verification. Only HSO's independent target read-back plus accepted evidence and audit integrity can produce `VERIFIED`. If verification or audit persistence fails, do not close the Action.
+Only HSO may assign VERIFIED or CLOSED. Engine SUCCESS, agent self-report, CI green state, graph interrupt or workflow pause cannot substitute for independent verification or GOV-01 approval. If any child execution cannot be uniquely reconciled, preserve OUTCOME_UNKNOWN and quarantine rather than resubmitting blindly.
 
 ## 10. Evidence and implementation status at inspection
 
@@ -249,7 +247,7 @@ The existing HACP CI runs did not validate the new HACP YAML registry/gates or a
 | P0.2 contract freeze | NOT STARTED |
 | P0.3 PostgreSQL ledger | NOT STARTED |
 | P0.4 policy and GOV-01 adapter | NOT STARTED |
-| P0.5 Kestra vertical slice | NOT STARTED |
+| P0.5 five-tool engineering automation slice | NOT STARTED |
 | Main / PR merge authorization | NOT GRANTED BY THIS DOCUMENT |
 | Production deployment / autonomy increase | NOT AUTHORIZED |
 
@@ -562,3 +560,28 @@ The exact PR #70 head above is the source head approved for this review-hardenin
 The five inline review threads were re-read on the approved source head. The five actionable findings above have corresponding documentation changes in the four files scoped by Action `HACP-F0-PR70-REVIEW-HARDENING-20261206-001`. Advisory cutover-marker and authority-ratification observations are also addressed in the data-authority decision.
 
 This checkpoint is a change record, not an acceptance claim. The resulting PR head must pass applicable exact-head CI and receive a fresh technical review. PR #70 remains OPEN / DRAFT / NOT MERGED; F0/P0.1 remains BLOCKED; P0.2–P0.5 remain NOT STARTED. No database host was provisioned, no data was exported or migrated, no authority was switched, no credentials were changed, and no deployment or autonomy increase occurred.
+
+## 26. Engineering automation stack adoption and P0.5 revision — 6 December 2026
+
+This append-only addendum supersedes the Kestra-primary P0.5 design in §§1 and 9. Earlier content remains historical evidence and is not deleted.
+
+### Decision
+
+- Temporal owns the durable parent HACP Action workflow and its timers, signals, cancellation, replay and Activity orchestration. It does not own HSO business state, policy, approval, verification or closure.
+- LangGraph owns bounded cognitive graph execution and returns validated proposals/checkpoints only.
+- OpenHands SDK/Agent Server owns bounded software-agent execution in disposable workspaces and returns patch artifacts only. OpenHands Automation Server is not selected as HACP scheduler.
+- Dagger owns reproducible engineering build/test/security/SBOM pipelines against immutable input digests.
+- Kestra owns federated operational/data/integration child flows only. The initial OSS pilot uses colocated execution; remote worker channels remain blocked until transport encryption and worker identity are proven.
+- HSO remains the only Action, PolicyDecision, Approval, canonical state, verification and closure authority. HSO PostgreSQL 16 remains the planned canonical ledger; no physical target is yet selected or provisioned.
+
+### Package contents
+
+The proposal package contains ADR-001, HSAR capability registry, source/license manifest, adapter contracts, JSON schemas, STRIDE threat model and a detailed non-production P0.5 pilot design. All five capabilities remain PROPOSED. Upstream SHAs are source snapshots, not release pins or installation proof; transitive license review, SBOM, vulnerability scan, provenance and exact-head CI remain required.
+
+### Exact baseline and acceptance boundary
+
+- Source base: PR #70 HACP branch head 666f1a92765170e520316fe48dd597ffbe38fa10.
+- Main base for the dependency stack: bab0665e817487f68274cb6dc93b15be6bef9440.
+- Adoption package branch: feat/hacp-engineering-automation-stack-adoption-001.
+- GOV-01 ratification: PENDING until a new Action approval is bound to the final exact head, changed-file set, scope digest, evidence, expiry and one-time nonce.
+- P0.1 remains BLOCKED; P0.2–P0.5 remain NOT STARTED. No software is installed, no infrastructure provisioned, no data migrated, no credentials changed, no merge/deployment performed, and no autonomy level increased.

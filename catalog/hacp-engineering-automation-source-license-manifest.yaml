@@ -1,0 +1,136 @@
+apiVersion: hsar.hso.io/v1alpha1
+kind: EngineeringAutomationSourceLicenseManifest
+metadata:
+  name: hacp-engineering-automation-upstream-sources
+  version: 1.0.0
+  status: PROPOSED_SOURCE_SNAPSHOT
+  captured_at: 2026-12-06
+  capture_method: GitHub repository metadata and branch-ref read-back
+  baseline_hso_pr70_head: 666f1a92765170e520316fe48dd597ffbe38fa10
+spec:
+  pin_policy:
+    immutable_source_ref_required: true
+    captured_sha_role: AUDIT_SNAPSHOT_NOT_RELEASE_QUALIFICATION
+    production_build_requires:
+      - reviewed_release_or_commit_pin
+      - dependency_lock_and_recursive_source_inventory
+      - artifact_checksum_or_signature_verification_where_available
+      - SPDX_license_scan_for_all_resolved_dependencies
+      - SBOM
+      - vulnerability_scan
+      - provenance_attestation
+    no_moving_branch_builds: true
+    no_unreviewed_submodules_or_git_dependencies: true
+    no_enterprise_or_commercial_feature_assumption: true
+    no_automatic_installation: true
+  sources:
+    - id: src.openhands.agent-canvas
+      repository: OpenHands/OpenHands
+      url: https://github.com/OpenHands/OpenHands
+      branch_at_capture: main
+      commit_sha: 3f6610afca9468413ede190f6480a55970ae39ba
+      spdx_license: MIT
+      purpose: OPTIONAL_AGENT_CANVAS_FRONTEND_AND_LOCAL_STACK_UI
+      disposition: AUXILIARY_NOT_RUNTIME_AUTHORITY
+      notes:
+        - "Main repository owns Agent Canvas UI; canonical Agent Server behavior belongs to software-agent-sdk."
+        - "Exclude separately licensed enterprise/commercial components unless path-level license review approves them."
+    - id: src.openhands.software-agent-sdk
+      repository: OpenHands/software-agent-sdk
+      url: https://github.com/OpenHands/software-agent-sdk
+      branch_at_capture: main
+      commit_sha: c841dec02173e076a9939e8b75e10b143a924048
+      spdx_license: MIT
+      purpose: OPENHANDS_PYTHON_SDK_AND_AGENT_SERVER
+      disposition: PRIMARY_OPENHANDS_RUNTIME_CANDIDATE
+      notes:
+        - "Agent Server, agents, tools, conversations, workspaces, events and canonical server API."
+        - "Run only through disposable isolated workspaces for HACP."
+    - id: src.openhands.automation
+      repository: OpenHands/automation
+      url: https://github.com/OpenHands/automation
+      branch_at_capture: main
+      commit_sha: 6fd57ca10fe086892049482fae0b6aa7701e18d3
+      spdx_license: MIT
+      purpose: SCHEDULING_WEBHOOKS_RUN_HISTORY_AND_DISPATCH
+      disposition: DEFERRED_NOT_SELECTED
+      notes:
+        - "Not selected as HACP dispatcher because Temporal owns Action lifecycle and Kestra owns federated operational workflows."
+    - id: src.openhands.extensions
+      repository: OpenHands/extensions
+      url: https://github.com/OpenHands/extensions
+      branch_at_capture: main
+      commit_sha: fc9ff13a13e5cd588348ccc369b2b9ff37f53785
+      spdx_license: MIT
+      purpose: OPTIONAL_EXTENSION_SOURCE_AND_METADATA
+      disposition: READ_ONLY_CATALOG_CANDIDATE
+      notes:
+        - "Each extension needs its own source, dependency, permission and path-level license review before use."
+    - id: src.temporal.server
+      repository: temporalio/temporal
+      url: https://github.com/temporalio/temporal
+      branch_at_capture: main
+      commit_sha: d9be6bb79636fe8bf7d42ad7b396776679732a79
+      spdx_license: MIT
+      purpose: DURABLE_WORKFLOW_SERVER
+      disposition: PRIMARY_LIFECYCLE_ENGINE_CANDIDATE
+      notes:
+        - "Server source only; HACP workflow implementation uses the separate Python SDK."
+    - id: src.temporal.sdk-python
+      repository: temporalio/sdk-python
+      url: https://github.com/temporalio/sdk-python
+      branch_at_capture: main
+      commit_sha: 2a3e22102dd875b56111a5db6a253e2937e2284d
+      spdx_license: MIT
+      purpose: PYTHON_WORKFLOW_AND_ACTIVITY_SDK
+      disposition: REQUIRED_TEMPORAL_SDK_CANDIDATE
+      notes:
+        - "HACP uses the Python SDK to align with the existing FastAPI/Python architecture."
+    - id: src.dagger.engine
+      repository: dagger/dagger
+      url: https://github.com/dagger/dagger
+      branch_at_capture: main
+      commit_sha: a919b7b5ac66f5f21b92689b13720d7280d009f3
+      spdx_license: Apache-2.0
+      purpose: REPRODUCIBLE_BUILD_TEST_AND_SECURITY_PIPELINE
+      disposition: PRIMARY_PIPELINE_ENGINE_CANDIDATE
+      notes:
+        - "Use OSS engine and SDK interfaces; Dagger Cloud or other commercial services are not implied."
+    - id: src.langgraph.python
+      repository: langchain-ai/langgraph
+      url: https://github.com/langchain-ai/langgraph
+      branch_at_capture: main
+      commit_sha: 1947e3b58703d9a1f62db6a29af3376c44ad0c25
+      spdx_license: MIT
+      purpose: STATEFUL_COGNITIVE_GRAPH
+      disposition: PRIMARY_COGNITIVE_GRAPH_CANDIDATE
+      notes:
+        - "Pin and review LangGraph and all transitive LangChain ecosystem dependencies independently."
+    - id: src.kestra.engine
+      repository: kestra-io/kestra
+      url: https://github.com/kestra-io/kestra
+      branch_at_capture: develop
+      commit_sha: 61fba4983b322a669bff428aa0f31e49db423a80
+      spdx_license: Apache-2.0
+      purpose: FEDERATED_OPERATIONAL_DATA_AND_INTEGRATION_WORKFLOWS
+      disposition: SECONDARY_CHILD_ENGINE_CANDIDATE
+      notes:
+        - "The default branch at capture is develop; this exact SHA is an audit snapshot, not a production release selection."
+        - "OSS worker transport is plaintext by default; remote workers remain blocked until transport and identity controls are proven."
+  license_review:
+    status: ROOT_REPOSITORY_METADATA_ONLY
+    legal_opinion: false
+    transitive_dependencies_reviewed: false
+    path_level_exception_scan_completed: false
+    restrictions:
+      - "Repository root SPDX metadata does not clear every nested package, bundled component, model, extension or asset."
+      - "Run recursive license detection on the exact source tree and resolved dependencies before building or redistributing."
+      - "Quarantine any unknown, conflicting, commercial-only or policy-incompatible component pending review."
+      - "Retain notices, copyright and license texts for all included components."
+      - "The source snapshot does not prove binary provenance or reproducible build."
+  security_review:
+    status: NOT_STARTED
+    sbom: NOT_GENERATED
+    vulnerability_scan: NOT_RUN
+    provenance_attestation: NOT_GENERATED
+    release_qualification: NOT_STARTED

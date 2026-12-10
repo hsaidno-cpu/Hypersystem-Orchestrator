@@ -1,0 +1,256 @@
+apiVersion: hsar.hso.io/v1alpha1
+kind: EngineeringAutomationCapabilityRegistry
+metadata:
+  name: hacp-engineering-automation-stack
+  version: 1.0.0
+  status: PROPOSED
+  decision_id: HACP-ENGINEERING-AUTOMATION-STACK-ADOPTION-001
+  owner: HSO.HACP
+  authority: GOV-01
+  source_baseline_sha: 666f1a92765170e520316fe48dd597ffbe38fa10
+  captured_at: 2026-12-06
+spec:
+  authority_invariants:
+    action_owner: HSO.HACP
+    capability_registry_owner: HSAR
+    approval_authority: GOV-01
+    canonical_action_store: HSO_POSTGRESQL_16
+    engine_authority: EXECUTION_ONLY
+    final_verification_owner: HSO.CP-07
+    default_policy: DENY
+    source_pin_required: true
+    independent_probe_required: true
+    exact_scope_required: true
+  lifecycle:
+    status_values:
+      - PROPOSED
+      - SOURCE_PINNED
+      - LICENSE_REVIEWED
+      - SECURITY_REVIEWED
+      - ADAPTER_CONTRACTED
+      - SANDBOX_PROBED
+      - PILOT_ACCEPTED
+      - ENABLED
+      - SUSPENDED
+      - REVOKED
+    current_capability_state: PROPOSED
+    no_capability_is_live_by_registry_presence: true
+  retry_and_recovery:
+    single_retry_owner_per_operation: true
+    primary_retry_owner: TEMPORAL_ACTION_WORKFLOW
+    ambiguous_outcome_state: OUTCOME_UNKNOWN
+    blind_resubmit: DENY
+    reconcile_by_stable_correlation_before_retry: true
+  capabilities:
+    - id: hsar.capability.temporal.action-lifecycle
+      name: Temporal Durable Action Workflow
+      class: PROCESS_ORCHESTRATION
+      source:
+        repository: https://github.com/temporalio/temporal
+        sdk_repository: https://github.com/temporalio/sdk-python
+        source_pin_manifest: catalog/hacp-engineering-automation-source-license-manifest.yaml
+      owner: HSO.HACP
+      maps_to: [HSO.CP-05, HSO.CP-06, HSO.CP-09]
+      state: PROPOSED
+      authority: DURABLE_WORKFLOW_EXECUTION_ONLY
+      accepted_role:
+        - coordinate_one_HSO_Action_lifecycle
+        - timers_signals_cancellation_and_replay
+        - schedule_durable_activities
+        - correlate_child_engine_executions
+      operations:
+        allow:
+          - start_action_workflow
+          - query_action_workflow
+          - signal_approval_recorded
+          - request_cancellation
+          - reconcile_existing_workflow
+          - continue_as_new_when_policy_permits
+        deny:
+          - create_or_mutate_HSO_policy
+          - approve_GOV01_action
+          - assign_HSO_VERIFIED
+          - close_HSO_Action
+          - create_unscoped_external_side_effect
+      interface:
+        sdk: temporalio-python
+        workflow_id: hacp-action/{action_id}/{plan_revision}
+        activity_contract: contracts/HACP-ENGINEERING-AUTOMATION-ADAPTER-CONTRACTS.md
+        deterministic_workflow_required: true
+        external_io_location: ACTIVITIES_ONLY
+      gates:
+        - exact_source_and_sdk_pin
+        - workflow_replay_and_versioning_tests
+        - activity_idempotency_tests
+        - worker_identity_and_mTLS_or_equivalent
+        - lost_start_response_reconciliation
+      dependencies: [hso-postgresql-action-ledger, hacp-outbox, hacp-approval-service]
+    - id: hsar.capability.langgraph.cognitive-workflow
+      name: LangGraph Cognitive Workflow
+      class: COGNITIVE_GRAPH
+      source:
+        repository: https://github.com/langchain-ai/langgraph
+        source_pin_manifest: catalog/hacp-engineering-automation-source-license-manifest.yaml
+      owner: HSO.HACP
+      maps_to: [HSO.CP-04, HSO.CP-05, HSO.CP-07]
+      state: PROPOSED
+      authority: ADVISORY_COGNITIVE_GRAPH_ONLY
+      accepted_role:
+        - task_decomposition
+        - context_assembly
+        - specialist_route_proposals
+        - parallel_analysis
+        - evidence_synthesis
+      operations:
+        allow:
+          - invoke_versioned_graph
+          - checkpoint_graph_state
+          - resume_graph_from_checkpoint
+          - return_structured_proposal
+          - request_operator_pause
+        deny:
+          - authorize_dispatch
+          - approve_GOV01_action
+          - grant_permissions
+          - mutate_external_production_targets
+          - assign_HSO_VERIFIED
+      interface:
+        persistence: POSTGRESQL_CHECKPOINTER
+        thread_id: action_id_plus_plan_revision
+        checkpoint_namespace: hacp
+        interrupt_semantics: PAUSE_ONLY_NOT_APPROVAL
+      gates:
+        - exact_source_and_dependency_lock
+        - persistent_checkpoint_restart_test
+        - checkpoint_data_classification_and_retention
+        - schema_validated_output
+        - prompt_injection_and_tool_boundary_tests
+      dependencies: [hso-postgresql-action-ledger, hacp-plan-contract]
+    - id: hsar.capability.openhands.software-engineering-agent
+      name: OpenHands Software Engineering Agent
+      class: SOFTWARE_AGENT_EXECUTION
+      source:
+        repository: https://github.com/OpenHands/OpenHands
+        canonical_sdk_repository: https://github.com/OpenHands/software-agent-sdk
+        optional_extensions_repository: https://github.com/OpenHands/extensions
+        source_pin_manifest: catalog/hacp-engineering-automation-source-license-manifest.yaml
+      owner: HSO.HACP
+      maps_to: [HSO.CP-05, HSO.CP-06, HSO.CP-07]
+      state: PROPOSED
+      authority: BOUNDED_PATCH_PROPOSAL_ONLY
+      accepted_role:
+        - inspect_pinned_repository_snapshot
+        - propose_and_apply_patch_in_ephemeral_workspace
+        - emit_agent_event_and_tool_trace
+        - return_patch_digest_and_changed_paths
+      operations:
+        allow:
+          - inspect_repository_snapshot
+          - generate_change_plan
+          - apply_bounded_patch
+          - emit_diff_and_execution_receipt
+        deny:
+          - merge_pull_request
+          - push_to_protected_branch
+          - deploy_or_release
+          - read_ambient_host_files
+          - access_production_credentials
+          - unbounded_network_egress
+      interface:
+        runtime: OpenHands_Software_Agent_SDK_and_Agent_Server
+        workspace: EPHEMERAL_ROOTLESS_CONTAINER_OR_EQUIVALENT
+        repository_identity: exact_commit_and_tree_digest
+        output: PATCH_DIFF_PLUS_DIGESTS_AND_EVENT_REFERENCES
+        automation_server: NOT_SELECTED
+      gates:
+        - exact_sdk_source_pin
+        - ephemeral_workspace_escape_tests
+        - tool_allowlist_and_filesystem_boundary_tests
+        - zero_ambient_credentials
+        - timeout_resource_and_egress_limits
+        - patch_digest_independent_readback
+      dependencies: [temporal-action-workflow, hacp-agent-task-envelope]
+    - id: hsar.capability.dagger.reproducible-engineering-pipeline
+      name: Dagger Reproducible Engineering Pipeline
+      class: BUILD_TEST_SECURITY_PIPELINE
+      source:
+        repository: https://github.com/dagger/dagger
+        source_pin_manifest: catalog/hacp-engineering-automation-source-license-manifest.yaml
+      owner: HSO.HACP
+      maps_to: [HSO.CP-05, HSO.CP-07, HSO.CP-09]
+      state: PROPOSED
+      authority: VALIDATION_AND_ARTIFACT_PRODUCTION_ONLY
+      accepted_role:
+        - deterministic_build_and_test
+        - lint_type_and_policy_checks
+        - security_scanning_and_sbom_generation
+        - output_artifact_and_provenance_digest
+      operations:
+        allow:
+          - run_pinned_pipeline
+          - build_immutable_source_tree
+          - run_tests_and_scanners
+          - emit_sbom_and_provenance
+        deny:
+          - deploy_without_separate_HSO_action
+          - use_unapproved_secret_provider
+          - mutate_source_repository
+          - self_attest_HSO_VERIFIED
+      interface:
+        execution: Dagger_SDK_and_engine
+        input: immutable_source_tree_digest_and_pipeline_digest
+        output: structured_test_scan_sbom_and_artifact_receipt
+        secret_handling: approved_secret_provider_only
+      gates:
+        - exact_engine_sdk_and_module_pin
+        - reproducibility_and_cache_isolation_tests
+        - secret_non_exposure_tests
+        - scanner_result_attestation
+        - sbom_and_license_policy_gate
+      dependencies: [openhands-patch-output, hacp-pipeline-policy]
+    - id: hsar.capability.kestra.operational-workflow-federation
+      name: Kestra Operational Workflow Federation
+      class: OPERATIONAL_DATA_INTEGRATION_WORKFLOW
+      source:
+        repository: https://github.com/kestra-io/kestra
+        source_pin_manifest: catalog/hacp-engineering-automation-source-license-manifest.yaml
+      owner: HSO.HACP
+      maps_to: [HSO.CP-05, HSO.CP-06, HSO.CP-08]
+      state: PROPOSED
+      authority: BOUNDED_CHILD_WORKFLOW_EXECUTION_ONLY
+      accepted_role:
+        - scheduled_operational_jobs
+        - data_and_catalog_pipelines
+        - integration_and_reporting_flows
+        - child_workflow_return_receipts
+      operations:
+        allow:
+          - submit_declared_flow_revision
+          - inspect_correlated_execution
+          - cancel_child_execution
+          - reconcile_by_external_correlation
+        deny:
+          - own_HACP_Action_lifecycle
+          - approve_or_authorize
+          - mutate_HSO_Action_state
+          - set_HSO_VERIFIED
+          - unrestricted_remote_worker_registration
+      interface:
+        invocation_owner: TEMPORAL_ACTIVITY
+        retry_owner: TEMPORAL_ACTION_WORKFLOW_FOR_PARENT_ACTION
+        worker_transport: TLS_OR_ENCRYPTED_PRIVATE_OVERLAY_REQUIRED_FOR_REMOTE_WORKERS
+        oss_remote_worker_default: BLOCKED_UNTIL_TRANSPORT_AND_IDENTITY_PROVEN
+        first_pilot_profile: COLOCATED_SINGLE_PROCESS_OR_VERIFIED_ENCRYPTED_OVERLAY
+      gates:
+        - source_pin_and_license_review
+        - worker_transport_security_test
+        - worker_identity_and_revocation_test
+        - flow_revision_and_execution_correlation
+        - duplicate_submit_and_lost_receipt_test
+      dependencies: [temporal-action-workflow, hacp-kestra-adapter]
+  registry_invariants:
+    - "HACP remains the only authority for Action, Plan, PolicyDecision, Approval and final lifecycle state."
+    - "Engine receipt is evidence of execution, never evidence of HSO acceptance by itself."
+    - "All side effects require an Action-scoped idempotency key and immutable input digest."
+    - "A material source, contract, Plan, policy or target change invalidates prior approval."
+    - "The strictest applicable A0-A3, S0-S5 and G0-G5 rule wins."
