@@ -2,9 +2,13 @@ name: Catalog and distribution validation
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feat/asc-g1-registry-reconciliation-20261207
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - feat/asc-coordination-v0.1.0-20261207
   workflow_dispatch:
     inputs:
       approve_single_billable_invocation:
@@ -37,6 +41,75 @@ jobs:
         run: python tools/validate_distribution.py
       - name: Validate plan-only workflow example
         run: python tools/plan_hso_workflow.py examples/hso-workflow-plan.example.json --output /tmp/hso-workflow-plan.json
+      - name: Build and validate ASC plan-only coordination example
+        run: |
+          python tools/asc_coordinator.py examples/asc-mission.example.json --output /tmp/hso-asc-plan.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          plan = json.loads(Path("/tmp/hso-asc-plan.json").read_text(encoding="utf-8"))
+          assert plan["coordinator_component_id"] == "HSO.ASC-001"
+          assert plan["mode"] == "PLAN_ONLY"
+          assert plan["authorization_status"] == "NOT_GRANTED"
+          assert plan["authority_assurance"] == "DECLARED_ONLY_HACP_RECHECK_REQUIRED"
+          assert plan["dispatch_status"] == "NOT_ATTEMPTED"
+          assert plan["disposition"] == "PLAN_VALIDATED_WITH_BLOCKERS"
+          assert plan["blocked_reasons"]
+          assert all(item["dispatch_status"] == "NOT_ATTEMPTED" for item in plan["work_packages"])
+          assert all(
+              assignment["invocation_status"] == "NOT_ATTEMPTED"
+              for package in plan["work_packages"]
+              for assignment in package["specialist_assignments"]
+          )
+          assert all(len(item["sha256"]) == 64 for item in plan["source_snapshot"].values())
+          print(json.dumps({
+              "coordination_id": plan["coordination_id"],
+              "mission_digest": plan["mission_digest"],
+              "disposition": plan["disposition"],
+              "dispatch_status": plan["dispatch_status"],
+              "authorization_status": plan["authorization_status"],
+              "work_package_count": len(plan["work_packages"]),
+              "coordination_waves": plan["coordination_waves"],
+              "blocker_count": len(plan["blocked_reasons"]),
+              "source_snapshot_entries": len(plan["source_snapshot"]),
+              "specialist_invocation_performed": False
+          }, indent=2))
+          PY
+      - name: Build and validate ASC-G1 source/identity/capability reconciliation
+        run: |
+          python tools/asc_g1_reconcile.py --output /tmp/hso-asc-g1-reconciliation.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/hso-asc-g1-reconciliation.json").read_text(encoding="utf-8"))
+          assert report["gate"] == "ASC-G1"
+          assert report["mode"] == "READ_ONLY_RECONCILIATION"
+          assert report["summary"]["hso_plugin_identities"] == 28
+          assert report["summary"]["hsar_component_records"] == 83
+          assert report["disposition"] == "RECONCILED_WITH_BLOCKERS"
+          assert report["summary"]["gate_acceptance"] == "BLOCKED_NOT_ACCEPTED"
+          assert report["blockers"]
+          assert all(value is False for value in report["promotion_invariants"].values())
+          assert all(item["host_activation"] == "NOT_VERIFIED"
+                     for item in report["capability_reconciliation"])
+          assert all(item["dispatch_authorized"] is False
+                     for item in report["route_reconciliation"])
+          print(json.dumps({
+              "reconciliation_id": report["reconciliation_id"],
+              "disposition": report["disposition"],
+              "hso_plugin_identities": report["summary"]["hso_plugin_identities"],
+              "hsar_component_records": report["summary"]["hsar_component_records"],
+              "hsar_identity_mapping_counts": report["summary"]["hsar_identity_mapping_counts"],
+              "descriptor_identity_disposition": report["summary"]["descriptor_identity_disposition"],
+              "registered_runtime_capabilities": report["summary"]["registered_runtime_capability_records"],
+              "route_capability_references_not_registered": report["summary"]["route_capability_references_not_registered"],
+              "blocker_count": report["summary"]["blocker_count"],
+              "warning_count": report["summary"]["warning_count"],
+              "host_activation_or_invocation_performed": False
+          }, indent=2))
+          PY
       - name: Run unit and resolver tests
         run: python -m unittest discover -s tests -v
       - name: Initialize the exact pinned Founder Skill submodule
@@ -85,6 +158,8 @@ jobs:
           name: hso-super-orchestrator-runtime-${{ github.sha }}
           path: |
             /tmp/hso-capability-receipt.json
+            /tmp/hso-asc-plan.json
+            /tmp/hso-asc-g1-reconciliation.json
             /tmp/hso-runtime-target
             /tmp/hso-runtime-ledger.sqlite
             /tmp/hso-runtime-audit.jsonl

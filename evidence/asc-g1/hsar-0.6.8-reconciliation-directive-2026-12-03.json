@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "HSAR-0.6.8-SOURCE-RELEASE-INVENTORY-DIRECTIVE-2026-12-03",
+  "record_date": "2026-12-03",
+  "source_url": "https://app.notion.com/p/42b99868397f81c5a669d9c1fdb9f221",
+  "record_type": "WORKING_DIRECTIVE_AND_EVIDENCE_REGISTER",
+  "authority_note": "This Notion record explicitly states it is not a substitute for canonical GitHub engineering contract and does not authorize runtime capability enablement, merge, deployment, credential activation or autonomy increase.",
+  "plugin_creator": {
+    "plugin_id": "plugins_6b07184f648081918f51a8495b59deac",
+    "observed_package_version": "0.6.8",
+    "observed_release_id": "pluginrel_6b10bdef60a481918a1444d79dfed51d",
+    "observed_file_entry_count": 173,
+    "evidence_class": "REPORTED_PLUGIN_CREATOR_READBACK_IN_NOTION_RECORD"
+  },
+  "lineage": {
+    "canonical_source_repository": "BLOCKED_NOT_ESTABLISHED",
+    "exact_source_commit": "BLOCKED_NOT_ESTABLISHED",
+    "source_tree_digest": "NOT_COMPUTED",
+    "package_inventory_paths": "NOT_EXPORTED_OR_RECONCILED",
+    "per_file_sha256": "NOT_COMPUTED_NOT_RECONCILED",
+    "package_archive_sha256": "NOT_COMPUTED",
+    "dependency_lock_digest": "NOT_RECONCILED",
+    "rights_license": "NOT_ASSESSED",
+    "source_package_parity": "NOT_COMPARABLE_CANONICAL_SOURCE_MISSING"
+  },
+  "observed_hso_drift": {
+    "plugin_catalog_version": "0.6.1",
+    "distribution_registry_version": "0.6.1",
+    "plugin_descriptor_registry_version": "0.6.7",
+    "plugin_descriptor_observed_file_count": 100,
+    "hsar_component_registry_version": "0.6.7",
+    "hsar_analytics_source_lineage_component_version": "0.6.2",
+    "analytics_runtime_readme_version": "0.6.6",
+    "analytics_acceptance_metadata_version": "0.6.1",
+    "comparison_note": "The 73-entry delta between the reported 173 package files and descriptor count 100 is an inventory discrepancy, not proof of missing or extra source files."
+  },
+  "analytics_execution_boundary": {
+    "local_expansion_evidence": "10/10 on package 0.6.7 against base 0.6.6 in a local compatibility harness; not transferable to 0.6.8",
+    "da_001_to_da_020": "NOT_RUN",
+    "host_adapter": "NOT_VERIFIED",
+    "live_invocation_receipt": "NOT_AVAILABLE",
+    "remote_route_disposition": "BLOCKED_CAPABILITY"
+  },
+  "nine_e_dimensions": {
+    "E1": "NOT_MEASURED",
+    "E2": "NOT_MEASURED",
+    "E3": "BLOCKED",
+    "E4": "NOT_MEASURED",
+    "E5": "BLOCKED",
+    "E6": "NOT_ASSESSED",
+    "E7": "BLOCKED",
+    "E8": "CONDITIONAL",
+    "E9": "NOT_MEASURED"
+  },
+  "caveats": [
+    "Do not rebuild the analytics runtime; qualify the current package after source/release/inventory are digest-bound.",
+    "Implementation present or local test evidence cannot prove host invocation or production readiness.",
+    "Capability identity must bind exact operation, target, version, source, permissions, test/receipt and limitations."
+  ]
+}
