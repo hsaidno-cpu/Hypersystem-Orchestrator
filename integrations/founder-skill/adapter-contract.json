@@ -1,7 +1,7 @@
 {
   "schema_version": "HSO-EXTERNAL-METHODOLOGY-ADAPTER/1.0.0",
   "adapter_id": "growthforge-founder-skill-methodology-source",
-  "status": "ADAPTER_IMPLEMENTED_IN_FEATURE_BRANCH_NOT_ACTIVATED",
+  "status": "ADAPTER_IMPLEMENTED_IN_MAIN_NOT_ACTIVATED",
   "ownership": {
     "primary_hso_owner": "growthforge-business-os",
     "create_new_top_level_business_orchestrator": false,
@@ -62,22 +62,31 @@
   },
   "activation": {
     "active": false,
-    "host_indexing": "NOT_CONFIGURED",
+    "host_indexing": "NOT_CONFIGURED_FOR_FOUNDER_SKILL",
     "live_invocation": "NOT_RUN",
-    "independent_acceptance": "NOT_RUN",
+    "independent_acceptance": "PENDING",
     "production_ready": false,
-    "approval_verifier": "NOT_CONNECTED",
+    "approval_verifier": "HACP_NOT_IMPLEMENTED",
     "runner_image_digest": "NOT_CONFIGURED",
-    "named_host": "NOT_SELECTED",
-    "target_readback": "NOT_RUN"
+    "named_host": "OCI_NOT_PROVISIONED",
+    "target_readback": "NOT_RUN",
+    "external_host_probe": {
+      "host_preview_build_state": "READY",
+      "host_preview_health": "HTTP_500",
+      "evaluator_preview_build_state": "READY",
+      "evaluator_preview_health": "HTTP_500",
+      "log_readback": "BLOCKED_403"
+    }
   },
   "blockers": [
-    "Upstream Python test modules have not yet been independently executed against the pinned submodule tree.",
-    "The HSO adapter is implemented on the feature branch; exact-head CI and independent security acceptance remain pending.",
-    "No digest-pinned OCI runner image or named execution host is configured.",
-    "HACP approval-verifier and durable Action Ledger/Event Manager receipt write-back are not connected.",
-    "The eleven non-Python skill instruction routes require host indexing and host-native invocation.",
-    "No target read-back or independent runtime acceptance evidence exists."
+    "Independent security acceptance is pending; upstream Issue #20 prompt-injection concern has not been adversarially tested on a Founder Skill host.",
+    "Reproducible upstream source archive SHA-256 is not recorded.",
+    "HSMART PR #43 contract acceptance remains pending; AI Reviewer Evidence run #123 failed because the independent review artifact is absent.",
+    "OCI cloud pilot IaC is merged design-only; no OCI tenancy, credentials, home region, quota/capacity, image OCID or provisioned host exists.",
+    "Existing Hyper-Orchestrator Vercel Preview host and Evaluator Preview returned HTTP 500 on read-only health checks; their manifest is for six Hyper-Orchestrator skills, not Founder Skill.",
+    "HACP main roadmap remains PROPOSED / NOT-IMPLEMENTED; F0 P0.1 is BLOCKED and P0.2-P0.5 are NOT STARTED.",
+    "HSO PostgreSQL 16 canonical Action Ledger host is not selected or provisioned; HACP approval verifier, transactional inbox/outbox and durable receipt write-back are unavailable.",
+    "No Founder Skill host-native invocation, signed execution receipt, target read-back or independent runtime acceptance exists."
   ],
   "governance": {
     "human_approver": "GOV-01",
@@ -124,5 +133,13 @@
       "approved_by_GOV-01"
     ],
     "source_worktree_must_be_clean": true
+  },
+  "repository_state": {
+    "implementation": "MERGED_TO_MAIN",
+    "merge_commit_sha": "0d370eebd123fdd86fe5fbcbe64237db6af38a69",
+    "tested_code_head_sha": "f473f7cdaf26bc0de1bb637da4cee70a8d8602b8",
+    "reliability_test_run": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/47980815226",
+    "hso_test_count": 302,
+    "upstream_test_count": 29
   }
 }
