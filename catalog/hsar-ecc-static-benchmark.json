@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "source_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+  "hso_baseline_commit": "bab0665e817487f68274cb6dc93b15be6bef9440",
+  "benchmark_type": "DOCUMENTARY_CAPABILITY_BENCHMARK",
+  "execution_status": "NO_CODE_EXECUTED_NO_HOST_INVOCATION_NO_RUNTIME_BENCHMARK",
+  "weights": {
+    "fit": 0.3,
+    "distinctiveness": 0.2,
+    "documentation": 0.15,
+    "portability": 0.15,
+    "governance_safety": 0.2
+  },
+  "scale": "0-100; higher means a better controlled candidate for HSO adaptation, not permission to activate.",
+  "criteria": {
+    "fit": "Direct usefulness to a current HSMART/HSO problem and architecture.",
+    "distinctiveness": "Adds a distinct capability without duplicating an existing HSO owner.",
+    "documentation": "Workflow clarity, preconditions, outputs, failure modes and acceptance evidence in source text.",
+    "portability": "Ease of adapting beyond ECC's native host-specific runtime and tool vocabulary.",
+    "governance_safety": "Compatibility with least privilege, no implicit side effects, evidence, human approval and bounded execution."
+  },
+  "limitations": [
+    "Scores are expert documentary judgements on the twelve manually deep-reviewed candidates, not measured runtime performance.",
+    "Scores do not prove correctness, speed, reliability, user value or host compatibility.",
+    "The other 472 records remain in the open-world knowledge catalogue and are not rejected because they were not in this shortlist."
+  ],
+  "shortlist": [
+    {
+      "id": "ecc:skill:agent-introspection-debugging",
+      "fit": 90,
+      "distinctiveness": 95,
+      "documentation": 85,
+      "portability": 90,
+      "governance_safety": 95,
+      "decision": "ADAPT",
+      "target": "Plugin Agent Orchestrator + Mission Control",
+      "rationale": "Four-phase failure capture, root-cause diagnosis, contained recovery and a readable report; explicitly rejects unsupported auto-healing claims. Distinct from code verification and runtime control.",
+      "weighted_score": 91.25
+    },
+    {
+      "id": "ecc:skill:intent-driven-development",
+      "fit": 95,
+      "distinctiveness": 80,
+      "documentation": 90,
+      "portability": 90,
+      "governance_safety": 95,
+      "decision": "ADAPT",
+      "target": "PRE/RPEDS + SDO",
+      "rationale": "Observable acceptance criteria, prohibited side effects, risk-scaled depth, revision log and evidence-based handoff. Integrate into existing contract lifecycle; do not create a separate acceptance authority.",
+      "weighted_score": 90.5
+    },
+    {
+      "id": "ecc:skill:benchmark-optimization-loop",
+      "fit": 95,
+      "distinctiveness": 75,
+      "documentation": 95,
+      "portability": 85,
+      "governance_safety": 90,
+      "decision": "ADAPT",
+      "target": "Evaluator Team + HSAR-SOM",
+      "rationale": "Requires frozen baseline, independent expected results, hard constraints, controlled variants and reproducibility. Reuse as a method, not a new evaluator or authority.",
+      "weighted_score": 88.5
+    },
+    {
+      "id": "ecc:skill:search-first",
+      "fit": 85,
+      "distinctiveness": 80,
+      "documentation": 85,
+      "portability": 80,
+      "governance_safety": 90,
+      "decision": "ADAPT",
+      "target": "HSAR External Technical Knowledge Intelligence Pipeline + A.S.F.R.E.E",
+      "rationale": "Tool availability preflight, repo-first discovery, candidate compare and adopt/extend/build decision. Any network collection or dependency installation stays separately authorized.",
+      "weighted_score": 84.25
+    },
+    {
+      "id": "ecc:skill:market-research",
+      "fit": 50,
+      "distinctiveness": 75,
+      "documentation": 85,
+      "portability": 90,
+      "governance_safety": 90,
+      "decision": "KEEP_LIBRARY",
+      "target": "GrowthForge Business OS (domain adjacency)",
+      "rationale": "Decision-oriented research, source attribution and untrusted-source safeguards are sound, but it is business research domain material, not a new HSMART/HSO technical owner.",
+      "weighted_score": 74.25
+    },
+    {
+      "id": "ecc:skill:plan-orchestrate",
+      "fit": 85,
+      "distinctiveness": 40,
+      "documentation": 90,
+      "portability": 55,
+      "governance_safety": 90,
+      "decision": "MERGE",
+      "target": "CommandCraft 56 + Plugin Agent Orchestrator",
+      "rationale": "Useful scope-carrying command mapping and fail-closed behavior, but it is a router over ECC slash commands and does not execute; HSO already has command normalization and orchestration ownership.",
+      "weighted_score": 73.25
+    },
+    {
+      "id": "ecc:skill:team-agent-orchestration",
+      "fit": 90,
+      "distinctiveness": 35,
+      "documentation": 90,
+      "portability": 60,
+      "governance_safety": 80,
+      "decision": "MERGE",
+      "target": "Plugin Agent Orchestrator + Mission Control",
+      "rationale": "Useful work-card schema, owner/scope/state/evidence/merge gate, branch isolation and failure modes; duplicate orchestrator identity is not justified.",
+      "weighted_score": 72.5
+    },
+    {
+      "id": "ecc:skill:prompt-optimizer",
+      "fit": 80,
+      "distinctiveness": 10,
+      "documentation": 90,
+      "portability": 85,
+      "governance_safety": 90,
+      "decision": "REJECT_DIRECT_IMPORT",
+      "target": "AI Prompt Finder & Creator",
+      "rationale": "High lexical/functional overlap with the existing prompt reconstruction and optimization owner; community origin and third-party item provenance require explicit rights review before any redistribution.",
+      "weighted_score": 70.25
+    },
+    {
+      "id": "ecc:skill:enterprise-agent-ops",
+      "fit": 90,
+      "distinctiveness": 50,
+      "documentation": 60,
+      "portability": 70,
+      "governance_safety": 60,
+      "decision": "MERGE",
+      "target": "Mission Control + existing HSO operations/security owners",
+      "rationale": "Lifecycle, observability, kill-switch and rollout/rollback metrics align with Mission Control; the short skill is a high-level checklist, not a deployable operations system.",
+      "weighted_score": 68.5
+    },
+    {
+      "id": "ecc:skill:opensource-pipeline",
+      "fit": 85,
+      "distinctiveness": 70,
+      "documentation": 85,
+      "portability": 60,
+      "governance_safety": 30,
+      "decision": "KEEP_LIBRARY_SECURITY_REVIEW_REQUIRED",
+      "target": "A.S.F.R.E.E + SDO release governance",
+      "rationale": "Useful fork/sanitize/package pipeline, but it includes filesystem writes, git history rewriting and public git push. Retain for future reference; no execution or direct activation.",
+      "weighted_score": 67.25
+    },
+    {
+      "id": "ecc:skill:gan-style-harness",
+      "fit": 75,
+      "distinctiveness": 25,
+      "documentation": 90,
+      "portability": 40,
+      "governance_safety": 35,
+      "decision": "ADAPT_LIMITED_METHOD",
+      "target": "Evaluator Team",
+      "rationale": "Separate generator/evaluator feedback can reduce self-evaluation bias, but its three-agent harness, Playwright MCP/live app interaction and potentially significant spend must not create another evaluator/runtime.",
+      "weighted_score": 54
+    },
+    {
+      "id": "ecc:skill:autonomous-agent-harness",
+      "fit": 80,
+      "distinctiveness": 20,
+      "documentation": 90,
+      "portability": 35,
+      "governance_safety": 35,
+      "decision": "REJECT_DIRECT_RUNTIME_IMPORT",
+      "target": "Plugin Agent Orchestrator + HSO controlled autopilot",
+      "rationale": "Claude Code centric and relies on separate cron, memory MCP, remote dispatch and computer-use integrations. It would create a competing runtime/memory/scheduler surface; preserve as reference only.",
+      "weighted_score": 53.75
+    }
+  ]
+}
