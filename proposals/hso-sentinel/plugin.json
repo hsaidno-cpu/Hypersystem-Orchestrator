@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hso-sentinel",
+  "version": "0.2.0",
+  "description": "A governance-aware security assurance plugin for HSMART–HSO with six core specialists and nine HSO-authored defensive capability skills transformed from priority Claude-Red methodologies. HACP remains the only operational control plane and GOV-01 the sole human approval authority. Scanner/runtime coverage remains explicitly limited to components actually implemented.",
+  "homepage": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/tree/main/proposals/hso-sentinel",
+  "repository": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Hary Saidno"
+  },
+  "keywords": [
+    "hso",
+    "hsmart",
+    "security-assurance",
+    "source-assurance",
+    "vulnerability-assessment",
+    "evidence-verification",
+    "governed-orchestration",
+    "ai-security-assurance",
+    "supply-chain-assurance",
+    "cicd-security",
+    "api-security",
+    "cloud-security",
+    "fuzzing-assurance",
+    "vulnerability-research",
+    "security-reporting",
+    "claude-red-knowledge-base"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "HSO Sentinel",
+        "shortDescription": "Governed security assurance",
+        "longDescription": "HSO Sentinel coordinates six core specialists and nine focused defensive assurance skills: AI security, supply-chain security, CI/CD security, API security, API business-logic assurance, cloud security, vulnerability research, fuzzing assurance, and evidence reporting. It includes a governed intake router for the 79-skill Claude-Red source corpus, which remains an untrusted external knowledge source and is not copied verbatim. Skills provide methodology and structured assessment workflows; they do not claim that MCP runtime, DAST, comprehensive SCA/CVE, HACP worker dispatch, or semantic verification are implemented unless independently evidenced. HACP remains the sole control plane; GOV-01 remains the sole human approval authority.",
+        "developerName": "Hary Saidno",
+        "category": "Security",
+        "capabilities": [
+          "Analysis",
+          "Research"
+        ],
+        "defaultPrompt": [
+          "Assess an authorized repository with HSO Sentinel in read-only mode.",
+          "Create a HACP-governed security assessment plan for this target.",
+          "Verify an HSO Sentinel evidence package without self-certifying its claims."
+        ]
+      }
+    }
+  }
+}
