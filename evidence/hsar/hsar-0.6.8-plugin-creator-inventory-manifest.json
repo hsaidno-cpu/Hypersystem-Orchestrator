@@ -1,0 +1,911 @@
+{
+  "schema_version": "HSAR-PLUGIN-CREATOR-INVENTORY-MANIFEST/1.0.0",
+  "observed_at": "2026-12-03T02:33:00Z",
+  "identity": {
+    "plugin_id": "plugins_6b07184f648081918f51a8495b59deac",
+    "plugin_name": "hsar",
+    "package_version": "0.6.8",
+    "release_id": "pluginrel_6b10bdef60a481918a1444d79dfed51d",
+    "release_created_at": "2026-12-03T00:55:11.377653Z",
+    "scope": "USER",
+    "discoverability": "PRIVATE"
+  },
+  "provenance": {
+    "inventory_source": "PLUGIN_CREATOR_READBACK_API",
+    "canonical_source_repository": null,
+    "exact_source_commit": null,
+    "source_tree_sha256": null,
+    "archive_filename": "current.tar.gz",
+    "archive_sha256": null,
+    "parity_verdict": "NOT_COMPARABLE",
+    "parity_reason": "Canonical source repository and release-producing commit are not identified in the connected GitHub account. Exact package archive bytes were not retrievable through the available archive URL during this run."
+  },
+  "inventory": {
+    "file_count": 173,
+    "total_size_bytes": 741824,
+    "skill_instruction_file_count": 54,
+    "test_file_count": 10,
+    "all_content_read": true,
+    "byte_count_matches": 173,
+    "byte_count_mismatches": 0,
+    "unreadable_files": 0,
+    "algorithm": "SHA-256 over UTF-8 content returned by Plugin Creator readback",
+    "manifest_digest_algorithm": "SHA-256 over UTF-8 lines sorted by ascending path code-point order: path<TAB>size_bytes<TAB>file_sha256<LF>",
+    "manifest_sha256": "a6597b05382e89ae3ecb53a135765e89ca165d2dac9856a944857aa7895ca0c1",
+    "files": [
+      {
+        "path": ".app.json",
+        "size_bytes": 178,
+        "sha256": "cecd286e6ed000aa238a6359dcda05b2f6b07ab1e988408f4e8040e067537182"
+      },
+      {
+        "path": ".codex-plugin/plugin.json",
+        "size_bytes": 4524,
+        "sha256": "4100e2741e54338e9707e54bd87a64453de0b2fc8930516ce89f9b8780a1cf10"
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 4001,
+        "sha256": "6180e54645140f6bdbab01cc7cb70a5abfced43eb2e977df89ab8757c877ee17"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "size_bytes": 583,
+        "sha256": "553069283f174f6d367e2d8abc3540fff091edaaa7180e52696ad038c0111dca"
+      },
+      {
+        "path": "contracts/analytical-assurance.schema.json",
+        "size_bytes": 3908,
+        "sha256": "09719e9ec65bb2cc77f76d2ea6fd0f0ade555c63b6dc0c4965a1a55a0c8395c4"
+      },
+      {
+        "path": "contracts/business-framing.schema.json",
+        "size_bytes": 3739,
+        "sha256": "0ca5403ef9828fb775200a22c2c54161ed8da7a0f95708252298541be20b9f86"
+      },
+      {
+        "path": "contracts/comparative-intelligence-run.schema.json",
+        "size_bytes": 16294,
+        "sha256": "ae71ff28fcd59ae6c639e7b67855290994a3a9ee403fd9a72c733fa569ab9b6b"
+      },
+      {
+        "path": "contracts/data-case.schema.json",
+        "size_bytes": 6215,
+        "sha256": "5721f87e29506c7ebe05b2770c11582e5c50253cbdbb9942e72a69869277edc5"
+      },
+      {
+        "path": "contracts/data-lineage.schema.json",
+        "size_bytes": 3556,
+        "sha256": "a2ce59587e38269bed37fe5b02cbd23f3cc3c1814c988f2a4cf242e73a5f5cc6"
+      },
+      {
+        "path": "contracts/metric-dictionary.schema.json",
+        "size_bytes": 2160,
+        "sha256": "c285cc03f89b0f188853e66685677df99c61e852385f298ec302d166513f5e39"
+      },
+      {
+        "path": "plugin.json",
+        "size_bytes": 4735,
+        "sha256": "bb3f3d8025d19f185e55ba88f279cb4410cea3fdd54a43cfe959294b1cbc9f9a"
+      },
+      {
+        "path": "references/3e-execution-architecture.md",
+        "size_bytes": 4837,
+        "sha256": "a1cb3ee0cdbda276801ee628a12ac70f5ffceb9578661aca7ac3e217d45991fe"
+      },
+      {
+        "path": "references/3e-governance-contract.md",
+        "size_bytes": 491,
+        "sha256": "24f80732cee75775b03e58b3cc6a72bbce6a7fdc12b76cac195f902a0c9d403b"
+      },
+      {
+        "path": "references/9e-governance-contract.md",
+        "size_bytes": 10186,
+        "sha256": "bb891d2f855c57920b777af679269c04adb059ab98b6eb6d65f1ac294e9ac24b"
+      },
+      {
+        "path": "references/acceptance-suite.md",
+        "size_bytes": 1128,
+        "sha256": "203e6a3b09003e160243935bb5e0c372b650d5642b24eb155ebc86c160f9245f"
+      },
+      {
+        "path": "references/adaptive-comparative-intelligence-contract.md",
+        "size_bytes": 7111,
+        "sha256": "6ac4146689add8be39a1a29b6142bf0de607e6af395f35e78f73bfa51a2c2223"
+      },
+      {
+        "path": "references/adversarial-validation-contract.md",
+        "size_bytes": 1377,
+        "sha256": "21d7c25d1ff5564666f11b1e9a449a10a3a4df30f994467c01fdf421eac31033"
+      },
+      {
+        "path": "references/amdaci-acceptance-cases.json",
+        "size_bytes": 5655,
+        "sha256": "6fae1182d7cd4ade497342535f0355dc089df3e2776feefd102f5494c47fe6b8"
+      },
+      {
+        "path": "references/analysis-framework.md",
+        "size_bytes": 2708,
+        "sha256": "cd10df1fbe58283701db76c15d2dfe3a09306fa1887913d84da54ce2b993eea2"
+      },
+      {
+        "path": "references/benchmark-protocol.md",
+        "size_bytes": 2036,
+        "sha256": "89060a846fd0a2e79c46ff94f1d0158024b828b79de455d29cce7c2e0ee4efbc"
+      },
+      {
+        "path": "references/capability-dependency-map.md",
+        "size_bytes": 4853,
+        "sha256": "48b751ed486f1268f10d2fa6167a213ae88827039a8602740299477aedee114e"
+      },
+      {
+        "path": "references/comparative-analysis-contract.md",
+        "size_bytes": 14270,
+        "sha256": "659dfe5fecce74c15b9dbf1e8030248adca83d48b801158d85793e18a42957b4"
+      },
+      {
+        "path": "references/continuous-intelligence-contract.md",
+        "size_bytes": 1904,
+        "sha256": "de8ef2b71595d352536ea95ced0ed3273aa211a29d16ab82ac403a58006fcc9e"
+      },
+      {
+        "path": "references/data-analytics-0.6.2-expansion.md",
+        "size_bytes": 3335,
+        "sha256": "5a51a3a4df62593b47192cf1172461b233ead9a14e4532369184bcee6bf4cd9a"
+      },
+      {
+        "path": "references/data-analytics-acceptance-addendum.md",
+        "size_bytes": 3337,
+        "sha256": "fd9bc3c69e34035ada048cbc4e5e1d073bd3be9d3b16e771d8146f81e8653640"
+      },
+      {
+        "path": "references/data-analytics-benchmark-addendum.md",
+        "size_bytes": 2108,
+        "sha256": "6c78e5d7f7d37efbb20135b80c89038f9b167e3a5ce9b8422ec034b0696f6af9"
+      },
+      {
+        "path": "references/data-analytics-benchmark-protocol.md",
+        "size_bytes": 4699,
+        "sha256": "ea74f63d5b072c23145a456d1422df303f64d1f3cefbb9a2ca4a7881ea6833e3"
+      },
+      {
+        "path": "references/data-analytics-contract.md",
+        "size_bytes": 8310,
+        "sha256": "f8fa08b64b01c9067906984f0d276f32873e0b73a52fc712c6123da175ae3ede"
+      },
+      {
+        "path": "references/data-analytics-roadmap.md",
+        "size_bytes": 16233,
+        "sha256": "96c3293b5cc72de4f59d8afd00307712f00462e4f277578b4c6f3931ea51554e"
+      },
+      {
+        "path": "references/data-analytics-runtime-0.6.3.md",
+        "size_bytes": 4549,
+        "sha256": "9d5269bf517a110f992fc221da455d0f93336856b868249a1642bc51976257a3"
+      },
+      {
+        "path": "references/dependency-intelligence-contract.md",
+        "size_bytes": 1821,
+        "sha256": "494b4e33c35d978ddeeff23202591f4bae2f9f41a385d3433481fbfb4ed39686"
+      },
+      {
+        "path": "references/documentation-contract.md",
+        "size_bytes": 1948,
+        "sha256": "b61ca40e861a79e0d38a765ffa66305c9ae28cb5bde202903ddbbdcfb499c529"
+      },
+      {
+        "path": "references/ecosystem-baseline.json",
+        "size_bytes": 1019,
+        "sha256": "d2f7b0c95e90550236aac9b2ec871ff3e433f49fa52f2676744325f0d45e8b76"
+      },
+      {
+        "path": "references/entity-model.md",
+        "size_bytes": 1853,
+        "sha256": "078c7c3145e040df0d2f22ce3862d23b5850bc118f8808cd570d8a2842d71850"
+      },
+      {
+        "path": "references/evidence-model.md",
+        "size_bytes": 1210,
+        "sha256": "d42086312de358b68c3fff67b42fd0cd2523b6f00cf5f78ba99b9f2af3fe2d4f"
+      },
+      {
+        "path": "references/evidence-registry-contract.md",
+        "size_bytes": 1697,
+        "sha256": "dddd88b3b7e7bbed4364f3873f2bf15d3d57d59f022035ba0ccbfc3bd4958281"
+      },
+      {
+        "path": "references/host-integrated-execution-contract.md",
+        "size_bytes": 928,
+        "sha256": "71b95b78444c64efe4b620ab51505c1060c1c844b41520955f92ca1dbff44d32"
+      },
+      {
+        "path": "references/independent-dispatcher-contract.md",
+        "size_bytes": 1099,
+        "sha256": "69cb5aba7ff20697a6aac7d9e6a143876b989b52b414c039ced334f64dff6b4f"
+      },
+      {
+        "path": "references/independent-review-contract.md",
+        "size_bytes": 2425,
+        "sha256": "655f44e3a614e9e5a241b92bc1dfd86b43083cb1f88381ce8ecd477e6ec696cb"
+      },
+      {
+        "path": "references/independent-verifiability-contract.md",
+        "size_bytes": 1795,
+        "sha256": "669265a82d36ecce3872ef24b0d47a5eb81e3aaa0699c1fdeca70e9fc0614007"
+      },
+      {
+        "path": "references/methodology-registry.md",
+        "size_bytes": 2834,
+        "sha256": "b012976b9d9d6d03b396faa83a327f235406de1f31ec84616a6ae072075cebfa"
+      },
+      {
+        "path": "references/orchestration-stack.md",
+        "size_bytes": 4006,
+        "sha256": "44fb4a9f99e42d55df713ab7603871714059aaaa6b64dfc28630c67e11922787"
+      },
+      {
+        "path": "references/persistent-execution-infrastructure-contract.md",
+        "size_bytes": 1357,
+        "sha256": "0d1c2aff70c0a718240c7f95e62f73323d63bec853bf83c6dff845d5d4277a2a"
+      },
+      {
+        "path": "references/pre-rpeds-hsar-host-profile.md",
+        "size_bytes": 4097,
+        "sha256": "f5239ead145dbc7c08142239c526cdac428efa4584692a0f99c26bcbcaabaf30"
+      },
+      {
+        "path": "references/report-output-contract.md",
+        "size_bytes": 2332,
+        "sha256": "aee4b81ee5eb7ee90bfe9340a1764270158dd822a1a8e2ee18acc52a2c7fd8c5"
+      },
+      {
+        "path": "references/roadmap-l1-l4.md",
+        "size_bytes": 5483,
+        "sha256": "fe7eb50bc0445da4c6a8df52a9787f5270467cffd92872e55b2fc571107bcc45"
+      },
+      {
+        "path": "references/runtime-skill-activation-contract.md",
+        "size_bytes": 1126,
+        "sha256": "e5916b942a9fb5c2aa9f3d8893b459de33062d6685432f3161deef4e62b32551"
+      },
+      {
+        "path": "references/self-audit-acceptance-contract.md",
+        "size_bytes": 1087,
+        "sha256": "dde73591799decfda800d68ff806ea03e90756386da35ba414b4950b9b6486e2"
+      },
+      {
+        "path": "references/sync-contract.md",
+        "size_bytes": 3094,
+        "sha256": "f373fcd1d6970338a2020f8b227702293ea707616246a21bebbdf29f089cdc3e"
+      },
+      {
+        "path": "runtime/README-analytics-runtime.md",
+        "size_bytes": 4050,
+        "sha256": "e3e8f32c483179e626134119172b54822c029891929aee4021dfcd88932ebbca"
+      },
+      {
+        "path": "runtime/README-comparative-assurance.md",
+        "size_bytes": 4310,
+        "sha256": "41e0a58e7e8b121f73a328d6ff05e0da83b83d4a1c671b013ecae578477f3adf"
+      },
+      {
+        "path": "runtime/README.md",
+        "size_bytes": 776,
+        "sha256": "222967a635748212963b5d05ea56588f517f3ae718fa74babf5f1b7bf4e1efd6"
+      },
+      {
+        "path": "runtime/analytics-requirements.lock",
+        "size_bytes": 229,
+        "sha256": "f110662eb050c4a8dde12d336b343c1ee2c6f7fea2daa84aa53dfec817f671b3"
+      },
+      {
+        "path": "runtime/config/analytics-capability-matrix.example.json",
+        "size_bytes": 5191,
+        "sha256": "533c588264de4ca3848f3803104dc8b8cc4335faf9a3f9da25ccd9b178e489fd"
+      },
+      {
+        "path": "runtime/config/data-analytics-tools.example.json",
+        "size_bytes": 8972,
+        "sha256": "f88f51c6c70df7d9ffd69b053aae71646c6959a0f3cb1505d88808f6ad6b07e4"
+      },
+      {
+        "path": "runtime/config/host-adapters.example.json",
+        "size_bytes": 1766,
+        "sha256": "873929c4ef9b98b0e58341d47521dfcca7d2528a2a39b4bfd120639dfbf0dca1"
+      },
+      {
+        "path": "runtime/config/hsar-skill-registry.example.json",
+        "size_bytes": 2396,
+        "sha256": "81fcddb3a85a4ccd4aa5c8cc6e6fec38873be2cf74c59fbca5d6275b299128a7"
+      },
+      {
+        "path": "runtime/config/roles.example.json",
+        "size_bytes": 398,
+        "sha256": "dc77bbccea8b9721b86757683b2ed1ff6c03877311641a8555d0d4e2e48ac937"
+      },
+      {
+        "path": "runtime/hsar_analytics/__init__.py",
+        "size_bytes": 82,
+        "sha256": "95e11575b9241ab9614db2be1b42fc16fc9a9feb8c3f212eaa0bd177f8414512"
+      },
+      {
+        "path": "runtime/hsar_analytics/advanced_cli.py",
+        "size_bytes": 4351,
+        "sha256": "5f5b9d560b31efed227f69390c2d21898d0bb6c9e0d96cf66c10f63fb54ba132"
+      },
+      {
+        "path": "runtime/hsar_analytics/assurance.py",
+        "size_bytes": 6558,
+        "sha256": "16b14e1c36cbf1de49161ae3c56581c1acb542cfce09cabf11cb532f6b696156"
+      },
+      {
+        "path": "runtime/hsar_analytics/benchmark.py",
+        "size_bytes": 7537,
+        "sha256": "e1e92f90ef362ca4783bbf5f4ea5f6589f0f57e0edb1fdab36267357f00f5673"
+      },
+      {
+        "path": "runtime/hsar_analytics/business.py",
+        "size_bytes": 3422,
+        "sha256": "12e924a6ed5d098e979df8c502a3180652ac303549cfedc87bcd79534203206c"
+      },
+      {
+        "path": "runtime/hsar_analytics/catalog.py",
+        "size_bytes": 7467,
+        "sha256": "f22fa3f06df5b6e21cd1ee03c048b3dd939daffbc4a93d3dc1a6190d07e26185"
+      },
+      {
+        "path": "runtime/hsar_analytics/cli.py",
+        "size_bytes": 2432,
+        "sha256": "123ab7bf243d17a06f794ce25f1fbacb91222db110b3b14608b40cf572480323"
+      },
+      {
+        "path": "runtime/hsar_analytics/common.py",
+        "size_bytes": 1994,
+        "sha256": "d9829204b4bcfdc0a751101836a95c1e639ce2b80d88ae0aaf76cf1274730625"
+      },
+      {
+        "path": "runtime/hsar_analytics/connectors.py",
+        "size_bytes": 5137,
+        "sha256": "2f4890f400af1e2f74db0ff47695698a8deb12152dc91546d08ed0899bdde304"
+      },
+      {
+        "path": "runtime/hsar_analytics/modeling.py",
+        "size_bytes": 8862,
+        "sha256": "5e4f6646aced7328ab6c3487643f42ec22c85183f8670e243517869b81384644"
+      },
+      {
+        "path": "runtime/hsar_analytics/pipeline.py",
+        "size_bytes": 4408,
+        "sha256": "b538dd5186ebf8813c4291334939f7dc1d44ce2e92a45191cc2fa0a5297cf748"
+      },
+      {
+        "path": "runtime/hsar_analytics/prepare.py",
+        "size_bytes": 5076,
+        "sha256": "4492f651c6df59a15692a4d44d2b76c781d92efd35b73846c67b851da51eada0"
+      },
+      {
+        "path": "runtime/hsar_analytics/profile.py",
+        "size_bytes": 6845,
+        "sha256": "bf0da42c88c1288f30db1e590deceb37225d59539b79cfbc71ae8c31cf994277"
+      },
+      {
+        "path": "runtime/hsar_analytics/readers.py",
+        "size_bytes": 2057,
+        "sha256": "2a83bf2e1fb93e0ee69f5475d54b3d1a7f2b904bac61e273f9f4e67044f58e24"
+      },
+      {
+        "path": "runtime/hsar_analytics/reports.py",
+        "size_bytes": 5435,
+        "sha256": "01f58b7fa675aac181212fba2c2bfadf580901d6b940350d4b8891fe0ad23646"
+      },
+      {
+        "path": "runtime/hsar_analytics/runner.py",
+        "size_bytes": 2641,
+        "sha256": "76d7bb34d823a75ad6883d4e0205737e4d8b2a8405e4da86734ba6e7e1376653"
+      },
+      {
+        "path": "runtime/hsar_analytics/sandbox.py",
+        "size_bytes": 3874,
+        "sha256": "05c3dac4e98eb992c1ab1d77a531a05fa61eb7702a06918d0bd32e694ebcb901"
+      },
+      {
+        "path": "runtime/hsar_analytics/sql.py",
+        "size_bytes": 5125,
+        "sha256": "89c85013390450bd6a9e318a91dce76dfa8ed7cb8050eeafb6fe3687dac9bc57"
+      },
+      {
+        "path": "runtime/hsar_analytics/statistics_engine.py",
+        "size_bytes": 7366,
+        "sha256": "1657979ac2568ae2e11de250a9fdfdc5dbfd185ff505b10625882833cd816c73"
+      },
+      {
+        "path": "runtime/hsar_analytics/visualization.py",
+        "size_bytes": 4013,
+        "sha256": "de31d7fc83be7cda038bb56b9364c299d7d23af3251eca01d4e9b1bc84645de1"
+      },
+      {
+        "path": "runtime/hsar_analytics/workflow.py",
+        "size_bytes": 6778,
+        "sha256": "e939bfdb32dbee375502d66d598efe9ee6fb89374b0847dfb714ca555dcca666"
+      },
+      {
+        "path": "runtime/hsar_comparative/__init__.py",
+        "size_bytes": 1191,
+        "sha256": "7d5fb3012f030fb1fd05ea779228833526f56cdcca5a2e0325ef5f1e5540538a"
+      },
+      {
+        "path": "runtime/hsar_comparative/assurance.py",
+        "size_bytes": 62345,
+        "sha256": "feb4254a0d4471474974bb7111e3129630ddc0de16169be932167b19b5a1b5c7"
+      },
+      {
+        "path": "runtime/hsar_engine/__init__.py",
+        "size_bytes": 73,
+        "sha256": "6366d2adf4aa6c9d0b18752f066fda2323af3116475dce078d139af4b5c07bae"
+      },
+      {
+        "path": "runtime/hsar_engine/adversarial.py",
+        "size_bytes": 2510,
+        "sha256": "c28550f8f27d4a0475d350627994b72debad09c2f49738262212b9c663afea87"
+      },
+      {
+        "path": "runtime/hsar_engine/benchmark.py",
+        "size_bytes": 2572,
+        "sha256": "db2df89ed6333d20eaa47e0923041c2efe0039c676702e9cca4930f53e12f1fd"
+      },
+      {
+        "path": "runtime/hsar_engine/cli.py",
+        "size_bytes": 3337,
+        "sha256": "45cc755c6e7eff1a14422fdf3e2f3dbdf219dd3443d9b7794898c315e7f84f60"
+      },
+      {
+        "path": "runtime/hsar_engine/dispatch.py",
+        "size_bytes": 2059,
+        "sha256": "8b2ac792621c074c1ebafbda9de3626936758bcc31fc13511a5aae92c8f9bb39"
+      },
+      {
+        "path": "runtime/hsar_engine/graph.py",
+        "size_bytes": 2691,
+        "sha256": "c9d61a6af603d6ea8b3c2494ba9fb5b74b66354c4abe52c40cad0985fb6b3417"
+      },
+      {
+        "path": "runtime/hsar_engine/registry.py",
+        "size_bytes": 4654,
+        "sha256": "db035973f49585ff73edf659ded217c6131c206ea98c6caacdc9d69a62968647"
+      },
+      {
+        "path": "runtime/hsar_engine/scanner.py",
+        "size_bytes": 19339,
+        "sha256": "e5407da9c5cb00371d0694a0ae82be6a1366315005c33f7453842e5aa8863235"
+      },
+      {
+        "path": "runtime/hsar_webhook_receiver.py",
+        "size_bytes": 3534,
+        "sha256": "d1f26356211d328699094dab8f226f1cbbc7fda168fa2f11b44420b5e80cdf9b"
+      },
+      {
+        "path": "runtime/schemas/forensic-event.schema.json",
+        "size_bytes": 749,
+        "sha256": "d59bc3d197023ab0914b4faea712d430b68ed96e6dce046606d211fd6afc20f9"
+      },
+      {
+        "path": "runtime/tests/results/analytics-expansion-local-2026-11-29.json",
+        "size_bytes": 1930,
+        "sha256": "8ef7bc0a4f5c6defc3919b31c56dfe6de1e5f7e2e814fb9325a8a9b6171c44ae"
+      },
+      {
+        "path": "runtime/tests/test_analytics_expansion.py",
+        "size_bytes": 9042,
+        "sha256": "079d23cef69b862bce5fc1be8a78f4dad513577d4840c7efbe97de38767dca70"
+      },
+      {
+        "path": "runtime/tests/test_analytics_runtime.py",
+        "size_bytes": 10224,
+        "sha256": "6b61f4ba6f75e017b9afd306104575057c8881c57e36fdad75a91f08db5eda56"
+      },
+      {
+        "path": "runtime/tests/test_comparative_assurance.py",
+        "size_bytes": 21756,
+        "sha256": "4db4f90c00e433fc11f88533efb79e79ed49f716e53cd46bc2abfcc57ccdbbf6"
+      },
+      {
+        "path": "schemas/component-record.schema.json",
+        "size_bytes": 3893,
+        "sha256": "cffa1dc3b8108a3ed7c346d54bc8916555c879908407010008f4f272ff7b675c"
+      },
+      {
+        "path": "schemas/scan-manifest.schema.json",
+        "size_bytes": 2562,
+        "sha256": "0278312da493ddc5068e5b8f6a99e8aa4c2ee4674f268c1becb21a75d2590d3c"
+      },
+      {
+        "path": "skills/hsar-3e-execution-governance/SKILL.md",
+        "size_bytes": 5707,
+        "sha256": "df89d731c7c6eed77528136c123f4480f9d2ab5bf7f79314029483f485b6c54e"
+      },
+      {
+        "path": "skills/hsar-acceptance-recovery/SKILL.md",
+        "size_bytes": 3473,
+        "sha256": "13732c7395810aa28acca0649bde7500a2c0f3c26b70aed3426c01f34278a077"
+      },
+      {
+        "path": "skills/hsar-adaptive-comparative-intelligence/SKILL.md",
+        "size_bytes": 11170,
+        "sha256": "2ef7aa665a1b95d28c185105df2e83d928219582653569d97825f9d46d652927"
+      },
+      {
+        "path": "skills/hsar-adversarial-analysis/SKILL.md",
+        "size_bytes": 1232,
+        "sha256": "9cc67339c66ec61d3e5c72f0d066ab7c6db25606406d97b5508e3f2baa4c3976"
+      },
+      {
+        "path": "skills/hsar-analytics-bi-visualization-storytelling/SKILL.md",
+        "size_bytes": 1633,
+        "sha256": "6805fe9fcdb0b4fdbbeae22037007f92670ebe6e81855ca7e70ebaaf6927af9f"
+      },
+      {
+        "path": "skills/hsar-analytics-business-framing/SKILL.md",
+        "size_bytes": 2997,
+        "sha256": "96529f5421347f687d784ecdef9cd69fc2b3adb470d6b77fe5b837880e766d29"
+      },
+      {
+        "path": "skills/hsar-analytics-collaboration-workflow/SKILL.md",
+        "size_bytes": 1425,
+        "sha256": "2352b0082c94eb0e48067dcc1fedf9b3e990c56a3c2e6e4220e94a99548b50e6"
+      },
+      {
+        "path": "skills/hsar-analytics-data-catalog/SKILL.md",
+        "size_bytes": 1570,
+        "sha256": "39fa7fe5da92fd2b9ec688f41b368c2d0b744923f125e9cbc62114a0d7b9d29c"
+      },
+      {
+        "path": "skills/hsar-analytics-data-pipeline/SKILL.md",
+        "size_bytes": 2264,
+        "sha256": "ba121beb20234db0df956a17af66dc8e9cbd3183cc198fd024cff52d8f918ed8"
+      },
+      {
+        "path": "skills/hsar-analytics-data-quality/SKILL.md",
+        "size_bytes": 1536,
+        "sha256": "18519b77d82f72bc202d69a99d1bca9197d86f57e003cbdf50dd400ebf3d1c74"
+      },
+      {
+        "path": "skills/hsar-analytics-decision-intelligence-monitoring/SKILL.md",
+        "size_bytes": 1532,
+        "sha256": "e39a3683fc87c494c39c5ed9bfbebd7d8f394a730bc7f3bd1fcc6ff9230eb08e"
+      },
+      {
+        "path": "skills/hsar-analytics-experimentation-causal-inference/SKILL.md",
+        "size_bytes": 1689,
+        "sha256": "83c7ca55ca611bfa311fb99ad8a6b82eee5ac828512b208fdc28d0dc22197e58"
+      },
+      {
+        "path": "skills/hsar-analytics-insight-to-action-translator/SKILL.md",
+        "size_bytes": 3231,
+        "sha256": "fa0385c2c2d229bd662fa1fd2ce38e8e65dfbcbd961cc7581c07e9f64aacc5fb"
+      },
+      {
+        "path": "skills/hsar-analytics-intake-routing-synthesis/SKILL.md",
+        "size_bytes": 1978,
+        "sha256": "78d3fca27cfd54557b3b4363a1da67a338f931b859b4598f5cd5113f47ef0a21"
+      },
+      {
+        "path": "skills/hsar-analytics-methodology-assurance/SKILL.md",
+        "size_bytes": 4004,
+        "sha256": "b0d1d01099bc3c359acefdfb4f37c51846e1bf510028d3aceda4047278e38c64"
+      },
+      {
+        "path": "skills/hsar-analytics-metric-design/SKILL.md",
+        "size_bytes": 1478,
+        "sha256": "83adbd0d2974100c779709d45ad7636e7176dab7afba9e6cfd22247e50c831b6"
+      },
+      {
+        "path": "skills/hsar-analytics-ml-modeling/SKILL.md",
+        "size_bytes": 1520,
+        "sha256": "aed0f713d1dd86623b4e48b879757778598dff5d47191024a875ab9706479137"
+      },
+      {
+        "path": "skills/hsar-analytics-multicausal-driver-analysis/SKILL.md",
+        "size_bytes": 3344,
+        "sha256": "8652ad11f97be2b721094eacf64d2e59d58928446cca52f31992fffd5c308985"
+      },
+      {
+        "path": "skills/hsar-analytics-predictive-time-series/SKILL.md",
+        "size_bytes": 1801,
+        "sha256": "95677bdd4bba9504153a1bcabda456fc44ee1cb37e333fb478b9b6c710170d6e"
+      },
+      {
+        "path": "skills/hsar-analytics-preparation-transformation/SKILL.md",
+        "size_bytes": 1565,
+        "sha256": "03d0ab4b722d98b5e4e1ca2153f06414433edacdaba5923e6303bd64d28bf4b4"
+      },
+      {
+        "path": "skills/hsar-analytics-report-generation/SKILL.md",
+        "size_bytes": 1406,
+        "sha256": "22280e3f6818cb90df3d6a1c1fa4870e27e171fce22642978be9f79072bb7e00"
+      },
+      {
+        "path": "skills/hsar-analytics-reproducibility-governance/SKILL.md",
+        "size_bytes": 1713,
+        "sha256": "e7e7a20dac77ac0020bbf2aab04bcdb16db13a3fe79200a446ce2780acbbabf5"
+      },
+      {
+        "path": "skills/hsar-analytics-runtime-connectors/SKILL.md",
+        "size_bytes": 1992,
+        "sha256": "71b8f60e84d77fc14839375d668c9d1f413258a885090ac5dca6733fc7fc5bf4"
+      },
+      {
+        "path": "skills/hsar-analytics-secure-execution-sandbox/SKILL.md",
+        "size_bytes": 1624,
+        "sha256": "cf306139652ae61cea98528fdafbee8e2dd2d670c56fb5fa2635daaa6540d25a"
+      },
+      {
+        "path": "skills/hsar-analytics-semantic-modeling/SKILL.md",
+        "size_bytes": 1458,
+        "sha256": "5ff1cae6d57c5eb437b28966589a75f50029278eac30434476e21d8bde5506d7"
+      },
+      {
+        "path": "skills/hsar-analytics-source-lineage/SKILL.md",
+        "size_bytes": 1565,
+        "sha256": "c5ee1b6be9b3cfa11cf61a5196a8c644a5d693027749978541a621485d8ede00"
+      },
+      {
+        "path": "skills/hsar-analytics-statistical-analysis/SKILL.md",
+        "size_bytes": 1840,
+        "sha256": "5ecb647db4d13703e73a76feec72cb1af49abe7c35a3b57e5f44fe6f83cf7803"
+      },
+      {
+        "path": "skills/hsar-analytics-visualization-engine/SKILL.md",
+        "size_bytes": 1513,
+        "sha256": "ba1cd28f0515566b5ff421d402354d9da9e60ae60a406aab9155fe306b7ac093"
+      },
+      {
+        "path": "skills/hsar-anatomy-physiology/SKILL.md",
+        "size_bytes": 3898,
+        "sha256": "63c8eb0137c50a13a74454aa957e06328a3dcfdccab59c9df1754bae037029fe"
+      },
+      {
+        "path": "skills/hsar-comparative-analysis/SKILL.md",
+        "size_bytes": 7101,
+        "sha256": "c568cc42f57ba6632fa168584ec9efb9e963f3bfaa968c640d52cefbb2d0de42"
+      },
+      {
+        "path": "skills/hsar-continuous-intelligence/SKILL.md",
+        "size_bytes": 3584,
+        "sha256": "3b17b72ad5d0193eaa68f54fb978f69c0fce50d0ecda4f261ee75ea6df3bad9a"
+      },
+      {
+        "path": "skills/hsar-controlled-reconstruction/SKILL.md",
+        "size_bytes": 3528,
+        "sha256": "04149bc234642eec6ddae169a9e325d40254cd5e4b3a0050085bf1ab0b3c0ea5"
+      },
+      {
+        "path": "skills/hsar-cpca/SKILL.md",
+        "size_bytes": 13598,
+        "sha256": "93ee7d4d76d4edf09e5b194990531b57db72be6489d2abbd4b203413438e25ac"
+      },
+      {
+        "path": "skills/hsar-data-analytics-orchestrator/SKILL.md",
+        "size_bytes": 12546,
+        "sha256": "d73b06bb9e84b5551f683388e826ab7e773dc7d4f35440e35fc936050cce5d8d"
+      },
+      {
+        "path": "skills/hsar-documentation-sync/SKILL.md",
+        "size_bytes": 5909,
+        "sha256": "35473c02577c811c49ffa4cbce9361f8f3bd60a6ba5371579b8d2ba159ced841"
+      },
+      {
+        "path": "skills/hsar-evidence-assurance/SKILL.md",
+        "size_bytes": 4412,
+        "sha256": "e62f65e65b9e0df4d3001cff56189848a7a11aeedca7701d8882de8e6db36998"
+      },
+      {
+        "path": "skills/hsar-execution-engine/SKILL.md",
+        "size_bytes": 3100,
+        "sha256": "ba4dc2b6938bac3768a58fda1e89fa31c471b94c772ef95af4114c86fb975256"
+      },
+      {
+        "path": "skills/hsar-fullscan/SKILL.md",
+        "size_bytes": 5301,
+        "sha256": "d2159cb52e2347c46e3977b3135b11aac62cb46a56fd75062b36c3a284b0412c"
+      },
+      {
+        "path": "skills/hsar-host-integrated-independent-execution/SKILL.md",
+        "size_bytes": 2400,
+        "sha256": "2dacada97b73b2d5a8e5384e757330589b44f2d8b06adfd299eb1fcc8bb1ebe9"
+      },
+      {
+        "path": "skills/hsar-improvement-adoption/SKILL.md",
+        "size_bytes": 4841,
+        "sha256": "1c582f09aeb1bc6e3cff5dc4eb426947449e9cbfe69f910bed198272aacddd27"
+      },
+      {
+        "path": "skills/hsar-independent-dispatcher/SKILL.md",
+        "size_bytes": 3070,
+        "sha256": "64b808a333e42ebfd5018c4f11fa6554ebbc9251a1ddc88c04dfdefdd03afa72"
+      },
+      {
+        "path": "skills/hsar-independent-self-audit-acceptance/SKILL.md",
+        "size_bytes": 2632,
+        "sha256": "96928482de9b95bcb2ba91d4cee7f94705fed7fed3caaa9f43b9cf694aca9a3c"
+      },
+      {
+        "path": "skills/hsar-independent-verifiability-assurance/SKILL.md",
+        "size_bytes": 3826,
+        "sha256": "30c3fb1f185ead9666767e5dfddf070258b7f58ce717df6b085fda3b5f19b1f3"
+      },
+      {
+        "path": "skills/hsar-multi-agent-verification/SKILL.md",
+        "size_bytes": 1857,
+        "sha256": "a0774b5e70e1589b5ad4350db60b8ca242e37084a119a0ed7362fa4e875c96ed"
+      },
+      {
+        "path": "skills/hsar-orchestrator/SKILL.md",
+        "size_bytes": 10888,
+        "sha256": "5d33de76a934cafae056c74973f12c921432fed085fd5952b6c0f52084d32076"
+      },
+      {
+        "path": "skills/hsar-persistent-evidence-registry/SKILL.md",
+        "size_bytes": 1610,
+        "sha256": "a405a33aeb52ae8ca9f9596aa46277ea1b23fdbb1deb3165a7ead2e2b8be5431"
+      },
+      {
+        "path": "skills/hsar-persistent-execution-infrastructure/SKILL.md",
+        "size_bytes": 3236,
+        "sha256": "1e29526e7871cbbe83e742d193a22281a8cdf0eba7de6c6d375181df95cd3fac"
+      },
+      {
+        "path": "skills/hsar-pre-rpeds-federation/SKILL.md",
+        "size_bytes": 3811,
+        "sha256": "3d5cc52f9ce3dd00535382f616dc51da452aedea4fdf42a672f2f424540a5030"
+      },
+      {
+        "path": "skills/hsar-recursive-dependency-intelligence/SKILL.md",
+        "size_bytes": 1551,
+        "sha256": "182f08690912d63c7baed28e894daa83dcc6e99cacb3b8ef46250cd599bc32e3"
+      },
+      {
+        "path": "skills/hsar-runtime-skill-activation/SKILL.md",
+        "size_bytes": 2872,
+        "sha256": "8c4cd49c66c512b76e873577365bd3b5e41af3656889508e1e8040f1b7d234c1"
+      },
+      {
+        "path": "skills/hsar-scientific-benchmarking/SKILL.md",
+        "size_bytes": 3057,
+        "sha256": "c216d0149ffd59523df8d3134a06aac7f5bb0ea49b2b81809c6f6d094fe24635"
+      },
+      {
+        "path": "skills/hsar-source-forensics/SKILL.md",
+        "size_bytes": 3436,
+        "sha256": "98a3987fc0b8f934bfe82dd3594c2549affbe2c0e790023ac5b94a1f52f7c466"
+      },
+      {
+        "path": "skills/hsar-specialist-orchestration/SKILL.md",
+        "size_bytes": 6661,
+        "sha256": "46b2e41ceb26e74e91c27a501a5351ac5bb2e58cd38723857cd0a139955d0985"
+      },
+      {
+        "path": "skills/hsar-trilogy-analysis/SKILL.md",
+        "size_bytes": 2502,
+        "sha256": "14f9dcbdafbcc1d02d199572414c016cf0c8353df45fc5069a8dfdcee4f3b2d6"
+      },
+      {
+        "path": "templates/change-record.md",
+        "size_bytes": 476,
+        "sha256": "0c11f2850ea3a0b6d0e3a384d0cf2be4d5fa2a57046eabd17f2182454f15c381"
+      },
+      {
+        "path": "templates/component-record.md",
+        "size_bytes": 1098,
+        "sha256": "a9c20d30e617559726ed9b516c2f933798549bb0f684844661eb15b296db0399"
+      },
+      {
+        "path": "templates/fullscan-report.md",
+        "size_bytes": 782,
+        "sha256": "b102c37cae937739e7b5364001226a7f4a01d96bec867694a1e8abea23b10d0a"
+      },
+      {
+        "path": "templates/host-invocation-receipt.md",
+        "size_bytes": 511,
+        "sha256": "e47a249b53b9ec9a3312b5b1bba94033857f6fc31324a74825d19013c99d86c5"
+      },
+      {
+        "path": "templates/independent-verification-record.md",
+        "size_bytes": 922,
+        "sha256": "9e9ec6214660a49fd6e772de653735108b71fd5ef2b9e8d4f5e3305e522a4a0d"
+      },
+      {
+        "path": "templates/trilogy-analysis.md",
+        "size_bytes": 1789,
+        "sha256": "479770ba08a30ec7a3fd6581110662dc9748af56bd677d770b1523b878d697ca"
+      },
+      {
+        "path": "tests/README.md",
+        "size_bytes": 1027,
+        "sha256": "6a0c9e97d04e188d758f8432fb37752c0c35a1fc5901d4d5b4956ceb9e8544ce"
+      },
+      {
+        "path": "tests/acceptance_cases.json",
+        "size_bytes": 12461,
+        "sha256": "96cbbfd8c0873ee8f4e682d81232a2f5daebc4c356957db66c545a9303559d51"
+      },
+      {
+        "path": "tests/acceptance_cases_0.5.0.json",
+        "size_bytes": 7019,
+        "sha256": "93cd48dd83643cf90a5b1261b893555686ce027675140ffe3097033fd4ad6e81"
+      },
+      {
+        "path": "tests/cpca-acceptance-cases.json",
+        "size_bytes": 2812,
+        "sha256": "ad47bc7948e32d492f8407400b2d8c9869cee37e07e2445bd8dd9e5587333926"
+      },
+      {
+        "path": "tests/data-analytics-acceptance-cases.json",
+        "size_bytes": 10003,
+        "sha256": "d73c88656148d5c2833737cd78490b21721fcdb753f31d6dd875e30d434cf1ea"
+      },
+      {
+        "path": "tests/results/hsar-0.5.0-static-contract.json",
+        "size_bytes": 6629,
+        "sha256": "a35aca05c6b0481f5c9a6e3ee3e535213eec7557aefc9bc7b1412bd4c43ac476"
+      },
+      {
+        "path": "tests/results/hsar-0.5.0-static-contract.log",
+        "size_bytes": 1916,
+        "sha256": "1347fe3a74aaff18ba9c4f8204d7dcb06a61494521c9141bec24211c46b90536"
+      },
+      {
+        "path": "tests/results/hsar-3e-local-acceptance-0.4.0.json",
+        "size_bytes": 4430,
+        "sha256": "a69997c9c03cc71556f29c5644823628c15734952768f9d8fb521b349e103480"
+      },
+      {
+        "path": "tests/results/hsar-3e-local-acceptance-0.4.0.log",
+        "size_bytes": 3529,
+        "sha256": "ccf8348746a43f2d6f94a0169e97864cfa82e29193773132bc8ae5fe3fad7a55"
+      },
+      {
+        "path": "tests/test_9e_governance_contract.py",
+        "size_bytes": 2481,
+        "sha256": "0ff74561390925ffd2c97bc8b57c9bdffa06919c47b2304016d2465ff9b0f005"
+      },
+      {
+        "path": "tests/test_cpca_contract.py",
+        "size_bytes": 1605,
+        "sha256": "64d77a0d10279d53a66ecd1416c5173c51a96e985477eaf28832f7b866b10d70"
+      },
+      {
+        "path": "tests/test_data_analytics_roadmap.py",
+        "size_bytes": 4896,
+        "sha256": "698b9bcdd19cd4bc2321216d06007d7f9b48fc1718988f920361d6cfcf4cce00"
+      },
+      {
+        "path": "tests/test_hsar_0_5_contract.py",
+        "size_bytes": 292,
+        "sha256": "bdc493016bb08311328922f387a58b27ab49f67223f8715e1dac45995526988e"
+      },
+      {
+        "path": "tests/test_hsar_contract.py",
+        "size_bytes": 292,
+        "sha256": "bddd153c46af29da70b350ba5d5e78d2970ba2ea026b0a32270d5f8beedbe8de"
+      },
+      {
+        "path": "tests/test_hsar_data_analytics_contract.py",
+        "size_bytes": 4527,
+        "sha256": "4945e0cac75d2e136e5b04d6142a1d9eb7909b8bd2825d71e7916f5d40a2cd96"
+      },
+      {
+        "path": "tests/test_runtime_engine.py",
+        "size_bytes": 8600,
+        "sha256": "b4eceb46e78597b46022c8491d3f1a991cbfefab4651fdcfdaee82aed1ea83ea"
+      }
+    ]
+  },
+  "interpretation": {
+    "package_inventory_verified": true,
+    "source_package_parity_verified": false,
+    "archive_integrity_verified": false,
+    "license_and_redistribution_rights": "NOT_ASSESSED",
+    "host_integration": "NOT_PROVISIONED",
+    "remote_capability": "BLOCKED_CAPABILITY"
+  }
+}
