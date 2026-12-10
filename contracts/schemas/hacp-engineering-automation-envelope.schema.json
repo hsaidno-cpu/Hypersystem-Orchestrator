@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hso.local/contracts/hacp-engineering-automation-envelope.schema.json",
+  "title": "HACP Engineering Automation Envelope",
+  "description": "Proposed immutable, Action-scoped request to a named HACP adapter. HSO remains the policy and lifecycle authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "action_id",
+    "plan_id",
+    "plan_revision",
+    "plan_digest",
+    "correlation_id",
+    "idempotency_key",
+    "capability",
+    "operation",
+    "target",
+    "scope",
+    "policy",
+    "budget",
+    "evidence_requirements"
+  ],
+  "properties": {
+    "contract_version": {"type": "string", "const": "1.0.0"},
+    "action_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "plan_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "plan_revision": {"type": "integer", "minimum": 1},
+    "plan_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "correlation_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "idempotency_key": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability_id", "capability_version", "source_commit"],
+      "properties": {
+        "capability_id": {"type": "string", "minLength": 1},
+        "capability_version": {"type": "string", "minLength": 1},
+        "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"}
+      }
+    },
+    "operation": {"type": "string", "minLength": 1},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "environment"],
+      "properties": {
+        "system": {"type": "string", "minLength": 1},
+        "repository": {"type": ["string", "null"]},
+        "base_commit": {"type": ["string", "null"], "pattern": "^[a-f0-9]{40}$"},
+        "head_ref": {"type": ["string", "null"]},
+        "environment": {"type": "string", "enum": ["fixture", "sandbox", "non-production", "staging", "production"]}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope_digest", "allowed_operations"],
+      "properties": {
+        "scope_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "allowed_paths": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "denied_paths": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "allowed_tools": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "allowed_operations": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "network_policy_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id", "policy_version", "risk_class", "authority_level", "evidence_gate"],
+      "properties": {
+        "decision_id": {"type": "string", "minLength": 1},
+        "policy_version": {"type": "string", "minLength": 1},
+        "risk_class": {"type": "string", "enum": ["A0", "A1", "A2", "A3"]},
+        "authority_level": {"type": "string", "enum": ["S0", "S1", "S2", "S3", "S4", "S5"]},
+        "evidence_gate": {"type": "string", "enum": ["G0", "G1", "G2", "G3", "G4", "G5"]}
+      }
+    },
+    "approval": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["approval_id", "nonce_ref", "approval_digest"],
+      "properties": {
+        "approval_id": {"type": "string", "minLength": 1},
+        "nonce_ref": {"type": "string", "minLength": 1},
+        "approval_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deadline", "max_attempts", "max_duration_seconds"],
+      "properties": {
+        "deadline": {"type": "string", "format": "date-time"},
+        "max_attempts": {"type": "integer", "minimum": 1, "maximum": 10},
+        "max_duration_seconds": {"type": "integer", "minimum": 1},
+        "max_cost_units": {"type": ["integer", "number", "null"], "minimum": 0}
+      }
+    },
+    "evidence_requirements": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "traceparent": {"type": ["string", "null"]}
+  }
+}

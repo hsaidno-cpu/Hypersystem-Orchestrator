@@ -1,6 +1,8 @@
 # HSAR-SOM evidence-bound implementation and verification record
 
-**Status:** Draft technical implementation. Not an accepted operational capability registry. Keep PR #78 draft; no merge, release, deployment, ruleset change or autonomy increase.
+**Status:** Merged to HSO main as an offline, planning-only implementation. Not an accepted operational capability registry or operational leadership authority. The source merge does not establish live host invocation, execution permission, approval authority, release acceptance or an autonomy increase. GOV-01 operational adoption remains pending.
+
+The HSO consumption interface is defined in [HACP ↔ HSAR-SOM Integration Contract](../HACP-HSAR-SOM-INTEGRATION.md). This page records source/component acceptance and must not be read as an HSO execution or approval authorization.
 
 ## Capability truth model
 
@@ -51,4 +53,4 @@ CI cannot prove live canonical source identity, that an external source collecto
 
 ## Required closeout
 
-Record exact base/head SHAs, changed files, exact-head workflow runs, test output, artifact references and every uncompleted gate. No operational status may be inferred from a passing unit test. PR #78 remains Draft pending GOV-01 review.
+Record exact base/head SHAs, changed files, exact-head workflow runs, test output, artifact references and every uncompleted gate. No operational status may be inferred from a passing unit test. PR #78 is CLOSED / MERGED at merge commit f981111c4571e2925e20fa71875e030c7275f558 (source head eebec49c00986da79ac0fa00946045d3a56fb13e). Operational acceptance remains NOT_ACCEPTED pending current signed source/performance evidence, calibrated representative benchmarks, independent named-host invocation, cross-component handoff tests, and explicit GOV-01 adoption disposition. No execution authorization, approval, permission or autonomy state is changed by the merge.

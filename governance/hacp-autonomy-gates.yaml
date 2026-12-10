@@ -1,0 +1,107 @@
+apiVersion: hso.io/v1alpha1
+kind: HACPAutonomyGates
+metadata:
+  name: hso-hacp-autonomy-gates
+  version: 1.1.0
+  status: PROPOSED
+spec:
+  action_class_contract:
+    source: catalog/hacp-subsystem-registry.yaml#/spec/action_classes
+    orthogonal_to_maturity_gates: true
+    legacy_authority_contract: HSO_S0_S5
+    resolution_rule: STRICTEST_POLICY_WINS
+  invariants:
+    - no_process_without_record
+    - no_progress_without_evidence
+    - no_change_without_history
+    - no_closure_without_audit
+    - no_policy_self_modification
+    - no_execution_without_capability_and_policy_receipts
+  gates:
+    - id: G0
+      name: observe
+      allowed:
+        - read_only_inventory
+        - source_reconciliation
+        - health_monitoring
+        - plan_only
+      forbidden:
+        - external_mutation
+        - repository_write
+        - deployment
+      acceptance:
+        - source_provenance_verified
+        - reconciliation_repeatable
+        - no_side_effects
+    - id: G1
+      name: sandbox
+      allowed:
+        - disposable_sandbox_execution
+        - independent_read_back
+        - bounded_idempotent_retry
+      acceptance:
+        - worker_isolation_tested
+        - idempotency_tested
+        - failure_recovery_tested
+        - audit_chain_verified
+    - id: G2
+      name: bounded_engineering
+      requires:
+        - named_repository_and_branch
+        - action_id_and_scope_digest
+        - exact_base_and_head_sha
+        - ci_evidence_digest
+        - gov01_approval_if_policy_requires
+      acceptance:
+        - stale_approval_rejected
+        - branch_scope_enforced
+        - target_read_back_verified
+    - id: G3
+      name: governed_integration
+      requires:
+        - named_connector_adapter
+        - least_privilege_credentials
+        - data_classification
+        - explicit_operation_allowlist
+        - approval_for_external_side_effects
+      acceptance:
+        - replay_protection_pass
+        - external_effect_read_back_pass
+        - audit_external_anchor_pass
+    - id: G4
+      name: protected_release
+      requires:
+        - gov01_exact_scope_approval
+        - protected_environment
+        - exact_artifact_digest
+        - rollback_runbook
+      acceptance:
+        - release_target_verified
+        - rollback_or_compensation_tested
+        - incident_runbook_tested
+    - id: G5
+      name: adaptive_operations
+      requires:
+        - bounded_reconciliation
+        - tested_kill_switch
+        - resource_and_cost_ceilings
+        - chaos_and_load_evidence
+      acceptance:
+        - slo_evidence
+        - recovery_no_silent_loss
+        - cost_limits_enforced
+        - policy_changes_remain_human_governed
+  terminal_statuses:
+    - VERIFIED
+    - DENIED
+    - CANCELLED
+    - EXPIRED
+    - BLOCKED_CAPABILITY
+    - BLOCKED_POLICY
+    - OUTCOME_UNKNOWN
+  required_lifecycle_distinctions:
+    - TECHNICAL_DONE
+    - READY_FOR_GOV01
+    - APPROVED
+    - EXECUTED
+    - VERIFIED

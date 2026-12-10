@@ -23,6 +23,28 @@ Routing invariant: HSO may coordinate several work packages, but every package h
 For the intended operating sequence and maturity gates, see [SUPER-ORCHESTRATOR-CONTROL-PLANE.md](SUPER-ORCHESTRATOR-CONTROL-PLANE.md).
 
 
+## 0.1 HACP Hyperloop and single-authority responsibility
+
+**HACP is the governed evolution of HSO's existing CP-01–CP-09 control plane. Hyperloop Autopilot is an operating mode of HACP, not a new orchestrator, plugin identity or competing control plane.**
+
+HACP owns one canonical Action lifecycle: observe and reconcile approved sources, diagnose bounded gaps, arbitrate the route, compile the Plan/DAG, apply policy, dispatch approved work through replaceable execution engines, verify independently, maintain checkpoints, and close only after evidence and audit acceptance. Its persistent operational state is intended for the HSO PostgreSQL Action Ledger after the data-authority decision and physical host are accepted. The current design is not an operational deployment claim.
+
+| Domain / component | Owns | Must not own |
+|---|---|---|
+| HSMART | System foundation and cross-system architecture | HSO Action state, HSO operational approval or a second HSO control plane |
+| HSO / HACP | Ecosystem intake, source reconciliation, canonical Action and Plan, final route acceptance, policy enforcement, execution dispatch, lifecycle state, checkpoints, evidence aggregation, verification and closure | Specialist domain analysis or human approval |
+| PRE / RPEDS | Roadmap structure and lifecycle, milestones, progress semantics, roadmap acceptance and learning | Repository execution, worker dispatch or HSO Action authority |
+| HSAR Core | System/component anatomy, identity, source provenance, capability inventory, evidence and gap analysis | HSO policy, Action state, execution authority or GOV-01 approval |
+| HSAR-SOM | Evidence-bound situational selection of a proposed primary leader, co-leads/supporting specialists, capability coverage and missing capabilities | Final route acceptance, Plan/DAG mutation, Action state, policy decision, permission, credential, execution, approval, VERIFIED or closure |
+| AI Workflow Systems Orchestrator (WSO) | Reusable workflow/SOP architecture and process composition | HACP runtime dispatch, canonical Action state or policy enforcement |
+| Execution Engine / worker adapters | Execute the exact bounded, authorized HSO envelope and return execution receipts | Route/policy/approval authority, canonical state, evidence acceptance or final verification |
+| Evaluator Team | Independent quality judgement and acceptance recommendation | Implementation ownership or permission to execute |
+| GOV-01 | Sole human approval authority for policy-defined consequential actions and autonomy-boundary changes | Routine technical execution or automatic delegation of approval to SOM |
+
+**Decision sequence:** HSAR diagnoses and supplies evidence; SOM recommends leadership; HSO validates the receipt and independently accepts/rejects the route; HSO compiles the Plan/DAG and applies policy; GOV-01 approves only when required; an execution engine performs bounded work; HSO CP-07 independently verifies. No earlier decision can impersonate a later authority.
+
+The SOM interface is specified in [HACP ↔ HSAR-SOM Integration Contract](HACP-HSAR-SOM-INTEGRATION.md). The current interface uses the existing [HSAR-SOM decision-receipt schema](../contracts/hsar-som.schema.json); it does not create a second capability graph or duplicate the SOM ledger.
+
 ## 1. Primary route by dominant intent
 
 | Dominant user intent | Primary plugin | Supporting plugin when needed | Do not route to |

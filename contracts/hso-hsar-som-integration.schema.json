@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/hso-hsar-som-integration.schema.json",
+  "title": "HSO / HSAR-SOM planning integration envelope",
+  "description": "Proposed, advisory-only interface. SOM proposes leadership; HSO independently validates and accepts routing. This contract grants no execution, approval, permission or verification authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "integration_id",
+    "contract_status",
+    "request",
+    "decision_receipt",
+    "validation",
+    "route_disposition",
+    "authority_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "integration_id": {
+      "const": "HSO-HSAR-SOM-001"
+    },
+    "contract_status": {
+      "const": "PROPOSED"
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "task_id",
+        "task_revision",
+        "task_digest",
+        "task_scope_digest",
+        "context_revision",
+        "graph_revision",
+        "graph_digest",
+        "risk_level",
+        "autonomy_gate",
+        "required_capabilities",
+        "governance_policy_ref"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "task_scope_digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "context_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "graph_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "graph_digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "risk_level": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "autonomy_gate": {
+          "enum": [
+            "G0",
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5"
+          ]
+        },
+        "required_capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "governance_policy_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "decision_receipt": {
+      "$ref": "hsar-som.schema.json#/$defs/decision_receipt"
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "validator_identity",
+        "validated_at",
+        "disposition",
+        "receipt_digest_match",
+        "signature_valid",
+        "audit_anchor_valid",
+        "task_binding_valid",
+        "graph_binding_valid",
+        "evidence_freshness_valid",
+        "capability_assurance_valid",
+        "policy_compatibility_valid",
+        "reason_codes"
+      ],
+      "properties": {
+        "validator_identity": {
+          "const": "HSO-HACP-ROUTE-ARBITER"
+        },
+        "validated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "disposition": {
+          "enum": [
+            "ACCEPTED_FOR_PLANNING",
+            "REJECTED",
+            "BLOCKED_STALE_EVIDENCE",
+            "BLOCKED_INVALID_RECEIPT",
+            "BLOCKED_CAPABILITY",
+            "BLOCKED_POLICY"
+          ]
+        },
+        "receipt_digest_match": {
+          "type": "boolean"
+        },
+        "signature_valid": {
+          "type": "boolean"
+        },
+        "audit_anchor_valid": {
+          "type": "boolean"
+        },
+        "task_binding_valid": {
+          "type": "boolean"
+        },
+        "graph_binding_valid": {
+          "type": "boolean"
+        },
+        "evidence_freshness_valid": {
+          "type": "boolean"
+        },
+        "capability_assurance_valid": {
+          "type": "boolean"
+        },
+        "policy_compatibility_valid": {
+          "type": "boolean"
+        },
+        "reason_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "route_disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_status",
+        "primary_owner",
+        "supporting_specialists",
+        "som_decision_id",
+        "som_receipt_digest",
+        "accepted_route_digest"
+      ],
+      "properties": {
+        "decision_status": {
+          "enum": [
+            "ACCEPTED_FOR_PLANNING",
+            "REJECTED",
+            "BLOCKED_NO_ELIGIBLE_LEAD",
+            "BLOCKED_STALE_EVIDENCE",
+            "BLOCKED_POLICY",
+            "BLOCKED_CAPABILITY"
+          ]
+        },
+        "primary_owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supporting_specialists": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "som_decision_id": {
+          "type": "string",
+          "pattern": "^HSAR-SOM-[A-F0-9]{16}$"
+        },
+        "som_receipt_digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "accepted_route_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^([a-fA-F0-9]{64})?$"
+        }
+      }
+    },
+    "authority_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_authority",
+        "action_state_authority",
+        "approval_authority",
+        "execution_authority",
+        "final_verification_authority",
+        "som_execution_authorization",
+        "som_approval_state",
+        "som_permission_state",
+        "som_may",
+        "som_must_not"
+      ],
+      "properties": {
+        "policy_authority": {
+          "const": "HSO_HACP"
+        },
+        "action_state_authority": {
+          "const": "HSO_HACP"
+        },
+        "approval_authority": {
+          "const": "GOV-01"
+        },
+        "execution_authority": {
+          "const": "HSO_HACP"
+        },
+        "final_verification_authority": {
+          "const": "HSO_CP07"
+        },
+        "som_execution_authorization": {
+          "const": "NOT_GRANTED"
+        },
+        "som_approval_state": {
+          "const": "UNCHANGED"
+        },
+        "som_permission_state": {
+          "const": "UNCHANGED"
+        },
+        "som_may": {
+          "const": [
+            "PROPOSE_PRIMARY_LEADER",
+            "PROPOSE_SUPPORTING_SPECIALISTS",
+            "EXPLAIN_CAPABILITY_COVERAGE",
+            "IDENTIFY_MISSING_CAPABILITIES"
+          ]
+        },
+        "som_must_not": {
+          "const": [
+            "CHANGE_ACTION_STATE",
+            "ISSUE_APPROVAL",
+            "CHANGE_PERMISSION",
+            "DISPATCH_EXECUTION",
+            "DECLARE_VERIFIED",
+            "MODIFY_POLICY"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "route_disposition": {
+            "properties": {
+              "decision_status": {
+                "const": "ACCEPTED_FOR_PLANNING"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "disposition": {
+                "const": "ACCEPTED_FOR_PLANNING"
+              },
+              "receipt_digest_match": {
+                "const": true
+              },
+              "signature_valid": {
+                "const": true
+              },
+              "audit_anchor_valid": {
+                "const": true
+              },
+              "task_binding_valid": {
+                "const": true
+              },
+              "graph_binding_valid": {
+                "const": true
+              },
+              "evidence_freshness_valid": {
+                "const": true
+              },
+              "capability_assurance_valid": {
+                "const": true
+              },
+              "policy_compatibility_valid": {
+                "const": true
+              }
+            }
+          },
+          "route_disposition": {
+            "properties": {
+              "primary_owner": {
+                "type": "string",
+                "minLength": 1
+              },
+              "accepted_route_digest": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
