@@ -18,7 +18,7 @@ This is a hybrid multi-repository architecture. It is not a monorepo, does not s
 
 ## What is included now
 
-The registry contains **28 plugin identities** supplied for this ecosystem.
+The registry contains **29 plugin identities** supplied for this ecosystem.
 
 Five verified official plugin source repositories are pinned as Git submodules:
 
@@ -32,7 +32,7 @@ Five verified official plugin source repositories are pinned as Git submodules:
 
 The other plugin identities remain recorded with explicit source states. Instruction snapshots and candidate repositories are not treated as canonical distributable source packages.
 
-## The 28 registered plugins
+## The 29 registered plugins
 
 1. Video Explainer Promkes V4.1.12
 2. Skill Developer Orchestrator
@@ -62,8 +62,13 @@ The other plugin identities remain recorded with explicit source states. Instruc
 26. HSAR — HSO System Anatomy & Architecture Registry
 27. Multifunctional Fullstack Developer Orchestrator
 28. External Security Research Orchestrator (ESRO)
+29. Hook Creator Studio
 
 The machine-readable identities and statuses are in [catalog/plugins.json](catalog/plugins.json).
+
+## Hook Creator Studio
+
+Hook Creator Studio is a private USER/PRIVATE content-hook specialist with three packaged skills: 21-type hook generation, hook optimization and experiment design. HSO stores a metadata-only pointer; its canonical Git source is not identified, distribution is snapshot-only, and no HSO host adapter or runtime invocation is claimed. See [Hook Creator Studio HSO integration](docs/HOOK-CREATOR-STUDIO-INTEGRATION.md) and [private package pointer](plugin-instructions/hook-creator-studio/SOURCE-POINTER.md).
 
 ## External Security Research Orchestrator (ESRO)
 
@@ -154,7 +159,7 @@ See [Engineering Component Registry](docs/ENGINEERING-COMPONENT-REGISTRY.md) and
 
 ## Plugin instruction registry
 
-The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The public instruction index contains 291 enumerated skill metadata records. The machine-readable `total_skill_records` count is 363, including private skill definitions represented by metadata-only pointers. ESRO contributes 13 private skill definitions; their instruction bodies and per-skill metadata are not mirrored into this public repository. Private Plugin Creator packages remain private; this repository stores only package pointers and available metadata, not private instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
+The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The public instruction index contains 291 enumerated skill metadata records. The machine-readable `total_skill_records` count is 366, including private skill definitions represented by metadata-only pointers. ESRO contributes 13 private skill definitions; their instruction bodies and per-skill metadata are not mirrored into this public repository. Private Plugin Creator packages remain private; this repository stores only package pointers and available metadata, not private instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
 
 ## Distinct plugin positioning
 
@@ -175,7 +180,7 @@ Plugin Creator package versions, canonical Git source versions and embedded skil
 
 ## Source inventory
 
-Five official source repositories are pinned, two candidate/incomplete source repositories are tracked, eighteen plugin identities remain pending an accepted canonical Git source, two private source repositories are separately verified, and one identity is a legacy redirect. The new Fullstack Developer Orchestrator remains pending its own canonical repository; HSO stores a private-package pointer only. See [SOURCE-REPOSITORY-STATUS.md](docs/SOURCE-REPOSITORY-STATUS.md). An instruction snapshot is not a canonical source repository.
+Five official source repositories are pinned, two candidate/incomplete source repositories are tracked, nineteen plugin identities remain pending an accepted canonical Git source, two private source repositories are separately verified, and one identity is a legacy redirect. The new Fullstack Developer Orchestrator remains pending its own canonical repository; HSO stores a private-package pointer only. See [SOURCE-REPOSITORY-STATUS.md](docs/SOURCE-REPOSITORY-STATUS.md). An instruction snapshot is not a canonical source repository.
 
 ## Skill migration audit
 

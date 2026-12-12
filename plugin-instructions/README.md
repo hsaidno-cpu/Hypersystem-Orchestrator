@@ -64,3 +64,11 @@ For USER/PRIVATE Plugin Creator packages without a canonical Git source, the pub
 - **Multifunctional Fullstack Developer Orchestrator** — Plugin Creator USER/PRIVATE v0.1.0, nineteen packaged skills (one master plus eighteen specialists), release `pluginrel_6b0d6893f6708191aba0f770cade7f68`.
 - Pointer: `plugin-instructions/multifunctional-fullstack-developer-orchestrator/PRIVATE-PACKAGE-REFERENCE.md`.
 - Canonical child Git repository is not identified. Private instruction bodies remain in Plugin Creator and are not copied into this public repository. HSO route is declarative and blocked until a verified host adapter/capability exists.
+
+
+## New private pointer — 2026-12-12
+
+- **Hook Creator Studio** — Plugin Creator USER/PRIVATE v0.1.0, three packaged skills (21-type generation, optimization and experimentation), release `splugrel_6b1d3b7507ec81918ea4e1deae4bbdac`.
+- Pointer: `plugin-instructions/hook-creator-studio/SOURCE-POINTER.md`.
+- Canonical child Git source is not identified. HSO stores package identity/version/release and concise skill metadata only; private instruction/reference bodies are not copied into this public parent.
+- HSO catalog/pointer does not create a host adapter or runtime capability. Host invocation remains NOT_RUN; distribution stays `snapshot_only`.
