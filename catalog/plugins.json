@@ -1440,7 +1440,8 @@
       "plugin_creator_scope": "USER",
       "plugin_creator_discoverability": "PRIVATE",
       "deployed_plugin_version": "0.1.0",
-      "current_installed_skill_count": 3
+      "current_installed_skill_count": 3,
+      "source_classification": "NOT_IDENTIFIED"
     }
   ]
 }
