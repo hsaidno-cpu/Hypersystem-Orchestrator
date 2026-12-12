@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-12-01",
-  "expected_plugin_count": 28,
+  "catalog_revision": "2026-12-12",
+  "expected_plugin_count": 29,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1388,6 +1388,59 @@
       "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
       "source_instruction_parity_status": "NOT_COMPARED",
       "source_instruction_parity_note": "The 13 private SKILL.md files are part of the Plugin Creator release and are not copied into this public HSO repository. No canonical child source is registered for file-level comparison. Host indexing and invocation receipts remain NOT_RUN."
+    },
+    {
+      "plugin_key": "hook-creator-studio",
+      "display_name": "Hook Creator Studio",
+      "plugin_creator_id": "plugins_6b1d3b725e648191ae477559b0b3e4b7",
+      "primary_domain": "content-hook-strategy-and-creative-optimization",
+      "purpose": "Private content-hook specialist that generates the 21 practical hook types, combines compatible hook mechanisms, audits and rewrites openings, and designs evidence-aware A/B experiments. Editorial scores are heuristics, not performance predictions.",
+      "responsibility_owner": "Owns hook ideation, opening-line optimization, hook-type selection and experiment design inside the supplied creative brief. The content owner retains factual truth, campaign strategy, brand approval and publication decisions.",
+      "boundary": "Does not own overall business/campaign strategy, brand positioning, health or regulated-content truth, video rendering, paid-media delivery, analytics collection or measured performance claims. It exposes no MCP/HTTP API and does not create a callable HSO runtime capability by being catalogued. Full private skill/reference bodies remain in the USER/PRIVATE Plugin Creator package.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": null,
+      "version_evidence": "Exact Plugin Creator metadata and file read-back on 2026-12-12 confirm USER/PRIVATE package v0.1.0, current release splugrel_6b1d3b7507ec81918ea4e1deae4bbdac, eleven stored files and three SKILL.md files. Canonical Git source is not identified. No source repository revision or transformed platform archive SHA-256 is available.",
+      "related_plugins": [
+        "growthforge-business-os",
+        "video-explainer-promkes-v4-1-12",
+        "pvee-promkes-super-orchestrator"
+      ],
+      "primary_triggers": [
+        "Generate one option for each of the 21 hook types from a content or offer brief",
+        "Build hybrid hooks from two or three compatible attention, value or narrative mechanisms",
+        "Audit, score, rewrite or adapt an existing headline, opening line, ad hook or video introduction",
+        "Design controlled A/B hook variants and interpret user-supplied content performance data"
+      ],
+      "negative_triggers": [
+        "Own the full business, positioning, marketing campaign or brand strategy",
+        "Validate or originate factual, health, legal, financial or regulated claims without an authoritative source owner",
+        "Render video, create final media assets, deliver paid campaigns or collect platform analytics",
+        "Claim actual reach, retention, engagement, conversion or sales improvements without measured evidence"
+      ],
+      "instruction_snapshot_path": "plugin-instructions/hook-creator-studio/SOURCE-POINTER.md",
+      "instruction_skill_count": 3,
+      "instruction_capture_date": "2026-12-12",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "target_version": null,
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "platform_package_version": "0.1.0",
+      "platform_current_release_id": "splugrel_6b1d3b7507ec81918ea4e1deae4bbdac",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "Platform package v0.1.0 is verified. No canonical Git source or repository version is identified, so source parity and source/platform alignment are not established.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "source_sync_status": "GITHUB_SOURCE_NOT_IDENTIFIED",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "Exact Plugin Creator read-back confirms three skill files, but there is no canonical Git repository to compare. Private skill and reference bodies are not mirrored into the public HSO parent.",
+      "plugin_creator_current_release_id": "splugrel_6b1d3b7507ec81918ea4e1deae4bbdac",
+      "plugin_creator_scope": "USER",
+      "plugin_creator_discoverability": "PRIVATE",
+      "deployed_plugin_version": "0.1.0",
+      "current_installed_skill_count": 3
     }
   ]
 }
