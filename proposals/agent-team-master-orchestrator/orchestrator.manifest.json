@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0",
+  "id": "hsmart-hso-agent-team-orchestrator",
+  "name": "HSMART–HSO Agent Team Master Orchestrator",
+  "role": "project-workload-agent-team-architect",
+  "proposalStatus": "PROPOSED_REGISTRATION",
+  "package": {
+    "platform": "Plugin Creator",
+    "pluginId": "plugins_6b1f50acd5548191bc2740ace781d629",
+    "releaseId": "splugrel_6b1f50af33888191be22c9b5b8b4e120",
+    "version": "0.1.0",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "privatePluginUrl": "https://chatgpt.com/plugins/plugins_6b1f50acd5548191bc2740ace781d629",
+    "archiveSha256": "aa47f696b0d9dd3d7318ce3e84773c66072167c48cdb37bd6dc9020c6fa8ce59"
+  },
+  "architecture": {
+    "ecosystemCoordinator": "HSO",
+    "masterControlPlane": "HACP inside HSO",
+    "projectLevelResponsibility": "Agent team architecture, contracts, prompts, handoffs, DAGs, supervised pilot blueprint",
+    "canonicalActionLedger": "HSO/HACP only",
+    "approvalAuthority": "GOV-01",
+    "agentProductLifecycleOwner": "Plugin Agent Orchestrator",
+    "workflowArchitectureOwner": "WSO",
+    "sourceEngineeringOwner": "SDO",
+    "independentEvaluationOwner": "Evaluator Team / designated independent verifier"
+  },
+  "proposedCapabilities": [
+    "agent-team-use-case-discovery",
+    "minimum-viable-agent-team-architecture",
+    "agent-contract-and-prompt-generation",
+    "agent-handoff-contract-design",
+    "dependency-dag-and-workflow-blueprinting",
+    "governance-and-security-planning",
+    "memory-and-runtime-selection",
+    "verification-and-acceptance-planning",
+    "seven-day-supervised-pilot-design",
+    "deployment-change-management-and-observability-design"
+  ],
+  "integration": {
+    "hsoCatalogRegistered": false,
+    "hsoMcpAdapter": "NOT_CONFIGURED",
+    "endpoint": null,
+    "transport": null,
+    "auth": "NOT_CONFIGURED",
+    "liveInvocation": "NOT_ATTEMPTED",
+    "hostVerification": "NOT_ATTEMPTED",
+    "deployment": "NOT_DEPLOYED",
+    "operationalStatus": "NOT_ASSESSED"
+  },
+  "registrationRequires": [
+    "current HSO/HSAR/HACP identity and route reconciliation",
+    "private source/package rights and digest/version lineage",
+    "explicit non-overlapping ownership and compatibility contract",
+    "named HSO adapter with verified endpoint, auth, tool allow-list and receipt contract",
+    "exact-SHA CI, negative tests, host invocation receipt and independent HSO read-back",
+    "independent review and GOV-01 disposition",
+    "separate launch approval before deployment"
+  ],
+  "invariants": [
+    "no second ecosystem master orchestrator",
+    "no duplicate Action Ledger, approval service, policy engine, audit lifecycle or state machine",
+    "no autonomous approval or self-expansion of permissions",
+    "no live integration claim without an adapter, host receipt and independent read-back",
+    "no deployment claim from package creation or CI success"
+  ],
+  "sourceOfTruth": {
+    "privateInstructions": "Plugin Creator USER/PRIVATE package",
+    "parentEcosystemContracts": "hsaidno-cpu/Hypersystem-Orchestrator",
+    "humanReadableArchitecture": "https://app.notion.com/p/43699868397f8175afceccaffeca9adc"
+  }
+}
