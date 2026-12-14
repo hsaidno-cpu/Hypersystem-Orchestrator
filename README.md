@@ -261,3 +261,16 @@ HACP is the HSO-owned logical control plane that extends the existing CP-01..CP-
 - [HACP ↔ HSAR-SOM integration contract](architecture/HACP-HSAR-SOM-INTEGRATION.md) and [schema](contracts/hso-hsar-som-integration.schema.json)
 
 Kestra OSS is the proposed replaceable workflow execution backend, not policy or approval authority. HSO PostgreSQL 16 is the canonical HACP Action Ledger and governance-state store; Kestra's own database is limited to execution metadata. The existing Next.js Mission Control is targeted for self-hosted Docker deployment behind Caddy and the HSO FastAPI API, with no Vercel dependency. GOV-01 remains the human approval authority. See the architecture, registry, autonomy-gates and roadmap documents for the complete contract. The self-hosted topology is proposed and is not a deployment claim.
+
+
+## Agent Team Master Orchestrator — proposal
+
+A private Plugin Creator package has been created for project-level, evidence-driven agent-team architecture. It is subordinate to HSO/HACP and does not create a second master control plane, Action Ledger, approval authority, or live dispatch service.
+
+- [Architecture and integration proposal](docs/AGENT-TEAM-MASTER-ORCHESTRATOR.md)
+- [Registration proposal and boundaries](proposals/agent-team-master-orchestrator/README.md)
+- [Metadata-only private package pointer](proposals/agent-team-master-orchestrator/orchestrator.manifest.json)
+- [Registration checklist](proposals/agent-team-master-orchestrator/registration-checklist.md)
+- [Notion architecture record](https://app.notion.com/p/43699868397f8175afceccaffeca9adc)
+
+**Status:** PROPOSED_REGISTRATION / NOT_REGISTERED / NOT_LIVE_INTEGRATED. The USER/PRIVATE plugin instruction body is not mirrored into this repository. Host adapter, invocation, independent verification and deployment require separate evidence and approvals.
