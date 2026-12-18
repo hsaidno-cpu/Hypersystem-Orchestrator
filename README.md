@@ -249,6 +249,20 @@ A defensive TypeScript package proposal for artifact exposure audits, integrity 
 
 **Status: PROPOSED_REGISTRATION only.** It is not added to `catalog/plugins.json` until a canonical child repository, immutable source commit, genuine platform identity/release evidence, source-package parity, and GOV-01 approval are available.
 
+## Proposed Interactive Engineering Workspace Orchestrator (IEWO)
+
+A private specialist workspace package for architecture documents, editable diagram/component models, workflow/state-machine design, bounded code verification, and source-linked engineering history.
+
+- Package: Plugin Creator `USER / PRIVATE`, version `0.1.0`; Plugin Creator ID: `plugins_6b24d1d46888819187a9b80018af08db`.
+- Release: `splugrel_6b24d1d70be48191932c6c2f2c41cb0c`.
+- Parent integration contract: [IEWO architecture and HSO integration](docs/INTERACTIVE-ENGINEERING-WORKSPACE-ORCHESTRATOR.md).
+- Private package pointer: [IEWO package reference](plugin-instructions/interactive-engineering-workspace-orchestrator/PRIVATE-PACKAGE-REFERENCE.md).
+- Notion architecture record: [Interactive Engineering Workspace Orchestrator — Architecture & HSO Integration Contract v0.1.0](https://app.notion.com/p/43a99868397f81cd8826c900af5f8295).
+
+**Disposition: PROPOSED_SPECIALIST / NOT_REGISTERED_IN_CANONICAL_CATALOG / HOST_NOT_VERIFIED / NOT_ACTIVE.** The current 28-entry plugin catalog, descriptor baseline and ASC-G1 crosswalk are not changed by this documentation-only proposal. No HSO dispatch route or runtime capability is implied. Registration requires source/identity reconciliation, contract and CI updates, host adapter qualification, independent verification and the applicable GOV-01 approval.
+
+IEWO consumes HSO/HACP governance and HSAR identity, and reuses the existing Mission Control Architecture Workspace. It must not introduce a second Action Ledger, approval engine, event inbox/outbox, capability registry or ecosystem lifecycle controller.
+
 ## HSO Autonomous Control Plane (HACP)
 
 HACP is the HSO-owned logical control plane that extends the existing CP-01..CP-09 contract. It does not replace the HSO runtime or create a second source of truth. The architecture is proposed and not implemented.
