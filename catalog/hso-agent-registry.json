@@ -22,7 +22,7 @@
     "descriptor_registered_count": 26,
     "descriptor_pending_count": 2,
     "runtime_capability_schema_version": "1.0.0",
-    "repository_inventory_date": "2026-11-27"
+    "repository_inventory_date": "2026-12-08"
   },
   "counts": {
     "plugin_subjects": 28,
@@ -1293,9 +1293,9 @@
         "proposed_superhead_id": "hso-hsar"
       },
       "version_reconciliation": {
-        "status": "DRIFT_DETECTED",
-        "catalog_release_version": "0.6.1",
-        "descriptor_plugin_creator_version": "0.6.7",
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "0.6.8",
+        "descriptor_plugin_creator_version": "0.6.8",
         "repository_package_version": null,
         "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
       },
