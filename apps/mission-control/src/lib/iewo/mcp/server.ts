@@ -24,6 +24,10 @@ function runnerConfigured(): boolean {
   );
 }
 
+function appUiMetadata() {
+  return { ui: { resourceUri: IEWO_RESOURCE_URI } };
+}
+
 function validateArtifact(artifact: Record<string, unknown>) {
   const errors: string[] = [];
   if (typeof artifact.artifact_id !== "string" || !artifact.artifact_id.trim()) errors.push("artifact_id is required.");
@@ -47,7 +51,7 @@ export function createIewoMcpServer(): McpServer {
       title: "Open Interactive Engineering Workspace",
       description: "Open the IEWO specialist engineering workspace and report its current HSO governance boundary.",
       inputSchema: z.object({}),
-      _meta: { ui: { resourceUri: IEWO_RESOURCE_URI } },
+      _meta: { ui: appUiMetadata() },
     },
     async () => jsonText({
       name: "Interactive Engineering Workspace Orchestrator",
@@ -79,6 +83,7 @@ export function createIewoMcpServer(): McpServer {
       inputSchema: z.object({
         artifact: z.record(z.string(), z.unknown()),
       }),
+      _meta: { ui: appUiMetadata() },
     },
     async ({ artifact }) => jsonText(validateArtifact(artifact)),
   );
@@ -94,6 +99,7 @@ export function createIewoMcpServer(): McpServer {
         target: z.string().min(1).max(512),
         expectedRevision: z.string().max(256).nullable().optional(),
       }),
+      _meta: { ui: appUiMetadata() },
     },
     async ({ provider, target, expectedRevision }) => jsonText({
       status: "PLAN_ONLY",
@@ -118,6 +124,7 @@ export function createIewoMcpServer(): McpServer {
         code: z.string().min(1).max(65_536),
         timeoutMs: z.number().int().min(1_000).max(15_000).optional(),
       }),
+      _meta: { ui: appUiMetadata() },
     },
     async ({ language, code, timeoutMs }) => jsonText(await runInIsolatedSandbox({ language, code, timeoutMs })),
   );

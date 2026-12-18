@@ -62,7 +62,7 @@ $("provider-plan").addEventListener("click", async () => {
     const result = await app.callServerTool({
       name: "iewo_prepare_provider_plan",
       arguments: {
-        provider: $("provider").value,
+        provider: $<HTMLSelectElement>("provider").value,
         target: $<HTMLInputElement>("provider-target").value.trim(),
         expectedRevision: $<HTMLInputElement>("provider-revision").value.trim() || null,
       },
@@ -79,9 +79,9 @@ $("run-code").addEventListener("click", async () => {
     const result = await app.callServerTool({
       name: "iewo_run_bounded_code",
       arguments: {
-        language: $("code-language").value,
+        language: $<HTMLSelectElement>("code-language").value,
         code: $<HTMLTextAreaElement>("code-input").value,
-        timeoutMs: Number($("code-timeout").value),
+        timeoutMs: Number($<HTMLSelectElement>("code-timeout").value),
       },
     });
     show("code-result", result);

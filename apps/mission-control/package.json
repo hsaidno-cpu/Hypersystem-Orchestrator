@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "postinstall": "npm run build:iewo-app",
     "dev": "npm run build:iewo-app && next dev",
     "build": "npm run build:iewo-app && next build",
     "start": "next start",
