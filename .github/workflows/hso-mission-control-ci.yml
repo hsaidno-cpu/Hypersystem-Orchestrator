@@ -41,6 +41,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_architecture*.py' -v
       - name: Install dependencies
         run: npm install --no-audit --no-fund --no-package-lock
+      - name: Run IEWO provider adapter unit tests
+        run: npm run test:iewo
       - name: Type check
         env:
           NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co"

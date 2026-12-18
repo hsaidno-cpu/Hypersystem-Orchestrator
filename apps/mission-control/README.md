@@ -7,6 +7,17 @@ Authenticated Next.js dashboard for evidence-based operational visibility.
 - Vercel hosts the dashboard.
 - Dashboard access requires Supabase Auth plus an active row in `public.hso_members`.
 
+## Interactive Engineering Workspace
+
+IEWO is implemented as a specialist surface that reuses the existing Architecture Workspace component.
+
+- UI: `/architecture/iewo`
+- MCP Streamable HTTP: `/api/iewo/mcp`
+- MCP Apps resource: `ui://iewo/engineering-workspace.html`
+- Runtime contract and security setup: [IEWO MCP App Runtime](docs/IEWO-MCP-APP-RUNTIME.md)
+
+Its provider adapters remain write-gated behind a concrete HSO/HACP `OperationAuthority` bridge. The isolated runner returns `RUNNER_NOT_CONFIGURED` until the Vercel Sandbox host and digest-pinned image are configured.
+
 ## Local setup
 1. Copy `.env.example` to `.env.local`.
 2. Configure the project URL and publishable key.

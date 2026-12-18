@@ -1,5 +1,6 @@
 import "./architecture.css";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import ArchitectureWorkspace from "./architecture-workspace";
@@ -22,5 +23,14 @@ export default async function ArchitecturePage() {
     .maybeSingle();
 
   if (!member?.active) redirect("/");
-  return <ArchitectureWorkspace />;
+  return (
+    <>
+      <div style={{ maxWidth: 1900, margin: "0 auto", padding: "12px 22px 0", display: "flex", justifyContent: "flex-end" }}>
+        <Link href="/architecture/iewo" style={{ display: "inline-block", border: "1px solid #45658d", borderRadius: 8, padding: "9px 12px", background: "#14253c", color: "#dce8f8", fontSize: 11, fontWeight: 800 }}>
+          Open Interactive Engineering Workspace ↗
+        </Link>
+      </div>
+      <ArchitectureWorkspace />
+    </>
+  );
 }
