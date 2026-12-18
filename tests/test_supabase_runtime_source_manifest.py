@@ -6,6 +6,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "supabase" / "functions" / "runtime-source-manifest.json"
 EXPECTED_FUNCTIONS = {"hso-notion-webhook", "hso-github-webhook", "hso-reconcile", "hso-atlas-reconcile", "hso-migration-watchdog", "hso-decision-engine"}
+EXPECTED_FILES_BY_FUNCTION = {
+    "hso-atlas-reconcile": {
+        "supabase/functions/hso-atlas-reconcile/deno.json",
+        "supabase/functions/hso-atlas-reconcile/index.ts",
+    },
+    "hso-decision-engine": {
+        "supabase/functions/hso-decision-engine/deno.json",
+        "supabase/functions/hso-decision-engine/index.ts",
+        "supabase/functions/hso-decision-engine/policy.mjs",
+    },
+    "hso-github-webhook": {
+        "supabase/functions/hso-github-webhook/deno.json",
+        "supabase/functions/hso-github-webhook/index.ts",
+    },
+    "hso-migration-watchdog": {
+        "supabase/functions/hso-migration-watchdog/core.ts",
+        "supabase/functions/hso-migration-watchdog/deno.json",
+        "supabase/functions/hso-migration-watchdog/index.ts",
+    },
+    "hso-notion-webhook": {
+        "supabase/functions/hso-notion-webhook/deno.json",
+        "supabase/functions/hso-notion-webhook/index.ts",
+    },
+    "hso-reconcile": {
+        "supabase/functions/hso-reconcile/deno.json",
+        "supabase/functions/hso-reconcile/index.ts",
+    },
+}
 
 class HsoRuntimeSourceManifestTests(unittest.TestCase):
     @classmethod
@@ -20,6 +48,21 @@ class HsoRuntimeSourceManifestTests(unittest.TestCase):
             self.assertEqual(item["deployed_status"], "ACTIVE")
             self.assertGreater(item["deployed_version"], 0)
             self.assertRegex(item["deployed_bundle_sha256"], r"^[a-f0-9]{64}$")
+
+    def test_manifest_contains_exact_independently_declared_file_set(self):
+        observed = {
+            function["slug"]: {item["path"] for item in function["files"]}
+            for function in self.manifest["functions"]
+        }
+        self.assertEqual(set(observed), EXPECTED_FUNCTIONS)
+        self.assertEqual(observed, EXPECTED_FILES_BY_FUNCTION)
+
+        all_paths = [
+            item["path"]
+            for function in self.manifest["functions"]
+            for item in function["files"]
+        ]
+        self.assertEqual(len(all_paths), len(set(all_paths)))
 
     def test_every_captured_file_matches_sha256_git_blob_sha_and_size(self):
         seen = set()
