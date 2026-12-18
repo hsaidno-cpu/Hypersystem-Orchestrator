@@ -62,6 +62,11 @@ test("Notion adapter paginates, serializes with HSO lease and verifies marker pl
   assert.equal(children.length, 2, "marker and intended block should both be appended");
   assert.ok(children[0].paragraph);
   assert.ok(children[1].paragraph);
+
+  const retry = await adapter.appendOnce({ pageId, blocks: [block], operation });
+  assert.equal(retry.status, "ALREADY_APPLIED", "retry with the original base revision must reconcile the stable marker");
+  assert.equal(children.length, 2, "idempotent retry must not append a second marker or payload");
+  assert.equal(acquired, 1, "an already-applied retry must not obtain a new write lease");
 });
 
 test("Notion adapter identifies a stale last_edited_time and does not write", async () => {

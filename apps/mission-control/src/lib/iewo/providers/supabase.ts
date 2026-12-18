@@ -92,6 +92,9 @@ export class SupabaseProviderAdapter {
     if (state === "CONFLICT") {
       return { status: state, digest: desiredDigest, revision: currentRevision ?? undefined, detail: "Row revision differs from the expected base; write rejected." };
     }
+    if ((!current && input.operation.operation !== "CREATE") || (current && input.operation.operation !== "UPDATE")) {
+      return { status: "CONFLICT", digest: desiredDigest, revision: currentRevision ?? undefined, detail: "Operation kind does not match whether the stable row exists; CREATE and UPDATE cannot be interchanged." };
+    }
 
     const lease = await acquireOperationLease(this.authority, input.operation);
     try {

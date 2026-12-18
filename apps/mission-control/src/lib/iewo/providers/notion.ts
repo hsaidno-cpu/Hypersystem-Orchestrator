@@ -103,16 +103,20 @@ export class NotionProviderAdapter {
     if (!pageResponse.ok) return { status: "READ_FAILED", digest: desiredDigest, detail: "Page revision could not be read; no append attempted." };
     const page = await pageResponse.json() as { last_edited_time?: string };
     const originalRevision = page.last_edited_time ?? null;
-    if (originalRevision !== input.operation.expectedRevision) {
-      return { status: "CONFLICT", revision: originalRevision ?? undefined, digest: desiredDigest, detail: "Notion last_edited_time differs from the expected base revision." };
-    }
 
+    // Reconcile the stable operation marker before comparing the old base revision.
+    // A successful first append changes last_edited_time; retry must still discover
+    // the existing operation and return ALREADY_APPLIED instead of CONFLICT.
     const existing = await this.listAllBlockChildren(input.pageId);
     const existingMarker = existing.find((block) => plainText(block).startsWith("IEWO-OPERATION-V1:" + input.operation.idempotencyKey + ":"));
     if (existingMarker) {
       return verifiesAppendedContent(existing, markerText, input.blocks)
         ? { status: "ALREADY_APPLIED", digest: desiredDigest, detail: "Operation marker and appended content were found; duplicate append skipped." }
         : { status: "CONFLICT", digest: desiredDigest, detail: "Operation key exists, but its saved payload differs from the intended content." };
+    }
+
+    if (originalRevision !== input.operation.expectedRevision) {
+      return { status: "CONFLICT", revision: originalRevision ?? undefined, digest: desiredDigest, detail: "Notion last_edited_time differs from the expected base revision." };
     }
 
     const lease = await acquireOperationLease(this.authority, input.operation);

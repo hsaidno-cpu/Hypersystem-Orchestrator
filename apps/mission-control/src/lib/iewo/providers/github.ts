@@ -84,6 +84,9 @@ export class GitHubProviderAdapter {
     if (decision === "CONFLICT") {
       return { status: decision, revision: current?.sha, digest: desiredDigest, detail: "Provider revision differs from the approved base SHA; write rejected." };
     }
+    if ((!current && input.operation.operation !== "CREATE") || (current && input.operation.operation !== "UPDATE")) {
+      return { status: "CONFLICT", revision: current?.sha, digest: desiredDigest, detail: "Operation kind does not match whether the target file exists; CREATE and UPDATE cannot be interchanged." };
+    }
 
     const lease = await acquireOperationLease(this.authority, input.operation);
     try {
