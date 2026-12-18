@@ -83,7 +83,16 @@ test("Notion adapter identifies a stale last_edited_time and does not write", as
       return { leaseId: "notion-lease", async release() {} };
     },
   };
-  const fetcher: typeof fetch = async () => Response.json({ last_edited_time: "provider-new-revision" });
+  const fetcher: typeof fetch = async (input) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/v1/pages/" + pageId) {
+      return Response.json({ last_edited_time: "provider-new-revision" });
+    }
+    if (url.pathname === "/v1/blocks/" + pageId + "/children") {
+      return Response.json({ results: [], has_more: false, next_cursor: null });
+    }
+    return new Response("unexpected", { status: 500 });
+  };
   const adapter = new NotionProviderAdapter("unit-test-token", authority, fetcher);
   const result = await adapter.appendOnce({
     pageId,
