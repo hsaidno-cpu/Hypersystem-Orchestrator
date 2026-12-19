@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_type": "hso-live-edge-runtime-source-reconciliation",
+  "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+  "observed_base_commit": "838dc308dc033a47b708260c158799bb9b3a021f",
+  "observed_at": "2026-12-18T13:03:46.485+08:00",
+  "source_authority": "Supabase deployed Edge Function read-back",
+  "source_limitations": [
+    "Provider-reported deployment bundle SHA is retained as provenance.",
+    "Per-file SHA-256 values cover exact source content returned by deployed runtime read-back.",
+    "Manifest proves source capture and repository parity only, not runtime behavior, event delivery or active provider synchronization."
+  ],
+  "functions": [
+    {
+      "slug": "hso-atlas-reconcile",
+      "deployed_version": 2,
+      "deployed_status": "ACTIVE",
+      "deployed_updated_at": "2026-11-26T05:24:34.884Z",
+      "deployed_bundle_sha256": "2c10563ad4a3ab59bd265cf4221d4607f1331ec67736ddfe7d36f5c442e35b96",
+      "files": [
+        {
+          "path": "supabase/functions/hso-atlas-reconcile/deno.json",
+          "sha256": "9e4471c7a88b8df4ab03c1118709773b473497a9cdd5cddd4698907380a08254",
+          "size_bytes": 72,
+          "git_blob_sha": "78091ab1704a708f3952fbf45c38772eac55fba9"
+        },
+        {
+          "path": "supabase/functions/hso-atlas-reconcile/index.ts",
+          "sha256": "155784547cf0a2e9a8f820fb034aacec8fcc6f359d81770fec2b7efee06950c8",
+          "size_bytes": 26562,
+          "git_blob_sha": "a2503b420ee7ebdf9e310993bcab761593be9d9f"
+        }
+      ]
+    },
+    {
+      "slug": "hso-decision-engine",
+      "deployed_version": 7,
+      "deployed_status": "ACTIVE",
+      "deployed_updated_at": "2026-11-25T01:26:33.487Z",
+      "deployed_bundle_sha256": "ff7f48ecc4d71b6363db2cb1909f76bf03ca16109e6b9d4cf43cbbe0184a8c6e",
+      "files": [
+        {
+          "path": "supabase/functions/hso-decision-engine/deno.json",
+          "sha256": "9e4471c7a88b8df4ab03c1118709773b473497a9cdd5cddd4698907380a08254",
+          "size_bytes": 72,
+          "git_blob_sha": "78091ab1704a708f3952fbf45c38772eac55fba9"
+        },
+        {
+          "path": "supabase/functions/hso-decision-engine/index.ts",
+          "sha256": "a27e3cb40027c4c05f6a6112a7341582d4326e8b969e706584ed3cefc2fdc197",
+          "size_bytes": 33982,
+          "git_blob_sha": "e52505f2d688edc6e87f2cfcfe33317c27a916c5"
+        },
+        {
+          "path": "supabase/functions/hso-decision-engine/policy.mjs",
+          "sha256": "2d84c76185e061f16c6f9d99427ef28e9f9e1835d2bc8fffad75e31f9f983e2f",
+          "size_bytes": 9827,
+          "git_blob_sha": "25a87a6811a3002b84cc81122ae3ceb4a282a383"
+        }
+      ]
+    },
+    {
+      "slug": "hso-github-webhook",
+      "deployed_version": 4,
+      "deployed_status": "ACTIVE",
+      "deployed_updated_at": "2026-11-24T11:35:08.366Z",
+      "deployed_bundle_sha256": "284745b86e90032aac44dd267e3948c98c59a05d14545d34a9e6bf9f33d0b1f4",
+      "files": [
+        {
+          "path": "supabase/functions/hso-github-webhook/index.ts",
+          "sha256": "dceb0dc6b01e3cd4f67f5b8a3bb1b12b29933b6cdaa771005cccc0d5d1ceb34d",
+          "size_bytes": 6412,
+          "git_blob_sha": "20f931b4cafa835a9fdfd3414ce7e7000c1b8add"
+        },
+        {
+          "path": "supabase/functions/hso-github-webhook/deno.json",
+          "sha256": "9e4471c7a88b8df4ab03c1118709773b473497a9cdd5cddd4698907380a08254",
+          "size_bytes": 72,
+          "git_blob_sha": "78091ab1704a708f3952fbf45c38772eac55fba9"
+        }
+      ]
+    },
+    {
+      "slug": "hso-migration-watchdog",
+      "deployed_version": 5,
+      "deployed_status": "ACTIVE",
+      "deployed_updated_at": "2026-11-26T03:41:40.335Z",
+      "deployed_bundle_sha256": "2c32108498aa7138a4b42ee6d32ae7d98773968489d0d0f668549f72e121a720",
+      "files": [
+        {
+          "path": "supabase/functions/hso-migration-watchdog/core.ts",
+          "sha256": "38aef4364dc9215426082e5865acef88e47c345f435c4ccb01680520a56af5fb",
+          "size_bytes": 5088,
+          "git_blob_sha": "5c7e3e55d65ee10afff58ea55260afb71d622947"
+        },
+        {
+          "path": "supabase/functions/hso-migration-watchdog/deno.json",
+          "sha256": "62321a84edd26497117691c76928cb1eeaac66eac4a37f764f1803e3a98649c7",
+          "size_bytes": 275,
+          "git_blob_sha": "8ee7b9d401d288e151343c97365f498ae5be9725"
+        },
+        {
+          "path": "supabase/functions/hso-migration-watchdog/index.ts",
+          "sha256": "1e0e5f43d63088f54ed82dd4bb8399fe3e7305da5cbcdf487878e0145bd8fd28",
+          "size_bytes": 23599,
+          "git_blob_sha": "450f64380ff30ae192c13f9c2c2869bbffc89b05"
+        }
+      ]
+    },
+    {
+      "slug": "hso-notion-webhook",
+      "deployed_version": 5,
+      "deployed_status": "ACTIVE",
+      "deployed_updated_at": "2026-11-25T02:37:31.955Z",
+      "deployed_bundle_sha256": "3a5ae30213ce978d0cc41aa29d58f1c8792e956efb8aceb806dc1044ea92aa2b",
+      "files": [
+        {
+          "path": "supabase/functions/hso-notion-webhook/index.ts",
+          "sha256": "534d562bb943fdf9a65b8d8f9b88a2e98073392877dda31a52d609e2496c4be1",
+          "size_bytes": 6817,
+          "git_blob_sha": "f7c28da431a8367cf962b416e05ceb6c0abf8120"
+        },
+        {
+          "path": "supabase/functions/hso-notion-webhook/deno.json",
+          "sha256": "9e4471c7a88b8df4ab03c1118709773b473497a9cdd5cddd4698907380a08254",
+          "size_bytes": 72,
+          "git_blob_sha": "78091ab1704a708f3952fbf45c38772eac55fba9"
+        }
+      ]
+    },
+    {
+      "slug": "hso-reconcile",
+      "deployed_version": 8,
+      "deployed_status": "ACTIVE",
+      "deployed_updated_at": "2026-11-25T01:26:23.127Z",
+      "deployed_bundle_sha256": "6db7ddb35cb75d00888ef0c2e9c6a7265dbe9074eb84d73c11eb4322f33d891d",
+      "files": [
+        {
+          "path": "supabase/functions/hso-reconcile/index.ts",
+          "sha256": "6bb70e4f8d374f5ebb72a7b827c693269d04696a8d360b5cf6d85ade13c76933",
+          "size_bytes": 31161,
+          "git_blob_sha": "12af52ab314221d089991e18df5e77cfd2f86067"
+        },
+        {
+          "path": "supabase/functions/hso-reconcile/deno.json",
+          "sha256": "9e4471c7a88b8df4ab03c1118709773b473497a9cdd5cddd4698907380a08254",
+          "size_bytes": 72,
+          "git_blob_sha": "78091ab1704a708f3952fbf45c38772eac55fba9"
+        }
+      ]
+    }
+  ]
+}

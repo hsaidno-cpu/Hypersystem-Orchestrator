@@ -14,5 +14,8 @@ verify_jwt = false
 [functions.hso-atlas-reconcile]
 verify_jwt = false
 
+[functions.hso-decision-engine]
+verify_jwt = false
+
 [functions.hso-migration-watchdog]
 verify_jwt = false
