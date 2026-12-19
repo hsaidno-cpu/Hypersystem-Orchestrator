@@ -64,3 +64,13 @@ For USER/PRIVATE Plugin Creator packages without a canonical Git source, the pub
 - **Multifunctional Fullstack Developer Orchestrator** — Plugin Creator USER/PRIVATE v0.1.0, nineteen packaged skills (one master plus eighteen specialists), release `pluginrel_6b0d6893f6708191aba0f770cade7f68`.
 - Pointer: `plugin-instructions/multifunctional-fullstack-developer-orchestrator/PRIVATE-PACKAGE-REFERENCE.md`.
 - Canonical child Git repository is not identified. Private instruction bodies remain in Plugin Creator and are not copied into this public repository. HSO route is declarative and blocked until a verified host adapter/capability exists.
+
+
+## New private pointer — 2026-12-18
+
+- **Interactive Engineering Workspace Orchestrator (IEWO)** — Plugin Creator USER/PRIVATE v0.1.0; six packaged skills and three JSON schemas. Plugin Creator ID: `plugins_6b24d1d46888819187a9b80018af08db`; release: `splugrel_6b24d1d70be48191932c6c2f2c41cb0c`.
+- Pointer: `plugin-instructions/interactive-engineering-workspace-orchestrator/PRIVATE-PACKAGE-REFERENCE.md`.
+- Integration contract: `docs/INTERACTIVE-ENGINEERING-WORKSPACE-ORCHESTRATOR.md`.
+- Full private skill bodies and support files remain in Plugin Creator and are not copied into this public parent repository. No canonical child Git repository has been identified.
+- HSO route/capability is not registered; dispatch remains `BLOCKED_CAPABILITY`. This pointer does not make the package executable or active.
+
