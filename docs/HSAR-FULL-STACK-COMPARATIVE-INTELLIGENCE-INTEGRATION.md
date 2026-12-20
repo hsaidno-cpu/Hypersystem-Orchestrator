@@ -100,3 +100,14 @@ Never promote DOCUMENTED or CATALOGUED into HOST_VERIFIED or OPERATIONAL. A futu
 No merge, deployment, credential, permission, autonomy, public distribution, host activation or production operation is authorized by this registry proposal.
 
 **NO PROCESS WITHOUT RECORD. NO PROGRESS WITHOUT EVIDENCE. NO CHANGE WITHOUT HISTORY. NO CLOSURE WITHOUT AUDIT.**
+
+
+## 8. Candidate commit lineage
+
+- Parent feature baseline (PR #109 head): `011bf62001186c9bd0f0fd795c777635d9b37497`.
+- HFSCI catalog, distribution, instruction pointer, README, documentation and regression-test commit: `b6d154410f63ae9a170de1871ad2410616e8fc93`.
+- Mission Control architecture graph refresh commit: `13c47c998e330efb379e47caeb789071afa9e7af`.
+- Architecture graph snapshot source anchor: `b6d154410f63ae9a170de1871ad2410616e8fc93`.
+- Graph projection after HFSCI registration: **75 nodes / 99 edges**, including 30 plugin identity nodes. Node runtime states remain UNKNOWN.
+
+The architecture snapshot generator default is pinned to the catalog/source-anchor commit so `tools/build_architecture_snapshot.py --check` reproduces this committed projection deterministically. This is a read-only source snapshot, not live runtime or host evidence.
