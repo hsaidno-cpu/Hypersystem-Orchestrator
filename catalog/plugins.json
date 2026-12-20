@@ -1454,7 +1454,7 @@
       "source_repository_id": null,
       "source_state": "pending_repository",
       "release_version": null,
-      "version_evidence": "Plugin Creator exact-ID creation metadata and release read-back on 2026-12-20 confirm private USER/PRIVATE package v0.1.0, plugin plugins_6b273560d8648191bd476c24337b6ef0, current release splugrel_6b273563220881919ea1df478d7f8335. The stored package contains one master SKILL.md and eight supporting reference files. No canonical child Git source repository has been identified.",
+      "version_evidence": "Plugin Creator exact-ID creation metadata and release read-back on 2026-12-20 confirm private USER/PRIVATE package v0.1.0, plugin plugins_6b273560d8648191bd476c24337b6ef0, current release splugrel_6b273563220881919ea1df478d7f8335. The stored package contains one master SKILL.md and nine supporting reference files. No canonical child Git source repository has been identified.",
       "related_plugins": [
         "hsar",
         "skill-analyzer",
@@ -1495,7 +1495,7 @@
       "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
       "source_sync_status": "GITHUB_SOURCE_NOT_IDENTIFIED",
       "source_instruction_parity_status": "NOT_COMPARED",
-      "source_instruction_parity_note": "Plugin Creator read-back confirms one master skill and eight supporting reference files. HSO stores the package identity, release and one concise skill descriptor only. Private skill/reference bodies are not mirrored. No canonical Git source exists for file-level parity comparison.",
+      "source_instruction_parity_note": "Plugin Creator read-back confirms one master skill and nine supporting reference files. HSO stores the package identity, release and one concise skill descriptor only. Private skill/reference bodies are not mirrored. No canonical Git source exists for file-level parity comparison.",
       "plugin_creator_current_release_id": "splugrel_6b273563220881919ea1df478d7f8335",
       "plugin_creator_scope": "USER",
       "plugin_creator_discoverability": "PRIVATE",

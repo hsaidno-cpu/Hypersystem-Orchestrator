@@ -42,7 +42,7 @@ The HSO catalog entry and architecture node are registry metadata, not a live ro
 
 ## 4. Private package, source and distribution
 
-Plugin Creator exact-ID metadata/read-back confirms USER/PRIVATE package v0.1.0, one master skill and eight supporting reference files. The complete private package remains at the Plugin Creator package URL.
+Plugin Creator exact-ID metadata/read-back confirms USER/PRIVATE package v0.1.0, one master skill and nine supporting reference files. The complete private package remains at the Plugin Creator package URL.
 
 - Canonical Git child source: NOT IDENTIFIED.
 - Source state: `pending_repository`.

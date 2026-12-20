@@ -1751,7 +1751,7 @@
       "plugin_creator_release_id": "splugrel_6b273563220881919ea1df478d7f8335",
       "package_version": "0.1.0",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY",
-      "snapshot_note": "Private USER/PRIVATE package. Exact-ID Plugin Creator read-back confirms one master skill and eight supporting reference files. HSO stores package identity, release and concise skill metadata only; full private skill/reference bodies are not mirrored. Canonical Git source, source parity, HSO host adapter, host invocation and runtime verification are not established."
+      "snapshot_note": "Private USER/PRIVATE package. Exact-ID Plugin Creator read-back confirms one master skill and nine supporting reference files. HSO stores package identity, release and concise skill metadata only; full private skill/reference bodies are not mirrored. Canonical Git source, source parity, HSO host adapter, host invocation and runtime verification are not established."
     }
   ]
 }

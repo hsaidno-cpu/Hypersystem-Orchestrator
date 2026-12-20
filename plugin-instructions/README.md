@@ -76,7 +76,7 @@ For USER/PRIVATE Plugin Creator packages without a canonical Git source, the pub
 
 ## New private pointer — 2026-12-20
 
-- **HSAR Full-Stack Comparative Intelligence (HFSCI)** — Plugin Creator USER/PRIVATE v0.1.0, one master skill and eight supporting reference files, release `splugrel_6b273563220881919ea1df478d7f8335`.
+- **HSAR Full-Stack Comparative Intelligence (HFSCI)** — Plugin Creator USER/PRIVATE v0.1.0, one master skill and nine supporting reference files, release `splugrel_6b273563220881919ea1df478d7f8335`.
 - Pointer: `plugin-instructions/hsar-full-stack-comparative-intelligence/SOURCE-POINTER.md`.
 - Canonical child Git source is not identified. HSO stores package identity, release and one concise skill descriptor only; private skill/reference bodies are not copied into this public parent.
 - HMCQMA v1.0.0 is the canonical HSAR methodology; AMDACI is the assurance layer; CPCA is conditional under M3; 4+2 is retained only as a derived compatibility view.

@@ -10,7 +10,7 @@
 **Package URL:** https://chatgpt.com/plugins/plugins_6b273560d8648191bd476c24337b6ef0  
 **Notion specification:** https://app.notion.com/p/43c99868397f81d9ab04d7e24c15ebdd
 
-Exact Plugin Creator creation metadata and current-release read-back confirm the private package identity and release. The package contains one master skill and eight supporting reference files:
+Exact Plugin Creator creation metadata and current-release read-back confirm the private package identity and release. The package contains one master skill and nine supporting reference files:
 
 1. `hsar-full-stack-comparative-intelligence` — comparative-intelligence master orchestrator skill.
 2. Supporting references — HMCQMA six-module contract, AMDACI assurance, CPCA procedure, legacy 4+2 compatibility projection, specialist orchestration, domain/method routing, evidence/9E decision contract, acceptance matrix, and Notion lineage.
