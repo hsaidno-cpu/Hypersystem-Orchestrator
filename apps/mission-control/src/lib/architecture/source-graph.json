@@ -2691,7 +2691,7 @@
       "to": "mission-control-app",
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/b6d154410f63ae9a170de1871ad2410616e8fc93/apps/mission-control/README.md#b6d154410f63ae9a170de1871ad2410616e8fc93"
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/b6d154410f63ae9a170de1871ad2410616e8fc93/apps/mission-control/README.md"
     },
     {
       "id": "contains-supabase-read-model",
