@@ -72,3 +72,12 @@ For USER/PRIVATE Plugin Creator packages without a canonical Git source, the pub
 - Pointer: `plugin-instructions/hook-creator-studio/SOURCE-POINTER.md`.
 - Canonical child Git source is not identified. HSO stores package identity/version/release and concise skill metadata only; private instruction/reference bodies are not copied into this public parent.
 - HSO catalog/pointer does not create a host adapter or runtime capability. Host invocation remains NOT_RUN; distribution stays `snapshot_only`.
+
+
+## New private pointer — 2026-12-20
+
+- **HSAR Full-Stack Comparative Intelligence (HFSCI)** — Plugin Creator USER/PRIVATE v0.1.0, one master skill and eight supporting reference files, release `splugrel_6b273563220881919ea1df478d7f8335`.
+- Pointer: `plugin-instructions/hsar-full-stack-comparative-intelligence/SOURCE-POINTER.md`.
+- Canonical child Git source is not identified. HSO stores package identity, release and one concise skill descriptor only; private skill/reference bodies are not copied into this public parent.
+- HMCQMA v1.0.0 is the canonical HSAR methodology; AMDACI is the assurance layer; CPCA is conditional under M3; 4+2 is retained only as a derived compatibility view.
+- Catalog registration does not create a host adapter or runtime capability. Distribution remains `snapshot_only`; host indexing/invocation and independent acceptance remain NOT VERIFIED / NOT RUN.

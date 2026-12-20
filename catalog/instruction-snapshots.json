@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "capture_date": "2026-12-12",
-  "total_skill_records": 366,
+  "capture_date": "2026-12-20",
+  "total_skill_records": 367,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1735,6 +1735,23 @@
       "package_version": "0.1.0",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY",
       "snapshot_note": "Private USER/PRIVATE package. Exact-ID read-back confirms three skill definitions and eleven stored files. HSO records package identity, release and concise skill metadata only; full skill/reference bodies are not mirrored. No canonical Git source, source parity, HSO host adapter, host invocation or runtime verification is established."
+    },
+    {
+      "plugin_key": "hsar-full-stack-comparative-intelligence",
+      "instruction_path": "plugin-instructions/hsar-full-stack-comparative-intelligence/SOURCE-POINTER.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 1,
+      "skills": [
+        {
+          "skill_name": "hsar-full-stack-comparative-intelligence",
+          "description": "Use when the user requests evidence-led multidimensional comparison, benchmarking, alternative evaluation, capability-gap analysis, cross-polarity synthesis or capability-evolution decisions through HSAR FULL-STACK COMPARATIVE INTELLIGENCE."
+        }
+      ],
+      "plugin_creator_id": "plugins_6b273560d8648191bd476c24337b6ef0",
+      "plugin_creator_release_id": "splugrel_6b273563220881919ea1df478d7f8335",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Exact-ID Plugin Creator read-back confirms one master skill and eight supporting reference files. HSO stores package identity, release and concise skill metadata only; full private skill/reference bodies are not mirrored. Canonical Git source, source parity, HSO host adapter, host invocation and runtime verification are not established."
     }
   ]
 }

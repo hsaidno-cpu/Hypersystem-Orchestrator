@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-12-12",
-  "expected_plugin_count": 29,
+  "catalog_revision": "2026-12-20",
+  "expected_plugin_count": 30,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1442,6 +1442,65 @@
       "deployed_plugin_version": "0.1.0",
       "current_installed_skill_count": 3,
       "source_classification": "NOT_IDENTIFIED"
+    },
+    {
+      "plugin_key": "hsar-full-stack-comparative-intelligence",
+      "display_name": "HSAR Full-Stack Comparative Intelligence (HFSCI)",
+      "plugin_creator_id": "plugins_6b273560d8648191bd476c24337b6ef0",
+      "primary_domain": "comparative-intelligence-and-capability-evolution",
+      "purpose": "Dedicated HSAR-delegated comparative-intelligence spearhead. Applies HMCQMA M1–M6, AMDACI assurance, conditional CPCA and HSAR 9E to evidence-led comparison of authorized systems, products, architectures, agents, workflows, methods and datasets, then derives defensible capability-evolution options.",
+      "responsibility_owner": "Owns comparative framing, object/criterion comparability, HMCQMA module activation, cross-object synthesis, comparative decision disposition and evidence-linked capability-evolution recommendations. HSAR retains case authority, methodology arbitration, evidence governance, registry ownership and closure.",
+      "boundary": "Does not outrank or replace HSAR, Hyper-Orchestrator or HSMART–HSO Agent Team Orchestrator. Does not grant approval authority, perform unapproved repository changes/deployment/permission changes, or claim independent evaluation without distinct invocation receipts. Full private skill and reference bodies remain in the USER/PRIVATE Plugin Creator package and are not mirrored into this public HSO repository. Catalog identity is not a callable host capability.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": null,
+      "version_evidence": "Plugin Creator exact-ID creation metadata and release read-back on 2026-12-20 confirm private USER/PRIVATE package v0.1.0, plugin plugins_6b273560d8648191bd476c24337b6ef0, current release splugrel_6b273563220881919ea1df478d7f8335. The stored package contains one master SKILL.md and eight supporting reference files. No canonical child Git source repository has been identified.",
+      "related_plugins": [
+        "hsar",
+        "skill-analyzer",
+        "evaluator-team",
+        "skill-developer-orchestrator",
+        "workflow-systems-orchestrator",
+        "plugin-agent-orchestrator"
+      ],
+      "primary_triggers": [
+        "Compare two or more authorized products, software systems, architectures, agents, workflows, methods, strategies or datasets using evidence-backed multidimensional criteria",
+        "Run HSAR FULL-STACK COMPARATIVE INTELLIGENCE / HFSCI with HMCQMA M1–M6, AMDACI and CPCA when relevant",
+        "Benchmark, evaluate alternatives, identify capability gaps, rank conditionally or derive a Pareto set",
+        "Synthesize cross-object strengths, weaknesses, dependencies, incompatibilities and capability-evolution opportunities",
+        "Prepare evidence-bound REUSE, ADOPT, INTEGRATE, BUILD or RECONSTRUCT recommendations with M6 action mapping and acceptance criteria"
+      ],
+      "negative_triggers": [
+        "Perform generic forensic source execution or L0–L4 anatomy without a comparative decision; delegate that forensic work to Hyper-Orchestrator",
+        "Replace HSAR case authority, accepted methodology, approval, evidence governance or closure",
+        "Claim live independent agents, host invocation, deployment, runtime capability or measured performance without receipts",
+        "Mirror private package instructions or references into the public HSO repository",
+        "Force a winner when comparability, evidence coverage, reviewer independence, robustness or critical gates are insufficient"
+      ],
+      "source_classification": "NOT_IDENTIFIED",
+      "instruction_snapshot_path": "plugin-instructions/hsar-full-stack-comparative-intelligence/SOURCE-POINTER.md",
+      "instruction_skill_count": 1,
+      "instruction_capture_date": "2026-12-20",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "target_version": null,
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "platform_package_version": "0.1.0",
+      "platform_current_release_id": "splugrel_6b273563220881919ea1df478d7f8335",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "Plugin Creator USER/PRIVATE package v0.1.0 and current release are verified. No canonical child Git source or repository version is identified, so source/package parity and source/platform alignment are not established.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "source_sync_status": "GITHUB_SOURCE_NOT_IDENTIFIED",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "Plugin Creator read-back confirms one master skill and eight supporting reference files. HSO stores the package identity, release and one concise skill descriptor only. Private skill/reference bodies are not mirrored. No canonical Git source exists for file-level parity comparison.",
+      "plugin_creator_current_release_id": "splugrel_6b273563220881919ea1df478d7f8335",
+      "plugin_creator_scope": "USER",
+      "plugin_creator_discoverability": "PRIVATE",
+      "deployed_plugin_version": "0.1.0",
+      "current_installed_skill_count": 1
     }
   ]
 }
