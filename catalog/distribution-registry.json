@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "registry_revision": "2026-12-12",
+  "registry_revision": "2026-12-20",
   "authority": "Hypersystem-Orchestrator parent registry",
-  "plugin_count": 29,
+  "plugin_count": 30,
   "installability_rule": "Eligible only when status is installable_public or installable_private, license_status is cleared, package_artifact exists, source_commit is pinned, and target adapter has host_tested or runtime_verified evidence.",
   "selection_modes": {
     "single": "Exactly one eligible plugin.",
@@ -618,6 +618,31 @@
         "HOST_INVOCATION_NOT_VERIFIED"
       ],
       "eligibility_note": "Private USER/PRIVATE skills-only Plugin Creator package. HSO has no canonical Git source, independently cleared distribution rights, distributable artifact or named host adapter. Keep snapshot_only; do not expose through HSO distribution."
+    },
+    {
+      "plugin_key": "hsar-full-stack-comparative-intelligence",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.1.0",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "INSTRUCTION_SNAPSHOT_IS_NOT_A_RELEASE_PACKAGE",
+        "PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_DISTRIBUTABLE",
+        "PACKAGE_LICENSE_AND_REDISTRIBUTION_RIGHTS_NOT_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "HOST_ADAPTER_NOT_CONFIGURED",
+        "HOST_SKILL_INDEXING_AND_INVOCATION_NOT_VERIFIED",
+        "INDEPENDENT_ACCEPTANCE_NOT_COMPLETED",
+        "PRIVATE_SKILL_AND_REFERENCE_BODIES_NOT_MIRRORED"
+      ],
+      "eligibility_note": "HFSCI is a private USER/PRIVATE Plugin Creator skills-only package v0.1.0. HSO stores metadata and a private package pointer only; no canonical Git source, independently cleared redistribution rights, public distributable artifact, named HSO host adapter, verified host indexing/invocation or independent acceptance is evidenced. Keep snapshot_only and non-installable. Do not expose private skill/reference bodies through HSO."
     }
   ]
 }
