@@ -66,7 +66,7 @@ class CreoRegistrationTests(unittest.TestCase):
         self.assertIn(RELEASE_ID, pointer)
         self.assertIn("does not mirror private instruction bodies", pointer.lower())
         self.assertNotIn("## CREO Master Orchestration Skill", pointer)
-        self.assertIn("hso/hacp", integration.lower())
+        self.assertIn("hso / hacp", integration.lower())
         self.assertIn("HSAR", integration)
         self.assertIn("SYSDEV", integration)
         self.assertIn("E9 Enduring", integration)
