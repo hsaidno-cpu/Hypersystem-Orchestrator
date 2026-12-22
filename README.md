@@ -18,7 +18,7 @@ This is a hybrid multi-repository architecture. It is not a monorepo, does not s
 
 ## What is included now
 
-The registry contains **30 plugin identities** supplied for this ecosystem.
+The registry contains **31 plugin identities** supplied for this ecosystem.
 
 Five verified official plugin source repositories are pinned as Git submodules:
 
@@ -164,7 +164,7 @@ See [Engineering Component Registry](docs/ENGINEERING-COMPONENT-REGISTRY.md) and
 
 ## Plugin instruction registry
 
-The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The public instruction index contains 291 enumerated skill metadata records. The machine-readable `total_skill_records` count is 367, including private skill definitions represented by metadata-only pointers. ESRO contributes 13 private skill definitions; their instruction bodies and per-skill metadata are not mirrored into this public repository. Private Plugin Creator packages remain private; this repository stores only package pointers and available metadata, not private instruction bodies. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
+The parent maintains an isolated instruction boundary or metadata-only source pointer for registered plugins. The public instruction index contains 297 concise skill metadata descriptors. The machine-readable `total_skill_records` count is 373, including private skill definitions represented by metadata-only pointers. CREO contributes six private skill definitions; concise descriptors are indexed, while full private skill/reference bodies are not mirrored into this public repository. Private Plugin Creator packages remain private; the HSO parent stores only package pointers and available metadata, not private instructions. Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json). Start at [plugin-instructions/README.md](plugin-instructions/README.md) and inspect [catalog/instruction-snapshots.json](catalog/instruction-snapshots.json).
 
 ## Distinct plugin positioning
 
