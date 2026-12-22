@@ -2494,6 +2494,14 @@
       "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=hsar-full-stack-comparative-intelligence"
     },
     {
+      "id": "contains-plugin-creo-reconciliation-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "creo-reconciliation-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=creo-reconciliation-orchestrator"
+    },
+    {
       "id": "contains-repo-skill-analyzer",
       "from": "source-repositories",
       "to": "repo-skill-analyzer",
@@ -2716,14 +2724,6 @@
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
       "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/architecture/PLUGIN-POSITIONING.md"
-    },
-    {
-      "id": "contains-plugin-creo-reconciliation-orchestrator",
-      "from": "plugin-portfolio",
-      "to": "creo-reconciliation-orchestrator",
-      "kind": "CONTAINS",
-      "evidence_status": "VERIFIED",
-      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=creo-reconciliation-orchestrator"
     },
     {
       "id": "contains-mission-control-app",

@@ -82,10 +82,23 @@ class CreoRegistrationTests(unittest.TestCase):
         self.assertIn("2026-12-07", item["basis"])
         self.assertIn("NOT_ASSESSED", item["basis"])
 
-    def test_no_descriptor_agent_runtime_or_routing_promotion(self):
+    def test_hso_agent_registry_projects_creo_as_non_callable_identity(self):
+        registry = load("catalog/hso-agent-registry.json")
+        self.assertEqual(registry["counts"]["plugin_subjects"], 31)
+        subject = next(item for item in registry["subjects"] if item["subject_id"] == "plugin:" + PLUGIN_KEY)
+        self.assertEqual(subject["subject_kind"], "PLUGIN_SPECIALIST")
+        self.assertEqual(subject["identity_status"], "REGISTERED_IN_CATALOG")
+        self.assertIsNone(subject["source_binding"])
+        self.assertEqual(subject["descriptor_binding"]["identity_match_status"], "NO_DESCRIPTOR_RECORD")
+        self.assertEqual(subject["capability_refs"], [])
+        self.assertEqual(subject["execution_profile"]["dispatch_eligibility"], "NOT_CONFIGURED")
+        self.assertEqual(subject["execution_profile"]["qualification_status"], "NOT_CHECKED")
+        self.assertEqual(subject["permission_profile"]["state"], "DENY_BY_DEFAULT")
+        self.assertEqual(subject["health_state"], "NOT_PROBED")
+
+    def test_no_descriptor_runtime_or_routing_promotion(self):
         for path in (
             "catalog/plugin-descriptor-registry.json",
-            "catalog/hso-agent-registry.json",
             "catalog/hso-runtime-capabilities.json",
             "catalog/hso-routing-policy.json",
         ):
