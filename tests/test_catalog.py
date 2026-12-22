@@ -298,7 +298,7 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertEqual(source["license_status"], "NOT_ASSESSED")
         self.assertEqual(indexed["skill_count"], 10)
         self.assertEqual(indexed["source_commit"], source["pinned_commit"])
-        self.assertEqual(snapshots["total_skill_records"], 373)
+        self.assertEqual(snapshots["total_skill_records"], 383)
         self.assertTrue((ROOT / item["instruction_snapshot_path"]).is_file())
 
 
