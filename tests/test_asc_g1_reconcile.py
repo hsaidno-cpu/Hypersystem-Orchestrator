@@ -22,14 +22,14 @@ class AscG1ReconciliationTests(unittest.TestCase):
         self.assertEqual(self.report["gate"], "ASC-G1")
         self.assertEqual(self.report["mode"], "READ_ONLY_RECONCILIATION")
         self.assertEqual(self.report["disposition"], "RECONCILED_WITH_BLOCKERS")
-        self.assertEqual(self.report["summary"]["hso_plugin_identities"], 28)
+        self.assertEqual(self.report["summary"]["hso_plugin_identities"], 31)
         self.assertEqual(self.report["summary"]["hsar_component_records"], 83)
         self.assertEqual(self.report["summary"]["gate_acceptance"], "BLOCKED_NOT_ACCEPTED")
 
     def test_every_catalog_identity_has_exactly_one_crosswalk_record(self):
         rows = self.report["plugin_reconciliation"]
         keys = [item["plugin_key"] for item in rows]
-        self.assertEqual(len(keys), 28)
+        self.assertEqual(len(keys), 31)
         self.assertEqual(len(keys), len(set(keys)))
         self.assertEqual(set(keys), {item["plugin_key"] for item in rows})
 
@@ -74,7 +74,7 @@ class AscG1ReconciliationTests(unittest.TestCase):
         desc = self.report["descriptor_reconciliation"]
         self.assertEqual(desc["descriptor_registered_count"], 26)
         self.assertEqual(desc["descriptor_pending_count"], 2)
-        self.assertEqual(desc["hso_catalog_count"], 28)
+        self.assertEqual(desc["hso_catalog_count"], 31)
         self.assertEqual(desc["descriptor_baseline_registered_count"], 26)
         self.assertEqual(
             desc["catalog_keys_missing_from_descriptor"],

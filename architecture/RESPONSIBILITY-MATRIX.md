@@ -182,3 +182,15 @@ The positions above are the central ecosystem's accepted responsibility baseline
 PRE/RPEDS remains an HSO core owner and conditional HSAR specialist, not a seventh HSAR spearhead. Anatomi Prompt v3.0 remains an HSAR primary spearhead and is not thereby promoted to HSO core owner. The new Data Analytics orchestrator is a distinct HSAR domain route, not a seventh spearhead or seventh HSO core owner.
 
 The full delivery plan and capability gates live in `architecture/HSAR-DATA-ANALYTICS-INTEGRATION.md`.
+
+## CREO — specialist reconciliation and evolution
+
+| Concern | Primary owner | Conditional contributors | Non-ownership boundary |
+|---|---|---|---|
+| Cross-source requirement/PRD/decision crosswalk, duplicate/contradiction/gap disposition, provenance and drift report | CREO | HSAR for source forensics/evidence; product owner for material decisions | HSO retains global Action; source owners retain source authority |
+| Component/capability anatomy and dependency lineage | HSAR | CREO for reconciliation/impact synthesis | CREO does not replace HSAR canonical registry |
+| Software/system design, code/API/schema implementation and SWE/SYS verification | BIM-SALABIM SYSDEV | CREO for requirement/contract reconciliation; HSAR for independent evidence | CREO does not become engineering write owner |
+| Global plan, dispatch, authorization, Action history and closure | HSO/HACP | CREO/HSAR/SYSDEV return specialist artifacts | No second master orchestrator or Action Ledger |
+| Nine-dimensional assurance | HSAR 9E contract applied by CREO to reconciliation cases | Independent evaluator for separate acceptance | CREO cannot redefine 9E or self-accept critical results |
+
+**Current maturity:** CREO is a private skills-only Plugin Creator package with a proposed HSO catalog/pointer integration. HSO descriptor, runtime adapter, indexing, invocation and operational acceptance remain NOT_VERIFIED / NOT_RUN.

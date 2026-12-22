@@ -9,6 +9,7 @@ on:
     branches:
       - main
       - feat/asc-coordination-v0.1.0-20261207
+      - feat/hook-creator-studio-hso-20261212
   workflow_dispatch:
     inputs:
       approve_single_billable_invocation:
@@ -92,7 +93,7 @@ jobs:
           report = json.loads(Path("/tmp/hso-asc-g1-reconciliation.json").read_text(encoding="utf-8"))
           assert report["gate"] == "ASC-G1"
           assert report["mode"] == "READ_ONLY_RECONCILIATION"
-          assert report["summary"]["hso_plugin_identities"] == 28
+          assert report["summary"]["hso_plugin_identities"] == 31
           assert report["summary"]["hsar_component_records"] == 83
           assert report["disposition"] == "RECONCILED_WITH_BLOCKERS"
           assert report["summary"]["gate_acceptance"] == "BLOCKED_NOT_ACCEPTED"
