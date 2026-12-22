@@ -33,7 +33,7 @@ class AscG1ReconciliationTests(unittest.TestCase):
         self.assertEqual(historical["hso_commit"], "bab0665e817487f68274cb6dc93b15be6bef9440")
         self.assertEqual(historical["snapshot_date"], "2026-12-07")
         self.assertEqual(candidate["hso_ref"], "feat/chscao-hsar-superhead-20261222")
-        self.assertEqual(candidate["hso_commit"], "e837ef9649ada6c89b88c292604b5015322aa212")
+        self.assertEqual(candidate["hso_commit"], "674bd8ea78b68881ab56133e6767b50af0f1c1c8")
         self.assertEqual(candidate["snapshot_date"], "2026-12-22")
         self.assertEqual(candidate["baseline_id"], "ASC-G1-SOURCE-BASELINE-2026-12-22-CHSCAO-CANDIDATE")
         self.assertEqual(
