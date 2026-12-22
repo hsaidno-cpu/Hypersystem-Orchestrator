@@ -26,7 +26,7 @@ INPUTS = {
     "hsar_component_snapshot": "evidence/asc-g1/hsar-component-registry-snapshot-2026-12-07.json",
     "hsar_release_directive": "evidence/asc-g1/hsar-0.6.8-reconciliation-directive-2026-12-03.json",
     "private_repository_readback": "evidence/asc-g1/private-repository-readback-2026-12-07.json",
-    "source_baseline_manifest": "evidence/asc-g1/source-baseline-manifest-2026-12-07.json",
+    "source_baseline_manifest": "evidence/asc-g1/source-baseline-manifest-2026-12-22.json",
 }
 REPORT_SCHEMA_PATH = ROOT / "contracts" / "hso-asc-g1-reconciliation.schema.json"
 

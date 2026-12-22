@@ -18,6 +18,29 @@ class AscG1ReconciliationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.report = g1.build_reconciliation()
 
+    def test_current_candidate_baseline_preserves_historical_main_snapshot(self):
+        self.assertEqual(
+            g1.INPUTS["source_baseline_manifest"],
+            "evidence/asc-g1/source-baseline-manifest-2026-12-22.json",
+        )
+        historical = json.loads(
+            (ROOT / "evidence/asc-g1/source-baseline-manifest-2026-12-07.json").read_text(encoding="utf-8")
+        )
+        candidate = json.loads(
+            (ROOT / "evidence/asc-g1/source-baseline-manifest-2026-12-22.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(historical["hso_ref"], "main")
+        self.assertEqual(historical["hso_commit"], "bab0665e817487f68274cb6dc93b15be6bef9440")
+        self.assertEqual(historical["snapshot_date"], "2026-12-07")
+        self.assertEqual(candidate["hso_ref"], "feat/creo-hso-integration-20261222")
+        self.assertEqual(candidate["hso_commit"], "e837ef9649ada6c89b88c292604b5015322aa212")
+        self.assertEqual(candidate["snapshot_date"], "2026-12-22")
+        self.assertEqual(candidate["baseline_id"], "ASC-G1-SOURCE-BASELINE-2026-12-22-CREO-CANDIDATE")
+        self.assertEqual(
+            {item["path"] for item in candidate["hso_files"]},
+            set(["catalog/plugins.json","catalog/repositories.json","catalog/plugin-descriptor-registry.json","catalog/hso-runtime-capabilities.json","catalog/hso-routing-policy.json","governance/hso-execution-policy.json","docs/SOURCE-REPOSITORY-STATUS.md"]),
+        )
+
     def test_full_snapshot_is_reconciled_without_claiming_gate_acceptance(self):
         self.assertEqual(self.report["gate"], "ASC-G1")
         self.assertEqual(self.report["mode"], "READ_ONLY_RECONCILIATION")
