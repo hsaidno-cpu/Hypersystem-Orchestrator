@@ -63,7 +63,7 @@ class AscG1ReconciliationTests(unittest.TestCase):
 
     def test_hsar_068_current_package_conflict_is_explicit(self):
         item = next(x for x in self.report["plugin_reconciliation"] if x["plugin_key"] == "hsar")
-        self.assertEqual(item["catalog_release_version"], "0.6.1")
+        self.assertEqual(item["catalog_release_version"], "0.6.8")
         self.assertEqual(item["version_assessment"]["status"], "VERSION_DRIFT")
         self.assertIn("0.6.7", item["version_assessment"]["distinct_values"])
         self.assertIn("0.6.8", item["version_assessment"]["distinct_values"])
@@ -101,7 +101,7 @@ class AscG1ReconciliationTests(unittest.TestCase):
         self.assertEqual(desc["descriptor_baseline_registered_count"], 26)
         self.assertEqual(
             desc["catalog_keys_missing_from_descriptor"],
-            ["external-security-research-orchestrator"],
+            ["creo-reconciliation-orchestrator", "external-security-research-orchestrator"],
         )
         self.assertEqual(
             desc["descriptor_keys_missing_from_catalog"],
