@@ -156,7 +156,7 @@ class HSOAgentRegistryFoundationTests(unittest.TestCase):
         self.assertTrue(subject["descriptor_binding"]["record_present"])
         self.assertEqual(subject["descriptor_binding"]["identity_match_status"], "MATCH")
         self.assertEqual(subject["descriptor_binding"]["proposed_superhead_id"], "hsar-chscao-capability-activation-superhead")
-        self.assertEqual(subject["descriptor_binding"]["hsar_registration_status"], "PROPOSED_NOT_REGISTERED")
+        self.assertEqual(subject["descriptor_binding"]["hsar_registration_status"], "REGISTERED_PROPOSED")
         self.assertEqual(subject["capability_refs"], [])
         self.assertEqual(subject["execution_profile"]["dispatch_eligibility"], "NOT_CONFIGURED")
         self.assertEqual(subject["permission_profile"]["state"], "DENY_BY_DEFAULT")

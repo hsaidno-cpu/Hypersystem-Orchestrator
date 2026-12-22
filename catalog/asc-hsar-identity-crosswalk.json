@@ -343,7 +343,17 @@
       "mapping_status": "NO_COMPONENT_RECORD_IN_SNAPSHOT",
       "hsar_component_ids": [],
       "related_component_ids": [],
-      "basis": "CHSCAO was created after the frozen HSAR Component Registry snapshot captured on 2026-12-07. No component ID is assigned from that historical snapshot. Current HSAR registry membership and formal superhead acceptance require fresh, authoritative registry reconciliation; this HSO proposal records the additive activation-superhead role only."
+      "basis": "Historical mapping_status remains scoped to the frozen 2026-12-07 HSAR Component Registry snapshot, in which CHSCAO did not yet exist. A separate current-registry record was created on 2026-12-22 as HSAR-COMP-85 (Orchestrator; Lifecycle Proposed; Runtime Not Run). This records current identity without rewriting the historical snapshot or implying formal acceptance/runtime capability.",
+      "current_component_registry_record": {
+        "component_id": 85,
+        "component_code": "HSAR-COMP-85",
+        "registry_url": "https://app.notion.com/p/43e99868397f81abb605db54e526b336",
+        "entity_type": "Orchestrator",
+        "lifecycle_status": "Proposed",
+        "implementation_maturity": "Packaged",
+        "runtime_status": "Not Run",
+        "evidence_status": "Partially Supported"
+      }
     }
   ],
   "limitations": [

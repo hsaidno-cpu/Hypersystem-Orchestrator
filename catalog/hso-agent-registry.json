@@ -1565,7 +1565,7 @@
       "descriptor_binding": {
         "record_present": true,
         "identity_match_status": "MATCH",
-        "hsar_registration_status": "PROPOSED_NOT_REGISTERED",
+        "hsar_registration_status": "REGISTERED_PROPOSED",
         "proposed_superhead_id": "hsar-chscao-capability-activation-superhead"
       },
       "version_reconciliation": {

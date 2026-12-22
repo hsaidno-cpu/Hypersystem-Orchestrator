@@ -1009,14 +1009,19 @@
       "descriptor_state": {
         "readme": "PRESENT",
         "cli_mcp_guide": "NOT_EVIDENCED",
-        "hsar_superhead_architecture": "PROPOSED_IN_HSO_PARENT",
+        "hsar_superhead_architecture": "REGISTERED_PROPOSED_IN_CANONICAL_HSAR_COMPONENT_REGISTRY",
         "orchestrator_manifest": "NOT_PRESENT",
         "verification_status": "PACKAGE_READBACK_ONLY",
         "package_sha256": "062e5e3c5bcff3dad3bbb4dbe590ecf5704aea47db28ca5dd177af76325b8f73"
       },
       "hsar": {
         "proposed_superhead_id": "hsar-chscao-capability-activation-superhead",
-        "registration_status": "PROPOSED_NOT_REGISTERED"
+        "component_id": 85,
+        "component_code": "HSAR-COMP-85",
+        "component_registry_url": "https://app.notion.com/p/43e99868397f81abb605db54e526b336",
+        "component_lifecycle_status": "Proposed",
+        "formal_acceptance_status": "PENDING",
+        "registration_status": "REGISTERED_PROPOSED"
       },
       "source_state": "pending_repository",
       "distribution_status": "snapshot_only",

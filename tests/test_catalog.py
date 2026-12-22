@@ -341,7 +341,10 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertIsNone(dist["package_artifact"])
         self.assertIn("HSO_HOST_ADAPTER_NOT_CONFIGURED", dist["blockers"])
         self.assertEqual(descriptor["hsar"]["proposed_superhead_id"], "hsar-chscao-capability-activation-superhead")
-        self.assertEqual(descriptor["hsar"]["registration_status"], "PROPOSED_NOT_REGISTERED")
+        self.assertEqual(descriptor["hsar"]["registration_status"], "REGISTERED_PROPOSED")
+        self.assertEqual(descriptor["hsar"]["component_id"], 85)
+        self.assertEqual(descriptor["hsar"]["component_code"], "HSAR-COMP-85")
+        self.assertEqual(descriptor["hsar"]["formal_acceptance_status"], "PENDING")
         self.assertEqual(catalog["expected_plugin_count"], 32)
 
 if __name__ == "__main__":

@@ -8,8 +8,8 @@
 **Plugin ID:** `plugins_6b29f885c9bc8191b68d578bf77ec313`  
 **Release ID:** `splugrel_6b29f888b02081919dce5a186bb8f7ed`  
 **Canonical source repository:** NOT IDENTIFIED  
-**HSAR component ID:** NOT ASSIGNED  
-**HSAR registration:** PROPOSED_NOT_REGISTERED  
+**HSAR component ID:** HSAR-COMP-85 (numeric registry ID 85)  
+**HSAR Component Registry:** REGISTERED_PROPOSED — lifecycle Proposed; formal superhead acceptance PENDING  
 **HSO dispatch / host invocation:** NOT CONFIGURED / NOT VERIFIED
 
 ## 1. Purpose
@@ -101,7 +101,7 @@ No averaged 9E score may conceal a critical hard-gate failure.
 | Gate | Acceptance evidence | Current state |
 |---|---|---|
 | Superhead architecture | Responsibility map and non-duplication boundary | PROPOSED IN HSO PARENT |
-| Canonical HSAR component identity | Fresh authoritative HSAR registry record and assigned ID | NOT_ASSESSED |
+| Canonical HSAR component identity | HSAR-COMP-85 current registry record; Lifecycle Proposed | REGISTERED_PROPOSED; formal acceptance PENDING |
 | Package/source authority | Canonical Git source, license/rights and exact source/package parity | NOT_IDENTIFIED |
 | Capability descriptors | Versioned profiles and negative triggers | PACKAGE INSTRUCTIONS PRESENT; CANONICAL REGISTRY NOT VERIFIED |
 | Runtime adapter | Named host, auth scope, catalog and dispatch interface | NOT_CONFIGURED |
@@ -121,4 +121,4 @@ No averaged 9E score may conceal a critical hard-gate failure.
 ## 10. Source and status history
 
 - 2026-12-22: CHSCAO private Plugin Creator package v0.1.0 created and read back; ten skills verified at package level.
-- 2026-12-22: HSO parent registration and HSAR Capability Activation Superhead role prepared as a proposed additive integration. Formal HSAR registration and runtime acceptance remain pending.
+- 2026-12-22: HSAR Component Registry record HSAR-COMP-85 created (Entity Type Orchestrator; Lifecycle Proposed; Maturity Packaged; Runtime Not Run; Evidence Partially Supported). This registers the proposed identity in the canonical anatomy registry; it does not constitute formal superhead acceptance, runtime activation or production readiness.
