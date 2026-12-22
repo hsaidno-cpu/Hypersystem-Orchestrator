@@ -5,8 +5,8 @@
     "mode": "SOURCE_SNAPSHOT",
     "authoritative": false,
     "captured_at": null,
-    "source_commit": "4daab5780dec7286cb3e28787cb2f462f793ebed",
-    "note": "Read-only projection of HSO parent registries at the recorded source commit. Node runtime status remains UNKNOWN. Registry mappings and contract-test declarations do not prove host activation, live invocation, package parity, external repository freshness or production health."
+    "source_commit": "9c13a782d326a5594603d5d5e22ed8a537d8d7fb",
+    "note": "Read-only projection of HSO parent registries at the recorded source commit. Node runtime status remains UNKNOWN. Registry mappings and contract-test declarations do not prove host activation, live invocation, package parity, external repository freshness or production health. CHSCAO catalog identity is included; node runtime state remains UNKNOWN and registration does not prove invocation."
   },
   "nodes": [
     {
@@ -24,7 +24,7 @@
       "summary": "Canonical parent ecosystem repository. The snapshot describes registered architecture and declared relationships, not live runtime health.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/README.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/README.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -48,7 +48,7 @@
       "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -70,7 +70,7 @@
       "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/repositories.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/repositories.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -92,7 +92,7 @@
       "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -114,7 +114,7 @@
       "summary": "Navigational container. Child blocks are loaded progressively by semantic level.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -200,7 +200,7 @@
       "summary": "Independent assurance and redesign system for AI skills, prompts and plugin packages: evaluate evidence and architecture, score against criteria, expose gaps/risks, derive Octa-Prompt redesign and produce accepted change recommendations.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=evaluator-team"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=evaluator-team"
       },
       "evidence_ref": null,
       "attributes": {
@@ -232,7 +232,7 @@
       "summary": "Specialist for restoration of old, damaged, faded, blurred, noisy or degraded photographs, with conservative reconstruction and preservation of original identity, historical context and visual evidence.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=master-photo-restoration"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=master-photo-restoration"
       },
       "evidence_ref": null,
       "attributes": {
@@ -328,7 +328,7 @@
       "summary": "Audio/voice-over-first production system. Owns source audio inspection, transcript and speaker provenance, timing precision, narrative segmentation, VO direction, sound design, subtitle synchronization, audio post and audio-led motion handoff.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=godex-motion-audio"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=godex-motion-audio"
       },
       "evidence_ref": null,
       "attributes": {
@@ -360,7 +360,7 @@
       "summary": "Source-content-to-prompt system. Analyzes a supplied image, video, document, design, concept or other accessible content, extracts its relevant visual/semantic structure and constructs a reconstructed or new prompt for a target generator.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=ai-prompt-finder-creator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=ai-prompt-finder-creator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -392,7 +392,7 @@
       "summary": "Defensive AI-agent security specialist. Threat-models jailbreak, prompt injection, context poisoning, tool misuse, data exfiltration and authorization failure; designs safe tests, layered defenses and incident response.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=agent-jailbreak-skill-ds"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=agent-jailbreak-skill-ds"
       },
       "evidence_ref": null,
       "attributes": {
@@ -424,7 +424,7 @@
       "summary": "General visual-first motion-graphics and explainer production system. Owns visual concept, art direction, narrative-to-scene translation, storyboard, kinetic typography, motion choreography, timeline, render/export planning and visual delivery QA.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=motion-graphic-arifanara-v-01"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=motion-graphic-arifanara-v-01"
       },
       "evidence_ref": null,
       "attributes": {
@@ -456,7 +456,7 @@
       "summary": "AI-agent lifecycle and ecosystem controller. Owns agent ideation, requirements, system design, implementation coordination, runtime integration, deployment, operations, versioning, tenant/registry, access and scale.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=plugin-agent-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=plugin-agent-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -584,7 +584,7 @@
       "summary": "General knowledge-work command workbench for learning, explanation, research, writing, critical thinking, productivity and coding workflows.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=cortex-workbench"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=cortex-workbench"
       },
       "evidence_ref": null,
       "attributes": {
@@ -616,7 +616,7 @@
       "summary": "56 command-alias library and task-profile router. Provides compact command-driven modes for writing, research, decision, strategy, career, business, health, learning and productivity.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=commandcraft-56"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=commandcraft-56"
       },
       "evidence_ref": null,
       "attributes": {
@@ -648,7 +648,7 @@
       "summary": "Capability inventory and staged-adoption catalog. Discovers and classifies skills, tools, workflows and agents; maps domains/dependencies/provenance and distinguishes discovered, inventoried, adapted, packaged, host-tested and executable states.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=agent-skills-atlas"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=agent-skills-atlas"
       },
       "evidence_ref": null,
       "attributes": {
@@ -680,7 +680,7 @@
       "summary": "Competency-development system that helps individuals and teams diagnose, learn, practice, simulate, apply and evaluate 12 People Skills and 8 Business Skills. Its reference catalogue contains 100 title-author entries transcribed from a user-supplied image.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=people-business-competency-academy"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=people-business-competency-academy"
       },
       "evidence_ref": null,
       "attributes": {
@@ -712,7 +712,7 @@
       "summary": "Workflow and project-system architect. Designs reusable modular workflows, SOPs, project/workspace boundaries, handoffs, orchestration topology and automation design.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=workflow-systems-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=workflow-systems-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -744,7 +744,7 @@
       "summary": "Business-domain operating system for strategy, market/customer insight, brand, product, marketing, finance, sales, customer lifecycle, operations, analytics and learning products.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=growthforge-business-os"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=growthforge-business-os"
       },
       "evidence_ref": null,
       "attributes": {
@@ -840,7 +840,7 @@
       "summary": "Engineering-method system for coding work: codebase understanding, minimal complete change design, repository audit, contextual change review, risk-based testing, security/reliability gates and evidence-based debt/efficiency evaluation.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=ponytail-engineering-optimizer"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=ponytail-engineering-optimizer"
       },
       "evidence_ref": null,
       "attributes": {
@@ -872,7 +872,7 @@
       "summary": "A modular workday operating system that turns scattered tasks, projects, meetings, messages and notes into traceable priorities, schedules, follow-ups, learning reviews and guarded automation designs. Includes a dedicated Octa-Prompt prompt generator.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=executive-workday-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=executive-workday-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -936,7 +936,7 @@
       "summary": "Private HSAR 0.6.8 package for governed system/plugin forensics, 9E capability assurance and a distinct Data Intelligence & Analytics domain that owns dataset analysis and statistical interpretation.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=hsar"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=hsar"
       },
       "evidence_ref": null,
       "attributes": {
@@ -968,7 +968,7 @@
       "summary": "A modular engineering team orchestrator for software product/fullstack, IT systems, cloud/platform, reliability, defensive security and AI/ML/LLM engineering, coordinated through one master orchestrator and eighteen focused specialist skills.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=multifunctional-fullstack-developer-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1000,7 +1000,7 @@
       "summary": "A scope-first external security research workflow for official bug bounty and authorized third-party red-team engagements. Coordinates external reconnaissance, web/API testing, identity review, public cloud posture, VPN/perimeter review, owner-supplied APK static analysis, public supply-chain reconnaissance, evidence r",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1032,7 +1032,7 @@
       "summary": "Private content-hook specialist that generates the 21 practical hook types, combines compatible hook mechanisms, audits and rewrites openings, and designs evidence-aware A/B experiments. Editorial scores are heuristics, not performance predictions.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=hook-creator-studio"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=hook-creator-studio"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1064,7 +1064,7 @@
       "summary": "Dedicated HSAR-delegated comparative-intelligence spearhead. Applies HMCQMA M1–M6, AMDACI assurance, conditional CPCA and HSAR 9E to evidence-led comparison of authorized systems, products, architectures, agents, workflows, methods and datasets, then derives defensible capability-evolution options.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=hsar-full-stack-comparative-intelligence"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=hsar-full-stack-comparative-intelligence"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1096,7 +1096,7 @@
       "summary": "A specialist reconciliation workflow that inventories authorized sources, reconciles product requirements and technical contracts, detects conflicts/gaps, analyzes dependency impact, coordinates bounded resolution and synchronization, and evaluates material outcomes under HSAR 9E.",
       "source": {
         "state": "NOT_LINKED",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json#plugin_key=creo-reconciliation-orchestrator"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=creo-reconciliation-orchestrator"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1476,7 +1476,7 @@
       "summary": "Machine-readable identity, responsibility and source-state records.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/plugins.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1498,7 +1498,7 @@
       "summary": "Canonical repository identities, roles, pins and source inventory.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/repositories.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/repositories.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1520,7 +1520,7 @@
       "summary": "Declared producer-to-consumer integration contracts. A contract is not proof of live invocation.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1542,7 +1542,7 @@
       "summary": "Installability, package, rights and dependency-readiness metadata.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/distribution-registry.json"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/distribution-registry.json"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1564,7 +1564,7 @@
       "summary": "Domain accountability and one-owner-per-concern boundaries.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/architecture/RESPONSIBILITY-MATRIX.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/architecture/RESPONSIBILITY-MATRIX.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1586,7 +1586,7 @@
       "summary": "Primary trigger, negative trigger and non-duplication boundaries.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/architecture/PLUGIN-POSITIONING.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/architecture/PLUGIN-POSITIONING.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1608,7 +1608,7 @@
       "summary": "Authenticated Next.js operational read model. Its credentials and live synchronization remain separate acceptance gates.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/apps/mission-control/README.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/apps/mission-control/README.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1631,7 +1631,7 @@
       "summary": "Normalized operational snapshots and event inbox; never overrides authoritative source systems.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1769,7 +1769,7 @@
       "summary": "Method blueprint supports technical plugin anatomy; A.S.F.R.E.E retains technical case authority.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-ANALYZER-ASFREE-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1800,7 +1800,7 @@
       "summary": "A.S.F.R.E.E transfers a traceable technical anatomy dossier; Evaluator Team owns independent quality judgement.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-ASFREE-EVALUATOR-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1831,7 +1831,7 @@
       "summary": "Evaluator Team transfers accepted findings and acceptance criteria; SDO is the sole repository write owner.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-EVALUATOR-SDO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1862,7 +1862,7 @@
       "summary": "SDO returns implementation/regression evidence; Evaluator Team independently retests and may reject.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-SDO-EVALUATOR-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1893,7 +1893,7 @@
       "summary": "Finder reconstructs a prompt from content; Anatomi owns optional eight-pillar structural hardening.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-FINDER-ANATOMI-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1924,7 +1924,7 @@
       "summary": "Anatomi owns prompt architecture; SDO owns package/source implementation and release lifecycle.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-ANATOMI-SDO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1955,7 +1955,7 @@
       "summary": "Old, aged, damaged or archival restoration routes directly to Master Photo Restoration; routine editing stays with Photo Fixer.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-PHOTO-RESTORE-ROUTE-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1986,7 +1986,7 @@
       "summary": "GODEX owns audio source/timing truth; Motion Graphic owns visual beats, storyboard and choreography.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-GODEX-MOTION-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2017,7 +2017,7 @@
       "summary": "GODEX supplies verified audio/VO/timing assets; Video Explainer integrates them into Promkes production.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-GODEX-VIDEO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2048,7 +2048,7 @@
       "summary": "PVEE owns health truth, Fact Lock and approved campaign brief; Video Explainer owns technical scene/renderer production.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-PVEE-VIDEO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2079,7 +2079,7 @@
       "summary": "Motion Graphic supplies distinct visual-art-direction support; Video Explainer integrates it under PVEE health constraints.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-MOTION-VIDEO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2110,7 +2110,7 @@
       "summary": "Video Explainer owns technical production QA; PVEE owns health communication safety and outcome interpretation.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-VIDEO-PVEE-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2141,7 +2141,7 @@
       "summary": "Defensive security review transfers requirements into the agent lifecycle; security judgement remains independent.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-JAILBREAK-AGENT-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2172,7 +2172,7 @@
       "summary": "Workflow Systems owns reusable workflow design; Plugin Agent Orchestrator owns agent runtime/product lifecycle.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-WORKFLOW-AGENT-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2203,7 +2203,7 @@
       "summary": "Ponytail transfers a minimal-complete engineering dossier; SDO owns accepted source changes, regression execution, pull request and release preparation.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
       },
       "evidence_ref": null,
       "attributes": {
@@ -2217,6 +2217,38 @@
         "contract_behavior_test": "PASS",
         "host_activation_test": "NOT_RUN",
         "runtime_execution_test": "NOT_RUN"
+      }
+    },
+    {
+      "id": "chscao-context-hypersensitive-capability-activation-orchestrator",
+      "label": "CHSCAO — Context-HyperSensitive Capability Activation Orchestrator",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -33,
+        "y": 2.5,
+        "z": 15
+      },
+      "status": "UNKNOWN",
+      "summary": "Proposed HSAR Capability Activation Superhead for contextual specialist candidate discovery, affinity, eligibility diagnostics and minimum-set handoff proposals. Not a global/case master orchestrator; host invocation is not verified.",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=chscao-context-hypersensitive-capability-activation-orchestrator"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "context-aware-capability-activation-and-specialist-composition",
+        "responsibility_owner": "CHSCAO owns contextual candidate discovery and activation proposals. HSAR-SOM owns evidence-bound leadership qualification; hsar-orchestrator owns HSAR case flow; HSO/HACP owns final route, Action, authorization, dispatch and closure.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": null,
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "0.1.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
       }
     }
   ],
@@ -3020,6 +3052,14 @@
       "kind": "ROUTES_TO",
       "evidence_status": "VERIFIED",
       "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/catalog/compatibility-matrix.json#integration_id=INT-PONYTAIL-SDO-001"
+    },
+    {
+      "id": "contains-plugin-chscao-context-hypersensitive-capability-activation-orchestrator",
+      "from": "plugin-portfolio",
+      "to": "chscao-context-hypersensitive-capability-activation-orchestrator",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/9c13a782d326a5594603d5d5e22ed8a537d8d7fb/catalog/plugins.json#plugin_key=chscao-context-hypersensitive-capability-activation-orchestrator"
     }
   ]
 }

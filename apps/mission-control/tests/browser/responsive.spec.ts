@@ -15,5 +15,5 @@ test("workspace remains navigable at a narrow mobile viewport", async ({ page })
   expect(layout.sceneWidth).toBeGreaterThan(300);
 
   await page.getByRole("button", { name: "L3" }).click();
-  await expect(page.getByText("76/76 objek")).toBeVisible();
+  await expect(page.getByText("77/77 objek")).toBeVisible();
 });
