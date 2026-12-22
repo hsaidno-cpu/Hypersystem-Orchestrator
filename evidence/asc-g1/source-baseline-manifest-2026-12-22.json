@@ -4,7 +4,7 @@
   "snapshot_date": "2026-12-22",
   "hso_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
   "hso_ref": "feat/chscao-hsar-superhead-20261222",
-  "hso_commit": "674bd8ea78b68881ab56133e6767b50af0f1c1c8",
+  "hso_commit": "0d07303403ccdddc168bfdf7eb5e943f9aa41dba",
   "hso_files": [
     {
       "path": "catalog/plugins.json",
@@ -16,7 +16,7 @@
     },
     {
       "path": "catalog/plugin-descriptor-registry.json",
-      "github_blob_sha": "ededec121b52e887abf494f6707e43680dbf7fe6"
+      "github_blob_sha": "16addb985d899dc3103fbc628c71570e1a5034b0"
     },
     {
       "path": "catalog/hso-runtime-capabilities.json",
