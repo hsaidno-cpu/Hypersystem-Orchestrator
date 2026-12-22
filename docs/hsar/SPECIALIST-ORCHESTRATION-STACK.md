@@ -62,3 +62,16 @@ HSAR adds **Multifunctional Fullstack Developer Orchestrator** as an engineering
 **Domain:** requirements/product, system architecture, frontend, backend/API, database/data, distributed integrations, cloud/DevOps, authorized IT/network systems, SRE/performance, defensive security, QA, modernization, developer tooling, AI/ML, LLM, MLOps, release/incident, and technical documentation/governance.
 
 HSO remains the ecosystem control plane. SKILL ANALYZER, A.S.F.R.E.E, SDO, Evaluator Team and HSAR Data Analytics keep their existing ownership. The HSO route is declarative only; no authenticated host adapter/action capability or host-native invocation receipt exists. Execution must remain `BLOCKED_CAPABILITY`.
+
+
+## 6. Context-HyperSensitive Capability Activation Orchestrator (CHSCAO) — HSAR Capability Activation Superhead
+
+**Status:** Proposed additive superhead role in HSO parent integration; formal HSAR component registration and acceptance NOT VERIFIED.
+
+CHSCAO owns the upstream contextual discovery and activation proposal layer: interpret implicit task needs; discover relevant capability profiles; evaluate positive/negative triggers, affinity and eligibility; arbitrate overlaps; and compose the minimum sufficient specialist candidate set with typed handoffs. It is not a seventh member of the six primary forensic spearheads and does not replace `hsar-orchestrator` as the case controller.
+
+**Authority sequence:** CHSCAO proposes context-relevant candidates → HSAR-SOM validates source/performance evidence and proposes eligible leadership/collaborators → HSO/HACP independently validates and accepts the route, compiles the canonical Plan/DAG, binds policy/authorization and dispatches → `hsar-orchestrator` runs the accepted HSAR case workflow → HSO verifies and closes under its existing authority.
+
+**Non-ownership:** CHSCAO creates no Action Ledger, scheduler, global/case lifecycle, policy decision point, permission, credential or approval. Relevance and affinity cannot override HSAR-SOM qualification or HSO authorization. HSO remains the ecosystem control plane; GOV-01 remains the human approval authority.
+
+**Package evidence:** Plugin Creator USER/PRIVATE v0.1.0; ten skill files; release `splugrel_6b29f888b02081919dce5a186bb8f7ed`. The package is skills-first, with no canonical child Git source or live HSO host adapter. Host indexing, callability, dispatch and independent acceptance remain NOT_RUN/NOT_VERIFIED. See [CHSCAO superhead integration contract](CHSCAO-CAPABILITY-ACTIVATION-SUPERHEAD.md).

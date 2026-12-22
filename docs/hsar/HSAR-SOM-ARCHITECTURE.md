@@ -77,3 +77,12 @@ Before operational adoption:
 4. Backtest thresholds and ranking against representative workload outcomes, with confidence intervals and adversarial cases.
 5. Extend the existing HSO AuditLog integration to the approved remote durable/WORM control plane, with independent read-back verification and retention policy. Current local hash-chain append is an interim integration, not WORM.
 6. Perform authorized live-host acceptance. This PR does not invoke hosts or assert live capability.
+
+
+## 8. CHSCAO upstream contextual activation proposal
+
+CHSCAO is proposed as an upstream contextual candidate-discovery and activation-intelligence superhead. It may interpret the task and propose a bounded set of relevant capability identities with affinity, exclusions, source revisions and activation reasons. It does **not** qualify capabilities for leadership by self-assertion and does not alter the evidence trust model in this architecture.
+
+HSAR-SOM remains responsible for selecting a proposed leader and collaborators only from capabilities meeting the applicable source/performance assurance policy. Claimed-only, stale or unverified capabilities remain excluded from eligible leadership even when CHSCAO reports strong contextual relevance. HSO/HACP independently validates the signed SOM receipt and retains final route acceptance, Plan/DAG, Action state, policy, authorization, dispatch and closure. CHSCAO receives no approval or execution authority.
+
+This is an additive proposal only. It does not change the accepted HSAR v0.3.0 operating contract, the six primary forensic spearheads or the planning-only operational status of HSAR-SOM. Formal HSAR component registration, canonical source identity and host invocation remain NOT_ASSESSED / NOT_VERIFIED.

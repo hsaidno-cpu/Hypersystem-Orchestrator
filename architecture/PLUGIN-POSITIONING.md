@@ -245,3 +245,25 @@ It does not own generic analytical methodology (SKILL ANALYZER), independent qua
 **Hard boundary:** no internal Active Directory, lateral movement, persistence, stealth/evasion, malware, C2, phishing, social engineering, credential stuffing, password spraying, MFA fatigue, DoS, destructive changes, bulk extraction or testing third parties without written inclusion. A public endpoint, discovered credential, CNAME, CDN or provider-owned address is not automatically in scope. The scope gate must return `SCOPE_VALIDATED` before any active test.
 
 **Runtime status:** the private Plugin Creator package has 13 skills at version 0.1.1 (Plugin Creator release metadata). HSO routing is declarative; no HSO host adapter, scanner execution capability, live invocation or production runtime is claimed. A skill package is not a network scanner and does not itself confer authorization.
+
+
+## CREO — specialist reconciliation and evolution
+
+**Philosophy:** keep requirements, architecture, capabilities, dependencies, contracts, implementation evidence and documentation coherent as systems evolve.
+
+CREO owns the specialist reconciliation case: authorized source inventory and provenance; requirement/decision crosswalk; duplicate, contradiction, supersession and gap analysis; dependency-aware change impact; reuse/extend/integrate/build comparison; contract diff and validation; synchronization proposals with read-back requirements; benchmark orchestration; and evidence-linked HSAR 9E assessment.
+
+It does not own HSO/HACP global Action lifecycle, Action Ledger, scheduler, approval authority or closure; HSMART platform governance; HSAR canonical anatomy/capability registry and evidence authority; SYSDEV engineering implementation; or receiving-domain acceptance. HSO remains the master orchestrator, HSAR remains the canonical anatomy/evidence authority, and BIM-SALABIM SYSDEV remains the engineering specialist.
+
+**Call CREO when:** the requested outcome is cross-source requirement/contract reconciliation, system-change impact, drift/gap detection, traceability, evidence synchronization or 9E-governed reconciliation.
+
+**Do not route to CREO as:** a substitute for HSO, a canonical capability registry, a code implementation owner, a global decision arbiter or a live runtime engine. The current USER/PRIVATE package has no verified HSO host adapter or invocation receipt; catalog presence is metadata, not callability.
+
+
+## CHSCAO — HSAR Capability Activation Superhead (proposed)
+
+CHSCAO owns context-sensitive discovery and activation proposals for relevant plugins, skills, subskills and specialist workflows when a task is implicit or compound. It interprets permitted context, checks capability responsibilities and negative triggers, evaluates affinity and eligibility, suppresses duplicate work, and composes a minimum sufficient specialist candidate set.
+
+It is an **activation-intelligence superhead**, not a global/case master orchestrator and not a seventh forensic spearhead. HSAR-SOM remains the evidence-bound leader/collaborator resolver; `hsar-orchestrator` remains the HSAR case controller; HSO/HACP remains the global route, Action, authorization, dispatch and closure authority. A strong contextual match cannot override source/performance assurance, permissions or GOV-01.
+
+The initial USER/PRIVATE v0.1.0 package is skills-first (ten skills). Its canonical Git source, HSO adapter, host indexing/callability and runtime invocation remain NOT_IDENTIFIED / NOT_VERIFIED / NOT_RUN. See [CHSCAO superhead integration](../docs/hsar/CHSCAO-CAPABILITY-ACTIVATION-SUPERHEAD.md).

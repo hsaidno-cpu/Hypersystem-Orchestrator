@@ -45,11 +45,21 @@ HACP owns one canonical Action lifecycle: observe and reconcile approved sources
 
 The SOM interface is specified in [HACP ↔ HSAR-SOM Integration Contract](HACP-HSAR-SOM-INTEGRATION.md). The current interface uses the existing [HSAR-SOM decision-receipt schema](../contracts/hsar-som.schema.json); it does not create a second capability graph or duplicate the SOM ledger.
 
+## 0.2 CHSCAO — HSAR Capability Activation Superhead (proposed)
+
+| Role | Owns | Does not own |
+|---|---|---|
+| CHSCAO | Contextual intent interpretation; capability-profile discovery; affinity and negative-trigger analysis; eligibility diagnostics; overlap suppression; minimum sufficient specialist candidate set; typed activation proposal | Evidence-qualified leadership; HSAR case lifecycle; global route acceptance; Action/Plan mutation; dispatch; permission; approval; VERIFIED/CLOSED |
+
+**Decision sequence:** CHSCAO proposes relevant candidates with provenance and explicit uncertainty; HSAR-SOM independently qualifies and proposes leadership/collaborators under its source/performance policy; HSO/HACP validates the receipt, accepts or rejects the route, compiles the canonical Plan/DAG and retains Action/dispatch authority; `hsar-orchestrator` owns the accepted HSAR case workflow; GOV-01 approves reserved actions. CHSCAO is not a seventh forensic spearhead or a second case/global orchestrator.
+
+
 ## 1. Primary route by dominant intent
 
 | Dominant user intent | Primary plugin | Supporting plugin when needed | Do not route to |
 |---|---|---|---|
 | General analytical methodology for a business, policy, organization, social, strategic, technical or decision problem | SKILL ANALYZER | Evaluator Team, GrowthForge, A.S.F.R.E.E for a plugin anatomy case | A.S.F.R.E.E solely because the word “system” appears |
+| Natural-language task requiring implicit discovery/composition of HSAR or ecosystem specialists | CHSCAO (candidate activation proposal) | HSAR-SOM for evidence-qualified leadership; HSO/HACP for final route and dispatch; the primary/domain specialist for the owned deliverable | Treating CHSCAO affinity as permission, invocation evidence or a replacement for the responsible specialist |
 | Forensic anatomy and reconstruction of an AI plugin/skill/agent | A.S.F.R.E.E Canonical | SKILL ANALYZER for methods; Agent Jailbreak DS for security; SDO for engineering lifecycle | A.S.F.R.E.E Legacy |
 | Independent skill/plugin evaluation, scoring, ranking or redesign | Evaluator Team | SKILL ANALYZER for analytical methods; Anatomi Prompt for eight-pillar structure | SDO as independent judge of its own implementation |
 | Build, modify, reconstruct, test or release an AI skill/plugin | Skill Developer Orchestrator | A.S.F.R.E.E, Evaluator Team, Anatomi Prompt | Multiple simultaneous write owners |
@@ -182,3 +192,20 @@ The positions above are the central ecosystem's accepted responsibility baseline
 PRE/RPEDS remains an HSO core owner and conditional HSAR specialist, not a seventh HSAR spearhead. Anatomi Prompt v3.0 remains an HSAR primary spearhead and is not thereby promoted to HSO core owner. The new Data Analytics orchestrator is a distinct HSAR domain route, not a seventh spearhead or seventh HSO core owner.
 
 The full delivery plan and capability gates live in `architecture/HSAR-DATA-ANALYTICS-INTEGRATION.md`.
+
+## CREO — specialist reconciliation and evolution
+
+| Concern | Primary owner | Conditional contributors | Non-ownership boundary |
+|---|---|---|---|
+| Cross-source requirement/PRD/decision crosswalk, duplicate/contradiction/gap disposition, provenance and drift report | CREO | HSAR for source forensics/evidence; product owner for material decisions | HSO retains global Action; source owners retain source authority |
+| Component/capability anatomy and dependency lineage | HSAR | CREO for reconciliation/impact synthesis | CREO does not replace HSAR canonical registry |
+| Software/system design, code/API/schema implementation and SWE/SYS verification | BIM-SALABIM SYSDEV | CREO for requirement/contract reconciliation; HSAR for independent evidence | CREO does not become engineering write owner |
+| Global plan, dispatch, authorization, Action history and closure | HSO/HACP | CREO/HSAR/SYSDEV return specialist artifacts | No second master orchestrator or Action Ledger |
+| Nine-dimensional assurance | HSAR 9E contract applied by CREO to reconciliation cases | Independent evaluator for separate acceptance | CREO cannot redefine 9E or self-accept critical results |
+
+**Current maturity:** CREO is a private skills-only Plugin Creator package with a proposed HSO catalog/pointer integration. HSO descriptor, runtime adapter, indexing, invocation and operational acceptance remain NOT_VERIFIED / NOT_RUN.
+
+
+## CHSCAO — contextual activation boundary
+
+CHSCAO is the proposed HSAR Capability Activation Superhead. It identifies likely specialist needs from task context and produces a reasoned candidate/handoff proposal. HSAR-SOM retains evidence-bound leadership selection, `hsar-orchestrator` retains HSAR case flow, and HSO/HACP retains final route acceptance, Action Ledger, policy, dispatch and closure. The CHSCAO USER/PRIVATE package is declarative/skills-first; its host callability is NOT_VERIFIED.

@@ -26,7 +26,7 @@ class FounderSkillSourcePinTests(unittest.TestCase):
     def test_source_adapter_is_not_active(self):
         contract = json.loads((ROOT / "integrations" / "founder-skill" / "adapter-contract.json").read_text(encoding="utf-8"))
         self.assertFalse(contract["activation"]["active"])
-        self.assertEqual(contract["activation"]["host_indexing"], "NOT_CONFIGURED")
+        self.assertEqual(contract["activation"]["host_indexing"], "NOT_CONFIGURED_FOR_FOUNDER_SKILL")
         self.assertEqual(contract["activation"]["live_invocation"], "NOT_RUN")
 
 

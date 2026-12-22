@@ -16,16 +16,16 @@
     "execution_policy": "governance/hso-execution-policy.json"
   },
   "source_baseline": {
-    "plugin_catalog_revision": "2026-12-01",
-    "expected_plugin_count": 28,
-    "descriptor_registry_baseline": "2026-11-28",
-    "descriptor_registered_count": 26,
+    "plugin_catalog_revision": "2026-12-22",
+    "expected_plugin_count": 32,
+    "descriptor_registry_baseline": "2026-12-22",
+    "descriptor_registered_count": 27,
     "descriptor_pending_count": 2,
     "runtime_capability_schema_version": "1.0.0",
-    "repository_inventory_date": "2026-11-27"
+    "repository_inventory_date": "2026-12-08"
   },
   "counts": {
-    "plugin_subjects": 28,
+    "plugin_subjects": 32,
     "execution_adapters": 4,
     "orchestrator_runtimes": 1,
     "human_authorities": 1,
@@ -1293,9 +1293,9 @@
         "proposed_superhead_id": "hso-hsar"
       },
       "version_reconciliation": {
-        "status": "DRIFT_DETECTED",
-        "catalog_release_version": "0.6.1",
-        "descriptor_plugin_creator_version": "0.6.7",
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "0.6.8",
+        "descriptor_plugin_creator_version": "0.6.8",
         "repository_package_version": null,
         "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
       },
@@ -1388,6 +1388,190 @@
         "status": "NOT_COMPARABLE",
         "catalog_release_version": "0.1.1",
         "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:hook-creator-studio",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Hook Creator Studio",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "hook-creator-studio",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": false,
+        "identity_match_status": "NO_DESCRIPTOR_RECORD",
+        "hsar_registration_status": "NO_DESCRIPTOR_RECORD",
+        "proposed_superhead_id": null
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:hsar-full-stack-comparative-intelligence",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "HSAR Full-Stack Comparative Intelligence (HFSCI)",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "hsar-full-stack-comparative-intelligence",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": false,
+        "identity_match_status": "NO_DESCRIPTOR_RECORD",
+        "hsar_registration_status": "NO_DESCRIPTOR_RECORD",
+        "proposed_superhead_id": null
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:creo-reconciliation-orchestrator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Continuous Reconciliation & Evolution Orchestrator (CREO)",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "creo-reconciliation-orchestrator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": false,
+        "identity_match_status": "NO_DESCRIPTOR_RECORD",
+        "hsar_registration_status": "NO_DESCRIPTOR_RECORD",
+        "proposed_superhead_id": null
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:chscao-context-hypersensitive-capability-activation-orchestrator",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Context-HyperSensitive Capability Activation Orchestrator (CHSCAO)",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "chscao-context-hypersensitive-capability-activation-orchestrator",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": true,
+        "identity_match_status": "MATCH",
+        "hsar_registration_status": "REGISTERED_PROPOSED",
+        "proposed_superhead_id": "hsar-chscao-capability-activation-superhead"
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": null,
+        "descriptor_plugin_creator_version": "0.1.0",
         "repository_package_version": null,
         "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
       },

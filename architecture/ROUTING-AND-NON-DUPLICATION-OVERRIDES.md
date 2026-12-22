@@ -1,6 +1,6 @@
 # Portfolio Routing and Non-Duplication Contract
 
-**Normative scope:** ecosystem-level routing, domain ownership and handoff boundaries for all 21 plugin identities.
+**Normative scope:** ecosystem-level routing, domain ownership and handoff boundaries for all 31 plugin identities.
 
 **Core principle:** related work is not duplicated work. Plugins may touch the same object only when they own different questions, artifacts, decisions or technical layers.
 
@@ -196,3 +196,15 @@ Do not mark these child-source alignment tasks complete until the respective can
 - Every source-level overlap has an explicit alignment task and an owner.
 - Compatibility testing checks both intended routing and rejected/negative routing cases.
 - A static registry pass does not prove runtime host routing; host-specific tests remain separate.
+
+
+## 2.6 CREO vs HSO vs HSAR vs BIM-SALABIM SYSDEV
+
+| System | Primary question | Owns | Must not own |
+|---|---|---|---|
+| HSO/HACP | Who coordinates and governs the ecosystem Action from intake to verified closure? | One canonical Action, authorization, global plan/dispatch, state and closure | Specialist reconciliation method or domain solver |
+| CREO | Which source claims, requirements, contracts and evidence disagree, what is impacted, and what resolution is supported? | Reconciliation case, crosswalk, conflict/gap register, dependency impact, sync proposal, benchmark and 9E evidence package | Global Action Ledger, source-of-truth ownership, approval authority, implementation or capability registry |
+| HSAR | What components/capabilities exist, how are they related, what does source/evidence prove, and how is 9E assurance applied? | Canonical anatomy/capability identity, source lineage, forensic/evidence methods and 9E governance | HSO global Action, scheduler, CREO case ownership or automatic approval |
+| BIM-SALABIM SYSDEV | How should the software/system change be designed, implemented and technically verified? | Product-local engineering intelligence, decomposition, implementation and SWE/SYS verification | Global orchestration or independent acceptance of its own material work |
+
+**Routing rule:** select CREO only when reconciliation is the primary deliverable. Add HSAR or SYSDEV only for distinct required artifacts. HSO remains the sole master orchestrator and decides the global Action route. CREO's current catalog registration is declarative metadata only: no route or runtime capability is activated, and dispatch must remain `BLOCKED_CAPABILITY` until a named adapter and exact host invocation receipt are accepted.

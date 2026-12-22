@@ -57,6 +57,19 @@ The snapshots are preserved in:
 
 These are dated input snapshots. They are not substitutes for refreshing the source before future reconciliations. The HSAR Notion export did not expose a signed export manifest or immutable per-row revision token; this limitation is recorded in the evidence snapshot.
 
+### Candidate source snapshot — 22 December 2026
+
+The 7 December 2026 HSO-main source baseline remains preserved unchanged as historical evidence. The CREO integration review uses a separate candidate source baseline:
+
+- `evidence/asc-g1/source-baseline-manifest-2026-12-22.json`
+- Branch: `feat/creo-hso-integration-20261222`
+- Exact frozen HSO parent commit: `e837ef9649ada6c89b88c292604b5015322aa212`
+- Candidate catalog population: 31 plugin identities, including CREO.
+- The candidate baseline pins the exact Git blob SHA of every HSO file in its manifest; the historical main baseline is not rewritten.
+
+This candidate snapshot is branch-scoped and review-only. It is not a new accepted main baseline, does not update the historical HSAR Component Registry snapshot, and does not imply descriptor, runtime, host-invocation or ASC-G1 gate acceptance. The 83-row HSAR component read-back remains the frozen 7 December snapshot; post-snapshot HSO identities continue to be classified as `NO_COMPONENT_RECORD_IN_SNAPSHOT` pending a fresh HSAR inventory.
+
+
 ## 4. Identity crosswalk
 
 The identity crosswalk explicitly covers all 28 HSO catalog plugin_key values.
@@ -155,7 +168,7 @@ The read-only implementation is tools/asc_g1_reconcile.py. It:
 
 1. Reads the exact HSO catalog, repository registry, descriptor registry, capability registry, route policy and execution policy.
 2. Reads the dated HSAR component export, 0.6.8 release directive, private-source commit read-back and explicit identity crosswalk.
-3. Verifies the Git blob SHA of every HSO main file pinned in the source baseline manifest.
+3. Verifies the Git blob SHA of every HSO file pinned in the active source baseline manifest (the immutable 7 December historical snapshot or the separate 22 December candidate-branch snapshot).
 4. Rejects duplicate plugin, repository, component, capability or crosswalk identities, incomplete pagination, missing component references and incomplete crosswalk coverage.
 5. Computes input SHA-256 digests and per-plugin source/version/descriptor/HSAR/route dispositions.
 6. Reports each route capability as registered-static, disabled, test-only or not registered.

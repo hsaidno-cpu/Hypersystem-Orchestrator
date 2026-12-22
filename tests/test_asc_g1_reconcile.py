@@ -18,18 +18,41 @@ class AscG1ReconciliationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.report = g1.build_reconciliation()
 
+    def test_current_candidate_baseline_preserves_historical_main_snapshot(self):
+        self.assertEqual(
+            g1.INPUTS["source_baseline_manifest"],
+            "evidence/asc-g1/source-baseline-manifest-2026-12-22.json",
+        )
+        historical = json.loads(
+            (ROOT / "evidence/asc-g1/source-baseline-manifest-2026-12-07.json").read_text(encoding="utf-8")
+        )
+        candidate = json.loads(
+            (ROOT / "evidence/asc-g1/source-baseline-manifest-2026-12-22.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(historical["hso_ref"], "main")
+        self.assertEqual(historical["hso_commit"], "bab0665e817487f68274cb6dc93b15be6bef9440")
+        self.assertEqual(historical["snapshot_date"], "2026-12-07")
+        self.assertEqual(candidate["hso_ref"], "feat/chscao-hsar-superhead-20261222")
+        self.assertEqual(candidate["hso_commit"], "0d07303403ccdddc168bfdf7eb5e943f9aa41dba")
+        self.assertEqual(candidate["snapshot_date"], "2026-12-22")
+        self.assertEqual(candidate["baseline_id"], "ASC-G1-SOURCE-BASELINE-2026-12-22-CHSCAO-CANDIDATE")
+        self.assertEqual(
+            {item["path"] for item in candidate["hso_files"]},
+            set(["catalog/plugins.json","catalog/repositories.json","catalog/plugin-descriptor-registry.json","catalog/hso-runtime-capabilities.json","catalog/hso-routing-policy.json","governance/hso-execution-policy.json","docs/SOURCE-REPOSITORY-STATUS.md"]),
+        )
+
     def test_full_snapshot_is_reconciled_without_claiming_gate_acceptance(self):
         self.assertEqual(self.report["gate"], "ASC-G1")
         self.assertEqual(self.report["mode"], "READ_ONLY_RECONCILIATION")
         self.assertEqual(self.report["disposition"], "RECONCILED_WITH_BLOCKERS")
-        self.assertEqual(self.report["summary"]["hso_plugin_identities"], 28)
+        self.assertEqual(self.report["summary"]["hso_plugin_identities"], 32)
         self.assertEqual(self.report["summary"]["hsar_component_records"], 83)
         self.assertEqual(self.report["summary"]["gate_acceptance"], "BLOCKED_NOT_ACCEPTED")
 
     def test_every_catalog_identity_has_exactly_one_crosswalk_record(self):
         rows = self.report["plugin_reconciliation"]
         keys = [item["plugin_key"] for item in rows]
-        self.assertEqual(len(keys), 28)
+        self.assertEqual(len(keys), 32)
         self.assertEqual(len(keys), len(set(keys)))
         self.assertEqual(set(keys), {item["plugin_key"] for item in rows})
 
@@ -40,7 +63,7 @@ class AscG1ReconciliationTests(unittest.TestCase):
 
     def test_hsar_068_current_package_conflict_is_explicit(self):
         item = next(x for x in self.report["plugin_reconciliation"] if x["plugin_key"] == "hsar")
-        self.assertEqual(item["catalog_release_version"], "0.6.1")
+        self.assertEqual(item["catalog_release_version"], "0.6.8")
         self.assertEqual(item["version_assessment"]["status"], "VERSION_DRIFT")
         self.assertIn("0.6.7", item["version_assessment"]["distinct_values"])
         self.assertIn("0.6.8", item["version_assessment"]["distinct_values"])
@@ -72,13 +95,13 @@ class AscG1ReconciliationTests(unittest.TestCase):
 
     def test_descriptor_snapshot_drift_is_not_silently_accepted(self):
         desc = self.report["descriptor_reconciliation"]
-        self.assertEqual(desc["descriptor_registered_count"], 26)
+        self.assertEqual(desc["descriptor_registered_count"], 27)
         self.assertEqual(desc["descriptor_pending_count"], 2)
-        self.assertEqual(desc["hso_catalog_count"], 28)
-        self.assertEqual(desc["descriptor_baseline_registered_count"], 26)
+        self.assertEqual(desc["hso_catalog_count"], 32)
+        self.assertEqual(desc["descriptor_baseline_registered_count"], 27)
         self.assertEqual(
             desc["catalog_keys_missing_from_descriptor"],
-            ["external-security-research-orchestrator"],
+            ["creo-reconciliation-orchestrator", "external-security-research-orchestrator", "hook-creator-studio", "hsar-full-stack-comparative-intelligence"],
         )
         self.assertEqual(
             desc["descriptor_keys_missing_from_catalog"],

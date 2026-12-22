@@ -81,3 +81,19 @@ For USER/PRIVATE Plugin Creator packages without a canonical Git source, the pub
 - Canonical child Git source is not identified. HSO stores package identity, release and one concise skill descriptor only; private skill/reference bodies are not copied into this public parent.
 - HMCQMA v1.0.0 is the canonical HSAR methodology; AMDACI is the assurance layer; CPCA is conditional under M3; 4+2 is retained only as a derived compatibility view.
 - Catalog registration does not create a host adapter or runtime capability. Distribution remains `snapshot_only`; host indexing/invocation and independent acceptance remain NOT VERIFIED / NOT RUN.
+
+
+## New private pointer — 2026-12-22
+
+- **Continuous Reconciliation & Evolution Orchestrator (CREO)** — Plugin Creator USER/PRIVATE v0.1.0, six packaged skills; Plugin Creator ID `plugins_6b29e87eb8148191ab25827c7a1075b1`; current release `splugrel_6b29e8818a9c819192d0a8bb271a3275`.
+- Pointer: `plugin-instructions/creo/PRIVATE-PACKAGE-REFERENCE.md`.
+- Integration record: `docs/CREO-INTEGRATION.md`; PRD: https://app.notion.com/43e99868397f8115867ad9e051c45b54.
+- Full private skill/reference bodies remain in Plugin Creator and are not copied into this public parent. No canonical child source or HSO host adapter is established. Distribution remains `snapshot_only`; dispatch remains `BLOCKED_CAPABILITY`.
+
+
+## New private pointer — 2026-12-22
+
+- **CHSCAO — Context-HyperSensitive Capability Activation Orchestrator** — Plugin Creator USER/PRIVATE v0.1.0; ten packaged skills; Plugin Creator ID `plugins_6b29f885c9bc8191b68d578bf77ec313`; current release `splugrel_6b29f888b02081919dce5a186bb8f7ed`.
+- Pointer: `plugin-instructions/chscao/PRIVATE-PACKAGE-REFERENCE.md`.
+- Superhead proposal: `docs/hsar/CHSCAO-CAPABILITY-ACTIVATION-SUPERHEAD.md`. CHSCAO is an additive HSAR Capability Activation Superhead, not a seventh forensic spearhead, HSAR case orchestrator or HSO/HACP master control plane.
+- Full private skill bodies are not copied into this public HSO parent. Canonical child Git source, redistribution rights, host adapter, indexing, invocation and formal HSAR acceptance remain unverified; distribution stays `snapshot_only`.
