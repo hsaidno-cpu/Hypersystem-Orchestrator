@@ -200,5 +200,19 @@ class DistributionValidationTests(unittest.TestCase):
         self.assertIn("PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE", item["blockers"])
         self.assertIn("HOST_ADAPTER_NOT_CONFIGURED", item["blockers"])
 
+
+    def test_chscao_remains_snapshot_only_until_source_rights_and_host_gates_pass(self):
+        registry = self.load(REGISTRY)
+        item = next(p for p in registry["plugins"] if p["plugin_key"] == "chscao-context-hypersensitive-capability-activation-orchestrator")
+        self.assertEqual(item["distribution_status"], "snapshot_only")
+        self.assertEqual(item["source_state"], "pending_repository")
+        self.assertEqual(item["license_status"], "not_assessed")
+        self.assertIsNone(item["source_repository_id"])
+        self.assertIsNone(item["source_commit"])
+        self.assertIsNone(item["package_artifact"])
+        self.assertIn("CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED", item["blockers"])
+        self.assertIn("HSO_HOST_ADAPTER_NOT_CONFIGURED", item["blockers"])
+        self.assertIn("HOST_SKILL_INDEXING_AND_INVOCATION_NOT_VERIFIED", item["blockers"])
+
 if __name__=="__main__":
     unittest.main()

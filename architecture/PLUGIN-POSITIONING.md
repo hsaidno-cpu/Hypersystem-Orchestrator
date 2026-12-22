@@ -258,3 +258,12 @@ It does not own HSO/HACP global Action lifecycle, Action Ledger, scheduler, appr
 **Call CREO when:** the requested outcome is cross-source requirement/contract reconciliation, system-change impact, drift/gap detection, traceability, evidence synchronization or 9E-governed reconciliation.
 
 **Do not route to CREO as:** a substitute for HSO, a canonical capability registry, a code implementation owner, a global decision arbiter or a live runtime engine. The current USER/PRIVATE package has no verified HSO host adapter or invocation receipt; catalog presence is metadata, not callability.
+
+
+## CHSCAO — HSAR Capability Activation Superhead (proposed)
+
+CHSCAO owns context-sensitive discovery and activation proposals for relevant plugins, skills, subskills and specialist workflows when a task is implicit or compound. It interprets permitted context, checks capability responsibilities and negative triggers, evaluates affinity and eligibility, suppresses duplicate work, and composes a minimum sufficient specialist candidate set.
+
+It is an **activation-intelligence superhead**, not a global/case master orchestrator and not a seventh forensic spearhead. HSAR-SOM remains the evidence-bound leader/collaborator resolver; `hsar-orchestrator` remains the HSAR case controller; HSO/HACP remains the global route, Action, authorization, dispatch and closure authority. A strong contextual match cannot override source/performance assurance, permissions or GOV-01.
+
+The initial USER/PRIVATE v0.1.0 package is skills-first (ten skills). Its canonical Git source, HSO adapter, host indexing/callability and runtime invocation remain NOT_IDENTIFIED / NOT_VERIFIED / NOT_RUN. See [CHSCAO superhead integration](../docs/hsar/CHSCAO-CAPABILITY-ACTIVATION-SUPERHEAD.md).

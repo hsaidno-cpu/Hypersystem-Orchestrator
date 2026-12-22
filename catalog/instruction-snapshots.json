@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "capture_date": "2026-12-22",
-  "total_skill_records": 373,
+  "total_skill_records": 383,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1789,6 +1789,69 @@
       "package_version": "0.1.0",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY",
       "snapshot_note": "Private USER/PRIVATE package. Exact Plugin Creator read-back confirms six skill definitions and twelve stored package files. HSO stores package identity, release and concise skill metadata only; full private skill/reference bodies are not mirrored. No canonical Git source, source parity, HSO host adapter, host invocation or runtime verification is established."
+    },
+    {
+      "plugin_key": "chscao-context-hypersensitive-capability-activation-orchestrator",
+      "instruction_path": "plugin-instructions/chscao/PRIVATE-PACKAGE-REFERENCE.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 10,
+      "skills": [
+        {
+          "skill_name": "chscao-orchestrator",
+          "source_uri": "skills://plugins/chscao/chscao-orchestrator",
+          "description": "Use when a task may require implicit or multi-specialist activation across plugins, skills, subskills or AI systems, especially when the user does not know which capability to name."
+        },
+        {
+          "skill_name": "chscao-context-understanding",
+          "source_uri": "skills://plugins/chscao/chscao-context-understanding",
+          "description": "Use when interpreting a natural-language request and relevant permitted conversation context to identify explicit and implicit goals, task classes, constraints, domain and hidden dependencies before routing capabilities."
+        },
+        {
+          "skill_name": "chscao-capability-profiles",
+          "source_uri": "skills://plugins/chscao/chscao-capability-profiles",
+          "description": "Use when discovering, reading, normalizing, validating or reconciling plugin, skill, subskill or agent capability profiles for context-aware routing."
+        },
+        {
+          "skill_name": "chscao-affinity-scoring",
+          "source_uri": "skills://plugins/chscao/chscao-affinity-scoring",
+          "description": "Use when matching task context to capability responsibilities beyond literal keyword matching and producing calibrated, explainable relevance evidence."
+        },
+        {
+          "skill_name": "chscao-eligibility-arbitration",
+          "source_uri": "skills://plugins/chscao/chscao-eligibility-arbitration",
+          "description": "Use when deciding whether a relevant capability can be activated, resolving overlapping ownership, suppressing duplicate work, or abstaining because of risk or missing evidence."
+        },
+        {
+          "skill_name": "chscao-specialist-composition",
+          "source_uri": "skills://plugins/chscao/chscao-specialist-composition",
+          "description": "Use when a task needs multiple plugins, skills, subskills or agents and their work must be composed into a minimal, dependency-aware and verifiable handoff plan."
+        },
+        {
+          "skill_name": "chscao-9e-governance",
+          "source_uri": "skills://plugins/chscao/chscao-9e-governance",
+          "description": "Use for every substantive CHSCAO activation decision, specialist handoff, benchmark, package release, integration, recovery and acceptance assessment under HSAR 9E."
+        },
+        {
+          "skill_name": "chscao-benchmark-calibration",
+          "source_uri": "skills://plugins/chscao/chscao-benchmark-calibration",
+          "description": "Use when building routing fixtures, gold annotations, calibration/holdout splits, comparing routing baselines, calibrating activation thresholds or evaluating CHSCAO changes."
+        },
+        {
+          "skill_name": "chscao-runtime-activation-assurance",
+          "source_uri": "skills://plugins/chscao/chscao-runtime-activation-assurance",
+          "description": "Use after package installation, host refresh or plugin update to verify each expected CHSCAO skill is actually registered, indexed, discoverable, callable and smoke-tested on a named host."
+        },
+        {
+          "skill_name": "chscao-recovery-observability",
+          "source_uri": "skills://plugins/chscao/chscao-recovery-observability",
+          "description": "Use when instrumenting CHSCAO routing decisions, monitoring activation health, handling timeouts or interruptions, checkpointing, replaying idempotent work or measuring efficiency."
+        }
+      ],
+      "plugin_creator_id": "plugins_6b29f885c9bc8191b68d578bf77ec313",
+      "plugin_creator_release_id": "splugrel_6b29f888b02081919dce5a186bb8f7ed",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Exact Plugin Creator read-back confirms ten SKILL.md definitions and 24 stored files. HSO stores package identity, release and concise skill metadata only; full private skill/reference bodies are not mirrored. No canonical Git source, source parity, HSO host adapter, host invocation or runtime verification is established."
     }
   ]
 }

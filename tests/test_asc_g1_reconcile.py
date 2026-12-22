@@ -32,10 +32,10 @@ class AscG1ReconciliationTests(unittest.TestCase):
         self.assertEqual(historical["hso_ref"], "main")
         self.assertEqual(historical["hso_commit"], "bab0665e817487f68274cb6dc93b15be6bef9440")
         self.assertEqual(historical["snapshot_date"], "2026-12-07")
-        self.assertEqual(candidate["hso_ref"], "feat/creo-hso-integration-20261222")
-        self.assertEqual(candidate["hso_commit"], "e837ef9649ada6c89b88c292604b5015322aa212")
+        self.assertEqual(candidate["hso_ref"], "feat/chscao-hsar-superhead-20261222")
+        self.assertEqual(candidate["hso_commit"], "0d07303403ccdddc168bfdf7eb5e943f9aa41dba")
         self.assertEqual(candidate["snapshot_date"], "2026-12-22")
-        self.assertEqual(candidate["baseline_id"], "ASC-G1-SOURCE-BASELINE-2026-12-22-CREO-CANDIDATE")
+        self.assertEqual(candidate["baseline_id"], "ASC-G1-SOURCE-BASELINE-2026-12-22-CHSCAO-CANDIDATE")
         self.assertEqual(
             {item["path"] for item in candidate["hso_files"]},
             set(["catalog/plugins.json","catalog/repositories.json","catalog/plugin-descriptor-registry.json","catalog/hso-runtime-capabilities.json","catalog/hso-routing-policy.json","governance/hso-execution-policy.json","docs/SOURCE-REPOSITORY-STATUS.md"]),
@@ -45,14 +45,14 @@ class AscG1ReconciliationTests(unittest.TestCase):
         self.assertEqual(self.report["gate"], "ASC-G1")
         self.assertEqual(self.report["mode"], "READ_ONLY_RECONCILIATION")
         self.assertEqual(self.report["disposition"], "RECONCILED_WITH_BLOCKERS")
-        self.assertEqual(self.report["summary"]["hso_plugin_identities"], 31)
+        self.assertEqual(self.report["summary"]["hso_plugin_identities"], 32)
         self.assertEqual(self.report["summary"]["hsar_component_records"], 83)
         self.assertEqual(self.report["summary"]["gate_acceptance"], "BLOCKED_NOT_ACCEPTED")
 
     def test_every_catalog_identity_has_exactly_one_crosswalk_record(self):
         rows = self.report["plugin_reconciliation"]
         keys = [item["plugin_key"] for item in rows]
-        self.assertEqual(len(keys), 31)
+        self.assertEqual(len(keys), 32)
         self.assertEqual(len(keys), len(set(keys)))
         self.assertEqual(set(keys), {item["plugin_key"] for item in rows})
 
@@ -95,10 +95,10 @@ class AscG1ReconciliationTests(unittest.TestCase):
 
     def test_descriptor_snapshot_drift_is_not_silently_accepted(self):
         desc = self.report["descriptor_reconciliation"]
-        self.assertEqual(desc["descriptor_registered_count"], 26)
+        self.assertEqual(desc["descriptor_registered_count"], 27)
         self.assertEqual(desc["descriptor_pending_count"], 2)
-        self.assertEqual(desc["hso_catalog_count"], 31)
-        self.assertEqual(desc["descriptor_baseline_registered_count"], 26)
+        self.assertEqual(desc["hso_catalog_count"], 32)
+        self.assertEqual(desc["descriptor_baseline_registered_count"], 27)
         self.assertEqual(
             desc["catalog_keys_missing_from_descriptor"],
             ["creo-reconciliation-orchestrator", "external-security-research-orchestrator", "hook-creator-studio", "hsar-full-stack-comparative-intelligence"],

@@ -278,7 +278,7 @@ class CatalogValidationTests(unittest.TestCase):
         item = next(p for p in catalog["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
         source = next(r for r in repositories["repositories"] if r["repository_id"] == "vibe-coding-mentor")
         indexed = next(p for p in snapshots["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
-        self.assertEqual(catalog["expected_plugin_count"], 31)
+        self.assertEqual(catalog["expected_plugin_count"], 32)
         self.assertEqual(item["source_state"], "private_repository_source")
         self.assertEqual(item["source_repository_id"], "vibe-coding-mentor")
         self.assertEqual(item["source_classification"], "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED")
@@ -298,7 +298,7 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertEqual(source["license_status"], "NOT_ASSESSED")
         self.assertEqual(indexed["skill_count"], 10)
         self.assertEqual(indexed["source_commit"], source["pinned_commit"])
-        self.assertEqual(snapshots["total_skill_records"], 373)
+        self.assertEqual(snapshots["total_skill_records"], 383)
         self.assertTrue((ROOT / item["instruction_snapshot_path"]).is_file())
 
 
@@ -324,6 +324,28 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertEqual(indexed["public_mirror_status"], "POINTER_AND_METADATA_ONLY")
         self.assertTrue((ROOT / item["instruction_snapshot_path"]).is_file())
         self.assertFalse((ROOT / "plugin-instructions" / "hook-creator-studio" / "INSTRUCTIONS-BUNDLE.md").exists())
+
+
+    def test_chscao_is_registered_as_proposed_hsar_capability_activation_superhead(self):
+        catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        distribution = json.loads((ROOT / "catalog" / "distribution-registry.json").read_text(encoding="utf-8"))
+        descriptors = json.loads((ROOT / "catalog" / "plugin-descriptor-registry.json").read_text(encoding="utf-8"))
+        item = next(p for p in catalog["plugins"] if p["plugin_key"] == "chscao-context-hypersensitive-capability-activation-orchestrator")
+        dist = next(p for p in distribution["plugins"] if p["plugin_key"] == item["plugin_key"])
+        descriptor = next(p for p in descriptors["registered_plugins"] if p["plugin_key"] == item["plugin_key"])
+        self.assertEqual(item["plugin_creator_id"], "plugins_6b29f885c9bc8191b68d578bf77ec313")
+        self.assertEqual(item["instruction_skill_count"], 10)
+        self.assertEqual(item["source_state"], "pending_repository")
+        self.assertEqual(item["source_classification"], "NOT_IDENTIFIED")
+        self.assertEqual(dist["distribution_status"], "snapshot_only")
+        self.assertIsNone(dist["package_artifact"])
+        self.assertIn("HSO_HOST_ADAPTER_NOT_CONFIGURED", dist["blockers"])
+        self.assertEqual(descriptor["hsar"]["proposed_superhead_id"], "hsar-chscao-capability-activation-superhead")
+        self.assertEqual(descriptor["hsar"]["registration_status"], "REGISTERED_PROPOSED")
+        self.assertEqual(descriptor["hsar"]["component_id"], 85)
+        self.assertEqual(descriptor["hsar"]["component_code"], "HSAR-COMP-85")
+        self.assertEqual(descriptor["hsar"]["formal_acceptance_status"], "PENDING")
+        self.assertEqual(catalog["expected_plugin_count"], 32)
 
 if __name__ == "__main__":
     unittest.main()

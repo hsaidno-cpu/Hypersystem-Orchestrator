@@ -26,7 +26,7 @@ class ArchitectureSnapshotTests(unittest.TestCase):
             node for node in self.graph["nodes"]
             if node["id"].startswith("contract-int-")
         ]
-        self.assertEqual(len(plugin_nodes), 31)
+        self.assertEqual(len(plugin_nodes), 32)
         repositories_doc = json.loads((ROOT / "catalog/repositories.json").read_text(encoding="utf-8"))
         external_repository_count = sum(
             1 for repository in repositories_doc["repositories"]

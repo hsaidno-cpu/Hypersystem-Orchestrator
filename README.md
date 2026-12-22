@@ -18,7 +18,7 @@ This is a hybrid multi-repository architecture. It is not a monorepo, does not s
 
 ## What is included now
 
-The registry contains **31 plugin identities** supplied for this ecosystem.
+The registry contains **32 plugin identities** supplied for this ecosystem.
 
 Five verified official plugin source repositories are pinned as Git submodules:
 
@@ -32,7 +32,7 @@ Five verified official plugin source repositories are pinned as Git submodules:
 
 The other plugin identities remain recorded with explicit source states. Instruction snapshots and candidate repositories are not treated as canonical distributable source packages.
 
-## The 30 registered plugins
+## The 32 registered plugins
 
 1. Video Explainer Promkes V4.1.12
 2. Skill Developer Orchestrator
@@ -64,6 +64,8 @@ The other plugin identities remain recorded with explicit source states. Instruc
 28. External Security Research Orchestrator (ESRO)
 29. Hook Creator Studio
 30. HSAR Full-Stack Comparative Intelligence (HFSCI)
+31. Continuous Reconciliation & Evolution Orchestrator (CREO)
+32. Context-HyperSensitive Capability Activation Orchestrator (CHSCAO)
 
 The machine-readable identities and statuses are in [catalog/plugins.json](catalog/plugins.json).
 
@@ -74,6 +76,10 @@ Hook Creator Studio is a private USER/PRIVATE content-hook specialist with three
 ## HSAR Full-Stack Comparative Intelligence (HFSCI)
 
 HFSCI is the dedicated HSAR comparative-intelligence spearhead for evidence-led multidimensional comparison, HMCQMA M1–M6, AMDACI assurance and conditional CPCA. It operates alongside Hyper-Orchestrator at the delegated specialist tier; HSAR remains the master control plane and final evidence/acceptance authority. The private USER/PRIVATE package is represented by metadata and a source pointer only. Its canonical Git source is not identified, distribution remains `snapshot_only`, and no HSO runtime adapter or invocation is claimed. See [HFSCI HSO integration](docs/HSAR-FULL-STACK-COMPARATIVE-INTELLIGENCE-INTEGRATION.md) and [private package pointer](plugin-instructions/hsar-full-stack-comparative-intelligence/SOURCE-POINTER.md).
+
+## CHSCAO — HSAR Capability Activation Superhead
+
+CHSCAO is proposed as HSAR's cross-cutting contextual capability activation superhead. It identifies relevant specialist candidates from implicit/compound task context and prepares explainable, eligibility-aware handoffs. HSAR-SOM retains evidence-qualified leadership selection; `hsar-orchestrator` remains the HSAR case controller; HSO/HACP retains the global control plane, Action Ledger, final route and dispatch. CHSCAO does not replace the six forensic spearheads or create a second orchestrator. Its private USER/PRIVATE package is metadata-only in this repo; no canonical source, host adapter, runtime invocation or formal HSAR acceptance is claimed. See [CHSCAO superhead integration](docs/hsar/CHSCAO-CAPABILITY-ACTIVATION-SUPERHEAD.md).
 
 ## External Security Research Orchestrator (ESRO)
 

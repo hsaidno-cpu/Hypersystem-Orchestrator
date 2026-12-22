@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "registry_revision": "2026-12-22",
   "authority": "Hypersystem-Orchestrator parent registry",
-  "plugin_count": 31,
+  "plugin_count": 32,
   "installability_rule": "Eligible only when status is installable_public or installable_private, license_status is cleared, package_artifact exists, source_commit is pinned, and target adapter has host_tested or runtime_verified evidence.",
   "selection_modes": {
     "single": "Exactly one eligible plugin.",
@@ -668,6 +668,32 @@
         "PRIVATE_SKILL_BODIES_NOT_MIRRORED"
       ],
       "eligibility_note": "Private USER/PRIVATE skills-only package v0.1.0 is verified by exact-ID read-back, but there is no canonical Git source, redistribution clearance, HSO distribution artifact, named authenticated host adapter, host skill indexing, invocation receipt or runtime capability. Keep snapshot_only and non-installable."
+    },
+    {
+      "plugin_key": "chscao-context-hypersensitive-capability-activation-orchestrator",
+      "display_name": "Context-HyperSensitive Capability Activation Orchestrator (CHSCAO)",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.1.0",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "RELEASE_PRODUCING_SOURCE_COMMIT_NOT_IDENTIFIED",
+        "PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_DISTRIBUTABLE",
+        "PACKAGE_LICENSE_AND_REDISTRIBUTION_RIGHTS_NOT_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "HSO_HOST_ADAPTER_NOT_CONFIGURED",
+        "HOST_SKILL_INDEXING_AND_INVOCATION_NOT_VERIFIED",
+        "CROSS_PLUGIN_RUNTIME_DISPATCH_NOT_IMPLEMENTED",
+        "HSAR_SUPERHEAD_FORMAL_ACCEPTANCE_PENDING"
+      ],
+      "eligibility_note": "Plugin Creator USER/PRIVATE skills-first package v0.1.0 and release splugrel_6b29f888b02081919dce5a186bb8f7ed are verified. The package is not a canonical child Git source or distributable HSO artifact. License/redistribution rights, source parity, an authenticated HSO host adapter, host indexing/invocation and formal HSAR superhead acceptance remain unresolved. Keep snapshot_only and non-installable."
     }
   ]
 }

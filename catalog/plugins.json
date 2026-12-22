@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "catalog_revision": "2026-12-22",
-  "expected_plugin_count": 31,
+  "expected_plugin_count": 32,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1561,6 +1561,68 @@
       "plugin_creator_discoverability": "PRIVATE",
       "deployed_plugin_version": "0.1.0",
       "current_installed_skill_count": 6,
+      "source_classification": "NOT_IDENTIFIED"
+    },
+    {
+      "plugin_key": "chscao-context-hypersensitive-capability-activation-orchestrator",
+      "display_name": "Context-HyperSensitive Capability Activation Orchestrator (CHSCAO)",
+      "plugin_creator_id": "plugins_6b29f885c9bc8191b68d578bf77ec313",
+      "primary_domain": "context-aware-capability-activation-and-specialist-composition",
+      "purpose": "A context-sensitive activation intelligence layer that discovers relevant AI plugins, skills and subskills from explicit and implicit task intent; evaluates contextual fit, responsibility ownership, runtime eligibility and evidence; and composes the minimum sufficient specialist set with explainable activation or abstention.",
+      "responsibility_owner": "Owns cross-cutting HSAR capability activation intelligence: context interpretation, candidate discovery, semantic/contextual affinity, negative-trigger evaluation, activation arbitration, minimum-set specialist composition and typed handoff proposals. HSAR-SOM remains the evidence-bound leadership resolver; HSO/HACP remains the final route, Action and dispatch authority.",
+      "boundary": "Not a second global or HSAR case master orchestrator, scheduler, Action Ledger, policy engine or approval authority. Does not replace hsar-orchestrator, the six primary forensic spearheads, HSAR-SOM, the engineering-domain superhead, HFSCI, domain acceptance authorities or HSO/HACP. It proposes/selects contextual candidates; HSAR-SOM applies source/performance qualification and may recommend leadership; HSO independently validates and accepts the route, compiles the Action Plan and dispatches. This USER/PRIVATE skills-first package has no canonical Git source or live HSO adapter; catalog registration does not establish runtime callability.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": null,
+      "version_evidence": "Plugin Creator exact-ID read-back on 2026-12-22 confirms USER/PRIVATE package v0.1.0, plugin plugins_6b29f885c9bc8191b68d578bf77ec313, current release splugrel_6b29f888b02081919dce5a186bb8f7ed, ten SKILL.md files and 24 stored files. Submitted package archive SHA-256 062e5e3c5bcff3dad3bbb4dbe590ecf5704aea47db28ca5dd177af76325b8f73. No canonical child Git source, source revision, source/package parity, redistribution clearance, HSO dispatch adapter, host invocation or runtime capability is established.",
+      "related_plugins": [
+        "hsar",
+        "hsar-full-stack-comparative-intelligence",
+        "creo-reconciliation-orchestrator",
+        "multifunctional-fullstack-developer-orchestrator",
+        "asfree-canonical",
+        "skill-analyzer",
+        "skill-developer-orchestrator",
+        "evaluator-team",
+        "plugin-agent-orchestrator"
+      ],
+      "primary_triggers": [
+        "A natural-language task implies one or more specialist skills but the user does not know or name the plugin/skill.",
+        "A task spans multiple HSAR forensic, analytical, engineering, comparative, assurance or recovery responsibilities.",
+        "Context and task intent need to be translated into a minimum sufficient set of eligible specialists and dependency-aware handoffs.",
+        "A routing decision requires relevance, eligibility, ownership-conflict, suppression or abstention reasoning."
+      ],
+      "negative_triggers": [
+        "Global HSO/HACP Action identity, route acceptance, Action Ledger, policy enforcement, dispatch, execution authorization or closure.",
+        "HSAR-SOM source/performance evidence qualification and final situational leadership recommendation.",
+        "HSAR case lifecycle ownership after a route is accepted; hsar-orchestrator remains the HSAR case controller.",
+        "Direct domain implementation or accepting domain correctness on behalf of the receiving domain.",
+        "Autonomous approval, permission/credential changes, repository writes, merge, release, deployment or autonomy escalation.",
+        "Claims of plugin invocation, callability, host activation or independent verification without exact host evidence."
+      ],
+      "instruction_snapshot_path": "plugin-instructions/chscao/PRIVATE-PACKAGE-REFERENCE.md",
+      "instruction_skill_count": 10,
+      "instruction_capture_date": "2026-12-22",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "target_version": "0.1.0",
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "platform_package_version": "0.1.0",
+      "platform_current_release_id": "splugrel_6b29f888b02081919dce5a186bb8f7ed",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "Plugin Creator USER/PRIVATE package v0.1.0 and release are verified. Canonical Git source is not identified, so source version, source/package parity and a repository release cannot be compared.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "source_sync_status": "GITHUB_SOURCE_NOT_IDENTIFIED",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "Ten skill definitions and 24 stored files are verified by private Plugin Creator read-back. Full private instruction bodies are not mirrored into public HSO. No canonical Git source exists for a one-to-one source/package parity comparison.",
+      "plugin_creator_current_release_id": "splugrel_6b29f888b02081919dce5a186bb8f7ed",
+      "plugin_creator_scope": "USER",
+      "plugin_creator_discoverability": "PRIVATE",
+      "deployed_plugin_version": "0.1.0",
+      "current_installed_skill_count": 10,
       "source_classification": "NOT_IDENTIFIED"
     }
   ]
