@@ -1580,7 +1580,7 @@
         "dispatch_eligibility": "NOT_CONFIGURED",
         "qualification_status": "NOT_CHECKED",
         "capability_probe_required": false,
-        "reason": "No exact runtime capability is registered. Catalog identity and a proposed HSAR superhead descriptor do not establish host callability.",
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
         "qualification_evidence": []
       },
       "permission_profile": {
