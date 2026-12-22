@@ -101,7 +101,7 @@ class AscG1ReconciliationTests(unittest.TestCase):
         self.assertEqual(desc["descriptor_baseline_registered_count"], 26)
         self.assertEqual(
             desc["catalog_keys_missing_from_descriptor"],
-            ["creo-reconciliation-orchestrator", "external-security-research-orchestrator"],
+            ["creo-reconciliation-orchestrator", "external-security-research-orchestrator", "hook-creator-studio", "hsar-full-stack-comparative-intelligence"],
         )
         self.assertEqual(
             desc["descriptor_keys_missing_from_catalog"],

@@ -64,7 +64,7 @@ class CreoRegistrationTests(unittest.TestCase):
         integration = (ROOT / "docs/CREO-INTEGRATION.md").read_text(encoding="utf-8")
         self.assertIn(PLUGIN_CREATOR_ID, pointer)
         self.assertIn(RELEASE_ID, pointer)
-        self.assertIn("full private skill/reference bodies", pointer.lower())
+        self.assertIn("does not mirror private instruction bodies", pointer.lower())
         self.assertNotIn("## CREO Master Orchestration Skill", pointer)
         self.assertIn("HSO/HACP", integration)
         self.assertIn("HSAR", integration)
