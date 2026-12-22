@@ -23,7 +23,7 @@ class CreoRegistrationTests(unittest.TestCase):
         entries = {item["plugin_key"]: item for item in catalog["plugins"]}
         item = entries[PLUGIN_KEY]
         self.assertEqual(catalog["expected_plugin_count"], len(catalog["plugins"]))
-        self.assertEqual(len(catalog["plugins"]), 31)
+        self.assertEqual(len(catalog["plugins"]), 32)
         self.assertEqual(item["plugin_creator_id"], PLUGIN_CREATOR_ID)
         self.assertEqual(item["platform_package_version"], "0.1.0")
         self.assertEqual(item["platform_current_release_id"], RELEASE_ID)
@@ -40,7 +40,7 @@ class CreoRegistrationTests(unittest.TestCase):
         entries = {item["plugin_key"]: item for item in registry["plugins"]}
         item = entries[PLUGIN_KEY]
         self.assertEqual(registry["plugin_count"], len(registry["plugins"]))
-        self.assertEqual(len(registry["plugins"]), 31)
+        self.assertEqual(len(registry["plugins"]), 32)
         self.assertEqual(item["distribution_status"], "snapshot_only")
         self.assertEqual(item["license_status"], "not_assessed")
         self.assertIsNone(item["package_artifact"])
@@ -84,7 +84,7 @@ class CreoRegistrationTests(unittest.TestCase):
 
     def test_hso_agent_registry_projects_creo_as_non_callable_identity(self):
         registry = load("catalog/hso-agent-registry.json")
-        self.assertEqual(registry["counts"]["plugin_subjects"], 31)
+        self.assertEqual(registry["counts"]["plugin_subjects"], 32)
         subject = next(item for item in registry["subjects"] if item["subject_id"] == "plugin:" + PLUGIN_KEY)
         self.assertEqual(subject["subject_kind"], "PLUGIN_SPECIALIST")
         self.assertEqual(subject["identity_status"], "REGISTERED_IN_CATALOG")

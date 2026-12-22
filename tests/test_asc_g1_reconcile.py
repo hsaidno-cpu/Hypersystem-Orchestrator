@@ -52,7 +52,7 @@ class AscG1ReconciliationTests(unittest.TestCase):
     def test_every_catalog_identity_has_exactly_one_crosswalk_record(self):
         rows = self.report["plugin_reconciliation"]
         keys = [item["plugin_key"] for item in rows]
-        self.assertEqual(len(keys), 31)
+        self.assertEqual(len(keys), 32)
         self.assertEqual(len(keys), len(set(keys)))
         self.assertEqual(set(keys), {item["plugin_key"] for item in rows})
 
@@ -95,10 +95,10 @@ class AscG1ReconciliationTests(unittest.TestCase):
 
     def test_descriptor_snapshot_drift_is_not_silently_accepted(self):
         desc = self.report["descriptor_reconciliation"]
-        self.assertEqual(desc["descriptor_registered_count"], 26)
+        self.assertEqual(desc["descriptor_registered_count"], 27)
         self.assertEqual(desc["descriptor_pending_count"], 2)
-        self.assertEqual(desc["hso_catalog_count"], 31)
-        self.assertEqual(desc["descriptor_baseline_registered_count"], 26)
+        self.assertEqual(desc["hso_catalog_count"], 32)
+        self.assertEqual(desc["descriptor_baseline_registered_count"], 27)
         self.assertEqual(
             desc["catalog_keys_missing_from_descriptor"],
             ["creo-reconciliation-orchestrator", "external-security-research-orchestrator", "hook-creator-studio", "hsar-full-stack-comparative-intelligence"],
