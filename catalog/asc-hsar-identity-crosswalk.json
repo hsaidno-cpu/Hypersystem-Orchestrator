@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "crosswalk_id": "ASC-G1-HSAR-IDENTITY-CROSSWALK-2026-12-07",
-  "snapshot_date": "2026-12-07",
+  "crosswalk_id": "ASC-G1-HSAR-IDENTITY-CROSSWALK-2026-12-22",
+  "snapshot_date": "2026-12-22",
   "policy": "EXPLICIT_IDENTITY_LINKS_ONLY_NO_FUZZY_NAME_PROMOTION",
   "sources": {
     "hso_catalog": {
       "path": "catalog/plugins.json",
-      "blob_sha": "6383f69cba464c15e33276877f03ceddff4243c0",
-      "record_count": 28
+      "blob_sha": "900988fa2396eda435f78094abc8e7cd344d93ea",
+      "record_count": 31
     },
     "hsar_component_registry": {
       "data_source_url": "collection://42399868-397f-816c-8142-000b164c0eee",
@@ -308,6 +308,33 @@
       ],
       "related_component_ids": [],
       "basis": "Exact component name and version 0.1.1 match; canonical child repository and source commit are not established."
+    },
+    {
+      "plugin_key": "hook-creator-studio",
+      "plugin_creator_id": "plugins_6b1d3b725e648191ae477559b0b3e4b7",
+      "display_name": "Hook Creator Studio",
+      "mapping_status": "NO_COMPONENT_RECORD_IN_SNAPSHOT",
+      "hsar_component_ids": [],
+      "related_component_ids": [],
+      "basis": "This HSO plugin identity was created on 2026-12-12, after the frozen HSAR Component Registry snapshot captured on 2026-12-07. This status means no matching component appears in that historical snapshot only; current HSAR registry membership is NOT_ASSESSED and requires fresh inventory before promotion."
+    },
+    {
+      "plugin_key": "hsar-full-stack-comparative-intelligence",
+      "plugin_creator_id": "plugins_6b273560d8648191bd476c24337b6ef0",
+      "display_name": "HSAR Full-Stack Comparative Intelligence (HFSCI)",
+      "mapping_status": "NO_COMPONENT_RECORD_IN_SNAPSHOT",
+      "hsar_component_ids": [],
+      "related_component_ids": [],
+      "basis": "This HSO plugin identity was created on 2026-12-20, after the frozen HSAR Component Registry snapshot captured on 2026-12-07. This status means no matching component appears in that historical snapshot only; current HSAR registry membership is NOT_ASSESSED and requires fresh inventory before promotion."
+    },
+    {
+      "plugin_key": "creo-reconciliation-orchestrator",
+      "plugin_creator_id": "plugins_6b29e87eb8148191ab25827c7a1075b1",
+      "display_name": "Continuous Reconciliation & Evolution Orchestrator (CREO)",
+      "mapping_status": "NO_COMPONENT_RECORD_IN_SNAPSHOT",
+      "hsar_component_ids": [],
+      "related_component_ids": [],
+      "basis": "This HSO plugin identity was created on 2026-12-22, after the frozen HSAR Component Registry snapshot captured on 2026-12-07. This status means no matching component appears in that historical snapshot only; current HSAR registry membership is NOT_ASSESSED and requires fresh inventory before promotion."
     }
   ],
   "limitations": [
@@ -315,6 +342,7 @@
     "Notion Component Registry is a knowledge projection. GitHub source repositories, manifests and release artifacts remain authoritative for implementation lineage.",
     "Plugin Creator package identity and HSO catalog identity remain separate identifiers.",
     "The six spearhead role references are not silently converted into component records.",
-    "Missing rows remain explicitly unmapped and are not treated as grounds to delete, reject or discard an identity."
+    "Missing rows remain explicitly unmapped and are not treated as grounds to delete, reject or discard an identity.",
+    "This 2026-12-22 crosswalk covers current HSO identities while retaining the frozen 2026-12-07 HSAR Component Registry snapshot. Post-snapshot NO_COMPONENT_RECORD_IN_SNAPSHOT entries describe absence from that historical snapshot only, not current HSAR registry absence. Refresh HSAR inventory before formal component mapping."
   ]
 }

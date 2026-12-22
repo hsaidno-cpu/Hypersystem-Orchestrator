@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-12-20",
-  "expected_plugin_count": 30,
+  "catalog_revision": "2026-12-22",
+  "expected_plugin_count": 31,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1501,6 +1501,67 @@
       "plugin_creator_discoverability": "PRIVATE",
       "deployed_plugin_version": "0.1.0",
       "current_installed_skill_count": 1
+    },
+    {
+      "plugin_key": "creo-reconciliation-orchestrator",
+      "display_name": "Continuous Reconciliation & Evolution Orchestrator (CREO)",
+      "plugin_creator_id": "plugins_6b29e87eb8148191ab25827c7a1075b1",
+      "primary_domain": "cross-system-reconciliation-and-evidence-bound-evolution",
+      "purpose": "A specialist reconciliation workflow that inventories authorized sources, reconciles product requirements and technical contracts, detects conflicts/gaps, analyzes dependency impact, coordinates bounded resolution and synchronization, and evaluates material outcomes under HSAR 9E.",
+      "responsibility_owner": "Owns the reconciliation case method and outputs: source manifest, authority/provenance matrix, requirement crosswalk, conflict/gap register, dependency-impact assessment, contract diff, benchmark plan and 9E evidence package. HSO remains global Action/orchestration owner; HSAR retains canonical anatomy/capability identity and evidence governance; SYSDEV retains engineering implementation.",
+      "boundary": "Does not replace HSO/HACP master orchestration or Action Ledger, HSMART platform governance, HSAR canonical registries/assurance authority, BIM-SALABIM SYSDEV engineering implementation, source-owner decisions or receiving-domain acceptance. This USER/PRIVATE package is a skills-only workflow. No canonical Git source, HSO host adapter, descriptor registration, host indexing, invocation receipt or runtime capability is established. Catalog identity is not callability.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": null,
+      "version_evidence": "Plugin Creator exact-ID metadata and file read-back on 2026-12-22 confirm USER/PRIVATE package v0.1.0, plugin plugins_6b29e87eb8148191ab25827c7a1075b1, release splugrel_6b29e8818a9c819192d0a8bb271a3275, six SKILL.md files across twelve stored package files. No canonical child Git source, source revision, source/package parity, distribution artifact or redistribution clearance is established.",
+      "related_plugins": [
+        "hsar",
+        "multifunctional-fullstack-developer-orchestrator",
+        "skill-developer-orchestrator",
+        "evaluator-team",
+        "plugin-agent-orchestrator"
+      ],
+      "primary_triggers": [
+        "Reconcile requirements, PRDs, decisions and technical contracts across authorized sources.",
+        "Inventory source identity, pagination, revision, provenance and authority before asserting completeness.",
+        "Detect duplicate, overlapping, contradictory, superseded or missing requirements and evidence.",
+        "Analyze dependency impact and identify invalidated contracts, tests and evidence.",
+        "Compare reuse, extension, integration and build alternatives with cost, license, risk and dependency evidence.",
+        "Prepare contract diffs and authorized synchronization proposals with read-back verification.",
+        "Apply HSAR 9E to material reconciliation results and prepare benchmark/independent-review evidence."
+      ],
+      "negative_triggers": [
+        "Global Action identity, orchestration, dispatch, Action Ledger or closure; HSO/HACP owns these.",
+        "Canonical capability/anatomy identity registration or HSAR evidence-governance ownership.",
+        "Software implementation and repository release lifecycle owned by SYSDEV/engineering source owners.",
+        "Approval of strategic, legal, ethical or high-impact conflicts without the existing decision authority.",
+        "Unapproved writes, merge, deployment, credential operations, permission changes, destructive migrations or autonomy escalation.",
+        "Claims of host invocation, verified capability, operations or benchmark superiority without exact evidence and independent review."
+      ],
+      "instruction_snapshot_path": "plugin-instructions/creo/PRIVATE-PACKAGE-REFERENCE.md",
+      "instruction_skill_count": 6,
+      "instruction_capture_date": "2026-12-22",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "target_version": null,
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "platform_package_version": "0.1.0",
+      "platform_current_release_id": "splugrel_6b29e8818a9c819192d0a8bb271a3275",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "Plugin Creator USER/PRIVATE package v0.1.0 and current release are verified. No canonical Git source repository is registered; repository version and source/package parity are not established.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "source_sync_status": "GITHUB_SOURCE_NOT_IDENTIFIED",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "Plugin Creator read-back confirms six skill definitions. Full private skill/reference bodies remain in the private package and are not mirrored into public HSO. No canonical Git source exists for parity comparison.",
+      "plugin_creator_current_release_id": "splugrel_6b29e8818a9c819192d0a8bb271a3275",
+      "plugin_creator_scope": "USER",
+      "plugin_creator_discoverability": "PRIVATE",
+      "deployed_plugin_version": "0.1.0",
+      "current_installed_skill_count": 6,
+      "source_classification": "NOT_IDENTIFIED"
     }
   ]
 }

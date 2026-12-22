@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "capture_date": "2026-12-20",
-  "total_skill_records": 367,
+  "capture_date": "2026-12-22",
+  "total_skill_records": 373,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1752,6 +1752,43 @@
       "package_version": "0.1.0",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY",
       "snapshot_note": "Private USER/PRIVATE package. Exact-ID Plugin Creator read-back confirms one master skill and nine supporting reference files. HSO stores package identity, release and concise skill metadata only; full private skill/reference bodies are not mirrored. Canonical Git source, source parity, HSO host adapter, host invocation and runtime verification are not established."
+    },
+    {
+      "plugin_key": "creo-reconciliation-orchestrator",
+      "instruction_path": "plugin-instructions/creo/PRIVATE-PACKAGE-REFERENCE.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 6,
+      "skills": [
+        {
+          "skill_name": "creo-orchestrator",
+          "description": "Use for a governed reconciliation case across requirements, architecture, capabilities, dependencies, contracts, implementation evidence, tests and documentation."
+        },
+        {
+          "skill_name": "creo-source-reconciliation",
+          "description": "Use to inventory authorized sources, complete pagination, resolve provenance and authority, normalize candidate records, and reconcile duplicates, contradictions, gaps and supersession."
+        },
+        {
+          "skill_name": "creo-contract-impact",
+          "description": "Use to analyze component and dependency blast radius, validate API/schema/event contracts, identify invalidated evidence, and prepare bounded synchronization proposals."
+        },
+        {
+          "skill_name": "creo-9e-assurance",
+          "description": "Use to assess a material reconciliation case independently across the nine HSAR 9E dimensions with non-compensable hard gates."
+        },
+        {
+          "skill_name": "creo-benchmark-verification",
+          "description": "Use to build or run frozen acceptance fixtures, ground-truth benchmarks, fault/recovery tests, and independent or receiving-domain verification."
+        },
+        {
+          "skill_name": "creo-documentation-sync",
+          "description": "Use to reconcile product documentation and repository implementation/test evidence across Notion and GitHub under their respective source-of-truth boundaries."
+        }
+      ],
+      "plugin_creator_id": "plugins_6b29e87eb8148191ab25827c7a1075b1",
+      "plugin_creator_release_id": "splugrel_6b29e8818a9c819192d0a8bb271a3275",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Exact Plugin Creator read-back confirms six skill definitions and twelve stored package files. HSO stores package identity, release and concise skill metadata only; full private skill/reference bodies are not mirrored. No canonical Git source, source parity, HSO host adapter, host invocation or runtime verification is established."
     }
   ]
 }
