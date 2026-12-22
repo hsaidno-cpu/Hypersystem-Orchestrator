@@ -1608,7 +1608,7 @@
       "summary": "Authenticated Next.js operational read model. Its credentials and live synchronization remain separate acceptance gates.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/apps/mission-control/README.md#4daab5780dec7286cb3e28787cb2f462f793ebed"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/apps/mission-control/README.md"
       },
       "evidence_ref": null,
       "attributes": {
@@ -1631,7 +1631,7 @@
       "summary": "Normalized operational snapshots and event inbox; never overrides authoritative source systems.",
       "source": {
         "state": "VERIFIED_SOURCE",
-        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md#4daab5780dec7286cb3e28787cb2f462f793ebed"
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/4daab5780dec7286cb3e28787cb2f462f793ebed/docs/HSO-MISSION-CONTROL-ARCHITECTURE.md"
       },
       "evidence_ref": null,
       "attributes": {
