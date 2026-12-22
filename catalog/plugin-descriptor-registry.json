@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schema_version": "HSO-PLUGIN-DESCRIPTOR-REGISTRY/1.0.0",
-  "audit_date": "2026-11-30",
+  "audit_date": "2026-12-22",
   "hso_catalog_baseline": {
-    "revision": "2026-11-28",
-    "registered_plugin_count": 26
+    "revision": "2026-12-22",
+    "registered_plugin_count": 27
   },
   "scope": {
-    "registered_plugin_records": 26,
+    "registered_plugin_records": 27,
     "additional_private_packages_pending_hso_registration": 2
   },
   "rules": {
@@ -985,6 +985,43 @@
       "distribution_status": "snapshot_only",
       "package_archive_sha256": null,
       "package_archive_checksum_status": "PENDING_ARCHIVE_BYTES"
+    },
+    {
+      "plugin_key": "chscao-context-hypersensitive-capability-activation-orchestrator",
+      "display_name": "Context-HyperSensitive Capability Activation Orchestrator (CHSCAO)",
+      "hso_catalog_status": "REGISTERED",
+      "plugin_creator": {
+        "id": "plugins_6b29f885c9bc8191b68d578bf77ec313",
+        "version": "0.1.0",
+        "scope": "USER",
+        "discoverability": "PRIVATE"
+      },
+      "file_inventory": {
+        "observed_file_count": 24,
+        "root_readme": true,
+        "platform_manifest": true,
+        "test_files_present": false,
+        "test_file_count": 0,
+        "cli_mcp_evidence": "NOT_EVIDENCED",
+        "verification_document": false,
+        "license_file": false
+      },
+      "descriptor_state": {
+        "readme": "PRESENT",
+        "cli_mcp_guide": "NOT_EVIDENCED",
+        "hsar_superhead_architecture": "PROPOSED_IN_HSO_PARENT",
+        "orchestrator_manifest": "NOT_PRESENT",
+        "verification_status": "PACKAGE_READBACK_ONLY",
+        "package_sha256": "062e5e3c5bcff3dad3bbb4dbe590ecf5704aea47db28ca5dd177af76325b8f73"
+      },
+      "hsar": {
+        "proposed_superhead_id": "hsar-chscao-capability-activation-superhead",
+        "registration_status": "PROPOSED_NOT_REGISTERED"
+      },
+      "source_state": "pending_repository",
+      "distribution_status": "snapshot_only",
+      "package_archive_sha256": "062e5e3c5bcff3dad3bbb4dbe590ecf5704aea47db28ca5dd177af76325b8f73",
+      "package_archive_checksum_status": "VERIFIED_EXACT_ARCHIVE_BYTES"
     }
   ],
   "pending_hso_registration": [

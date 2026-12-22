@@ -6,8 +6,8 @@
   "sources": {
     "hso_catalog": {
       "path": "catalog/plugins.json",
-      "blob_sha": "900988fa2396eda435f78094abc8e7cd344d93ea",
-      "record_count": 31
+      "blob_sha": "d195703ec7337892ef4fc4ef5cc1173ad1fe00c2",
+      "record_count": 32
     },
     "hsar_component_registry": {
       "data_source_url": "collection://42399868-397f-816c-8142-000b164c0eee",
@@ -335,6 +335,15 @@
       "hsar_component_ids": [],
       "related_component_ids": [],
       "basis": "This HSO plugin identity was created on 2026-12-22, after the frozen HSAR Component Registry snapshot captured on 2026-12-07. This status means no matching component appears in that historical snapshot only; current HSAR registry membership is NOT_ASSESSED and requires fresh inventory before promotion."
+    },
+    {
+      "plugin_key": "chscao-context-hypersensitive-capability-activation-orchestrator",
+      "plugin_creator_id": "plugins_6b29f885c9bc8191b68d578bf77ec313",
+      "display_name": "Context-HyperSensitive Capability Activation Orchestrator (CHSCAO)",
+      "mapping_status": "NO_COMPONENT_RECORD_IN_SNAPSHOT",
+      "hsar_component_ids": [],
+      "related_component_ids": [],
+      "basis": "CHSCAO was created after the frozen HSAR Component Registry snapshot captured on 2026-12-07. No component ID is assigned from that historical snapshot. Current HSAR registry membership and formal superhead acceptance require fresh, authoritative registry reconciliation; this HSO proposal records the additive activation-superhead role only."
     }
   ],
   "limitations": [

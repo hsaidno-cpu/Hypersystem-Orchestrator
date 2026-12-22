@@ -149,5 +149,17 @@ class HSOAgentRegistryFoundationTests(unittest.TestCase):
         self.assertEqual(self.registry, build_registry())
 
 
+
+    def test_chscao_superhead_is_proposed_but_not_callable_or_permissioned(self):
+        subject = next(item for item in self.registry["subjects"] if item["subject_id"] == "plugin:chscao-context-hypersensitive-capability-activation-orchestrator")
+        self.assertEqual(subject["subject_kind"], "PLUGIN_SPECIALIST")
+        self.assertTrue(subject["descriptor_binding"]["record_present"])
+        self.assertEqual(subject["descriptor_binding"]["identity_match_status"], "MATCH")
+        self.assertEqual(subject["descriptor_binding"]["proposed_superhead_id"], "hsar-chscao-capability-activation-superhead")
+        self.assertEqual(subject["descriptor_binding"]["hsar_registration_status"], "PROPOSED_NOT_REGISTERED")
+        self.assertEqual(subject["capability_refs"], [])
+        self.assertEqual(subject["execution_profile"]["dispatch_eligibility"], "NOT_CONFIGURED")
+        self.assertEqual(subject["permission_profile"]["state"], "DENY_BY_DEFAULT")
+
 if __name__ == "__main__":
     unittest.main()

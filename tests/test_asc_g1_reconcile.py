@@ -32,10 +32,10 @@ class AscG1ReconciliationTests(unittest.TestCase):
         self.assertEqual(historical["hso_ref"], "main")
         self.assertEqual(historical["hso_commit"], "bab0665e817487f68274cb6dc93b15be6bef9440")
         self.assertEqual(historical["snapshot_date"], "2026-12-07")
-        self.assertEqual(candidate["hso_ref"], "feat/creo-hso-integration-20261222")
+        self.assertEqual(candidate["hso_ref"], "feat/chscao-hsar-superhead-20261222")
         self.assertEqual(candidate["hso_commit"], "e837ef9649ada6c89b88c292604b5015322aa212")
         self.assertEqual(candidate["snapshot_date"], "2026-12-22")
-        self.assertEqual(candidate["baseline_id"], "ASC-G1-SOURCE-BASELINE-2026-12-22-CREO-CANDIDATE")
+        self.assertEqual(candidate["baseline_id"], "ASC-G1-SOURCE-BASELINE-2026-12-22-CHSCAO-CANDIDATE")
         self.assertEqual(
             {item["path"] for item in candidate["hso_files"]},
             set(["catalog/plugins.json","catalog/repositories.json","catalog/plugin-descriptor-registry.json","catalog/hso-runtime-capabilities.json","catalog/hso-routing-policy.json","governance/hso-execution-policy.json","docs/SOURCE-REPOSITORY-STATUS.md"]),
@@ -45,7 +45,7 @@ class AscG1ReconciliationTests(unittest.TestCase):
         self.assertEqual(self.report["gate"], "ASC-G1")
         self.assertEqual(self.report["mode"], "READ_ONLY_RECONCILIATION")
         self.assertEqual(self.report["disposition"], "RECONCILED_WITH_BLOCKERS")
-        self.assertEqual(self.report["summary"]["hso_plugin_identities"], 31)
+        self.assertEqual(self.report["summary"]["hso_plugin_identities"], 32)
         self.assertEqual(self.report["summary"]["hsar_component_records"], 83)
         self.assertEqual(self.report["summary"]["gate_acceptance"], "BLOCKED_NOT_ACCEPTED")
 
