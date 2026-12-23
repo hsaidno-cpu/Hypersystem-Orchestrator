@@ -225,12 +225,12 @@
         {
           "id": "AC-04",
           "status": "PARTIAL",
-          "evidence": "HSO baseline contains 72 Python, 44 TypeScript, 14 TSX and 3 Rust source files, plus 30 SQL files. Code Graph supports Python/TypeScript/TSX but not Rust or SQL; graph coverage is therefore incomplete by design. No claim of full-repository graph completeness."
+          "evidence": "HSO candidate pilot run 51307006035 completed a fresh graph build on exact PR head a710f61b8b01a5210a58b0977f9defbd5da77679: status ok, 133/133 eligible files parsed, 0 skipped, graph generation 0mxzz93vx0000-2h8-8037e88a, tree digest a80364648ec4dd92a27e525dcd5a3fa41372154f. The graph explicitly reports 3 Rust files unread; SQL is outside its source-graph language support. The result is successful but necessarily partial coverage."
         },
         {
           "id": "AC-05",
           "status": "PARTIAL",
-          "evidence": "The 22 built-in scanners provide useful scoped coverage for Python, JavaScript/TypeScript, SQL, shell, GitHub Actions, Terraform and selected Kubernetes/CloudFormation files. No OpenQodex scan has yet been executed against the pinned HSO PR snapshot; scanner category count is not universal coverage."
+          "evidence": "HSO candidate pilot run 51307006035 completed scanner-only mode on the exact PR snapshot: 5 scanners ran, 17 had no applicable files, and 5 scanner candidates remain unchecked/adjudication-pending. No AI reviewer was invoked, no SARIF uploaded, and no candidate is represented as a confirmed defect."
         },
         {
           "id": "AC-06",
@@ -259,9 +259,9 @@
         }
       ],
       "blockers": [
+        "Adjudicate the five scanner candidates from HSO pilot run 51307006035 and retain a durable machine-readable scan report/digest; the scanner-only run did not verify or classify them with an AI reviewer.",
         "Reproduce or resolve upstream issue #645 on exact OpenQodex 0.31.1 using a staged HSO fixture and a separate reviewer; retain full run receipt and report digests.",
         "Do not use the OpenQodex local pre-push hook as a mandatory gate: its incomplete-review branch abstains even when block_on_severity is configured.",
-        "Complete exact-commit HSO scanner-only and Code Graph pilot in GitHub Actions; record graph status, unread-language floors, unknowns, scanner statuses and report digests.",
         "Test GitHub Action review=required with a real supported reviewer and controlled non-production secret. Confirm incomplete/unavailable review fails the job and required check cannot be bypassed.",
         "Reproduce the AI review benchmark on the exact pinned version with frozen dataset, scoring rules, reviewer/model identity, repeat count, cost/time and independent adjudication.",
         "Complete recursive SPDX/license, SBOM, vulnerability and provenance review for the exact source/package/dependency closure; assess the Brakeman license exception.",
@@ -277,7 +277,7 @@
         "Do not enable side-by-side reviewers in the first HSO pilot until report disagreement and hidden-finding behavior is independently cleared.",
         "Do not promote component lifecycle, acceptance or runtime status without exact-SHA evidence and independent HSO read-back."
       ],
-      "last_verified": "2026-12-23T10:00:00Z",
+      "last_verified": "2026-12-23T10:16:01Z",
       "registration_state": "PROPOSED_IN_PARENT_CATALOG_DRAFT_PR"
     }
   ]
