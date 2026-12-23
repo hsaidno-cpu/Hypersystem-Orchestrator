@@ -65,7 +65,7 @@ OpenQodex Code Graph supports TypeScript, TSX, JavaScript, Python, Go, Ruby and 
 
 The 22 built-in scanners have different applicability from the graph. Relevant HSO scanner categories include Python, JavaScript/TypeScript, SQL, shell, GitHub Actions, Terraform and selected infrastructure manifests. Scanner selection is file/project scoped. A scanner's category name must not be interpreted as universal coverage of that category. Examples: Trivy is invoked for configuration misconfiguration checks in this toolchain, and OSV-Scanner analyzes supported lockfiles rather than every dependency declaration.
 
-No full HSO scan or graph build had run at the time of this document's creation. The candidate-pilot workflow in this branch is intended to produce the first exact-head HSO scanner-only and graph-build receipts; it does not execute an AI review.
+An exact-head HSO candidate pilot has now completed successfully in scanner-only mode and fresh Code Graph mode (run 51307006035). Its measured results and limitations are recorded in Section 7.1. It did not execute an AI review.
 
 ## 4. Mandatory risk verification
 
@@ -204,7 +204,7 @@ The pilot added in this candidate branch is intentionally non-gating:
 5. capture graph status and graph capabilities;
 6. do not upload SARIF, mutate source code, merge, deploy, or connect to production.
 
-This pilot can establish scanner startup/applicability and real HSO Code Graph coverage/unknowns. It cannot clear incomplete AI review, local hook fail-open, benchmark reproduction or CP-07 acceptance.
+This pilot has established scanner startup/applicability and a real HSO Code Graph build. It does not clear incomplete AI review, local hook fail-open, benchmark reproduction, the five unchecked scanner candidates or CP-07 acceptance.
 
 ## 8. Acceptance gates and disposition
 
@@ -213,8 +213,8 @@ This pilot can establish scanner startup/applicability and real HSO Code Graph c
 | G1 | Source identity and exact commit pin | PASS |
 | G2 | Upstream exact-head CI provenance | PASS |
 | G3 | Recursive license/dependency/SBOM review | PARTIAL |
-| G4 | HSO graph-language coverage and unknown-floor capture | PARTIAL; pilot pending |
-| G5 | HSO scanner applicability and execution receipt | PARTIAL; pilot pending |
+| G4 | HSO graph-language coverage and unknown-floor capture | PARTIAL; graph built, 3 Rust files unread |
+| G5 | HSO scanner applicability and execution receipt | PARTIAL; 5 scanners ran, 5 candidates unadjudicated |
 | G6 | Reproduce #645 on 0.31.1 or document fix with test | BLOCKED |
 | G7 | Local hook fail-closed mandatory behavior | BLOCKED; current design abstains on incomplete |
 | G8 | GitHub Action required-review behavior with real reviewer | BLOCKED; no HSO reviewer run |
@@ -222,3 +222,30 @@ This pilot can establish scanner startup/applicability and real HSO Code Graph c
 | G10 | HSO EAA adapter + CP-07 independent acceptance | BLOCKED |
 
 **Disposition: CANDIDATE / PARTIAL / NOT_INTEGRATED.** There is no VERIFIED or HOST_VERIFIED claim. The next permitted transition is evidence completion and independent technical acceptance, not runtime enablement by inference.
+
+
+## 7.1 First HSO candidate-pilot result
+
+**GitHub Actions run:** [51307006035](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/51307006035)  
+**Workflow job:** 158496128989  
+**PR head:** a710f61b8b01a5210a58b0977f9defbd5da77679  
+**OpenQodex pin:** 60e05b23d08b56926b1a5711b94f6bcc56840f75 / package 0.31.1
+
+Observed execution:
+- OpenQodex GitHub Action scanner-only stage completed successfully.
+- No reviewer credential was supplied; AI review was not invoked.
+- No SARIF upload was performed.
+- Five scanners ran, seventeen had no applicable files, and five scanner candidates remain unchecked. They are not confirmed defects and have not been adjudicated.
+- Fresh Code Graph build completed successfully: 133 of 133 eligible files parsed, zero skipped, in 2.7 seconds.
+- Graph status: ok; mode: fresh; generation: 0mxzz93vx0000-2h8-8037e88a; tree SHA: a80364648ec4dd92a27e525dcd5a3fa41372154f.
+- Graph status explicitly reports three unread Rust files. Its language capability list is TypeScript, TSX, JavaScript, Python, Go, Ruby and Java.
+- The graph status reported 5,080 unresolved sites and 5,153 external sites. These are graph relation/binding metrics, not defect counts.
+- Graph response reported no floor, no cuts and no parser-skipped eligible files; that does not erase the explicit Rust language coverage gap.
+
+**Pilot result:** scanner and graph execution PASS for this exact HSO snapshot; component acceptance remains PARTIAL. The 5 scanner candidates need adjudication, the report was not uploaded as an artifact/SARIF, and no AI reviewer was used. This pilot does not test the incomplete-review defect, local pre-push fail-open behavior, AI benchmark reproducibility, or independent CP-07 acceptance.
+
+### CI side effect and correction
+
+The first parent catalog-validation run failed because the engineering-component validator requires every component repository_id to resolve to a repository inventory entry whose role is ecosystem_integration_component_source. The candidate record had been added before its source-repository inventory record. The candidate branch now adds OpenQodex to catalog/repositories.json with status candidate_not_integrated, no submodule path, and explicit root-only license caveat. The catalog-validation workflow must rerun against this correction.
+
+The same PR's HSMART-HSO decision-reconciliation job separately reported a duplicate ADR-011 in DECISION-LOG.md on the current baseline. This is an existing cross-repository reconciliation failure, not a result produced by OpenQodex; it remains outside this candidate's scope and must not be masked or marked accepted.
