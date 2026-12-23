@@ -281,3 +281,14 @@ Other unrelated parent checks also remain failed:
 - HSO Mission Control app CI reports its generated architecture graph is stale (expected 98, actual 97).
 
 These are independent baseline drifts and are not represented as OpenQodex failures or accepted as resolved.
+
+## 7.4 Parent registration and review-finding reconciliation
+
+HSO PR [#121](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/pull/121) merged into main at merge commit `c9bc60db106bb0ec0fe84c38cedc9886ebf83cf5`. This changes only the parent-catalog registration fact: the component's `registration_state` is now `REGISTERED`. It does not change lifecycle `PROPOSED`, acceptance `PARTIAL`, runtime `NOT_CONNECTED`, or any of the five HACP P0.5 engine roles. Registration in a catalog is not integration acceptance.
+
+The post-merge Codex review surfaced three P2 findings that are being addressed in follow-up PR work:
+1. npm project configuration isolation: all direct `npx openqodex` invocations must run from a temporary directory outside the PR checkout, with `--cwd` explicitly targeting the checked-out HSO tree and the registry pinned. This prevents a PR-controlled root `.npmrc` from changing the executable package source.
+2. architecture snapshot completeness: the source graph must be regenerated from the canonical repository inventory at merge baseline `c9bc60db106bb0ec0fe84c38cedc9886ebf83cf5`. OpenQodex is a reference-only candidate repository node with runtime state UNKNOWN, not a verified/pinned implementation node.
+3. dynamic engineering component count: validator tests must derive the expected component count from the catalog instead of hard-coding one.
+
+The follow-up does not close any OpenQodex acceptance blocker. The candidate remains PROPOSED / PARTIAL / NOT_CONNECTED.
