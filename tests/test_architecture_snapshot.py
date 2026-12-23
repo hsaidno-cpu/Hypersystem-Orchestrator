@@ -35,6 +35,17 @@ class ArchitectureSnapshotTests(unittest.TestCase):
         self.assertEqual(len(repository_nodes), external_repository_count)
         self.assertEqual(len(integration_nodes), 15)
 
+
+    def test_openqodex_is_a_reference_only_candidate_repository(self) -> None:
+        node = next(node for node in self.graph["nodes"] if node["id"] == "repo-openqodex-openqodex")
+        self.assertEqual(node["kind"], "REPOSITORY")
+        self.assertEqual(node["source"]["state"], "REFERENCE_ONLY")
+        self.assertEqual(node["attributes"]["registry_status"], "candidate_not_integrated")
+        self.assertIsNone(node["attributes"]["pinned_commit"])
+        edge = next(edge for edge in self.graph["edges"] if edge["id"] == "contains-repo-openqodex-openqodex")
+        self.assertEqual(edge["kind"], "CONTAINS")
+        self.assertIn(f"/blob/{DEFAULT_SOURCE_COMMIT}/catalog/repositories.json", edge["evidence_ref"])
+
     def test_registry_evidence_uses_a_commit_that_contains_the_registry_records(self) -> None:
         self.assertEqual(self.graph["snapshot"]["source_commit"], DEFAULT_SOURCE_COMMIT)
         esro_edge = next(
