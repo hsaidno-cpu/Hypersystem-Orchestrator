@@ -249,3 +249,35 @@ Observed execution:
 The first parent catalog-validation run failed because the engineering-component validator requires every component repository_id to resolve to a repository inventory entry whose role is ecosystem_integration_component_source. The candidate record had been added before its source-repository inventory record. The candidate branch now adds OpenQodex to catalog/repositories.json with status candidate_not_integrated, no submodule path, and explicit root-only license caveat. The catalog-validation workflow must rerun against this correction.
 
 The same PR's HSMART-HSO decision-reconciliation job separately reported a duplicate ADR-011 in DECISION-LOG.md on the current baseline. This is an existing cross-repository reconciliation failure, not a result produced by OpenQodex; it remains outside this candidate's scope and must not be masked or marked accepted.
+
+
+## 7.2 Final-head pilot retest after catalog reconciliation
+
+**GitHub Actions run:** [51307807483](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/51307807483)  
+**Workflow job:** 158498894083  
+**Tested PR head:** 1dd91808c4c2cc9d6f90a7b9fdd79dc2d8ad52f8  
+**OpenQodex pin:** 60e05b23d08b56926b1a5711b94f6bcc56840f75 / package 0.31.1
+
+Final-head retest:
+- Scanner-only action completed successfully: 5 scanners ran, 17 had no applicable files, 5 scanner candidates remain to be adjudicated.
+- AI review was not invoked; no model provider credential was supplied.
+- SARIF upload remained disabled.
+- Fresh Code Graph parsed 133/133 eligible files, skipped zero, and completed in 2.6 seconds.
+- Build generation: 0mxzzef6i0000-23j-ba5362ec. The final status query was generation 0mxzzeg6a0000-24n-2a0cb734.
+- Final graph tree SHA: 198fd20b683503b108b833f96055a3ad042967af.
+- Graph status: ok; unreadLanguages: Rust 3; no cut, no parser-skipped eligible files, and unknown.floor=false.
+- Graph metrics: unresolvedSites 5,080; externalSites 5,153. These are relation/binding metrics, not defect counts.
+
+The retest confirms scanner and graph execution for the final PR snapshot. It does not promote acceptance: scanner candidates remain unchecked, no AI review was run, and Rust/SQL coverage gaps remain.
+
+## 7.3 Parent CI outcome on the final tested head
+
+The candidate-specific OpenQodex pilot passed, and the catalog validator passed these earlier substeps: plugin/source declarations, HSO Agent Registry generated projection, distribution eligibility/platform registry, VETTA adapter and plan-only/ASC plan-only checks.
+
+The overall Catalog and Distribution workflow did not pass: ASC-G1 stopped on a stale source baseline for catalog/plugins.json (expected Git blob 6383f69cba464c15e33276877f03ceddff4243c0, observed 6a293890b3e2111a51177abb9f18f9edd1c04dbc). The candidate change does not modify catalog/plugins.json.
+
+Other unrelated parent checks also remain failed:
+- HSMART-HSO decision reconciliation reports duplicate ADR-011 in DECISION-LOG.md.
+- HSO Mission Control app CI reports its generated architecture graph is stale (expected 98, actual 97).
+
+These are independent baseline drifts and are not represented as OpenQodex failures or accepted as resolved.
