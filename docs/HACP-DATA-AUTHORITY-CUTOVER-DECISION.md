@@ -1,13 +1,13 @@
 # HACP Data Authority & Cutover Decision
 
 **Decision ID:** HSO-HACP-DACD-001  
-**Version:** 1.0.2  
-**Status:** PROPOSED / GOV-01 RATIFICATION PENDING  
+**Version:** 1.0.3  
+**Status:** RATIFIED BY GOV-01 / IMPLEMENTATION NOT STARTED  
 **Owner:** HSO / GOV-01  
 **Inspection date:** 2026-11-30  
 **Scope:** Notion execution history, Supabase Mission Control data services, HSO PostgreSQL 16 operational target  
 **Implementation:** NOT STARTED  
-**Approval:** NONE — this document is a decision proposal, not authorization to provision, migrate, or cut over.
+**Approval:** GOV-01 ratification recorded on 2026-12-22 in the linked decision record. This ratification approves the logical authority model only; it is not authorization to provision, migrate, or cut over.
 
 ## 1. Executive decision
 
@@ -209,3 +209,57 @@ This version clarifies the final-freeze integrity boundary and restart-safe auth
 - A durable `cutover_id`, `authority_epoch`, and `cutover_phase` identify the exact side of the handoff after process interruption. A missing or contradictory marker forces `RECOVERY_REQUIRED` and stops writes/dispatch.
 - Ratification of the logical data-authority model and authorization to execute a migration/cutover are separate GOV-01 decisions. The latter requires a distinct exact-scope Action approval and durable nonce consumption after rehearsal.
 - No physical PG16 target has been selected or provisioned; no export freeze, migration, authority switch or production effect has occurred.
+
+## 12. GOV-01 ratification and current authority disposition — 22 December 2026
+
+This append-only checkpoint records the formal human ratification of this decision. It supersedes the prior `PROPOSED / GOV-01 RATIFICATION PENDING` status in version 1.0.2. The earlier sections remain the decision's substantive authority model and preservation/cutover requirements.
+
+### 12.1 Ratification receipt
+
+- Decision: **RATIFIED** — HSO-HACP-DACD-001 v1.0.2.
+- Ratifying authority: GOV-01, by explicit instruction in the connected conversation on 22 December 2026 (Asia/Makassar).
+- Notion decision record: [HSO-GOV01-DACD-RATIFICATION-20261222-001](https://app.notion.com/p/43e99868397f816db8cee1e43f38b647?pvs=204).
+- Ratification scope: the logical system-of-record and ownership model in §§1–8, including one HSO-owned PostgreSQL 16 canonical HACP Action Ledger after a separately authorized and accepted cutover.
+- Implementation status: **NOT STARTED**.
+- Physical infrastructure status: **NOT SELECTED / NOT PROVISIONED**.
+- Cutover authorization: **NOT GRANTED**.
+- Cryptographic approval signature or runtime nonce-consumption receipt: **NOT CLAIMED**.
+
+### 12.2 Ratified authority boundaries
+
+The ratified model is:
+
+1. HSO-owned PostgreSQL 16 is the sole canonical operational authority for HACP Action identity/state, policy decisions, GOV-01 approvals, capability-readiness state, canonical event sequence, verification and audit after controlled cutover.
+2. Notion remains the human governance, decision, roadmap and project-control layer; historical execution records must be preserved and become a read-only archive after accepted migration. Notion must not author new canonical HACP Action state after cutover.
+3. Supabase remains an auxiliary identity/access, domain-data, integration and rebuildable projection service. It is not a second HACP Action Ledger or canonical HACP event inbox.
+4. Kestra retains only its own scheduler/workflow/execution metadata. It has no authority over HSO Action, policy, approval, verification or closure.
+5. GitHub remains authoritative for engineering source, repository history and CI evidence.
+
+The connected Supabase PostgreSQL 17.12 project is not the ratified HSO PostgreSQL 16 target and must not be repurposed as a shortcut.
+
+### 12.3 Explicit non-authorization
+
+This ratification does not authorize provider/account/region/host selection on GOV-01's behalf; procurement or billing; PostgreSQL 16 provisioning; network, firewall, DNS, TLS, secret or credential changes; schema migration or DDL against an operational target; data export/import; write freeze, in-flight drain, dual-write, authority-epoch change or cutover; deployment or activation of workers/adapters; protected merge or production release; or autonomy expansion.
+
+Any cutover requires a separate one-time GOV-01 execution approval bound to a unique Action ID, exact source/target and operation, source/schema digest, cutover ID, authority epoch, frozen export manifest and digest, rehearsal evidence, scope digest, expiry and nonce. Durable nonce consumption and independent read-back must be implemented and verified before write pause or authority switch.
+
+### 12.4 Updated P0 disposition
+
+The **GOV-01 ratification requirement** in P0.1 is now satisfied by the linked human decision record. This closes only that one acceptance item.
+
+P0.1 remains **BLOCKED** until the current-main technical reconciliation and required review/CI evidence are complete, an HSO-controlled PostgreSQL 16 physical target is selected and technically accepted, and network/security/backup/restore/preservation requirements are evidenced. P0.2–P0.4 remain subject to their sequential gates. No P0 implementation or cutover is implied by this ratification.
+
+### 12.5 Repository ref reconciliation
+
+At the time of this checkpoint, HSO `main` was read at `ae34ec58eab118afccdebd8859ba4956310fd8ad`. PR states were independently read as:
+
+| PR | Observed disposition |
+| #66 | CLOSED / MERGED 2026-11-30T04:51:28Z / merge `ad2fae9a52ada358f633dcf28709a480b2af1eb4` |
+| #69 | CLOSED / MERGED 2026-12-02T01:42:24Z / merge `bab0665e817487f68274cb6dc93b15be6bef9440` |
+| #70 | CLOSED / MERGED 2026-12-10T03:54:33Z / merge `c7fb3f0eaa1f6138e52e12053fae1fc49ea07704` |
+| #78 | CLOSED / MERGED 2026-12-01T12:56:59Z / merge `f981111c4571e2925e20fa71875e030c7275f558` |
+| #110 | CLOSED / MERGED 2026-12-19T15:48:24Z / merge `ae34ec58eab118afccdebd8859ba4956310fd8ad` |
+
+These are repository integration facts only. They do not establish specialist host invocation, live dispatch, database deployment or operational acceptance.
+
+**Ratification invariant:** one canonical HACP Action Ledger; no second HSO operational authority; no cutover before separate exact-scope approval and durable replay protection.
