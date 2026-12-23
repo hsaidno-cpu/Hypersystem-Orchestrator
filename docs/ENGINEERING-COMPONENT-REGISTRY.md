@@ -43,3 +43,22 @@ Both target the exact head above and completed typecheck, 6 test files / 24 test
 All ten host-dependent acceptance criteria remain PARTIAL. No actual Obsidian vault connection, live MCP handshake, live note creation, real concurrent-edit conflict, live disconnect recovery, live stale-ETag test, Supabase provisioning or canonical HSAR API conformance is claimed. Existing-note writes remain disabled until conditional-write behavior is verified on a disposable note at the target host.
 
 The machine-readable record is [catalog/engineering-components.json](../catalog/engineering-components.json), validated by [contracts/engineering-component-catalog.schema.json](../contracts/engineering-component-catalog.schema.json).
+
+
+## OpenQodex — external engineering assurance candidate
+
+| Field | Value |
+|---|---|
+| Component ID | openqodex-external-engineering-assurance-engine |
+| Source repository | [openqodex/openqodex](https://github.com/openqodex/openqodex) |
+| Exact source pin | 60e05b23d08b56926b1a5711b94f6bcc56840f75 |
+| Version | 0.31.1 |
+| Lifecycle | PROPOSED |
+| Acceptance | PARTIAL |
+| Runtime | NOT_CONNECTED |
+| Child registration | PROPOSED_IN_PARENT_CATALOG_DRAFT_PR |
+| Evaluation record | [OPENQODEX-CANDIDATE-EVALUATION-001](./OPENQODEX-CANDIDATE-EVALUATION-001.md) |
+
+OpenQodex is classified as an EXTERNAL_ENGINEERING_ASSURANCE_ENGINE, not a ChatGPT plugin, skill, HACP orchestrator or approval authority. It is evaluated for scanner-only quality/security checks and local code-graph analysis, with AI review held behind a separate fail-closed HSO gate.
+
+The candidate-pilot workflow is non-gating and uses no AI provider credential. The local pre-push hook is excluded as a mandatory control because the pinned implementation abstains on an incomplete review. AI-review completion, benchmark reproducibility, license closure, HSO adapter integration and independent CP-07 acceptance remain blockers. No runtime connection, capability promotion, merge or deployment is implied by this candidate record.

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-12-01",
+  "catalog_revision": "2026-12-23",
   "components": [
     {
       "component_id": "hso-obsidian-knowledge-bridge",
@@ -141,6 +141,143 @@
         "increase autonomy policy"
       ],
       "last_verified": "2026-12-01T01:24:12Z",
+      "registration_state": "PROPOSED_IN_PARENT_CATALOG_DRAFT_PR"
+    },
+    {
+      "component_id": "openqodex-external-engineering-assurance-engine",
+      "display_name": "OpenQodex",
+      "component_class": "EXTERNAL_ENGINEERING_ASSURANCE_ENGINE",
+      "repository_id": "openqodex-openqodex",
+      "version": "0.31.1",
+      "lifecycle_state": "PROPOSED",
+      "acceptance_state": "PARTIAL",
+      "runtime_state": "NOT_CONNECTED",
+      "canonical_repository": "openqodex/openqodex",
+      "repository_visibility": "public",
+      "source_branch": "main",
+      "source_head_sha": "60e05b23d08b56926b1a5711b94f6bcc56840f75",
+      "pull_request": {
+        "number": 636,
+        "url": "https://github.com/openqodex/openqodex/pull/636",
+        "state": "closed",
+        "draft": false,
+        "merged": true,
+        "base_branch": "main",
+        "head_branch": "changeset-release/main"
+      },
+      "ci_evidence": [
+        {
+          "workflow": "CI",
+          "run_id": 51289330398,
+          "event": "push",
+          "conclusion": "success",
+          "exact_head_sha": "60e05b23d08b56926b1a5711b94f6bcc56840f75",
+          "evidence_url": "https://github.com/openqodex/openqodex/actions/runs/51289330398",
+          "test_summary": "Exact source SHA run succeeded. Full gate passed on macOS and Ubuntu; scanner-only benchmark job completed successfully. Upstream evidence only, not HSO acceptance."
+        },
+        {
+          "workflow": "Release",
+          "run_id": 51289330933,
+          "event": "push",
+          "conclusion": "success",
+          "exact_head_sha": "60e05b23d08b56926b1a5711b94f6bcc56840f75",
+          "evidence_url": "https://github.com/openqodex/openqodex/actions/runs/51289330933",
+          "test_summary": "Exact source SHA release workflow succeeded. Published-package comparison, scanner preinstallation and macOS/Ubuntu full gates passed."
+        }
+      ],
+      "intended_systems": [
+        "HSO",
+        "HSMART",
+        "BIM-SALABIM"
+      ],
+      "implementation_capabilities": [
+        "AI-assisted independent code review using separately started reviewer sessions or configured providers",
+        "Twenty-two built-in scanners with file-type and project-scoped selection",
+        "Local source-code graph for TypeScript, TSX, JavaScript, Python, Go, Ruby and Java",
+        "Reviewer evidence-quote validation and candidate verification",
+        "Markdown, JSON, HTML and SARIF review/scan reports",
+        "Local MCP tools for code-graph queries",
+        "GitHub Actions pull-request scan/review workflow"
+      ],
+      "authority_boundaries": {
+        "obsidian": "No Obsidian integration or authority over knowledge content, sync, or writes.",
+        "hsar": "HSAR remains the canonical owner of component/capability identity, anatomy, lifecycle and ownership. OpenQodex is an external evidence-producing engineering tool only.",
+        "github": "GitHub remains authoritative for source commits, pull requests, releases and CI. OpenQodex cannot approve GOV-01 actions, merge protected branches or deploy. SARIF is a scanner-result projection, not a governance record.",
+        "supabase": "No Supabase connection, ledger ownership or authority is proposed.",
+        "gov01": "OpenQodex has no approval or autonomy authority. Technical review results are evidence only; GOV-01 remains the sole human approval authority for consequential actions."
+      },
+      "acceptance": [
+        {
+          "id": "AC-01",
+          "status": "PASS",
+          "evidence": "Source identity pinned to tag openqodex@0.31.1 target commit 60e05b23d08b56926b1a5711b94f6bcc56840f75. Commit signature is valid; the annotated release tag itself is unsigned, so HSO pins the full commit SHA rather than trusting the tag as signed provenance."
+        },
+        {
+          "id": "AC-02",
+          "status": "PASS",
+          "evidence": "Upstream CI run 51289330398 and Release run 51289330933 completed successfully against the exact pinned commit. This establishes upstream CI provenance only, not HSO host acceptance."
+        },
+        {
+          "id": "AC-03",
+          "status": "PARTIAL",
+          "evidence": "Root project license is Apache-2.0. Recursive transitive-dependency, nested-package and path-level license closure has not been independently audited. Upstream scanner documentation identifies Brakeman as not open source; it must remain disabled/excluded where HSO FLOSS policy applies unless separately cleared."
+        },
+        {
+          "id": "AC-04",
+          "status": "PARTIAL",
+          "evidence": "Final exact-head HSO pilot run 51307807483 completed a fresh graph build on PR head 1dd91808c4c2cc9d6f90a7b9fdd79dc2d8ad52f8: status ok, 133/133 eligible files parsed, 0 skipped, graph generation 0mxzzef6i0000-23j-ba5362ec (build), final status generation 0mxzzeg6a0000-24n-2a0cb734, tree digest 198fd20b683503b108b833f96055a3ad042967af. Graph explicitly reports 3 Rust files unread; SQL is outside source graph language support. Successful build, necessarily partial language coverage."
+        },
+        {
+          "id": "AC-05",
+          "status": "PARTIAL",
+          "evidence": "Final exact-head HSO pilot run 51307807483 completed scanner-only mode: 5 scanners ran, 17 had no applicable files, and 5 scanner candidates remain unchecked/adjudication-pending. No AI reviewer was invoked and no SARIF uploaded; these candidates are not confirmed defects."
+        },
+        {
+          "id": "AC-06",
+          "status": "BLOCKED",
+          "evidence": "Upstream issue #645 remains open. It reports staged review becoming incomplete when Claude Code reads its own spooled tool-results file (observed on OpenQodex 0.31.0). No source fix or reproducing test on 0.31.1 and no HSO-specific reviewer run have been evidenced."
+        },
+        {
+          "id": "AC-07",
+          "status": "BLOCKED",
+          "evidence": "The pinned push-gate implementation returns decision=abstain for a matching incomplete receipt, with explicit 'so it does not block' messaging, before the block_on_severity rejection branch. Therefore the local pre-push hook is not a fail-closed mandatory gate. GitHub Action review=required is the safer candidate gate, but its real-review path has not yet been tested in HSO."
+        },
+        {
+          "id": "AC-08",
+          "status": "BLOCKED",
+          "evidence": "The published planted-bug 98.0% issue-recall result is from OpenQodex 0.15.0 / 27 October 2026, not 0.31.1. Current upstream CI includes a scanner-only benchmark smoke/trend job, not a current-version independent AI-review issue-recall benchmark. Reproduction of the AI review benchmark on the pinned version is outstanding."
+        },
+        {
+          "id": "AC-09",
+          "status": "BLOCKED",
+          "evidence": "No HSO Engineering Assurance Adapter is implemented. A future adapter must bind Action ID, exact base/head SHA, source-tree and diff digest, review policy/config digest, tool/scanner inventory, graph status, reviewer status, report digests and exact CI run ID."
+        },
+        {
+          "id": "AC-10",
+          "status": "BLOCKED",
+          "evidence": "No HSO independent CP-07 acceptance, target read-back, live host test or runtime connection has been performed. Component remains NOT_CONNECTED and cannot be VERIFIED or HOST_VERIFIED."
+        }
+      ],
+      "blockers": [
+        "Adjudicate the five scanner candidates from HSO pilot run 51307807483 and retain a durable machine-readable scan report/digest; the scanner-only run did not verify or classify them with an AI reviewer.",
+        "Reproduce or resolve upstream issue #645 on exact OpenQodex 0.31.1 using a staged HSO fixture and a separate reviewer; retain full run receipt and report digests.",
+        "Do not use the OpenQodex local pre-push hook as a mandatory gate: its incomplete-review branch abstains even when block_on_severity is configured.",
+        "Test GitHub Action review=required with a real supported reviewer and controlled non-production secret. Confirm incomplete/unavailable review fails the job and required check cannot be bypassed.",
+        "Reproduce the AI review benchmark on the exact pinned version with frozen dataset, scoring rules, reviewer/model identity, repeat count, cost/time and independent adjudication.",
+        "Complete recursive SPDX/license, SBOM, vulnerability and provenance review for the exact source/package/dependency closure; assess the Brakeman license exception.",
+        "Design and implement a narrow HSO EAA adapter with Action Ledger binding and independent CP-07 acceptance before integration or runtime enablement.",
+        "Keep HSO, HSMART and BIM-SALABIM usage advisory/non-authoritative until each host has its own tested source/language coverage and adapter contract."
+      ],
+      "prohibited_actions": [
+        "Do not use the local OpenQodex pre-push hook as a required security or acceptance gate.",
+        "Do not let OpenQodex approve actions, mutate HSO policy, alter capability lifecycle state, or assign VERIFIED/HOST_VERIFIED.",
+        "Do not permit OpenQodex or its reviewer to merge, deploy, release, change rulesets, provision credentials, or alter permissions.",
+        "Do not send production secrets or unrestricted repository credentials to the reviewer or scanner runtime.",
+        "Do not treat review=auto or review=off as proof that a complete AI review ran; distinguish scanner-only, unavailable and incomplete states.",
+        "Do not enable side-by-side reviewers in the first HSO pilot until report disagreement and hidden-finding behavior is independently cleared.",
+        "Do not promote component lifecycle, acceptance or runtime status without exact-SHA evidence and independent HSO read-back."
+      ],
+      "last_verified": "2026-12-23T10:20:05Z",
       "registration_state": "PROPOSED_IN_PARENT_CATALOG_DRAFT_PR"
     }
   ]
