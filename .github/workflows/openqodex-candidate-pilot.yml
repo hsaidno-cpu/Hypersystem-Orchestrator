@@ -39,6 +39,103 @@ jobs:
           fail-on-tool-error: "true"
           config-from: "base"
 
+      - name: Generate durable scanner evidence for adjudication
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence_dir="${RUNNER_TEMP}/openqodex-eaa-evidence"
+          mkdir -p "$evidence_dir/scanner"
+          npx --yes openqodex@0.31.1 scan --base "$BASE_SHA" --report-dir "$evidence_dir/scanner" --format json
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "openqodex-eaa-evidence"
+          scan_path = root / "scanner" / "scan.json"
+          report_path = root / "scanner" / "report.json"
+          scan = json.loads(scan_path.read_text(encoding="utf-8"))
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          candidates = scan.get("candidates", [])
+          manifest = {
+              "schema_version": "1.0.0",
+              "evidence_type": "OPENQODEX_SCANNER_ONLY_CANDIDATE_EVIDENCE",
+              "tool": "OpenQodex",
+              "version": "0.31.1",
+              "source_commit": "60e05b23d08b56926b1a5711b94f6bcc56840f75",
+              "base_sha": os.environ["BASE_SHA"],
+              "head_sha": os.environ["GITHUB_SHA"],
+              "review_status": "OFF",
+              "ai_review_invoked": False,
+              "candidates_count": len(candidates),
+              "candidate_disposition": "UNADJUDICATED",
+              "scanner_runs": scan.get("scanners", []),
+              "scan_timings": report.get("timings", {}),
+              "files": {}
+          }
+          for path in sorted((root / "scanner").glob("*")):
+              if path.is_file():
+                  manifest["files"][str(path.relative_to(root))] = {
+                      "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                      "bytes": path.stat().st_size
+                  }
+          (root / "scan-manifest.json").write_text(
+              json.dumps(manifest, indent=2) + "\\n", encoding="utf-8"
+          )
+          print(json.dumps({
+              "evidence_type": manifest["evidence_type"],
+              "candidates_count": manifest["candidates_count"],
+              "candidate_disposition": manifest["candidate_disposition"],
+              "scanner_runs": manifest["scanner_runs"],
+              "scan_timings": manifest["scan_timings"],
+              "candidates": [
+                  {
+                      "id": c.get("id"),
+                      "token": c.get("token"),
+                      "source": c.get("source"),
+                      "ruleId": c.get("ruleId"),
+                      "filePath": c.get("filePath"),
+                      "lineStart": c.get("lineStart"),
+                      "lineEnd": c.get("lineEnd"),
+                      "severity": c.get("severity"),
+                      "reviewSeverity": c.get("reviewSeverity"),
+                      "message": c.get("message"),
+                      "reference": c.get("reference")
+                  } for c in candidates
+              ]
+          }, indent=2))
+          PY
+
+      - name: Publish scanner evidence summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "${RUNNER_TEMP}/openqodex-eaa-evidence/scan-manifest.json" ]; then
+            echo "## OpenQodex scanner adjudication evidence" >> "$GITHUB_STEP_SUMMARY"
+            echo >> "$GITHUB_STEP_SUMMARY"
+            echo "Candidate state: UNADJUDICATED. AI review was not invoked." >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat "${RUNNER_TEMP}/openqodex-eaa-evidence/scan-manifest.json" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "OpenQodex scanner evidence manifest missing; adjudication is BLOCKED." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Upload immutable scanner and graph evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openqodex-eaa-evidence-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/openqodex-eaa-evidence/
+            /tmp/openqodex-eaa/
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Build fresh HSO Code Graph
         run: npx --yes openqodex@0.31.1 graph build --full
 
