@@ -1,4 +1,4 @@
-name: OpenQodex candidate pilot (non-gating)
+name: OpenQodex candidate evidence pilot (non-gating)
 
 on:
   pull_request:
@@ -9,6 +9,8 @@ on:
       - "contracts/**"
       - "docs/**"
       - "architecture/**"
+      - "tools/openqodex_eaa*"
+      - "tests/test_openqodex_eaa*"
       - ".github/workflows/openqodex-candidate-pilot.yml"
 
 permissions:
@@ -16,21 +18,22 @@ permissions:
 
 jobs:
   candidate-pilot:
-    name: Scanner-only and HSO Code Graph (candidate evaluation)
+    name: Scanner evidence and HSO Code Graph (candidate evaluation)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Checkout exact pull request snapshot
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: OpenQodex scanner-only review of the candidate change
+      - name: OpenQodex scanner-only action
         uses: openqodex/openqodex@60e05b23d08b56926b1a5711b94f6bcc56840f75
         with:
           version: "0.31.1"
@@ -39,31 +42,231 @@ jobs:
           fail-on-tool-error: "true"
           config-from: "base"
 
-      - name: Build fresh HSO Code Graph
-        run: npx --yes openqodex@0.31.1 graph build --full
-
-      - name: Record graph status and language capabilities
+      - name: Prepare isolated npm workspace
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/openqodex-eaa
-          npx --yes openqodex@0.31.1 graph status --json | tee /tmp/openqodex-eaa/graph-status.json
-          npx --yes openqodex@0.31.1 graph capabilities --json | tee /tmp/openqodex-eaa/graph-capabilities.json
-          {
-            echo "## OpenQodex HSO candidate pilot"
-            echo
-            echo "- Mode: scanner-only; AI review was not invoked."
-            echo "- Package: openqodex@0.31.1"
-            echo "- Source pin: 60e05b23d08b56926b1a5711b94f6bcc56840f75"
-            echo "- This is non-gating candidate evidence, not component acceptance."
-            echo
-            echo "### Graph status"
-            echo '~~~json'
-            cat /tmp/openqodex-eaa/graph-status.json
-            echo '~~~'
-            echo
-            echo "### Graph capabilities"
-            echo '~~~json'
-            cat /tmp/openqodex-eaa/graph-capabilities.json
-            echo '~~~'
-          } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/openqodex-npm-root"
+          printf 'registry=https://registry.npmjs.org/\n' > "$RUNNER_TEMP/openqodex-npm-root/user.npmrc"
+          mkdir -p "$RUNNER_TEMP/openqodex-eaa-evidence/scanner" "$RUNNER_TEMP/openqodex-eaa-evidence/graph"
+
+      - name: Capture npm package provenance
+        working-directory: ${{ runner.temp }}/openqodex-npm-root
+        env:
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/openqodex-npm-root/user.npmrc
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+        run: npm view openqodex@0.31.1 dist.integrity dist.tarball --json > "$RUNNER_TEMP/openqodex-eaa-evidence/npm-provenance.json"
+
+      - name: Generate scanner report for candidate adjudication
+        working-directory: ${{ runner.temp }}/openqodex-npm-root
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          REPO_ROOT: ${{ github.workspace }}
+          EVIDENCE_DIR: ${{ runner.temp }}/openqodex-eaa-evidence
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/openqodex-npm-root/user.npmrc
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+          OPENQODEX_TELEMETRY: "0"
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes --registry=https://registry.npmjs.org/ openqodex@0.31.1 scan \
+            --cwd "$REPO_ROOT" \
+            --base "$BASE_SHA" \
+            --report-dir "$EVIDENCE_DIR/scanner" \
+            --format json \
+            > "$EVIDENCE_DIR/scanner/scan.stdout.log" \
+            2> "$EVIDENCE_DIR/scanner/scan.stderr.log"
+
+      - name: Build fresh HSO Code Graph in isolated npm workspace
+        working-directory: ${{ runner.temp }}/openqodex-npm-root
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+          EVIDENCE_DIR: ${{ runner.temp }}/openqodex-eaa-evidence
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/openqodex-npm-root/user.npmrc
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+          OPENQODEX_TELEMETRY: "0"
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes --registry=https://registry.npmjs.org/ openqodex@0.31.1 graph build --full --cwd "$REPO_ROOT" \
+            | tee "$EVIDENCE_DIR/graph/build.log"
+          npx --yes --registry=https://registry.npmjs.org/ openqodex@0.31.1 graph status --json --cwd "$REPO_ROOT" \
+            > "$EVIDENCE_DIR/graph/graph-status.json"
+          npx --yes --registry=https://registry.npmjs.org/ openqodex@0.31.1 graph capabilities --json --cwd "$REPO_ROOT" \
+            > "$EVIDENCE_DIR/graph/graph-capabilities.json"
+
+      - name: Bind reports to exact HSO source and compute evidence digests
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO_ROOT: ${{ github.workspace }}
+          EVIDENCE_DIR: ${{ runner.temp }}/openqodex-eaa-evidence
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          repo = Path(os.environ["REPO_ROOT"])
+          evidence = Path(os.environ["EVIDENCE_DIR"])
+          base = os.environ["BASE_SHA"]
+          head = os.environ["HEAD_SHA"]
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], cwd=repo)
+
+          def blob(revision, path):
+              try:
+                  return git("rev-parse", "--verify", f"{revision}:{path}").decode().strip()
+              except subprocess.CalledProcessError:
+                  return None
+
+          changed = git("diff", "--no-renames", "--name-status", f"{base}...{head}").decode().splitlines()
+          scope = []
+          for row in changed:
+              status, path = row.split("\t", 1)
+              scope.append({
+                  "status": status,
+                  "path": path,
+                  "base_blob": blob(base, path),
+                  "head_blob": blob(head, path),
+              })
+          scope.sort(key=lambda item: (item["path"], item["status"]))
+          scope_bytes = json.dumps(scope, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+          diff_bytes = git("diff", "--binary", f"{base}...{head}")
+          tree_sha = git("rev-parse", f"{head}^{{tree}}").decode().strip()
+
+          scan_path = evidence / "scanner" / "scan.json"
+          report_path = evidence / "scanner" / "report.json"
+          status_path = evidence / "graph" / "graph-status.json"
+          capabilities_path = evidence / "graph" / "graph-capabilities.json"
+          scan = json.loads(scan_path.read_text(encoding="utf-8"))
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          graph_status = json.loads(status_path.read_text(encoding="utf-8"))
+          graph_capabilities = json.loads(capabilities_path.read_text(encoding="utf-8"))
+          graph_item = (graph_status.get("items") or [{}])[0]
+          capability_item = (graph_capabilities.get("items") or [{}])[0]
+          candidates = scan.get("candidates", [])
+
+          files = {}
+          for path in sorted(evidence.rglob("*")):
+              if path.is_file() and path.name != "evidence-manifest.json":
+                  files[str(path.relative_to(evidence))] = {
+                      "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                      "bytes": path.stat().st_size,
+                  }
+
+          npm_provenance = json.loads((evidence / "npm-provenance.json").read_text(encoding="utf-8"))
+          manifest = {
+              "schema_version": "1.0.0",
+              "evidence_type": "HSO_EXTERNAL_ENGINEERING_ASSURANCE",
+              "evaluation_id": "HSO-EAA-CANDIDATE-OPENQODEX-001",
+              "action_id": None,
+              "action_binding_status": "NOT_BOUND_TO_HSO_ACTION_LEDGER",
+              "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+              "base_sha": base,
+              "head_sha": head,
+              "tree_sha": tree_sha,
+              "diff_sha256": hashlib.sha256(diff_bytes).hexdigest(),
+              "scope_manifest": scope,
+              "scope_digest": hashlib.sha256(scope_bytes).hexdigest(),
+              "tool": {
+                  "name": "OpenQodex",
+                  "version": "0.31.1",
+                  "source_commit": "60e05b23d08b56926b1a5711b94f6bcc56840f75",
+                  "npm_provenance": npm_provenance,
+              },
+              "review": {
+                  "mode": "SCANNER_ONLY",
+                  "status": "OFF",
+                  "ai_review_invoked": False,
+                  "reviewer": None,
+              },
+              "scanner": {
+                  "status": "COMPLETED",
+                  "candidate_disposition": "UNADJUDICATED",
+                  "candidates_count": len(candidates),
+                  "runs": scan.get("scanners", []),
+                  "timings": report.get("timings", {}),
+                  "candidates": [
+                      {
+                          key: item.get(key) for key in (
+                              "id", "token", "source", "ruleId", "filePath",
+                              "lineStart", "lineEnd", "severity", "reviewSeverity",
+                              "message", "reference", "fixedIn", "alsoReportedBy"
+                          )
+                      } for item in candidates
+                  ],
+              },
+              "graph": {
+                  "status": graph_item.get("status"),
+                  "generation": graph_status.get("graph", {}).get("generation"),
+                  "tree_sha": graph_status.get("graph", {}).get("treeSha"),
+                  "files_parsed": graph_item.get("filesParsed"),
+                  "files_skipped": graph_item.get("filesSkipped"),
+                  "unread_languages": graph_item.get("unreadLanguages", []),
+                  "unknown": graph_status.get("unknown", {}),
+                  "list_incomplete": graph_status.get("listIncomplete"),
+                  "supported_languages": capability_item.get("languages", []),
+              },
+              "files": files,
+              "artifact": {
+                  "workflow_run_id": int(os.environ["RUN_ID"]),
+                  "run_attempt": int(os.environ["RUN_ATTEMPT"]),
+                  "artifact_name": f"openqodex-eaa-evidence-{head}",
+              },
+              "acceptance": {
+                  "status": "EVIDENCE_ONLY_UNADJUDICATED",
+                  "capability_promotion": "PROHIBITED",
+                  "runtime_state": "NOT_CONNECTED",
+                  "independent_cp07": "REQUIRED",
+                  "human_approval_authority": "GOV-01",
+              },
+          }
+          (evidence / "evidence-manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps({
+              "head_sha": head,
+              "scope_digest": manifest["scope_digest"],
+              "diff_sha256": manifest["diff_sha256"],
+              "tree_sha": tree_sha,
+              "candidate_count": len(candidates),
+              "candidates": manifest["scanner"]["candidates"],
+              "scanner_runs": manifest["scanner"]["runs"],
+              "graph": manifest["graph"],
+              "action_id": None,
+              "candidate_disposition": "UNADJUDICATED",
+          }, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Publish OpenQodex evidence summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/openqodex-eaa-evidence/evidence-manifest.json" ]; then
+            echo "## OpenQodex candidate evidence" >> "$GITHUB_STEP_SUMMARY"
+            echo >> "$GITHUB_STEP_SUMMARY"
+            echo "This run is scanner-only. Candidates are UNADJUDICATED; no AI review or HSO Action Ledger binding is implied." >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/openqodex-eaa-evidence/evidence-manifest.json" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "OpenQodex evidence manifest is missing. Evidence acceptance is BLOCKED." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Upload immutable OpenQodex evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: openqodex-eaa-evidence-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/openqodex-eaa-evidence/
+          if-no-files-found: error
+          retention-days: 30

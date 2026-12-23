@@ -278,7 +278,7 @@
         "Do not promote component lifecycle, acceptance or runtime status without exact-SHA evidence and independent HSO read-back."
       ],
       "last_verified": "2026-12-23T10:20:05Z",
-      "registration_state": "PROPOSED_IN_PARENT_CATALOG_DRAFT_PR"
+      "registration_state": "REGISTERED"
     }
   ]
 }

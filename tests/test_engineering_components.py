@@ -15,7 +15,8 @@ class EngineeringComponentRegistryTests(unittest.TestCase):
             cwd=ROOT, text=True, capture_output=True, check=False
         )
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
-        self.assertIn("PASS: 1 registered engineering components", result.stdout)
+        components = json.loads((ROOT / "catalog" / "engineering-components.json").read_text(encoding="utf-8"))
+        self.assertIn(f"PASS: {len(components['components'])} registered engineering components", result.stdout)
 
     def test_obsidian_bridge_is_not_misclassified_as_plugin(self):
         components = json.loads((ROOT / "catalog" / "engineering-components.json").read_text(encoding="utf-8"))
@@ -35,3 +36,21 @@ class EngineeringComponentRegistryTests(unittest.TestCase):
         self.assertEqual(len(item["acceptance"]), 10)
         self.assertTrue(all(case["status"] == "PARTIAL" for case in item["acceptance"]))
         self.assertTrue(all(run["exact_head_sha"] == item["source_head_sha"] and run["conclusion"] == "success" for run in item["ci_evidence"]))
+
+    def test_openqodex_remains_external_candidate_not_runtime_integrated(self):
+        components = json.loads((ROOT / "catalog" / "engineering-components.json").read_text(encoding="utf-8"))
+        repositories = json.loads((ROOT / "catalog" / "repositories.json").read_text(encoding="utf-8"))
+        plugins = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        item = next(c for c in components["components"] if c["component_id"] == "openqodex-external-engineering-assurance-engine")
+        source = next(r for r in repositories["repositories"] if r["repository_id"] == item["repository_id"])
+        self.assertEqual(item["component_class"], "EXTERNAL_ENGINEERING_ASSURANCE_ENGINE")
+        self.assertEqual(item["lifecycle_state"], "PROPOSED")
+        self.assertEqual(item["acceptance_state"], "PARTIAL")
+        self.assertEqual(item["runtime_state"], "NOT_CONNECTED")
+        self.assertEqual(item["registration_state"], "REGISTERED")
+        self.assertEqual(source["role"], "ecosystem_integration_component_source")
+        self.assertEqual(source["status"], "candidate_not_integrated")
+        self.assertNotIn("submodule_path", source)
+        self.assertNotIn(item["component_id"], {p["plugin_key"] for p in plugins["plugins"]})
+        self.assertFalse(any(case["status"] == "PASS" for case in item["acceptance"] if case["id"] in {"AC-06", "AC-07", "AC-08", "AC-09", "AC-10"}))
+
