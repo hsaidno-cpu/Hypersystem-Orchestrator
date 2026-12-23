@@ -1,0 +1,69 @@
+name: OpenQodex candidate pilot (non-gating)
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "catalog/**"
+      - "contracts/**"
+      - "docs/**"
+      - "architecture/**"
+      - ".github/workflows/openqodex-candidate-pilot.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-pilot:
+    name: Scanner-only and HSO Code Graph (candidate evaluation)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout exact pull request snapshot
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: OpenQodex scanner-only review of the candidate change
+        uses: openqodex/openqodex@60e05b23d08b56926b1a5711b94f6bcc56840f75
+        with:
+          version: "0.31.1"
+          review: "off"
+          upload-sarif: "false"
+          fail-on-tool-error: "true"
+          config-from: "base"
+
+      - name: Build fresh HSO Code Graph
+        run: npx --yes openqodex@0.31.1 graph build --full
+
+      - name: Record graph status and language capabilities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/openqodex-eaa
+          npx --yes openqodex@0.31.1 graph status --json | tee /tmp/openqodex-eaa/graph-status.json
+          npx --yes openqodex@0.31.1 graph capabilities --json | tee /tmp/openqodex-eaa/graph-capabilities.json
+          {
+            echo "## OpenQodex HSO candidate pilot"
+            echo
+            echo "- Mode: scanner-only; AI review was not invoked."
+            echo "- Package: openqodex@0.31.1"
+            echo "- Source pin: 60e05b23d08b56926b1a5711b94f6bcc56840f75"
+            echo "- This is non-gating candidate evidence, not component acceptance."
+            echo
+            echo "### Graph status"
+            echo '~~~json'
+            cat /tmp/openqodex-eaa/graph-status.json
+            echo '~~~'
+            echo
+            echo "### Graph capabilities"
+            echo '~~~json'
+            cat /tmp/openqodex-eaa/graph-capabilities.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
