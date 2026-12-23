@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_inventory_date": "2026-12-08",
+  "last_inventory_date": "2026-12-23",
   "repositories": [
     {
       "repository_id": "hypersystem-orchestrator",
@@ -242,6 +242,26 @@
         "README.md"
       ],
       "notes": "Third-party methodology source and candidate extension for the existing GrowthForge Business OS. Not a second top-level Business OS and not the canonical Git source for GrowthForge. GrowthForge source_state remains pending_repository. Upstream issues #1/#20 and open PRs #13/#16/#18 remain unresolved; fixes are not assumed to exist in pinned main."
+    },
+    {
+      "repository_id": "openqodex-openqodex",
+      "full_name": "openqodex/openqodex",
+      "url": "https://github.com/openqodex/openqodex",
+      "visibility": "public",
+      "default_branch": "main",
+      "role": "ecosystem_integration_component_source",
+      "status": "candidate_not_integrated",
+      "last_observed_commit": "60e05b23d08b56926b1a5711b94f6bcc56840f75",
+      "last_commit_signature_verified": true,
+      "release_version": "0.31.1",
+      "release_tag": "openqodex@0.31.1",
+      "release_tag_signature_status": "UNSIGNED",
+      "verified_artifact": "OpenQodex 0.31.1 release target commit inspected at exact SHA; commit signature valid; upstream CI run 51289330398 and Release run 51289330933 both succeeded on the same SHA. HSO scanner-only and Code Graph pilot run 51307006035 succeeded on the HSO candidate PR head. This is candidate evidence only, not integration acceptance.",
+      "source_classification": "EXTERNAL_ENGINEERING_ASSURANCE_CANDIDATE",
+      "license_status": "APACHE-2.0_ROOT_ONLY_RECURSIVE_REVIEW_PENDING",
+      "license_note": "Root repository states Apache-2.0. Recursive dependency, nested package, asset and path-level license closure is not complete. Upstream scanner docs identify Brakeman as non-open-source; exclude it from any all-FLOSS HSO profile until separately cleared.",
+      "candidate_reason": "External engineering assurance tool under bounded evaluation. No submodule, vendoring, runtime installation or production connection is authorized by this registry row.",
+      "notes": "Candidate role only. Not a plugin source and not a peer HACP orchestrator. The HSO parent engineering-component record owns the candidate lifecycle; HSAR identity/capability mapping and HSO CP-07 acceptance remain pending."
     }
   ],
   "search_scope": {
