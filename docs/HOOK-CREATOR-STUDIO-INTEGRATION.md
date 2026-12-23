@@ -87,7 +87,20 @@ Exact-ID Plugin Creator read-back on 2026-12-12 confirms eleven stored package f
 
 ## 6. HSO handoff contract
 
-`contracts/hso-hook-creator-handoff.schema.json` defines a design-only request/result envelope. Requests bind a request ID, plugin identity, package version, mode, content brief and optional proof assets. Results carry typed hook outputs, continuation, claim-check status and a clearly labelled heuristic score.
+`contracts/hso-hook-creator-handoff.schema.json` defines a design-only request/result envelope. Both sides bind the request ID, plugin identity and package version; the result must echo the requested mode.
+
+Supported modes are `all-21`, `targeted`, `hybrid`, `quick`, `optimize` and `experiment`. A `targeted` request must carry a non-empty `brief.requested_hook_types` list. An `optimize` request must carry `brief.existing_hook`.
+
+A result with `result_status: complete` follows mode-specific completion rules:
+
+- `all-21`: exactly 21 hooks, with exactly one result for each registered hook type.
+- `quick`: exactly three hook candidates.
+- `targeted`: at least one hook and an echoed, non-empty `requested_hook_types` list. The future consumer must compare the echoed list and returned hook-type set with the original request exactly; schema validation alone cannot compare values across two separate envelopes.
+- `optimize`: exactly one rewritten hook.
+- `hybrid`: at least one combined hook.
+- `experiment`: a required structured `experiment_plan` with a falsifiable hypothesis, two to five identified variants, one primary metric, guardrail metrics, controlled variables, exposure context and confounders. Exposure context carries platform, placement, audience segment, allocation method and measurement window. Variant IDs must be unique.
+
+`partial` and `needs_input` results may be incomplete and must not be represented as complete. These rules validate contract shape only; they do not establish experimental validity, statistical significance or observed performance.
 
 The schema is not a running adapter, MCP server, tool endpoint or action dispatcher. No remote API, credentials, invocation bridge or HSO host integration is included in this change.
 
