@@ -30,11 +30,6 @@ jobs:
         attempt: [1, 2, 3]
     env:
       ATTEMPT: ${{ matrix.attempt }}
-      REPORT_ROOT: ${{ runner.temp }}/openqodex-issue645/attempt-${{ matrix.attempt }}
-      FIXTURE_ROOT: ${{ runner.temp }}/openqodex-issue645/attempt-${{ matrix.attempt }}/fixture-repo
-      INSTRUCTIONS: ${{ runner.temp }}/openqodex-issue645/attempt-${{ matrix.attempt }}/review-instructions.md
-      CLAUDE_CONFIG_DIR: ${{ runner.temp }}/openqodex-issue645-private/attempt-${{ matrix.attempt }}/claude-config
-      OPENQODEX_HOME: ${{ runner.temp }}/openqodex-issue645-private/attempt-${{ matrix.attempt }}/openqodex-home
       OPENQODEX_TELEMETRY: "0"
       CI: "1"
 
@@ -58,6 +53,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          REPORT_ROOT="$RUNNER_TEMP/openqodex-issue645/attempt-$ATTEMPT"
+          FIXTURE_ROOT="$REPORT_ROOT/fixture-repo"
+          INSTRUCTIONS="$REPORT_ROOT/review-instructions.md"
+          CLAUDE_CONFIG_DIR="$RUNNER_TEMP/openqodex-issue645-private/attempt-$ATTEMPT/claude-config"
+          OPENQODEX_HOME="$RUNNER_TEMP/openqodex-issue645-private/attempt-$ATTEMPT/openqodex-home"
+          {
+            echo "REPORT_ROOT=$REPORT_ROOT"
+            echo "FIXTURE_ROOT=$FIXTURE_ROOT"
+            echo "INSTRUCTIONS=$INSTRUCTIONS"
+            echo "CLAUDE_CONFIG_DIR=$CLAUDE_CONFIG_DIR"
+            echo "OPENQODEX_HOME=$OPENQODEX_HOME"
+          } >> "$GITHUB_ENV"
           mkdir -p "$REPORT_ROOT" "$CLAUDE_CONFIG_DIR" "$OPENQODEX_HOME"
 
       - name: Install exact reviewer and tool versions
@@ -102,6 +109,7 @@ jobs:
         shell: bash
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_NONPROD }}
+          BASE_SHA: ${{ steps.fixture.outputs.base_sha }}
         run: |
           set -euo pipefail
           mkdir -p "$REPORT_ROOT/review"
@@ -109,7 +117,7 @@ jobs:
           (
             cd "$FIXTURE_ROOT"
             npx --yes openqodex@0.31.1 review \
-              --base "${{ steps.fixture.outputs.base_sha }}" \
+              --base "$BASE_SHA" \
               --reviewer claude \
               --reviewer-web off \
               --stages staged \
@@ -135,7 +143,6 @@ jobs:
         run: |
           set -euo pipefail
           python tools/openqodex_issue645_fixture.py validate \
-            --repo "$FIXTURE_ROOT" \
             --report-dir "$REPORT_ROOT" \
             --fixture-meta "$REPORT_ROOT/fixture-meta.json" \
             --attempt "$ATTEMPT" \
