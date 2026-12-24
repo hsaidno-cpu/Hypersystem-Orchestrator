@@ -10,6 +10,8 @@ on:
       - "docs/**"
       - "architecture/**"
       - "tools/openqodex_eaa*"
+      - "tools/openqodex_issue645_fixture.py"
+      - ".github/workflows/openqodex-issue645-gate2-live-regression.yml"
       - "tests/test_openqodex_eaa*"
       - ".github/workflows/openqodex-candidate-pilot.yml"
 
