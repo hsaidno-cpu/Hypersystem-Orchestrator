@@ -86,14 +86,8 @@ jobs:
           fi
           mkdir -p "$CLAUDE_CONFIG_DIR"
           claude auth status > "$RUNNER_TEMP/claude-auth-status.json"
-          python - <<'PY'
-          import json, pathlib, sys
-          status = json.loads(pathlib.Path("'"$RUNNER_TEMP"'/claude-auth-status.json").read_text())
-          if status.get("loggedIn") is not True:
-              print("Claude Code did not report an authenticated non-production reviewer.")
-              sys.exit(1)
-          print("Claude Code authentication preflight: PASS (credential value not displayed).")
-          PY
+          jq -e '.loggedIn == true' "$RUNNER_TEMP/claude-auth-status.json" >/dev/null
+          echo "Claude Code authentication preflight: PASS (credential value not displayed)."
 
       - name: Generate deterministic 144-file spool fixture
         id: fixture
@@ -111,6 +105,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_NONPROD }}
         run: |
           set -euo pipefail
+          mkdir -p "$REPORT_ROOT/review"
           set +e
           (
             cd "$FIXTURE_ROOT"
@@ -126,7 +121,7 @@ jobs:
           ) > "$REPORT_ROOT/review-stdout.log" 2> "$REPORT_ROOT/review-stderr.log"
           review_rc=$?
           set -e
-          printf '%s\n' "$review_rc" > "$REPORT_ROOT/review-exit-code"
+          printf '%s\n' "$review_rc" > "$REPORT_ROOT/review/review-exit-code"
           python - <<'PY'
           import os, pathlib
           secret = os.environ.get("ANTHROPIC_API_KEY", "")
