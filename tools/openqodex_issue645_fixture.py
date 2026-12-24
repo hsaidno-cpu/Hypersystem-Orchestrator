@@ -205,7 +205,14 @@ def validate(args: argparse.Namespace) -> int:
 
     missing = completion.get("missing", [])
     outside_reads = completion.get("outside_reads", [])
-    unfinished = report.get("unfinished_files", [])
+    unfinished = report.get("unfinished_files") or completion.get("unfinished_files", [])
+    config_root = str(Path(os.environ.get("CLAUDE_CONFIG_DIR", "")).resolve()).replace("\\\\", "/")
+    misclassified_spool_reads: list[str] = []
+    if config_root and config_root != "/":
+        for outside in outside_reads if isinstance(outside_reads, list) else []:
+            text = str(outside).replace("\\\\", "/")
+            if "/tool-results/" in text and config_root in text:
+                misclassified_spool_reads.append(text)
     completion_status = completion.get("status")
     review_exit_path = report_root / "review-exit-code"
     try:
@@ -246,10 +253,14 @@ def validate(args: argparse.Namespace) -> int:
         failures.append("completion.outside_reads is non-empty")
     if unfinished:
         failures.append("report.unfinished_files is non-empty")
+    if misclassified_spool_reads:
+        failures.append("a tool-results read under this attempt's isolated Claude config was classified as outside/other-session")
     if not successful_own_reads:
         failures.append("no successful same-session Read of a tool-results file was recorded")
 
-    if not own_reads:
+    if misclassified_spool_reads:
+        disposition = "FAIL"
+    elif not own_reads:
         disposition = "INCONCLUSIVE"
     elif failures:
         disposition = "FAIL"
@@ -301,6 +312,7 @@ def validate(args: argparse.Namespace) -> int:
             "unfinished_files": unfinished,
             "missing_ranges": missing,
             "outside_reads": outside_reads,
+            "misclassified_spool_reads": misclassified_spool_reads,
             "units_manifest_present": units_path is not None,
             "units_manifest": load_json(units_path),
             "submission_present": submission_path is not None,
@@ -337,6 +349,7 @@ def validate(args: argparse.Namespace) -> int:
         "successful_same_session_reads": len(successful_own_reads),
         "missing_ranges": len(missing) if isinstance(missing, list) else None,
         "outside_reads": len(outside_reads) if isinstance(outside_reads, list) else None,
+        "misclassified_spool_reads": len(misclassified_spool_reads),
         "manifest": str(manifest_path),
         "failure_reasons": failures,
     }, ensure_ascii=False))
