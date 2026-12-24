@@ -46,7 +46,7 @@ The value is not accepted as a workflow input, checked into Git, written into No
 
 Prepared in [HSO PR #124](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/pull/124):
 
-- `.github/workflows/openqodex-issue645-live-review.yml`
+- `.github/workflows/openqodex-issue645-gate2-live-regression.yml`
 - `tools/openqodex_issue645_fixture.py`
 - this protocol document.
 
