@@ -116,7 +116,7 @@ jobs:
               --stages staged \
               --no-graph \
               --timeout 1800 \
-              --report-dir "$REPORT_ROOT" \
+              --report-dir "$REPORT_ROOT/review" \
               --instructions "$INSTRUCTIONS"
           ) > "$REPORT_ROOT/review-stdout.log" 2> "$REPORT_ROOT/review-stderr.log"
           review_rc=$?
