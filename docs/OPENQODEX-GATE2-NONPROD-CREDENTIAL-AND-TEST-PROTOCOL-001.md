@@ -1,7 +1,7 @@
 # HSO-EAA-GATE2-NONPROD-CREDENTIAL-AND-TEST-PROTOCOL-001
 
 **Record ID:** HSO-EAA-GATE2-NONPROD-CREDENTIAL-AND-TEST-PROTOCOL-001  
-**Version:** 0.1.0-DRAFT  
+**Version:** 0.1.1-DRAFT  
 **Date:** 24 December 2026  
 **Evaluation:** HSO-EAA-CANDIDATE-OPENQODEX-001  
 **Gate:** 2 — issue #645 staged-review live regression  
@@ -40,7 +40,7 @@ The value is not accepted as a workflow input, checked into Git, written into No
 5. Where repository policy allows, configure the environment to require an authorized reviewer before a job can consume the secret.
 6. Do not create a repository-wide secret if the environment-scoped secret is available.
 
-**Provisioning status:** NOT_CONFIGURED_BY_THIS_AUTOMATION. The connected GitHub integration exposes repository content and Actions read/re-run operations but no GitHub Actions Secrets write operation. No Anthropic API credential was supplied to this execution context, and no credential was invented or substituted. The repository owner must create the value in Anthropic Console and add it directly to GitHub's environment secret store.
+**Provisioning status:** NOT_PROVISIONED_OR_VERIFIED_BY_THIS_AUTOMATION. The connected GitHub integration exposes repository content and Actions read/re-run operations but no GitHub Actions Secrets write operation. No Anthropic API credential was supplied to this execution context, and no credential was invented or substituted. The repository owner must create the value in Anthropic Console and add it directly to GitHub's environment secret store.
 
 ## 3. Workflow and repository changes
 
@@ -50,7 +50,7 @@ Prepared in [HSO PR #124](https://github.com/hsaidno-cpu/Hypersystem-Orchestrato
 - `tools/openqodex_issue645_fixture.py`
 - this protocol document.
 
-The workflow uses `workflow_dispatch` only. It is deliberately not triggered by `pull_request`, `pull_request_target`, `push`, or fork events. It uses read-only repository permissions, `persist-credentials: false`, a dedicated GitHub environment, an explicit non-production spend confirmation, and three matrix attempts with `max-parallel: 1`.
+The live-review workflow uses `workflow_dispatch` only. It is deliberately not triggered by `pull_request`, `pull_request_target`, `push`, or fork events. It uses read-only repository permissions, `persist-credentials: false`, a dedicated GitHub environment, an explicit non-production spend confirmation, and three matrix attempts with `max-parallel: 1`.
 
 A `workflow_dispatch` workflow must be present on the repository's default branch before GitHub will offer it for manual dispatch. PR #124 remains DRAFT / OPEN / UNMERGED. Therefore the workflow cannot run until the owner has reviewed and merged the PR. No merge was performed as part of this preparation.
 
@@ -111,7 +111,7 @@ A test that merely completes without a spool read does not reproduce issue #645 
 ## 8. Current status and safety limits
 
 - Workflow source prepared in PR #124; not yet merged.
-- Environment secret: not configured.
+- Environment secret: not provisioned or verified by this automation; the connected GitHub integration exposes no secret-write or secret-presence operation.
 - Live Claude Code invocation: not run.
 - Three staged-review attempts: pending.
 - Gate 2: **BLOCKED / OWNER_SECRET_AND_WORKFLOW_MERGE_REQUIRED**.
@@ -120,7 +120,23 @@ A test that merely completes without a spool read does not reproduce issue #645 
 The owner must provision the secret directly through GitHub's environment settings. Once the workflow is merged and the secret exists, the workflow itself performs the three attempts and uploads evidence without requiring the credential to pass through this conversation.
 
 
-The manual-review workflow path is `.github/workflows/openqodex-issue645-gate2-live-regression.yml`. Its push-triggered fixture-smoke job has no credential access; the actual live-review job remains workflow_dispatch-only.
+The manual-review workflow path is `.github/workflows/openqodex-issue645-gate2-live-regression.yml`. The 144-file fixture smoke test without credentials is executed by `.github/workflows/openqodex-candidate-pilot.yml`; the manual live-review workflow remains `workflow_dispatch` only.
 
 
-The 144-file fixture smoke test without credentials is executed by `.github/workflows/openqodex-candidate-pilot.yml`; the manual workflow remains `workflow_dispatch` only.
+## 9. Verified no-credential preflight evidence (24 December 2026)
+
+The ordinary candidate pilot now compiles and runs the fixture generator without any Claude credential, then resolves the exact Claude Code CLI package without authenticating or calling the model.
+
+Latest fully completed evidence at the time of this record:
+
+- PR #124 head: \`0291f9ad94eddee00eb8f513ee1a3dada42b5029\`.
+- Candidate pilot: [run 51498495427](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/51498495427), conclusion SUCCESS.
+- Fixture smoke: Python validator syntax PASS; exactly 144 changed files; 4,096 synthetic records; corpus 860,160 bytes; base/head Git objects verified.
+- Claude CLI package: \`@anthropic-ai/claude-code@2.1.355\` resolved by \`npx\`; executable version output was \`2.1.355 (Claude Code)\`; npm package integrity/tarball provenance was captured.
+- No API key was supplied to this smoke step; no authentication and no model call occurred.
+- OpenQodex candidate pilot also completed scanner-only review and Code Graph build with AI review OFF.
+- Evidence artifact: [17732717114](https://api.github.com/repos/hsaidno-cpu/Hypersystem-Orchestrator/actions/artifacts/17732717114), 10,648 bytes, digest \`sha256:aa73c3051d4224582bc8ec558a9711bdc7f8a05be365d94638e06ef389bce6dc\`.
+- Artifact integrity: 10/10 files matched the manifest's SHA-256 and byte lengths, zero mismatches.
+- Scanner findings: two low Bandit candidates B404/B603 in the fixed, shell-free Git subprocess calls; see [Harness Scanner Adjudication](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/0291f9ad94eddee00eb8f513ee1a3dada42b5029/docs/OPENQODEX-HARNESS-SCANNER-ADJUDICATION-001.md). Actionlint, Zizmor, Semgrep, Gitleaks, Ruff and OSV-Scanner each retained zero candidates.
+
+This proves the CLI package and fixture preflight work without a secret. It does **not** prove that the Claude API key exists, that \`claude auth status\` will pass, that any staged review has run, or that a spool read was triggered. The live three-attempt test remains unexecuted.
