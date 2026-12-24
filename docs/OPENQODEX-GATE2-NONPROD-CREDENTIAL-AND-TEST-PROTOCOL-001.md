@@ -121,3 +121,6 @@ The owner must provision the secret directly through GitHub's environment settin
 
 
 The manual-review workflow path is `.github/workflows/openqodex-issue645-gate2-live-regression.yml`. Its push-triggered fixture-smoke job has no credential access; the actual live-review job remains workflow_dispatch-only.
+
+
+The 144-file fixture smoke test without credentials is executed by `.github/workflows/openqodex-candidate-pilot.yml`; the manual workflow remains `workflow_dispatch` only.
