@@ -71,6 +71,12 @@ jobs:
               subprocess.check_call(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=repo)
           print("Fixture acceptance: 144 changed files, 4,096 synthetic spool records, exact base/head objects: PASS")
           PY
+          CLAUDE_BIN="$(npx --yes --package=@anthropic-ai/claude-code@2.1.355 -- sh -c 'command -v claude')"
+          test -x "$CLAUDE_BIN"
+          "$CLAUDE_BIN" --version | tee "$RUNNER_TEMP/openqodex-issue645-fixture-smoke/claude-version.txt"
+          grep -Fq "2.1.355" "$RUNNER_TEMP/openqodex-issue645-fixture-smoke/claude-version.txt"
+          npm view @anthropic-ai/claude-code@2.1.355 dist.integrity dist.tarball --json \
+            > "$RUNNER_TEMP/openqodex-issue645-fixture-smoke/claude-npm-provenance.json"
 
       - name: OpenQodex scanner-only action
         uses: openqodex/openqodex@60e05b23d08b56926b1a5711b94f6bcc56840f75
