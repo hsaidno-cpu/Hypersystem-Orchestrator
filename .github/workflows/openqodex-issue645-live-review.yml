@@ -116,12 +116,12 @@ jobs:
               --stages staged \
               --no-graph \
               --timeout 1800 \
-              --report-dir "$REPORT_ROOT/review" \
+              --report-dir "$REPORT_ROOT" \
               --instructions "$INSTRUCTIONS"
           ) > "$REPORT_ROOT/review-stdout.log" 2> "$REPORT_ROOT/review-stderr.log"
           review_rc=$?
           set -e
-          printf '%s\n' "$review_rc" > "$REPORT_ROOT/review/review-exit-code"
+          printf '%s\n' "$review_rc" > "$REPORT_ROOT/review-exit-code"
           python - <<'PY'
           import os, pathlib
           secret = os.environ.get("ANTHROPIC_API_KEY", "")
@@ -137,7 +137,7 @@ jobs:
           set -euo pipefail
           python tools/openqodex_issue645_fixture.py validate \
             --repo "$FIXTURE_ROOT" \
-            --report-dir "$REPORT_ROOT/review" \
+            --report-dir "$REPORT_ROOT" \
             --fixture-meta "$REPORT_ROOT/fixture-meta.json" \
             --attempt "$ATTEMPT" \
             --claude-version "2.1.355"
@@ -149,8 +149,8 @@ jobs:
           {
             echo "## OpenQodex issue 645 / attempt $ATTEMPT"
             echo
-            if [ -f "$REPORT_ROOT/review/eaa-test-manifest.json" ]; then
-              python - "$REPORT_ROOT/review/eaa-test-manifest.json" <<'PY'
+            if [ -f "$REPORT_ROOT/eaa-test-manifest.json" ]; then
+              python - "$REPORT_ROOT/eaa-test-manifest.json" <<'PY'
           import json, sys
           m = json.load(open(sys.argv[1]))
           print("- Disposition:", m.get("disposition"))
