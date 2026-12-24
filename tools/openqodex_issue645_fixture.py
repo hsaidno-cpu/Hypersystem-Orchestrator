@@ -273,6 +273,12 @@ def validate(args: argparse.Namespace) -> int:
             "openqodex_version": "0.31.1",
             "openqodex_source_commit": "60e05b23d08b56926b1a5711b94f6bcc56840f75",
             "claude_code_version": args.claude_version,
+            "openqodex_npm_provenance": load_json(report_root / "openqodex-npm-provenance.json"),
+            "claude_code_npm_provenance": load_json(report_root / "claude-npm-provenance.json"),
+            "openqodex_version_output": (report_root / "openqodex-version.txt").read_text(errors="replace").strip()
+                if (report_root / "openqodex-version.txt").is_file() else None,
+            "claude_version_output": (report_root / "claude-version.txt").read_text(errors="replace").strip()
+                if (report_root / "claude-version.txt").is_file() else None,
             "reviewer": reviewer,
         },
         "spool_probe": {
