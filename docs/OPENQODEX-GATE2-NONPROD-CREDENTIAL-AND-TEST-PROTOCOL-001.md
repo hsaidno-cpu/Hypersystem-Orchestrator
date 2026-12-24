@@ -65,7 +65,7 @@ Each attempt generates a fresh local Git repository in the ephemeral runner:
 - 143 ordinary, harmless changed modules;
 - an external reviewer-instructions file directing only the unit containing the trigger file to issue one large Grep against the unchanged corpus, then read the exact session-local `tool-results` path Claude Code reports.
 
-The corpus is deliberately large enough to provoke tool-output spooling. Whether Claude Code actually spools and reads it is not assumed. The validator requires evidence in `trace.json`; absence of the same-session spool read is INCONCLUSIVE, not a pass.
+The corpus is deliberately large enough to provoke tool-output spooling. Whether Claude Code actually spools and reads it is not assumed. The validator requires evidence in `trace.json`; absence of the same-session spool read is INCONCLUSIVE, not a pass. A same-attempt `tool-results` path under the isolated `CLAUDE_CONFIG_DIR` that appears in outside reads is explicitly classified as FAIL, not INCONCLUSIVE.
 
 The three attempts use separate fixture repositories, Claude configuration directories and OpenQodex home directories. The matrix runs sequentially so no attempt shares a Claude session or checkpoint with another.
 
@@ -118,3 +118,6 @@ A test that merely completes without a spool read does not reproduce issue #645 
 - No adapter integration, Action Ledger binding, independent CP-07 acceptance, lifecycle promotion, deployment authority, or `VERIFIED`/`HOST_VERIFIED` claim is implied.
 
 The owner must provision the secret directly through GitHub's environment settings. Once the workflow is merged and the secret exists, the workflow itself performs the three attempts and uploads evidence without requiring the credential to pass through this conversation.
+
+
+The manual-review workflow path is `.github/workflows/openqodex-issue645-gate2-live-regression.yml`. Its push-triggered fixture-smoke job has no credential access; the actual live-review job remains workflow_dispatch-only.
