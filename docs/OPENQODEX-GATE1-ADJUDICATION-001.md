@@ -124,3 +124,18 @@ Gate 2 may now be prepared, but remains a separate acceptance gate. No runtime c
 - [Exact replay workflow run](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/51488163872)
 - [Zizmor `unpinned-uses` and `artipacked` rules](https://docs.zizmor.sh/audits/)
 - [GitHub checkout v4 credential behavior and remediation](https://github.com/actions/checkout/blob/main/README.md?plain=1)
+
+
+## 7. Repeat exact-scope replay on latest PR #124 head (24 December 2026)
+
+The exact PR #121 comparison was run again after the replay workflow was corrected to keep the detached target worktree outside the evidence upload directory. The second run reproduces the same five candidate records:
+
+- Workflow: [51488993586](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/51488993586), job `159119826402`, conclusion SUCCESS.
+- Replay workflow head: `d8e71956039b6a957f50fa0a8c793266a6c93aa9`.
+- Exact target base/head/tree/diff/scope digests: identical to Section 1.
+- Artifact: [17729130469](https://api.github.com/repos/hsaidno-cpu/Hypersystem-Orchestrator/actions/artifacts/17729130469), name `openqodex-eaa-pr121-replay-c0c14cd0f5714fe4b207151a84d561c2d4ce515d`, 11,390 bytes, GitHub artifact digest `sha256:0eb77fcdd1203d54bd94cb42181e4272c29805b887f9ac59344c558240b8360a`.
+- Second run manifest confirms candidate count 5, scan exit code 0, five kept trail entries, no omitted trail entries.
+- All eight files were independently hashed and size-checked against this run's manifest: 8/8 PASS, zero mismatches.
+- Candidate identities, scanner rules, file locations and severities match the first clean replay. Unique underlying issue count remains three; c3/c4 remain corroborating duplicates, not false positives.
+
+The repeat reduces the risk that Gate 1's candidate list is an artifact of a one-off scan, but it is not a benchmark reproducibility claim and does not generalize beyond this exact diff.
