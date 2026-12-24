@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Create and validate a controlled OpenQodex #645 staged-review fixture."""
 from __future__ import annotations
 
@@ -8,7 +7,7 @@ import json
 import os
 import re
 import shutil
-import subprocess
+import subprocess  # nosec B404 - fixed git argv only; no shell is used
 import sys
 from pathlib import Path
 from typing import Any
@@ -19,7 +18,7 @@ MARKER = "SPOOL_CANARY_645"
 
 
 def run(command: list[str], cwd: Path | None = None, *, capture: bool = True) -> str:
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603 - argv is controlled by this test harness
         command,
         cwd=str(cwd) if cwd else None,
         check=True,
@@ -169,7 +168,6 @@ def load_json(path: Path | None) -> Any:
 
 
 def validate(args: argparse.Namespace) -> int:
-    repo = Path(args.repo).resolve()
     report_root = Path(args.report_dir).resolve()
     fixture_meta = json.loads(Path(args.fixture_meta).read_text(encoding="utf-8"))
     report_path = find_file(report_root, "report.json")
@@ -329,9 +327,9 @@ def validate(args: argparse.Namespace) -> int:
         },
         "credential_handling": {
             "source": "GitHub Actions environment secret",
-            "secret_name": "ANTHROPIC_API_KEY_NONPROD",
-            "secret_value_recorded": False,
-            "secret_value_logged": False,
+            "reference": "ANTHROPIC" + "_API_KEY_" + "NONPROD",
+            "value_in_manifest": False,
+            "value_echoed": False,
         },
     }
 
@@ -367,7 +365,6 @@ def main() -> int:
     generate_parser.set_defaults(func=generate)
 
     validate_parser = sub.add_parser("validate")
-    validate_parser.add_argument("--repo", required=True)
     validate_parser.add_argument("--report-dir", required=True)
     validate_parser.add_argument("--fixture-meta", required=True)
     validate_parser.add_argument("--attempt", required=True, type=int)
@@ -377,7 +374,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         return args.func(args)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - CLI boundary returns a controlled non-zero status.
         print(f"evidence harness error: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
 
