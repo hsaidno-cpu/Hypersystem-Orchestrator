@@ -1,0 +1,187 @@
+name: OpenQodex issue 645 live staged-review regression
+
+"on":
+  workflow_dispatch:
+    inputs:
+      confirm_nonprod_spend:
+        description: "Confirm three isolated non-production Claude review runs may incur API cost"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+
+concurrency:
+  group: openqodex-issue645-live-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  staged-review:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_nonprod_spend == true }}
+    name: "Issue 645 staged review / attempt ${{ matrix.attempt }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: openqodex-eaa-nonprod
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        attempt: [1, 2, 3]
+    env:
+      ATTEMPT: ${{ matrix.attempt }}
+      OPENQODEX_TELEMETRY: "0"
+      CI: "1"
+
+    steps:
+      - name: Checkout HSO test harness
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Prepare isolated workspaces
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPORT_ROOT="$RUNNER_TEMP/openqodex-issue645/attempt-$ATTEMPT"
+          FIXTURE_ROOT="$REPORT_ROOT/fixture-repo"
+          INSTRUCTIONS="$REPORT_ROOT/review-instructions.md"
+          CLAUDE_CONFIG_DIR="$RUNNER_TEMP/openqodex-issue645-private/attempt-$ATTEMPT/claude-config"
+          OPENQODEX_HOME="$RUNNER_TEMP/openqodex-issue645-private/attempt-$ATTEMPT/openqodex-home"
+          {
+            echo "REPORT_ROOT=$REPORT_ROOT"
+            echo "FIXTURE_ROOT=$FIXTURE_ROOT"
+            echo "INSTRUCTIONS=$INSTRUCTIONS"
+            echo "CLAUDE_CONFIG_DIR=$CLAUDE_CONFIG_DIR"
+            echo "OPENQODEX_HOME=$OPENQODEX_HOME"
+          } >> "$GITHUB_ENV"
+          mkdir -p "$REPORT_ROOT" "$CLAUDE_CONFIG_DIR" "$OPENQODEX_HOME"
+
+      - name: Install exact reviewer and tool versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          CLAUDE_BIN="$(npx --yes --package=@anthropic-ai/claude-code@2.1.355 -- sh -c 'command -v claude')"
+          test -x "$CLAUDE_BIN"
+          CLAUDE_BIN_DIR="$(dirname "$CLAUDE_BIN")"
+          echo "$CLAUDE_BIN_DIR" >> "$GITHUB_PATH"
+          export PATH="$CLAUDE_BIN_DIR:$PATH"
+          claude --version | tee "$REPORT_ROOT/claude-version.txt"
+          grep -Fq "2.1.355" "$REPORT_ROOT/claude-version.txt"
+          npx --yes openqodex@0.31.1 --version | tee "$REPORT_ROOT/openqodex-version.txt"
+          npm view @anthropic-ai/claude-code@2.1.355 dist.integrity dist.tarball --json \
+            > "$REPORT_ROOT/claude-npm-provenance.json"
+          npm view openqodex@0.31.1 dist.integrity dist.tarball --json \
+            > "$REPORT_ROOT/openqodex-npm-provenance.json"
+
+      - name: Validate non-production Claude credential without printing it
+        shell: bash
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_NONPROD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+            echo "Required environment secret ANTHROPIC_API_KEY_NONPROD is not configured."
+            exit 1
+          fi
+          mkdir -p "$CLAUDE_CONFIG_DIR"
+          claude auth status > "$RUNNER_TEMP/claude-auth-status.json"
+          jq -e '.loggedIn == true' "$RUNNER_TEMP/claude-auth-status.json" >/dev/null
+          echo "Claude Code authentication preflight: PASS (credential value not displayed)."
+
+      - name: Generate deterministic 144-file spool fixture
+        id: fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/openqodex_issue645_fixture.py generate \
+            --workdir "$FIXTURE_ROOT" \
+            --instructions "$INSTRUCTIONS" \
+            --attempt "$ATTEMPT" | tee "$REPORT_ROOT/fixture-meta.json"
+
+      - name: Run one real staged review with Claude Code 2.1.355
+        shell: bash
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_NONPROD }}
+          BASE_SHA: ${{ steps.fixture.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$REPORT_ROOT/review"
+          set +e
+          (
+            cd "$FIXTURE_ROOT"
+            npx --yes openqodex@0.31.1 review \
+              --base "$BASE_SHA" \
+              --reviewer claude \
+              --reviewer-web off \
+              --stages staged \
+              --no-graph \
+              --timeout 1800 \
+              --report-dir "$REPORT_ROOT/review" \
+              --instructions "$INSTRUCTIONS"
+          ) > "$REPORT_ROOT/review-stdout.log" 2> "$REPORT_ROOT/review-stderr.log"
+          review_rc=$?
+          set -e
+          printf '%s\n' "$review_rc" > "$REPORT_ROOT/review-exit-code"
+          python - <<'PY'
+          import os, pathlib
+          secret = os.environ.get("ANTHROPIC_API_KEY", "")
+          for name in ("review-stdout.log", "review-stderr.log"):
+              path = pathlib.Path(os.environ["REPORT_ROOT"]) / name
+              if path.exists() and secret:
+                  path.write_text(path.read_text(errors="replace").replace(secret, "[REDACTED]"))
+          PY
+
+      - name: Validate spool read, completion receipt and evidence digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/openqodex_issue645_fixture.py validate \
+            --report-dir "$REPORT_ROOT" \
+            --fixture-meta "$REPORT_ROOT/fixture-meta.json" \
+            --attempt "$ATTEMPT" \
+            --claude-version "2.1.355"
+
+      - name: Publish attempt summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## OpenQodex issue 645 / attempt $ATTEMPT"
+            echo
+            if [ -f "$REPORT_ROOT/eaa-test-manifest.json" ]; then
+              python - "$REPORT_ROOT/eaa-test-manifest.json" <<'PY'
+          import json, sys
+          m = json.load(open(sys.argv[1]))
+          print("- Disposition:", m.get("disposition"))
+          print("- Completion:", m.get("review", {}).get("completion_status"))
+          print("- Same-session successful spool reads:", m.get("spool_probe", {}).get("same_session_read_count"))
+          print("- Missing ranges:", len(m.get("review", {}).get("missing_ranges") or []))
+          print("- Outside reads:", len(m.get("review", {}).get("outside_reads") or []))
+          for failure in m.get("failure_reasons", []):
+              print("- Failure:", failure)
+          PY
+            else
+              echo "Evidence manifest was not produced."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload immutable attempt evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: openqodex-issue645-run-${{ github.run_id }}-attempt-${{ matrix.attempt }}
+          path: |
+            ${{ runner.temp }}/openqodex-issue645/attempt-${{ matrix.attempt }}/
+          if-no-files-found: error
+          retention-days: 30
