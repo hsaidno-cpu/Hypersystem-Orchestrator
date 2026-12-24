@@ -68,3 +68,30 @@ This record reviews only the new HSO issue 645 harness code. It does not change 
 - No Adapter, Action Ledger binding, CP-07 acceptance, `VERIFIED`, or `HOST_VERIFIED` promotion is implied.
 
 The two low-severity Bandit observations are retained as accepted contextual findings, not silently dropped.
+
+
+## 5. Re-scan on latest PR #124 head (24 December 2026)
+
+The harness and workflow were scanned again after the action SHA pins, the Claude Code 2.1.355 no-credential package smoke, and the final workflow separation changes.
+
+- PR #124 head: `0291f9ad94eddee00eb8f513ee1a3dada42b5029`.
+- Candidate pilot: [run 51498495427](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/51498495427), job `159151084372`, conclusion SUCCESS.
+- Evidence artifact: [17732717114](https://api.github.com/repos/hsaidno-cpu/Hypersystem-Orchestrator/actions/artifacts/17732717114), 10,648 bytes.
+- Artifact digest: `sha256:aa73c3051d4224582bc8ec558a9711bdc7f8a05be365d94638e06ef389bce6dc`.
+- Internal manifest file list: 10 evidence files; independently checked 10/10 SHA-256 and byte lengths, zero mismatches.
+- Scan JSON: two candidate records, `trailOmitted=0`; both are the same low-severity Bandit observations c1/c2 from Section 2.
+- Actionlint 1.7.7: `rawCount=0, keptCount=0`.
+- Zizmor 1.30.1: `rawCount=0, keptCount=0`.
+- Semgrep 1.94.0: `rawCount=0, keptCount=0`.
+- Gitleaks 8.21.2: `rawCount=0, keptCount=0`.
+- Ruff 0.17.3: `rawCount=0, keptCount=0`.
+- OSV-Scanner 2.6.0: `rawCount=0, keptCount=0`.
+- Bandit 1.9.4: `B404` and `B603`, both retained and adjudicated in Section 2.
+
+The latest scan therefore supports the same contextual verdict for both Bandit records. It also confirms the previous action-tag findings no longer appear after the pilot's checkout/setup-node actions were pinned to full commit SHAs. The scanner report verdict is `passed`, but the two low-level candidate records remain visible in the JSON and this adjudication; they are not suppressed.
+
+### No-credential CLI smoke test
+
+On the prior pilot head `eb8a339b383a84c1ced9b82b21bd5f2524ab7efd`, run [51498357749](https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/actions/runs/51498357749) also resolved the exact `@anthropic-ai/claude-code@2.1.355` package through `npx` and printed `2.1.355 (Claude Code)`. It did not authenticate, invoke Claude's model, or require an Anthropic API key. This verifies CLI/package resolution only; it is not a live AI review or issue #645 acceptance.
+
+The latest scanner re-scan does not change the substantive Gate 2 status: the live Claude reviewer test still requires owner-provisioned non-production credentials and an explicitly run three-attempt workflow.
