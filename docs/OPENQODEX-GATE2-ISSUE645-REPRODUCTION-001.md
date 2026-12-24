@@ -19,14 +19,16 @@ This record tests the target release 0.31.1, not 0.31.0.
 
 OpenQodex 0.31.1 is pinned to source commit `60e05b23d08b56926b1a5711b94f6bcc56840f75`.
 
-The pinned source already contains an explicit exception for the reviewer's own output:
+The 0.31.1 source contains an explicit exception for the reviewer's own output, but a direct tag-to-tag comparison shows that the relevant implementation is unchanged from 0.31.0. These Git blob SHAs are identical across both tags: `trace.ts` = `b270ee046d06b61a2c7d95f68b81d382d4539ab2`; `claude.ts` = `67b885a5ce8abbb01d261c416e2f82af37cbb163`; `completion.ts` = `3e6d5b800d4e209971339c6865b315d05403af4a`; `total-review.test.ts` = `8846609d8affd8c4667f40929582a83f878439d4`; `internal-reviewer-drivers.md` = `968e535168881744dcb193e9de88d06bac73a1cb`. Therefore 0.31.1 introduces no change in this specific path-classification/test mechanism relative to the reported 0.31.0 baseline. The same-session exception is a pre-existing intended behavior; it is not evidence that issue #645 was fixed.
+
+The implementation details at 0.31.1 are:
 
 - [`packages/review/src/agents/trace.ts`](https://github.com/openqodex/openqodex/blob/60e05b23d08b56926b1a5711b94f6bcc56840f75/packages/review/src/agents/trace.ts), blob `b270ee046d06b61a2c7d95f68b81d382d4539ab2`, defines `OwnFiles = { configDir, sessionId }` and recognizes only the same session's path under `projects/<encoded snapshot>/<sessionId>/tool-results`.
 - The same file's `savedOutput` and `classify` logic attach `own: true` only when the path matches the configured home, snapshot-derived project name, exact session ID, and `tool-results` path. Another session, another project, a look-alike path, or a linked path does not qualify.
 - [`packages/core/src/completion.ts`](https://github.com/openqodex/openqodex/blob/60e05b23d08b56926b1a5711b94f6bcc56840f75/packages/core/src/completion.ts) defines `outsideSnapshot(t)` as `t.inside !== true && t.own !== true`; a correctly identified same-session output read is therefore excluded from the outside-snapshot failure condition.
 - [`docs/internal-reviewer-drivers.md`](https://github.com/openqodex/openqodex/blob/60e05b23d08b56926b1a5711b94f6bcc56840f75/docs/internal-reviewer-drivers.md) describes this same-session allowance and keeps all other configuration-folder reads outside the boundary.
 
-**Static source conclusion:** the intended 0.31.1 path exists. This is evidence of an implementation-level fix candidate, not proof that Claude Code 2.1.355's actual stream and path layout are recognized at runtime.
+**Static source conclusion:** the intended same-session path exception exists, but the affected files are byte-for-byte the same between 0.31.0 and 0.31.1. The issue may involve an interaction with Claude Code 2.1.355's actual stream/path behavior that the existing test fixture does not cover. No fix delta can be attributed to 0.31.1 from these files. This is not a verified fix.
 
 ## 3. Existing upstream test coverage and its limit
 
