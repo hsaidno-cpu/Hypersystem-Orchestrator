@@ -71,7 +71,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm install --global --no-audit --no-fund @anthropic-ai/claude-code@2.1.355
+          CLAUDE_BIN="$(npx --yes --package=@anthropic-ai/claude-code@2.1.355 -- sh -c 'command -v claude')"
+          test -x "$CLAUDE_BIN"
+          CLAUDE_BIN_DIR="$(dirname "$CLAUDE_BIN")"
+          echo "$CLAUDE_BIN_DIR" >> "$GITHUB_PATH"
+          export PATH="$CLAUDE_BIN_DIR:$PATH"
           claude --version | tee "$REPORT_ROOT/claude-version.txt"
           grep -Fq "2.1.355" "$REPORT_ROOT/claude-version.txt"
           npx --yes openqodex@0.31.1 --version | tee "$REPORT_ROOT/openqodex-version.txt"
