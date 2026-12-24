@@ -246,6 +246,95 @@ jobs:
           }, ensure_ascii=False, indent=2))
           PY
 
+      - name: Replay original PR #121 scanner scope with evidence capture
+        working-directory: ${{ runner.temp }}/openqodex-npm-root
+        env:
+          TARGET_BASE_SHA: bfcc6a29187246c9c6a191bed9f983533f202c81
+          TARGET_HEAD_SHA: c0c14cd0f5714fe4b207151a84d561c2d4ce515d
+          EVIDENCE_DIR: ${{ runner.temp }}/openqodex-eaa-pr121-replay
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/openqodex-npm-root/user.npmrc
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+          OPENQODEX_TELEMETRY: "0"
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_DIR/scanner"
+          git -C "$GITHUB_WORKSPACE" cat-file -e "${TARGET_BASE_SHA}^{commit}"
+          git -C "$GITHUB_WORKSPACE" cat-file -e "${TARGET_HEAD_SHA}^{commit}"
+          git -C "$GITHUB_WORKSPACE" worktree add --detach "$EVIDENCE_DIR/target" "$TARGET_HEAD_SHA"
+          test "$(git -C "$EVIDENCE_DIR/target" rev-parse HEAD)" = "$TARGET_HEAD_SHA"
+          set +e
+          npx --yes --registry=https://registry.npmjs.org/ openqodex@0.31.1 scan \
+            --cwd "$EVIDENCE_DIR/target" \
+            --base "$TARGET_BASE_SHA" \
+            --report-dir "$EVIDENCE_DIR/scanner" \
+            --format json \
+            > "$EVIDENCE_DIR/scanner/scan.stdout.log" \
+            2> "$EVIDENCE_DIR/scanner/scan.stderr.log"
+          scan_rc=$?
+          set -e
+          printf '%s\n' "$scan_rc" > "$EVIDENCE_DIR/scanner/scan.exit-code"
+          npm view openqodex@0.31.1 dist.integrity dist.tarball --json > "$EVIDENCE_DIR/npm-provenance.json"
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          evidence = pathlib.Path(os.environ["EVIDENCE_DIR"])
+          base, head = os.environ["TARGET_BASE_SHA"], os.environ["TARGET_HEAD_SHA"]
+          repo = evidence / "target"
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(repo), *args])
+          scope = []
+          for line in git("diff", "--name-status", "--no-renames", f"{base}...{head}").decode().splitlines():
+              status, path = line.split("\t", 1)
+              def blob(rev):
+                  try: return git("rev-parse", "--verify", f"{rev}:{path}").decode().strip()
+                  except subprocess.CalledProcessError: return None
+              scope.append({"status": status, "path": path, "base_blob": blob(base), "head_blob": blob(head)})
+          scope.sort(key=lambda x: (x["path"], x["status"]))
+          scope_bytes = json.dumps(scope, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+          diff_bytes = git("diff", "--binary", "--no-ext-diff", "--no-renames", f"{base}...{head}")
+          scan_path = evidence / "scanner" / "scan.json"
+          report_path = evidence / "scanner" / "report.json"
+          scan = json.loads(scan_path.read_text()) if scan_path.exists() else {}
+          report = json.loads(report_path.read_text()) if report_path.exists() else {}
+          candidates = scan.get("candidates", [])
+          files = {}
+          for path in sorted(evidence.rglob("*")):
+              if path.is_file() and path.name != "evidence-manifest.json":
+                  data = path.read_bytes()
+                  files[str(path.relative_to(evidence))] = {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+          manifest = {
+              "schema_version": "1.0.0", "evaluation_id": "HSO-EAA-CANDIDATE-OPENQODEX-001",
+              "replay_of": "HSO-PR-121-original-candidate-pilot", "target_repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+              "base_sha": base, "head_sha": head, "tree_sha": git("rev-parse", f"{head}^{{tree}}").decode().strip(),
+              "diff_sha256": hashlib.sha256(diff_bytes).hexdigest(),
+              "scope_manifest": scope, "scope_digest": hashlib.sha256(scope_bytes).hexdigest(),
+              "tool": {"name": "OpenQodex", "version": "0.31.1", "source_commit": "60e05b23d08b56926b1a5711b94f6bcc56840f75",
+                       "npm_provenance": json.loads((evidence / "npm-provenance.json").read_text())},
+              "scan_exit_code": int((evidence / "scanner" / "scan.exit-code").read_text().strip()),
+              "scanner": {"mode": "SCANNER_ONLY", "ai_review_invoked": False, "candidate_disposition": "UNADJUDICATED",
+                          "candidate_count": len(candidates), "candidates": candidates, "trail": scan.get("trail", []),
+                          "trail_omitted": scan.get("trailOmitted", 0), "runs": scan.get("scanners", []),
+                          "report_verdict": report.get("verdict"), "timings": report.get("timings", {})},
+              "action_id": None, "action_binding_status": "NOT_BOUND_TO_HSO_ACTION_LEDGER",
+              "acceptance": "EVIDENCE_ONLY_UNADJUDICATED", "capability_promotion": "PROHIBITED",
+              "runtime_state": "NOT_CONNECTED", "independent_cp07": "REQUIRED", "human_approval_authority": "GOV-01",
+              "files": files
+          }
+          (evidence / "evidence-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+          print(json.dumps({"base_sha": base, "head_sha": head, "candidate_count": len(candidates),
+                            "candidates": candidates, "scan_exit_code": manifest["scan_exit_code"],
+                            "scope_digest": manifest["scope_digest"], "diff_sha256": manifest["diff_sha256"]}, indent=2))
+          PY
+          if [ "$scan_rc" -gt 1 ]; then echo "OpenQodex replay scan tool failure: exit $scan_rc"; exit "$scan_rc"; fi
+
+      - name: Upload original PR #121 replay evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: openqodex-eaa-pr121-replay-c0c14cd0f5714fe4b207151a84d561c2d4ce515d
+          path: ${{ runner.temp }}/openqodex-eaa-pr121-replay/
+          if-no-files-found: error
+          retention-days: 30
       - name: Publish OpenQodex evidence summary
         if: always()
         shell: bash
