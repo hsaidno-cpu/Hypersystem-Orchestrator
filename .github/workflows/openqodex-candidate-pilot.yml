@@ -33,6 +33,43 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Set up Python 3.12 for fixture smoke test
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Validate issue 645 fixture generator without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          source = Path("tools/openqodex_issue645_fixture.py").read_text(encoding="utf-8")
+          compile(source, "tools/openqodex_issue645_fixture.py", "exec")
+          print("Fixture validator syntax: PASS")
+          PY
+          mkdir -p "$RUNNER_TEMP/openqodex-issue645-fixture-smoke"
+          python tools/openqodex_issue645_fixture.py generate \
+            --workdir "$RUNNER_TEMP/openqodex-issue645-fixture-smoke/repo" \
+            --instructions "$RUNNER_TEMP/openqodex-issue645-fixture-smoke/instructions.md" \
+            --attempt 1 | tee "$RUNNER_TEMP/openqodex-issue645-fixture-smoke/fixture-meta.json"
+          python - "$RUNNER_TEMP/openqodex-issue645-fixture-smoke/fixture-meta.json" "$RUNNER_TEMP/openqodex-issue645-fixture-smoke/repo" <<'PY'
+          import json, pathlib, subprocess, sys
+          meta = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          repo = pathlib.Path(sys.argv[2])
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", f"{meta['base_sha']}..{meta['head_sha']}"],
+              cwd=repo, text=True
+          ).splitlines()
+          assert meta["changed_file_count"] == 144, meta
+          assert len(changed) == 144, len(changed)
+          assert meta["spool_corpus_records"] == 4096, meta
+          assert meta["spool_corpus_bytes"] >= 150000, meta["spool_corpus_bytes"]
+          for sha in (meta["base_sha"], meta["head_sha"]):
+              subprocess.check_call(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=repo)
+          print("Fixture acceptance: 144 changed files, 4,096 synthetic spool records, exact base/head objects: PASS")
+          PY
+
       - name: OpenQodex scanner-only action
         uses: openqodex/openqodex@60e05b23d08b56926b1a5711b94f6bcc56840f75
         with:
