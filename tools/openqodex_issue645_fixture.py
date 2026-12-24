@@ -201,7 +201,7 @@ def validate(args: argparse.Namespace) -> int:
                     if match:
                         entry["session_id"] = match.group(1)
                         entry["tool_result_file"] = match.group(2)
-                    successful_own_reads.append(entry)
+                        successful_own_reads.append(entry)
 
     missing = completion.get("missing", [])
     outside_reads = completion.get("outside_reads", [])
@@ -228,8 +228,18 @@ def validate(args: argparse.Namespace) -> int:
         failures.append("trace.json missing")
     if units_path is None:
         failures.append("units.json missing; staged review not evidenced")
-    if completion_status != "complete":
-        failures.append(f"review completion status is {completion_status!r}, expected 'complete'")
+    if submission_path is None:
+        failures.append("submission.json missing")
+    if usage_path is None:
+        failures.append("usage.json missing")
+    if reviewer_path is None:
+        failures.append("reviewer.json missing")
+    if review_exit_code is None:
+        failures.append("review exit-code receipt missing")
+    if completion_status not in ("complete", "complete_blocking"):
+        failures.append(
+            f"review completion status is {completion_status!r}, expected complete or complete_blocking"
+        )
     if missing:
         failures.append("completion.missing is non-empty")
     if outside_reads:
@@ -286,6 +296,7 @@ def validate(args: argparse.Namespace) -> int:
             "missing_ranges": missing,
             "outside_reads": outside_reads,
             "units_manifest_present": units_path is not None,
+            "units_manifest": load_json(units_path),
             "submission_present": submission_path is not None,
             "usage_present": usage_path is not None,
             "reviewer_receipt_present": reviewer_path is not None,
