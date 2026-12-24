@@ -1,6 +1,6 @@
 name: OpenQodex issue 645 live staged-review regression
 
-on:
+"on":
   workflow_dispatch:
     inputs:
       confirm_nonprod_spend:
