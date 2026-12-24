@@ -7,7 +7,7 @@ import json
 import os
 import re
 import shutil
-import subprocess  # nosec B404 - fixed git argv only; no shell is used
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -18,7 +18,7 @@ MARKER = "SPOOL_CANARY_645"
 
 
 def run(command: list[str], cwd: Path | None = None, *, capture: bool = True) -> str:
-    result = subprocess.run(  # nosec B603 - argv is controlled by this test harness
+    result = subprocess.run(
         command,
         cwd=str(cwd) if cwd else None,
         check=True,
@@ -374,7 +374,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         return args.func(args)
-    except Exception as exc:  # noqa: BLE001 - CLI boundary returns a controlled non-zero status.
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError, shutil.Error) as exc:
         print(f"evidence harness error: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
 
