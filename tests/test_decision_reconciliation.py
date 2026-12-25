@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.reconcile_decision_registry import ReconciliationError, reconcile
+from tools.reconcile_decision_registry import ReconciliationError, parse_decision_log, reconcile
 
 
 class DecisionReconciliationTests(unittest.TestCase):
@@ -134,6 +134,40 @@ class DecisionReconciliationTests(unittest.TestCase):
             registry_path.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaises(ReconciliationError):
                 reconcile(hsmart, registry_path, hso)
+
+
+    def test_historical_adr_transcriptions_do_not_duplicate_canonical_index(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "DECISION-LOG.md"
+            path.write_text(
+                "| ADR | Decision | Status |\\n"
+                "|---|---|---|\\n"
+                "| ADR-011 | MVP application stack | Accepted by GOV-01 |\\n"
+                "| ADR-012 | HSCORP | Proposed |\\n"
+                "\\n"
+                "### Historical transcriptions\\n"
+                "| Record class | ADR reference | Decision | Historical status |\\n"
+                "|---|---|---|---|\\n"
+                "| Historical transcription | ADR-011 | MVP application stack | Recommended baseline; formal acceptance pending |\\n"
+                "| Historical transcription | ADR-011 | MVP application stack | Accepted by GOV-01 |\\n",
+                encoding="utf-8",
+            )
+            records = parse_decision_log(path)
+            self.assertEqual(set(records), {"ADR-011", "ADR-012"})
+            self.assertEqual(records["ADR-011"]["status_text"], "Accepted by GOV-01")
+
+    def test_duplicate_inside_canonical_adr_index_still_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "DECISION-LOG.md"
+            path.write_text(
+                "| ADR | Decision | Status |\\n"
+                "|---|---|---|\\n"
+                "| ADR-011 | MVP application stack | Accepted |\\n"
+                "| ADR-011 | Duplicate canonical row | Accepted |\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ReconciliationError, "Duplicate canonical ADR-011"):
+                parse_decision_log(path)
 
 
 if __name__ == "__main__":
