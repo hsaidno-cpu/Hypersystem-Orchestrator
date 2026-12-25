@@ -46,17 +46,29 @@ def git_blob_sha(data: bytes) -> str:
 
 
 def parse_decision_log(path: Path) -> dict[str, dict[str, str]]:
+    """Parse only the canonical ADR index table; retain but ignore historical transcriptions."""
     if not path.is_file():
         raise ReconciliationError(f"Missing HSMART decision index: {path}")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    header = "| ADR | Decision | Status |"
+    try:
+        header_index = next(index for index, line in enumerate(lines) if line.strip() == header)
+    except StopIteration as exc:
+        raise ReconciliationError("Canonical ADR index table header is missing") from exc
+
     records: dict[str, dict[str, str]] = {}
-    for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+    for line_no, line in enumerate(lines[header_index + 1:], start=header_index + 2):
+        if not line.strip():
+            break
+        if not line.lstrip().startswith("|"):
+            break
         match = ADR_ROW.match(line)
         if not match:
             continue
         adr_id, title, status = (part.strip() for part in match.groups())
         if adr_id in records:
             raise ReconciliationError(
-                f"Duplicate {adr_id} in DECISION-LOG.md at line {line_no}"
+                f"Duplicate canonical {adr_id} in DECISION-LOG.md at line {line_no}"
             )
         records[adr_id] = {
             "title": title,
@@ -64,7 +76,7 @@ def parse_decision_log(path: Path) -> dict[str, dict[str, str]]:
             "line": str(line_no),
         }
     if not records:
-        raise ReconciliationError("No ADR rows discovered in HSMART DECISION-LOG.md")
+        raise ReconciliationError("No ADR rows discovered in canonical HSMART DECISION-LOG.md")
     return records
 
 
