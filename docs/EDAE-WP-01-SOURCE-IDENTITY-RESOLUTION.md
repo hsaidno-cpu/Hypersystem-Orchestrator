@@ -6,21 +6,22 @@
 
 ## 1. Objective
 
-Resolve an authorized repository identity and branch head into an immutable, digest-bound receipt. A source may be described as current only when repository identity, branch authorization, exact commit SHA, and history evidence are all established.
+Resolve an authorized repository identity and branch head into an immutable, digest-bound receipt. A source may be described as current only when provider response authenticity, immutable repository identity, owner identity, branch authorization, exact commit SHA, and history evidence are established.
 
 ## 2. Identity model
 
-- `repository_id` is the immutable provider-issued repository identity and primary key.
-- `owner_id` is a provider identity, not an owner-name string.
-- `repository_full_name` is mutable descriptive metadata.
-- Repository transfer or owner identity change forces `IDENTITY_REVALIDATION_REQUIRED`.
-- A repository name match alone never proves identity.
+- `repository_id` is the registered immutable provider repository identity and primary key.
+- `resolved_repository_id` is the repository ID observed in the authenticated provider response. It must exactly match `repository_id`; mismatch fails closed as `IDENTITY_MISMATCH`.
+- `owner_id` is the registered provider owner identity; `resolved_owner_id` is the owner identity observed in the provider response.
+- An owner ID change or explicit transfer signal forces `IDENTITY_REVALIDATION_REQUIRED`. It must not be silently accepted as the same source.
+- `repository_full_name` is mutable descriptive metadata. A name match alone never proves identity.
+- `identity_verified` means the provider response itself was authenticated/validated by the adapter; it does not replace the explicit ID comparisons.
 
 ## 3. Authorization and resolution
 
 1. Caller supplies an authorization-context reference. It is a reference only; no token, credential, cookie, or secret is accepted or emitted.
-2. Caller proves that the resolved branch is exactly the authorized branch.
-3. Resolver verifies provider repository identity and owner identity.
+2. Caller supplies the authenticated provider's resolved repository ID and owner ID. Resolver compares them with the registered immutable identities.
+3. Caller proves that the resolved branch is exactly the authorized branch.
 4. Resolver validates the exact 40-character lowercase commit SHA.
 5. Caller supplies ancestry evidence from an authoritative Git/provider operation.
 6. Resolver emits a canonical receipt and SHA-256 evidence digest.
@@ -41,8 +42,9 @@ This library performs no network access. It consumes evidence supplied by a trus
 
 ## 5. Fail-closed conditions
 
-- Repository identity mismatch → `UNREADABLE / IDENTITY_MISMATCH`.
-- Owner transfer → `IDENTITY_REVALIDATION_REQUIRED`.
+- Resolved repository ID differs from registered repository ID → `UNREADABLE / IDENTITY_MISMATCH`.
+- Missing resolved repository/owner identity or unauthenticated provider response → `UNREADABLE`.
+- Resolved owner ID differs from registered owner ID, or transfer is reported → `IDENTITY_REVALIDATION_REQUIRED`.
 - Missing/invalid authorization context, denied authorization, or unauthorized branch → `AUTH_BLOCKED`.
 - Unavailable branch → `BRANCH_UNAVAILABLE`.
 - Missing/invalid HEAD or accepted SHA → `RESOLUTION_DEFERRED`.
@@ -53,7 +55,7 @@ A previous-observation watermark is only a local input to this pure resolver. Du
 
 ## 6. Receipt
 
-The receipt binds provider and repository identity, authorized/resolved branch, resolved HEAD, accepted source SHA, authorization-context reference, source event ID, observation and recording times, identity/authorization outcomes, ancestry relation, resolution outcome, reason code, resolver version, and an evidence digest.
+The receipt binds provider and registered/resolved repository and owner identities, authorized/resolved branch, resolved HEAD, accepted source SHA, authorization-context reference, source event ID, observation and recording times, identity/authorization outcomes, ancestry relation, resolution outcome, reason code, resolver version, and an evidence digest.
 
 The digest is SHA-256 over canonical JSON (UTF-8, sorted keys, compact separators) of all receipt fields except `evidence_digest`. The receipt is deterministic for identical inputs. Timestamps are supplied by the caller; the library does not read the clock.
 
@@ -70,7 +72,7 @@ Operational integration remains blocked until canonical HACP event/Action Ledger
 
 ## 8. Test strategy
 
-The standard-library `unittest` suite uses deterministic fixtures and tests unchanged and fast-forward sources, identity mismatch, unauthorized source/branch, owner transfer, unavailable branch, missing SHA, non-fast-forward, divergence, unverifiable history, provider-audited ref rewrite, duplicate event, and out-of-order event. Tests make no network or repository writes.
+The standard-library `unittest` suite uses deterministic fixtures and tests unchanged and fast-forward sources, repository ID mismatch, owner ID change, unauthenticated identity, unauthorized source/branch, owner transfer, unavailable branch, missing SHA, non-fast-forward, divergence, unverifiable history, provider-audited ref rewrite, duplicate event, and out-of-order event. Tests make no network or repository writes.
 
 ## 9. Execution contract
 

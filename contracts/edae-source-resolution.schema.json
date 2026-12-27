@@ -6,33 +6,21 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "receipt_version",
-    "resolver_version",
-    "provider",
-    "repository_id",
-    "owner_id",
-    "repository_full_name",
-    "authorized_branch",
-    "resolved_branch",
-    "resolved_head_sha",
-    "accepted_source_sha",
-    "authorization_context_ref",
-    "source_event_id",
-    "observed_at",
-    "recorded_at",
-    "identity_verified",
-    "authorization_valid",
-    "resolution_outcome",
-    "assessment_status",
-    "reason_code",
-    "evidence_digest"
+    "receipt_version", "resolver_version", "provider", "repository_id",
+    "resolved_repository_id", "owner_id", "resolved_owner_id", "repository_full_name",
+    "authorized_branch", "resolved_branch", "resolved_head_sha", "accepted_source_sha",
+    "authorization_context_ref", "source_event_id", "observed_at", "recorded_at",
+    "identity_verified", "authorization_valid", "resolution_outcome",
+    "assessment_status", "reason_code", "evidence_digest"
   ],
   "properties": {
     "receipt_version": { "const": "1.0" },
     "resolver_version": { "type": "string", "minLength": 1 },
     "provider": { "type": "string", "minLength": 1 },
     "repository_id": { "type": "string", "minLength": 1 },
+    "resolved_repository_id": { "type": ["string", "null"] },
     "owner_id": { "type": "string", "minLength": 1 },
+    "resolved_owner_id": { "type": ["string", "null"] },
     "repository_full_name": { "type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$" },
     "authorized_branch": { "type": "string", "minLength": 1 },
     "resolved_branch": { "type": ["string", "null"] },
@@ -52,27 +40,13 @@
     },
     "provider_ref_rewrite_event_ref": { "type": ["string", "null"] },
     "resolution_outcome": {
-      "enum": [
-        "UNCHANGED",
-        "FAST_FORWARD",
-        "NON_FAST_FORWARD",
-        "HISTORY_DIVERGENCE",
-        "REF_REWRITE_SUSPECTED",
-        "HISTORY_UNVERIFIABLE",
-        "BLOCKED"
-      ]
+      "enum": ["UNCHANGED", "FAST_FORWARD", "NON_FAST_FORWARD", "HISTORY_DIVERGENCE",
+        "REF_REWRITE_SUSPECTED", "HISTORY_UNVERIFIABLE", "BLOCKED"]
     },
     "assessment_status": {
-      "enum": [
-        "SOURCE_CURRENT",
-        "SOURCE_CHANGED",
-        "BRANCH_UNAVAILABLE",
-        "IDENTITY_REVALIDATION_REQUIRED",
-        "UNREADABLE",
-        "AUTH_BLOCKED",
-        "RESOLUTION_DEFERRED",
-        "HISTORY_DIVERGENCE"
-      ]
+      "enum": ["SOURCE_CURRENT", "SOURCE_CHANGED", "BRANCH_UNAVAILABLE",
+        "IDENTITY_REVALIDATION_REQUIRED", "UNREADABLE", "AUTH_BLOCKED",
+        "RESOLUTION_DEFERRED", "HISTORY_DIVERGENCE"]
     },
     "reason_code": { "type": "string", "minLength": 1 },
     "evidence_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }

@@ -1,7 +1,7 @@
 """Deterministic, read-only EDAE WP-01 source resolution.
 
-This module consumes caller-supplied provider evidence. It performs no I/O,
-network access, credential handling, persistence, or orchestration.
+Consumes caller-supplied provider evidence. Performs no I/O, network access,
+credential handling, persistence, or orchestration.
 """
 from __future__ import annotations
 
@@ -23,7 +23,9 @@ _ALLOWED_ANCESTRY = {
 class ResolutionRequest:
     provider: str
     repository_id: str
+    resolved_repository_id: str | None
     owner_id: str
+    resolved_owner_id: str | None
     repository_full_name: str
     authorized_branch: str
     resolved_branch: str | None
@@ -68,7 +70,9 @@ def _base_receipt(request: ResolutionRequest) -> dict[str, Any]:
         "resolver_version": request.resolver_version,
         "provider": request.provider,
         "repository_id": request.repository_id,
+        "resolved_repository_id": request.resolved_repository_id,
         "owner_id": request.owner_id,
+        "resolved_owner_id": request.resolved_owner_id,
         "repository_full_name": request.repository_full_name,
         "authorized_branch": request.authorized_branch,
         "resolved_branch": request.resolved_branch,
@@ -93,16 +97,13 @@ def resolve_source(request: ResolutionRequest) -> dict[str, Any]:
         raise ValueError("provider, repository_id, and owner_id are required")
     if not request.repository_full_name or "/" not in request.repository_full_name:
         raise ValueError("repository_full_name must be owner/repository")
-    if not request.authorized_branch:
-        raise ValueError("authorized_branch is required")
-    if not request.source_event_id:
-        raise ValueError("source_event_id is required")
+    if not request.authorized_branch or not request.source_event_id:
+        raise ValueError("authorized_branch and source_event_id are required")
     if not request.resolver_version:
         raise ValueError("resolver_version is required")
 
     observed = _parse_timestamp(request.observed_at, "observed_at")
     _parse_timestamp(request.recorded_at, "recorded_at")
-
     receipt = _base_receipt(request)
 
     def finish(status: str, outcome: str, reason: str) -> dict[str, Any]:
@@ -115,14 +116,20 @@ def resolve_source(request: ResolutionRequest) -> dict[str, Any]:
         result["evidence_digest"] = _canonical_digest(result)
         return result
 
-    if request.owner_transfer_detected:
+    if not request.resolved_repository_id:
+        return finish("UNREADABLE", "BLOCKED", "RESOLVED_REPOSITORY_ID_MISSING")
+    if request.resolved_repository_id != request.repository_id:
+        return finish("UNREADABLE", "BLOCKED", "IDENTITY_MISMATCH")
+    if not request.resolved_owner_id:
+        return finish("UNREADABLE", "BLOCKED", "RESOLVED_OWNER_ID_MISSING")
+    if request.owner_transfer_detected or request.resolved_owner_id != request.owner_id:
         return finish(
             "IDENTITY_REVALIDATION_REQUIRED",
             "BLOCKED",
-            "OWNER_TRANSFER_REVALIDATION_REQUIRED",
+            "OWNER_IDENTITY_REVALIDATION_REQUIRED",
         )
     if not request.identity_verified:
-        return finish("UNREADABLE", "BLOCKED", "IDENTITY_MISMATCH")
+        return finish("UNREADABLE", "BLOCKED", "PROVIDER_IDENTITY_UNVERIFIED")
     if not request.authorization_context_ref or not request.authorization_valid:
         return finish("AUTH_BLOCKED", "BLOCKED", "AUTHORIZATION_NOT_PROVEN")
     if request.resolved_branch != request.authorized_branch:
@@ -136,10 +143,9 @@ def resolve_source(request: ResolutionRequest) -> dict[str, Any]:
 
     previous = request.previous_observation
     if previous:
-        previous_event_id = previous.get("source_event_id")
-        previous_observed_at = previous.get("observed_at")
-        if previous_event_id == request.source_event_id:
+        if previous.get("source_event_id") == request.source_event_id:
             return finish("RESOLUTION_DEFERRED", "BLOCKED", "DUPLICATE_SOURCE_EVENT")
+        previous_observed_at = previous.get("observed_at")
         if previous_observed_at:
             previous_time = _parse_timestamp(previous_observed_at, "previous_observed_at")
             if observed <= previous_time:
@@ -148,13 +154,8 @@ def resolve_source(request: ResolutionRequest) -> dict[str, Any]:
     relation = request.ancestry_relation
     if relation not in _ALLOWED_ANCESTRY:
         return finish("RESOLUTION_DEFERRED", "HISTORY_UNVERIFIABLE", "INVALID_ANCESTRY_EVIDENCE")
-
     if request.provider_ref_rewrite_event_ref:
-        return finish(
-            "HISTORY_DIVERGENCE",
-            "REF_REWRITE_SUSPECTED",
-            "PROVIDER_REF_REWRITE_EVENT",
-        )
+        return finish("HISTORY_DIVERGENCE", "REF_REWRITE_SUSPECTED", "PROVIDER_REF_REWRITE_EVENT")
     if relation == "SAME":
         if request.resolved_head_sha != request.accepted_source_sha:
             return finish("HISTORY_DIVERGENCE", "HISTORY_UNVERIFIABLE", "ANCESTRY_SHA_CONTRADICTION")
