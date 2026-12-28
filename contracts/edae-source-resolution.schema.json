@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hsaidno-cpu.github.io/Hypersystem-Orchestrator/contracts/edae-source-resolution.schema.json",
+  "title": "EDAE WP-01 Source Resolution Receipt",
+  "description": "Evidence contract for bounded, read-only source identity and branch-head resolution. This schema does not authorize orchestration, acceptance, or host activation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_version", "resolver_version", "provider", "repository_id",
+    "resolved_repository_id", "owner_id", "resolved_owner_id", "repository_full_name",
+    "authorized_branch", "resolved_branch", "resolved_head_sha", "accepted_source_sha",
+    "authorization_context_ref", "source_event_id", "observed_at", "recorded_at",
+    "identity_verified", "authorization_valid", "resolution_outcome",
+    "assessment_status", "reason_code", "evidence_digest"
+  ],
+  "properties": {
+    "receipt_version": { "const": "1.0" },
+    "resolver_version": { "type": "string", "minLength": 1 },
+    "provider": { "type": "string", "minLength": 1 },
+    "repository_id": { "type": "string", "minLength": 1 },
+    "resolved_repository_id": { "type": ["string", "null"] },
+    "owner_id": { "type": "string", "minLength": 1 },
+    "resolved_owner_id": { "type": ["string", "null"] },
+    "repository_full_name": { "type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$" },
+    "authorized_branch": { "type": "string", "minLength": 1 },
+    "resolved_branch": { "type": ["string", "null"] },
+    "resolved_head_sha": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+    "accepted_source_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "authorization_context_ref": { "type": "string", "minLength": 1 },
+    "source_event_id": { "type": "string", "minLength": 1 },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "identity_verified": { "type": "boolean" },
+    "authorization_valid": { "type": "boolean" },
+    "owner_transfer_detected": { "type": "boolean" },
+    "branch_available": { "type": "boolean" },
+    "ancestry_relation": {
+      "type": ["string", "null"],
+      "enum": ["SAME", "FAST_FORWARD", "NON_FAST_FORWARD", "DIVERGED", "UNKNOWN", null]
+    },
+    "provider_ref_rewrite_event_ref": { "type": ["string", "null"] },
+    "resolution_outcome": {
+      "enum": ["UNCHANGED", "FAST_FORWARD", "NON_FAST_FORWARD", "HISTORY_DIVERGENCE",
+        "REF_REWRITE_SUSPECTED", "HISTORY_UNVERIFIABLE", "BLOCKED"]
+    },
+    "assessment_status": {
+      "enum": ["SOURCE_CURRENT", "SOURCE_CHANGED", "BRANCH_UNAVAILABLE",
+        "IDENTITY_REVALIDATION_REQUIRED", "UNREADABLE", "AUTH_BLOCKED",
+        "RESOLUTION_DEFERRED", "HISTORY_DIVERGENCE"]
+    },
+    "reason_code": { "type": "string", "minLength": 1 },
+    "evidence_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}
