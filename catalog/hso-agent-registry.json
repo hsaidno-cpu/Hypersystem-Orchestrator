@@ -17,7 +17,7 @@
   },
   "source_baseline": {
     "plugin_catalog_revision": "2026-12-29",
-    "expected_plugin_count": 29,
+    "expected_plugin_count": 30,
     "descriptor_registry_baseline": "2026-11-28",
     "descriptor_registered_count": 26,
     "descriptor_pending_count": 2,
@@ -25,7 +25,7 @@
     "repository_inventory_date": "2026-12-23"
   },
   "counts": {
-    "plugin_subjects": 29,
+    "plugin_subjects": 30,
     "execution_adapters": 4,
     "orchestrator_runtimes": 1,
     "human_authorities": 1,
@@ -1433,6 +1433,52 @@
       "version_reconciliation": {
         "status": "NOT_COMPARABLE",
         "catalog_release_version": "0.2.0",
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:pemandu-motion-graphic-vertikal",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "Pemandu Pembuatan Motion Graphic Vertikal (9:16)",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "pemandu-motion-graphic-vertikal",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": false,
+        "identity_match_status": "NO_DESCRIPTOR_RECORD",
+        "hsar_registration_status": "NO_DESCRIPTOR_RECORD",
+        "proposed_superhead_id": null
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "1.0.0",
         "descriptor_plugin_creator_version": null,
         "repository_package_version": null,
         "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
