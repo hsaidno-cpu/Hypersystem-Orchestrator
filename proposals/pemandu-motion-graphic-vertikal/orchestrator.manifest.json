@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "id": "pemandu-motion-graphic-vertikal",
+  "name": "Pemandu Pembuatan Motion Graphic Vertikal (9:16)",
+  "role": "beginner-facing-vertical-explainer-workflow-specialist",
+  "proposalStatus": "PROPOSED_CANDIDATE_PENDING_HSO_REVIEW",
+  "package": {
+    "platform": "Plugin Creator",
+    "pluginId": "plugins_6b33aad63dbc8191bec4fdf5871de760",
+    "releaseId": "splugrel_6b33aad8e63481919760f4cd5b886105",
+    "version": "1.0.0",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "privatePluginUrl": "https://chatgpt.com/plugins/plugins_6b33aad63dbc8191bec4fdf5871de760",
+    "archiveSha256": "6c3f8f0fdf855ec338877c274aaa3e4ee954e6933073a471099003124ab50c70",
+    "archiveByteLength": 28395,
+    "archiveFileCount": 21,
+    "skillCount": 9
+  },
+  "source": {
+    "repositoryId": null,
+    "canonicalRepository": null,
+    "sourceState": "NOT_IDENTIFIED",
+    "sourcePackageParity": "NOT_COMPARED",
+    "licenseAndRedistribution": "NOT_ASSESSED"
+  },
+  "architecture": {
+    "ecosystemCoordinator": "HSO",
+    "masterControlPlane": "HACP inside HSO",
+    "specialistResponsibility": "Beginner-facing staged workflow for vertical 9:16 explainer planning, script, optional voice, HTML preview specification, revision and export/CapCut handoff",
+    "generalMotionArtDirectionOwner": "motion-graphic-arifanara-v-01",
+    "audioTruthOwner": "godex-motion-audio",
+    "healthTruthOwner": "pvee-promkes-super-orchestrator",
+    "healthProductionEngineOwner": "video-explainer-promkes-v4-1-12",
+    "canonicalActionLedger": "HSO/HACP only",
+    "approvalAuthority": "GOV-01"
+  },
+  "proposedSkills": [
+    "motion-workflow-director",
+    "motion-topic-planner",
+    "motion-scriptwriter",
+    "motion-voice-producer",
+    "motion-art-direction",
+    "motion-html-preview",
+    "motion-quality-and-revision",
+    "motion-video-export",
+    "motion-capcut-finishing"
+  ],
+  "integration": {
+    "hsoCatalogStatus": "PROPOSED_ON_FEATURE_BRANCH",
+    "hsarDescriptor": "NOT_REGISTERED",
+    "hsoRuntimeCapability": "NOT_CONFIGURED",
+    "route": "NOT_REGISTERED",
+    "adapter": "NOT_CONFIGURED",
+    "distribution": "SNAPSHOT_ONLY",
+    "hostIndexing": "NOT_VERIFIED",
+    "liveInvocation": "NOT_ATTEMPTED",
+    "htmlPreviewExecution": "NOT_VERIFIED",
+    "mp4RenderExecution": "NOT_VERIFIED",
+    "operationalStatus": "NOT_ACTIVE"
+  },
+  "invariants": [
+    "no second ecosystem master orchestrator",
+    "no duplicate Action Ledger, approval service, policy engine, capability registry or audit lifecycle",
+    "no mirroring of private skill bodies or package assets into public HSO without separate rights approval",
+    "no runtime or renderer capability claim from catalog identity or instruction text",
+    "no dispatch, installation, distribution, deployment or autonomy expansion from registration alone"
+  ],
+  "sourceOfTruth": {
+    "privateInstructions": "Plugin Creator USER/PRIVATE release splugrel_6b33aad8e63481919760f4cd5b886105",
+    "parentEcosystemContracts": "hsaidno-cpu/Hypersystem-Orchestrator"
+  }
+}
