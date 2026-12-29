@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-12-01",
-  "expected_plugin_count": 28,
+  "catalog_revision": "2026-12-29",
+  "expected_plugin_count": 29,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1388,6 +1388,60 @@
       "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
       "source_instruction_parity_status": "NOT_COMPARED",
       "source_instruction_parity_note": "The 13 private SKILL.md files are part of the Plugin Creator release and are not copied into this public HSO repository. No canonical child source is registered for file-level comparison. Host indexing and invocation receipts remain NOT_RUN."
+    },
+    {
+      "plugin_key": "s3dm-smart-3d-modeling",
+      "display_name": "S3DM — Smart 3D Modeling & Photorealistic Rendering Engine",
+      "plugin_creator_id": "plugins_6b33431f6e0081919ffa1af1e329d01c",
+      "primary_domain": "3d-modeling-pbr-materials-photorealistic-rendering",
+      "purpose": "Specialist 3D visual systems capability for procedural geometry, physically based materials, surface detail, optics, lighting, atmosphere, color management, renderer integration planning and evidence-based scene QA.",
+      "responsibility_owner": "Owns specialist 3D scene planning, procedural modeling, PBR material design, optics, lighting/atmosphere, renderer adapter requirements and rendered-output quality evidence.",
+      "boundary": "Does not own global orchestration, Action Ledger, capability registry authority, human approval, secrets or deployment. HSO/HACP retains the sole control plane. S3DM is a 3D specialist adjacent to broader VIMPE visual/media work, not a replacement for it. Blender 5.2 LTS is the initial target baseline; no live renderer adapter, host activation or production rendering is claimed.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": "0.1.0",
+      "version_evidence": "Plugin Creator read-back verifies release 0.1.0, USER/PRIVATE, release splugrel_6b33432227f88191a9ac221a6c30186a. HSMART source package is staged in hsaidno-cpu/HSMART PR #48 at head dbb71c1168d49d04a050730fce994bf66757f7f4. HSO catalog classifies HSMART as a related platform repository, not a plugin source; dedicated source-repository identity is therefore intentionally unset.",
+      "related_plugins": [
+        "video-explainer-promkes-v4-1-12",
+        "motion-graphic-arifanara-v-01",
+        "skill-developer-orchestrator"
+      ],
+      "primary_triggers": [
+        "Model procedural 3D environments, buildings, roads, props or assets with reproducible geometry controls",
+        "Specify or build PBR material systems with normal, roughness, height and displacement maps",
+        "Engineer optics and visual effects such as refraction, SSS, caustics, reflections and atmospheric volumes",
+        "Design physically based lighting, soft shadows, emissive illumination and managed color output",
+        "Prepare renderer-ready scene plans, render jobs, QA fixtures and visual benchmark evidence"
+      ],
+      "negative_triggers": [
+        "The task is general 2D graphic design, image retouching or text-to-image generation without 3D scene requirements",
+        "The task is general motion-graphics/video production better handled by a broad media production capability",
+        "The task requests autonomous orchestration, Action Ledger ownership, secrets, repository merge or deployment authority"
+      ],
+      "source_classification": "CANDIDATE_INCOMPLETE",
+      "instruction_snapshot_path": "plugin-instructions/s3dm-smart-3d-modeling/INSTRUCTIONS-BUNDLE.md",
+      "instruction_skill_count": 9,
+      "instruction_capture_date": "2026-12-29",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "target_version": "0.1.0",
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "platform_package_version": "0.1.0",
+      "platform_current_release_id": "splugrel_6b33432227f88191a9ac221a6c30186a",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "CANDIDATE_SOURCE_INCOMPLETE",
+      "repository_version": null,
+      "version_alignment_note": "The private platform package is v0.1.0. HSMART PR #48 contains the initial source transfer, but HSMART is not registered as a plugin source repository in HSO. Canonical plugin-source ownership and host runtime adoption remain unresolved.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "source_sync_status": "SOURCE_STAGED_HSMART_PR_OPEN_CANONICAL_REPOSITORY_PENDING",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "Nine skill definitions are indexed from the current Plugin Creator release. Public HSO instruction bodies are not mirrored; direct source-to-release read-back comparison, canonical plugin repository lineage and independent parity verification remain open.",
+      "plugin_creator_current_release_id": "splugrel_6b33432227f88191a9ac221a6c30186a",
+      "plugin_creator_scope": "USER",
+      "plugin_creator_discoverability": "PRIVATE",
+      "deployed_plugin_version": "0.1.0",
+      "current_installed_skill_count": 9
     }
   ]
 }
