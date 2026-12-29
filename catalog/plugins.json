@@ -1496,7 +1496,8 @@
       "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
       "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
       "source_instruction_parity_status": "NOT_COMPARED",
-      "source_instruction_parity_note": "HSO stores the private package pointer and nine concise skill metadata records only. Full private SKILL.md bodies, references, assets and support files are not mirrored. No canonical Git source exists for exact file-level parity; host skill indexing, callability and runtime invocation remain unverified."
+      "source_instruction_parity_note": "HSO stores the private package pointer and nine concise skill metadata records only. Full private SKILL.md bodies, references, assets and support files are not mirrored. No canonical Git source exists for exact file-level parity; host skill indexing, callability and runtime invocation remain unverified.",
+      "source_classification": "NOT_IDENTIFIED"
     }
   ]
 }
