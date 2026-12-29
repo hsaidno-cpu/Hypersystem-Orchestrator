@@ -1077,7 +1077,8 @@
         "source_version": null,
         "platform_package_version": "1.0.0",
         "dependency_metadata_status": "not_assessed",
-        "hard_dependency_count": null
+        "hard_dependency_count": null,
+        "source_classification": "NOT_IDENTIFIED"
       }
     },
     {
