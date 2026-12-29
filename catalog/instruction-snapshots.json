@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "capture_date": "2026-12-01",
-  "total_skill_records": 363,
+  "capture_date": "2026-12-29",
+  "total_skill_records": 376,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1710,6 +1710,82 @@
       "package_version": "0.1.1",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY",
       "snapshot_note": "Private USER/PRIVATE package. Thirteen skill definitions are counted from the exact Plugin Creator release, but individual instruction bodies and private skill metadata are not mirrored in this public HSO repository. The pointer records identity and inventory count only; use authorized Plugin Creator access for source inspection."
+    },
+    {
+      "plugin_key": "s3dm-smart-3d-modeling",
+      "instruction_path": "plugin-instructions/s3dm-smart-3d-modeling/INSTRUCTIONS-BUNDLE.md",
+      "origin": "official_plugin_creator_release_snapshot",
+      "skill_count": 13,
+      "skills": [
+        {
+          "skill_name": "s3dm-master-workflow",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/s3dm-master-workflow",
+          "description": "Use as the primary entrypoint for 3D modeling, photorealistic scene design, renderer-ready specifications, or coordinating S3DM specialist skills."
+        },
+        {
+          "skill_name": "procedural-geometry-noise",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/procedural-geometry-noise",
+          "description": "Use when creating or specifying procedural geometry, noise-driven variation, repeated architectural details, facade systems, or deterministic object instancing."
+        },
+        {
+          "skill_name": "pbr-material-mapping",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/pbr-material-mapping",
+          "description": "Use when specifying physically based materials, normal maps, roughness maps, UVs, texture channels, or material consistency across renderers."
+        },
+        {
+          "skill_name": "surface-displacement-water",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/surface-displacement-water",
+          "description": "Use when specifying physical surface relief, displacement, wet surfaces, asphalt cracks, puddle masks, rainwater or water-surface geometry."
+        },
+        {
+          "skill_name": "optics-subsurface-caustics",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/optics-subsurface-caustics",
+          "description": "Use when specifying glass/water refraction, transparent materials, water caustics, translucent plastics, or subsurface scattering."
+        },
+        {
+          "skill_name": "lighting-shadows-atmosphere",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/lighting-shadows-atmosphere",
+          "description": "Use when designing physically plausible area lighting, soft shadows, lighting rigs, volumetric fog, beams, atmospheric depth or scene exposure."
+        },
+        {
+          "skill_name": "emissive-color-management",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/emissive-color-management",
+          "description": "Use when designing emissive lamps/signage, bloom/glare post-processing, exposure, HDR output, ACES tone mapping or color-managed delivery."
+        },
+        {
+          "skill_name": "renderer-pipeline-integration",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/renderer-pipeline-integration",
+          "description": "Use when choosing a 3D renderer, defining Blender scene/render jobs, integrating a renderer adapter, exporting 3D assets or validating engine compatibility."
+        },
+        {
+          "skill_name": "scene-validation-benchmarking",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/scene-validation-benchmarking",
+          "description": "Use when measuring scene quality, validating renderer output, designing S3DM benchmark fixtures, managing defects or preparing evidence-based acceptance."
+        },
+        {
+          "skill_name": "intrinsic-object-reality",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/intrinsic-object-reality",
+          "description": "Use when specifying geometry, topology, PBR properties, texture-map semantics, thickness, displacement or macro/meso/micro surface structure."
+        },
+        {
+          "skill_name": "extrinsic-environmental-reality",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/extrinsic-environmental-reality",
+          "description": "Use when specifying lighting, weather/context states, camera/lens behavior, renderer settings or color management."
+        },
+        {
+          "skill_name": "supporting-detail-generation",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/supporting-detail-generation",
+          "description": "Use when generating, authoring, scanning, mapping, layering or weathering textures and materials."
+        },
+        {
+          "skill_name": "enabling-engineering-infrastructure",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/enabling-engineering-infrastructure",
+          "description": "Use when preparing physical references, asset/render infrastructure, texture data governance, calibration, QA or performance benchmarks."
+        }
+      ],
+      "plugin_creator_release_id": "splugrel_6b335f03c22881919327ad99992626ea",
+      "package_version": "0.2.0",
+      "git_source_version": null
     }
   ]
 }

@@ -12,6 +12,7 @@ CATALOG_PATH = ROOT / "catalog" / "plugins.json"
 REPOSITORIES_PATH = ROOT / "catalog" / "repositories.json"
 ENGINEERING_COMPONENTS_PATH = ROOT / "catalog" / "engineering-components.json"
 GITMODULES_PATH = ROOT / ".gitmodules"
+PLUGIN_CREATOR_RELEASE_ID_PATTERN = re.compile(r"(?:pluginrel|splugrel)_[A-Za-z0-9]+")
 
 
 def fail(message: str) -> None:
@@ -154,7 +155,7 @@ def validate():
         for platform_field in ["platform_package_version", "platform_current_release_id", "platform_scope", "platform_discoverability", "platform_source_authority", "version_alignment_state", "repository_version", "version_alignment_note", "version_authority", "version_reconciliation_status", "source_sync_status"]:
             if platform_field not in plugin:
                 fail(f"{key}: missing version-plane field '{platform_field}'")
-        if not re.fullmatch(r"pluginrel_[A-Za-z0-9]+", plugin["platform_current_release_id"]):
+        if not PLUGIN_CREATOR_RELEASE_ID_PATTERN.fullmatch(plugin["platform_current_release_id"]):
             fail(f"{key}: invalid Plugin Creator release ID")
         if plugin["platform_scope"] != "USER" or plugin["platform_discoverability"] != "PRIVATE":
             fail(f"{key}: Plugin Creator scope/discoverability metadata drift")

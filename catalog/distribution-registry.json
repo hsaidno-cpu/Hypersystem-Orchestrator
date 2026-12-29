@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "registry_revision": "2026-12-01",
+  "registry_revision": "2026-12-29",
   "authority": "Hypersystem-Orchestrator parent registry",
-  "plugin_count": 28,
+  "plugin_count": 29,
   "installability_rule": "Eligible only when status is installable_public or installable_private, license_status is cleared, package_artifact exists, source_commit is pinned, and target adapter has host_tested or runtime_verified evidence.",
   "selection_modes": {
     "single": "Exactly one eligible plugin.",
@@ -595,6 +595,31 @@
         "PRIVATE_SKILL_BODIES_NOT_MIRRORED"
       ],
       "eligibility_note": "Plugin Creator USER/PRIVATE package 0.1.1 is verified (plugin plugins_6b0cd9f7ef1481918289d2f5376ca942, release pluginrel_6b0cdb1690c4819195b4b2fefd8a90cb). The HSO public parent stores metadata only; it does not mirror the 13 private skill bodies. No canonical child Git source, license/redistribution clearance, public package artifact, host-tested adapter or skill invocation receipt is evidenced. Keep snapshot_only and non-installable."
+    },
+    {
+      "plugin_key": "s3dm-smart-3d-modeling",
+      "display_name": "S3DM — Smart 3D Modeling & Photorealistic Rendering Engine",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.2.0",
+      "distribution_status": "private_source_restricted",
+      "license_status": "cleared",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "DEDICATED_PLUGIN_SOURCE_REPOSITORY_NOT_ESTABLISHED",
+        "PRIVATE_PLUGIN_CREATOR_SCOPE_NOT_PUBLICLY_INSTALLABLE",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED_TO_CANONICAL_DISTRIBUTION",
+        "RENDERER_ADAPTER_NOT_IMPLEMENTED",
+        "HOST_ADAPTER_NOT_CONFIGURED",
+        "HOST_RUNTIME_NOT_VERIFIED",
+        "RENDER_BENCHMARKS_NOT_RUN",
+        "AI_REVIEW_EVIDENCE_NOT_COMPLETED"
+      ],
+      "eligibility_note": "Candidate is catalogued for identity and discovery only. The Plugin Creator release is USER/PRIVATE v0.2.0 with 13 skill definitions. HSMART PR #48 contains the initial source transfer (merged); HSMART PR #49 proposes the v0.2.0 source extension but remains draft. HSMART is not an HSO plugin-source repository, so source_repository_id remains null and source_state remains pending_repository / NOT_IDENTIFIED. Do not install, dispatch, invoke or distribute until canonical source lineage, canonical package artifact, renderer/host adapters, host runtime evidence, render benchmarks and required assurance gates are complete."
     }
   ]
 }

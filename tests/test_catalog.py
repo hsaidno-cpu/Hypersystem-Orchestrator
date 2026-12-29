@@ -7,8 +7,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+sys.path.insert(0, str(ROOT))
+from tools.validate_catalog import PLUGIN_CREATOR_RELEASE_ID_PATTERN
+
 
 class CatalogValidationTests(unittest.TestCase):
+    def test_plugin_creator_release_id_accepts_legacy_and_current_prefixes(self):
+        self.assertIsNotNone(PLUGIN_CREATOR_RELEASE_ID_PATTERN.fullmatch("pluginrel_0123456789abcdef"))
+        self.assertIsNotNone(PLUGIN_CREATOR_RELEASE_ID_PATTERN.fullmatch("splugrel_0123456789abcdef"))
+        self.assertIsNone(PLUGIN_CREATOR_RELEASE_ID_PATTERN.fullmatch("unrecognized_0123456789abcdef"))
     def test_catalog_validator_passes(self):
         result = subprocess.run(
             [sys.executable, str(ROOT / "tools" / "validate_catalog.py")],
@@ -278,7 +285,7 @@ class CatalogValidationTests(unittest.TestCase):
         item = next(p for p in catalog["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
         source = next(r for r in repositories["repositories"] if r["repository_id"] == "vibe-coding-mentor")
         indexed = next(p for p in snapshots["plugins"] if p["plugin_key"] == "vibe-coding-mentor")
-        self.assertEqual(catalog["expected_plugin_count"], 28)
+        self.assertEqual(catalog["expected_plugin_count"], len(catalog["plugins"]))
         self.assertEqual(item["source_state"], "private_repository_source")
         self.assertEqual(item["source_repository_id"], "vibe-coding-mentor")
         self.assertEqual(item["source_classification"], "OFFICIAL_PRIVATE_REPOSITORY_LICENSE_UNASSESSED")
@@ -298,7 +305,10 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertEqual(source["license_status"], "NOT_ASSESSED")
         self.assertEqual(indexed["skill_count"], 10)
         self.assertEqual(indexed["source_commit"], source["pinned_commit"])
-        self.assertEqual(snapshots["total_skill_records"], 363)
+        self.assertEqual(
+            snapshots["total_skill_records"],
+            sum(item.get("skill_count", 0) for item in snapshots["plugins"]),
+        )
         self.assertTrue((ROOT / item["instruction_snapshot_path"]).is_file())
 
 if __name__ == "__main__":

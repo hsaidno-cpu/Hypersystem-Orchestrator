@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-12-01",
-  "expected_plugin_count": 28,
+  "catalog_revision": "2026-12-29",
+  "expected_plugin_count": 29,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1388,6 +1388,60 @@
       "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
       "source_instruction_parity_status": "NOT_COMPARED",
       "source_instruction_parity_note": "The 13 private SKILL.md files are part of the Plugin Creator release and are not copied into this public HSO repository. No canonical child source is registered for file-level comparison. Host indexing and invocation receipts remain NOT_RUN."
+    },
+    {
+      "plugin_key": "s3dm-smart-3d-modeling",
+      "display_name": "S3DM — Smart 3D Modeling & Photorealistic Rendering Engine",
+      "plugin_creator_id": "plugins_6b33431f6e0081919ffa1af1e329d01c",
+      "primary_domain": "3d-modeling-pbr-materials-photorealistic-rendering",
+      "purpose": "Specialist 3D visual systems capability organized by the S3DM Realism Intelligence Framework: intrinsic object reality, extrinsic environmental reality, supporting detail generation and enabling engineering infrastructure. Documents 28 capabilities for physically based modeling, materials, optics, weather-aware surfaces, rendering workflows and evidence-based scene QA.",
+      "responsibility_owner": "Owns 3D realism specification across geometry/topology, physical materials, texture maps and microstructure; scene lighting/environment/camera/rendering; procedural texture authoring/mapping/layering; and reference data, asset/render infrastructure, calibration, QA and benchmarks.",
+      "boundary": "Does not own global orchestration, Action Ledger, capability registry authority, human approval, secrets or deployment. HSO/HACP remains the sole control plane. S3DM is a specialist 3D capability adjacent to broader VIMPE visual/media work, not a replacement. Four-group realism taxonomy and 28 capability requirements are documented; renderer adapter, host activation, production rendering and measured benchmarks are not claimed.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": "0.2.0",
+      "version_evidence": "Plugin Creator read-back verifies private USER-scope package v0.2.0, release splugrel_6b335f03c22881919327ad99992626ea. HSMART PR #48 initial source package is merged as a57914e62fbd15c1c6ea1601044fcddebb69abc9; HSMART PR #49 proposes the v0.2.0 source extension at head c8b0d94be39d18354a9162ecec76a62ed0a181fd. HSO still classifies HSMART as a related platform repository, not a canonical plugin-source repository; source_repository_id remains null.",
+      "related_plugins": [
+        "video-explainer-promkes-v4-1-12",
+        "motion-graphic-arifanara-v-01",
+        "skill-developer-orchestrator"
+      ],
+      "primary_triggers": [
+        "Model procedural 3D environments, buildings, roads, props or assets with reproducible geometry controls",
+        "Specify or build PBR material systems with normal, roughness, height and displacement maps",
+        "Engineer optics and visual effects such as refraction, SSS, caustics, reflections and atmospheric volumes",
+        "Design physically based lighting, soft shadows, emissive illumination and managed color output",
+        "Prepare renderer-ready scene plans, render jobs, QA fixtures and visual benchmark evidence"
+      ],
+      "negative_triggers": [
+        "The task is general 2D graphic design, image retouching or text-to-image generation without 3D scene requirements",
+        "The task is general motion-graphics/video production better handled by a broad media production capability",
+        "The task requests autonomous orchestration, Action Ledger ownership, secrets, repository merge or deployment authority"
+      ],
+      "source_classification": "NOT_IDENTIFIED",
+      "instruction_snapshot_path": "plugin-instructions/s3dm-smart-3d-modeling/INSTRUCTIONS-BUNDLE.md",
+      "instruction_skill_count": 13,
+      "instruction_capture_date": "2026-12-29",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "target_version": "0.2.0",
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "platform_package_version": "0.2.0",
+      "platform_current_release_id": "splugrel_6b335f03c22881919327ad99992626ea",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "CANDIDATE_SOURCE_INCOMPLETE",
+      "repository_version": null,
+      "version_alignment_note": "Private Plugin Creator package is v0.2.0. HSMART PR #48 is merged; the v0.2.0 source extension is in HSMART PR #49 and remains draft. HSMART is not registered as the dedicated plugin source repository in HSO. Canonical plugin-source ownership, direct instruction parity and host runtime adoption remain unresolved.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "source_sync_status": "SOURCE_STAGED_HSMART_PR49_OPEN_CANONICAL_REPOSITORY_PENDING",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "Thirteen skill definitions are indexed from the current Plugin Creator v0.2.0 release. HSO stores metadata only, not the private skill bodies. Direct source-to-release content parity, canonical plugin repository lineage and independent parity verification remain open.",
+      "plugin_creator_current_release_id": "splugrel_6b335f03c22881919327ad99992626ea",
+      "plugin_creator_scope": "USER",
+      "plugin_creator_discoverability": "PRIVATE",
+      "deployed_plugin_version": "0.2.0",
+      "current_installed_skill_count": 13
     }
   ]
 }
