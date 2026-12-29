@@ -1,16 +1,32 @@
 # S3DM — Smart 3D Modeling & Photorealistic Rendering Engine
 
-**Package version:** 0.1.0  
-**Plugin Creator release:** `splugrel_6b33432227f88191a9ac221a6c30186a`  
+**Package version:** 0.2.0  
+**Plugin Creator release:** `splugrel_6b335f03c22881919327ad99992626ea`  
 **Scope:** USER / PRIVATE  
 **Catalog status:** CANDIDATE_INCOMPLETE / distribution BLOCKED  
-**Source note:** Metadata snapshot only. Full skill bodies remain in the Plugin Creator release and the HSMART source PR; do not infer HSO host installation or dispatch eligibility.
+**Source note:** Metadata snapshot only. Full skill bodies remain in the private Plugin Creator release and HSMART source PR; do not infer HSO host installation or dispatch eligibility.
 
 ## Skill index
 
 ### s3dm-master-workflow
 
 Use as the primary entrypoint for 3D modeling, photorealistic scene design, renderer-ready specifications, or coordinating S3DM specialist skills.
+
+### intrinsic-object-reality
+
+Use when specifying geometry, topology, PBR properties, texture-map semantics, thickness, displacement or macro/meso/micro surface structure.
+
+### extrinsic-environmental-reality
+
+Use when specifying lighting, weather/context states, camera/lens behavior, renderer settings or color management.
+
+### supporting-detail-generation
+
+Use when generating, authoring, scanning, mapping, layering or weathering textures and materials.
+
+### enabling-engineering-infrastructure
+
+Use when preparing physical references, asset/render infrastructure, texture data governance, calibration, QA or performance benchmarks.
 
 ### procedural-geometry-noise
 
@@ -46,4 +62,6 @@ Use when measuring scene quality, validating renderer output, designing S3DM ben
 
 ## Capability boundary
 
-S3DM specializes in 3D geometry, PBR materials, optics, lighting, atmosphere, color management and renderer QA. HSO/HACP retains the sole global control plane and Action Ledger. No HSO runtime adapter, real invocation or render benchmark is certified by this snapshot.
+S3DM v0.2.0 documents the four-group Realism Intelligence Framework and 28 capability requirements. This index is metadata-only; it does not copy the private skill bodies into HSO.
+
+HSO/HACP remains the sole global control plane and Action Ledger. S3DM does not own HSO runtime dispatch, approval, or installation. No renderer runtime adapter, real invocation, render benchmark or production readiness is certified by this snapshot.

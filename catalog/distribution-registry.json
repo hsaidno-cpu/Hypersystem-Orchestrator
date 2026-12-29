@@ -603,7 +603,7 @@
       "source_repository_id": null,
       "source_commit": null,
       "source_version": null,
-      "platform_package_version": "0.1.0",
+      "platform_package_version": "0.2.0",
       "distribution_status": "private_source_restricted",
       "license_status": "cleared",
       "package_artifact": null,
@@ -619,7 +619,7 @@
         "RENDER_BENCHMARKS_NOT_RUN",
         "AI_REVIEW_EVIDENCE_NOT_COMPLETED"
       ],
-      "eligibility_note": "Candidate is catalogued for identity and discovery only. The Plugin Creator release is USER/PRIVATE; HSMART PR #48 contains an initial source transfer but HSMART is not an HSO plugin-source repository. Do not install, dispatch, invoke or distribute until canonical source lineage, package artifact, renderer/host adapters, runtime evidence and required assurance gates are complete."
+      "eligibility_note": "Candidate is catalogued for identity and discovery only. The Plugin Creator release is USER/PRIVATE v0.2.0 with 13 skill definitions. HSMART PR #48 contains the initial source transfer (merged); HSMART PR #49 proposes the v0.2.0 source extension but remains draft. HSMART is not an HSO plugin-source repository, so source_repository_id remains null and source_state remains pending_repository / NOT_IDENTIFIED. Do not install, dispatch, invoke or distribute until canonical source lineage, canonical package artifact, renderer/host adapters, host runtime evidence, render benchmarks and required assurance gates are complete."
     }
   ]
 }

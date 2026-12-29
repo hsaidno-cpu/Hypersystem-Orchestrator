@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "capture_date": "2026-12-29",
-  "total_skill_records": 372,
+  "total_skill_records": 376,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1715,7 +1715,7 @@
       "plugin_key": "s3dm-smart-3d-modeling",
       "instruction_path": "plugin-instructions/s3dm-smart-3d-modeling/INSTRUCTIONS-BUNDLE.md",
       "origin": "official_plugin_creator_release_snapshot",
-      "skill_count": 9,
+      "skill_count": 13,
       "skills": [
         {
           "skill_name": "s3dm-master-workflow",
@@ -1761,10 +1761,30 @@
           "skill_name": "scene-validation-benchmarking",
           "source_uri": "skills://plugins/s3dm-smart-3d-modeling/scene-validation-benchmarking",
           "description": "Use when measuring scene quality, validating renderer output, designing S3DM benchmark fixtures, managing defects or preparing evidence-based acceptance."
+        },
+        {
+          "skill_name": "intrinsic-object-reality",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/intrinsic-object-reality",
+          "description": "Use when specifying geometry, topology, PBR properties, texture-map semantics, thickness, displacement or macro/meso/micro surface structure."
+        },
+        {
+          "skill_name": "extrinsic-environmental-reality",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/extrinsic-environmental-reality",
+          "description": "Use when specifying lighting, weather/context states, camera/lens behavior, renderer settings or color management."
+        },
+        {
+          "skill_name": "supporting-detail-generation",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/supporting-detail-generation",
+          "description": "Use when generating, authoring, scanning, mapping, layering or weathering textures and materials."
+        },
+        {
+          "skill_name": "enabling-engineering-infrastructure",
+          "source_uri": "skills://plugins/s3dm-smart-3d-modeling/enabling-engineering-infrastructure",
+          "description": "Use when preparing physical references, asset/render infrastructure, texture data governance, calibration, QA or performance benchmarks."
         }
       ],
-      "plugin_creator_release_id": "splugrel_6b33432227f88191a9ac221a6c30186a",
-      "package_version": "0.1.0",
+      "plugin_creator_release_id": "splugrel_6b335f03c22881919327ad99992626ea",
+      "package_version": "0.2.0",
       "git_source_version": null
     }
   ]
