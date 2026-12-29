@@ -81,5 +81,5 @@ For USER/PRIVATE Plugin Creator packages without a canonical Git source, the pub
 - **Pemandu Pembuatan Motion Graphic Vertikal (9:16)** — Plugin Creator USER/PRIVATE v1.0.0; nine packaged skills and nine supporting reference modules. Plugin Creator ID: `plugins_6b33aad63dbc8191bec4fdf5871de760`; release: `splugrel_6b33aad8e63481919760f4cd5b886105`.
 - Pointer: `plugin-instructions/pemandu-motion-graphic-vertikal/SOURCE-POINTER.md`.
 - Integration contract: `docs/PEMANDU-MOTION-GRAPHIC-VERTIKAL-HSO-INTEGRATION.md`.
-- Archive SHA-256: `6c3f8f0fdf855ec338877c274aaa3e4ee954e6933073a471003124ab50c70`. Full private skill bodies, references and package assets remain in the private Plugin Creator release; HSO stores concise metadata only. No canonical child Git repository has been identified.
+- Archive SHA-256: `6c3f8f0fdf855ec338877c274aaa3e4ee954e6933073a471099003124ab50c70`. Full private skill bodies, references and package assets remain in the private Plugin Creator release; HSO stores concise metadata only. No canonical child Git repository has been identified.
 - Catalog proposal is `pending_repository`; distribution is `snapshot_only`, runtime dispatch is `NOT_CONFIGURED`, and host invocation is not verified. This pointer does not make the package installable or active.
