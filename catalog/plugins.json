@@ -1418,7 +1418,7 @@
         "The task is general motion-graphics/video production better handled by a broad media production capability",
         "The task requests autonomous orchestration, Action Ledger ownership, secrets, repository merge or deployment authority"
       ],
-      "source_classification": "CANDIDATE_INCOMPLETE",
+      "source_classification": "NOT_IDENTIFIED",
       "instruction_snapshot_path": "plugin-instructions/s3dm-smart-3d-modeling/INSTRUCTIONS-BUNDLE.md",
       "instruction_skill_count": 9,
       "instruction_capture_date": "2026-12-29",
