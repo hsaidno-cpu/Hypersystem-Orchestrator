@@ -16,8 +16,8 @@
     "execution_policy": "governance/hso-execution-policy.json"
   },
   "source_baseline": {
-    "plugin_catalog_revision": "2026-12-01",
-    "expected_plugin_count": 28,
+    "plugin_catalog_revision": "2026-12-29",
+    "expected_plugin_count": 29,
     "descriptor_registry_baseline": "2026-11-28",
     "descriptor_registered_count": 26,
     "descriptor_pending_count": 2,
@@ -25,7 +25,7 @@
     "repository_inventory_date": "2026-12-23"
   },
   "counts": {
-    "plugin_subjects": 28,
+    "plugin_subjects": 29,
     "execution_adapters": 4,
     "orchestrator_runtimes": 1,
     "human_authorities": 1,
@@ -1387,6 +1387,52 @@
       "version_reconciliation": {
         "status": "NOT_COMPARABLE",
         "catalog_release_version": "0.1.1",
+        "descriptor_plugin_creator_version": null,
+        "repository_package_version": null,
+        "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
+      },
+      "capability_refs": [],
+      "execution_profile": {
+        "dispatch_eligibility": "NOT_CONFIGURED",
+        "qualification_status": "NOT_CHECKED",
+        "capability_probe_required": false,
+        "reason": "No exact runtime capability is registered. Catalog identity does not establish callability.",
+        "qualification_evidence": []
+      },
+      "permission_profile": {
+        "state": "DENY_BY_DEFAULT",
+        "policy_path": "governance/hso-execution-policy.json",
+        "action_refs": [],
+        "minimum_authority_levels": [],
+        "approval_required": false,
+        "allowed_environments": []
+      },
+      "health_state": "NOT_PROBED"
+    },
+    {
+      "subject_id": "plugin:s3dm-smart-3d-modeling",
+      "subject_kind": "PLUGIN_SPECIALIST",
+      "display_name": "S3DM — Smart 3D Modeling & Photorealistic Rendering Engine",
+      "identity_status": "REGISTERED_IN_CATALOG",
+      "identity_source": {
+        "source_file": "catalog/plugins.json",
+        "source_key": "plugin_key",
+        "source_value": "s3dm-smart-3d-modeling",
+        "authority": "HSO_PLUGIN_CATALOG"
+      },
+      "catalog_source_state": "pending_repository",
+      "catalog_source_repository_id": null,
+      "distribution_status": null,
+      "source_binding": null,
+      "descriptor_binding": {
+        "record_present": false,
+        "identity_match_status": "NO_DESCRIPTOR_RECORD",
+        "hsar_registration_status": "NO_DESCRIPTOR_RECORD",
+        "proposed_superhead_id": null
+      },
+      "version_reconciliation": {
+        "status": "NOT_COMPARABLE",
+        "catalog_release_version": "0.2.0",
         "descriptor_plugin_creator_version": null,
         "repository_package_version": null,
         "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY"
