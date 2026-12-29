@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "catalog_revision": "2026-12-29",
-  "expected_plugin_count": 29,
+  "expected_plugin_count": 30,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1442,6 +1442,61 @@
       "plugin_creator_discoverability": "PRIVATE",
       "deployed_plugin_version": "0.2.0",
       "current_installed_skill_count": 13
+    },
+    {
+      "plugin_key": "pemandu-motion-graphic-vertikal",
+      "display_name": "Pemandu Pembuatan Motion Graphic Vertikal (9:16)",
+      "plugin_creator_id": "plugins_6b33aad63dbc8191bec4fdf5871de760",
+      "primary_domain": "guided-vertical-explainer-workflow",
+      "purpose": "A beginner-facing, staged workflow for producing vertical 9:16 motion-graphic explainers. It turns a one-sentence topic into an evidence-aware creative plan, a concise scene script, optional voice workflow, deterministic HTML preview specification, scoped revisions, and export/CapCut finishing guidance. Preview or render execution remains dependent on the capabilities of the active host session.",
+      "responsibility_owner": "Owns the guided seven-stage user journey for novice creators: topic intake and assumption-led planning, factual source discipline, script and TTS preparation, optional voice workflow, preview specification, revision state, render handoff, and platform finishing instructions for vertical 9:16 explainers.",
+      "boundary": "Does not own the general motion-graphics visual language, art-direction system, or renderer engineering covered by Motion Graphic by arifanara V.01; it applies a guided beginner workflow and hands broad visual-system decisions to that owner. It does not own audio/transcript truth (GODEX), health-claim truth or campaign governance (PVEE), or institutional production approval (Video Explainer Promkes). It is an instruction package, not a proven HTML/MP4 rendering runtime. HSO/HACP remains the sole ecosystem control plane and Action Ledger owner.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": "1.0.0",
+      "version_evidence": "Plugin Creator read-back confirms USER/PRIVATE package plugins_6b33aad63dbc8191bec4fdf5871de760, version 1.0.0, current release splugrel_6b33aad8e63481919760f4cd5b886105. Packaged archive SHA-256: 6c3f8f0fdf855ec338877c274aaa3e4ee954e6933073a471099003124ab50c70 (28,395 bytes; 21 archive entries). The package file inventory was read back from Plugin Creator. This is package identity/inventory evidence only; no canonical Git source repository or source/package parity is established.",
+      "related_plugins": [
+        "motion-graphic-arifanara-v-01",
+        "godex-motion-audio",
+        "video-explainer-promkes-v4-1-12",
+        "pvee-promkes-super-orchestrator"
+      ],
+      "primary_triggers": [
+        "Guide a beginner from a one-sentence topic to a staged vertical 9:16 motion-graphic explainer workflow.",
+        "Create a quick plan with evidence-backed facts, audience, angle, visual preset, palette, continuing hero object and CTA.",
+        "Write a timed scene-by-scene script, TTS-ready narration, and social caption for a short vertical explainer.",
+        "Specify a deterministic HTML preview with one CUES timing source, playback controls, audio alignment and recording mode.",
+        "Revise selected scenes and prepare an export or CapCut finishing handoff after preview approval."
+      ],
+      "negative_triggers": [
+        "The user needs general advanced motion-graphics art direction or a broad renderer-neutral production system; route primary ownership to Motion Graphic by arifanara V.01.",
+        "The primary task is source-audio inspection, transcript verification, speaker timing or audio-post truth; route to GODEX Motion Audio.",
+        "The task determines health claims, medical safety, public-health policy or campaign truth; route to PVEE and authorized human review.",
+        "The user expects an HTML preview, MP4 file, or render to exist without an available and verified execution environment."
+      ],
+      "instruction_snapshot_path": "plugin-instructions/pemandu-motion-graphic-vertikal/SOURCE-POINTER.md",
+      "instruction_skill_count": 9,
+      "instruction_capture_date": "2026-12-29",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "target_version": null,
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "source_repository_version": null,
+      "deployed_plugin_version": "1.0.0",
+      "plugin_creator_current_release_id": "splugrel_6b33aad8e63481919760f4cd5b886105",
+      "plugin_creator_scope": "USER",
+      "plugin_creator_discoverability": "PRIVATE",
+      "platform_package_version": "1.0.0",
+      "platform_current_release_id": "splugrel_6b33aad8e63481919760f4cd5b886105",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "Plugin Creator USER/PRIVATE package 1.0.0 is verified. No canonical child Git repository is identified; source lineage and exact source/package parity remain unverified. The public HSO parent keeps a metadata-only pointer.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "HSO stores the private package pointer and nine concise skill metadata records only. Full private SKILL.md bodies, references, assets and support files are not mirrored. No canonical Git source exists for exact file-level parity; host skill indexing, callability and runtime invocation remain unverified."
     }
   ]
 }
