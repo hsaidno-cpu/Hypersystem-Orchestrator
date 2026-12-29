@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "registry_revision": "2026-12-29",
   "authority": "Hypersystem-Orchestrator parent registry",
-  "plugin_count": 29,
+  "plugin_count": 30,
   "installability_rule": "Eligible only when status is installable_public or installable_private, license_status is cleared, package_artifact exists, source_commit is pinned, and target adapter has host_tested or runtime_verified evidence.",
   "selection_modes": {
     "single": "Exactly one eligible plugin.",
@@ -620,6 +620,30 @@
         "AI_REVIEW_EVIDENCE_NOT_COMPLETED"
       ],
       "eligibility_note": "Candidate is catalogued for identity and discovery only. The Plugin Creator release is USER/PRIVATE v0.2.0 with 13 skill definitions. HSMART PR #48 contains the initial source transfer (merged); HSMART PR #49 proposes the v0.2.0 source extension but remains draft. HSMART is not an HSO plugin-source repository, so source_repository_id remains null and source_state remains pending_repository / NOT_IDENTIFIED. Do not install, dispatch, invoke or distribute until canonical source lineage, canonical package artifact, renderer/host adapters, host runtime evidence, render benchmarks and required assurance gates are complete."
+    },
+    {
+      "plugin_key": "pemandu-motion-graphic-vertikal",
+      "display_name": "Pemandu Pembuatan Motion Graphic Vertikal (9:16)",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "1.0.0",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_DISTRIBUTABLE",
+        "PACKAGE_LICENSE_AND_REDISTRIBUTION_RIGHTS_NOT_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "HOST_ADAPTER_NOT_CONFIGURED",
+        "HOST_RUNTIME_NOT_VERIFIED",
+        "SOURCE_PACKAGE_PARITY_NOT_COMPARED"
+      ],
+      "eligibility_note": "Plugin Creator USER/PRIVATE package 1.0.0 is verified (plugin plugins_6b33aad63dbc8191bec4fdf5871de760, release splugrel_6b33aad8e63481919760f4cd5b886105). HSO stores a metadata-only pointer and nine concise skill records; full private skill bodies are not copied. Exact local archive SHA-256: 6c3f8f0fdf855ec338877c274aaa3e4ee954e6933073a471099003124ab50c70. No canonical child Git source, redistribution clearance, distributable package artifact, host-tested adapter or skill invocation receipt is evidenced. Keep snapshot_only and non-installable."
     }
   ]
 }
