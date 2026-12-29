@@ -1018,6 +1018,70 @@
       }
     },
     {
+      "id": "s3dm-smart-3d-modeling",
+      "label": "S3DM — Smart 3D Modeling & Photorealistic Rendering Engine",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -15,
+        "y": 2.5,
+        "z": 12
+      },
+      "status": "UNKNOWN",
+      "summary": "Specialist 3D visual systems capability organized by the S3DM Realism Intelligence Framework: intrinsic object reality, extrinsic environmental reality, supporting detail generation and enabling engineering infrastructure. Documents 28 capabilities for physically based modeling, materials, optics, weather-aware surface",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/c9bc60db106bb0ec0fe84c38cedc9886ebf83cf5/catalog/plugins.json#plugin_key=s3dm-smart-3d-modeling"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "3d-modeling-pbr-materials-photorealistic-rendering",
+        "responsibility_owner": "Owns 3D realism specification across geometry/topology, physical materials, texture maps and microstructure; scene lighting/environment/camera/rendering; procedural texture authoring/mapping/layering; and reference data, asset/render infrastructure, calibration, QA and benchmarks.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "0.2.0",
+        "source_classification": "NOT_IDENTIFIED",
+        "distribution_status": "private_source_restricted",
+        "source_version": null,
+        "platform_package_version": "0.2.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null
+      }
+    },
+    {
+      "id": "pemandu-motion-graphic-vertikal",
+      "label": "Pemandu Pembuatan Motion Graphic Vertikal (9:16)",
+      "kind": "PLUGIN",
+      "level": 2,
+      "parent_id": "plugin-portfolio",
+      "position": {
+        "x": -9,
+        "y": 2.5,
+        "z": 12
+      },
+      "status": "UNKNOWN",
+      "summary": "A beginner-facing, staged workflow for producing vertical 9:16 motion-graphic explainers. It turns a one-sentence topic into an evidence-aware creative plan, a concise scene script, optional voice workflow, deterministic HTML preview specification, scoped revisions, and export/CapCut finishing guidance. Preview or rend",
+      "source": {
+        "state": "NOT_LINKED",
+        "ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/c9bc60db106bb0ec0fe84c38cedc9886ebf83cf5/catalog/plugins.json#plugin_key=pemandu-motion-graphic-vertikal"
+      },
+      "evidence_ref": null,
+      "attributes": {
+        "primary_domain": "guided-vertical-explainer-workflow",
+        "responsibility_owner": "Owns the guided seven-stage user journey for novice creators: topic intake and assumption-led planning, factual source discipline, script and TTS preparation, optional voice workflow, preview specification, revision state, render handoff, and platform finishing instructions for vertical 9:16 explainers.",
+        "source_repository_id": null,
+        "source_state": "pending_repository",
+        "release_version": "1.0.0",
+        "distribution_status": "snapshot_only",
+        "source_version": null,
+        "platform_package_version": "1.0.0",
+        "dependency_metadata_status": "not_assessed",
+        "hard_dependency_count": null,
+        "source_classification": "NOT_IDENTIFIED"
+      }
+    },
+    {
       "id": "repo-skill-analyzer",
       "label": "hsaidno-cpu/skill-analyzer",
       "kind": "REPOSITORY",
@@ -2409,6 +2473,22 @@
       "kind": "CONTAINS",
       "evidence_status": "VERIFIED",
       "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/c9bc60db106bb0ec0fe84c38cedc9886ebf83cf5/catalog/plugins.json#plugin_key=external-security-research-orchestrator"
+    },
+    {
+      "id": "contains-plugin-s3dm-smart-3d-modeling",
+      "from": "plugin-portfolio",
+      "to": "s3dm-smart-3d-modeling",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/c9bc60db106bb0ec0fe84c38cedc9886ebf83cf5/catalog/plugins.json#plugin_key=s3dm-smart-3d-modeling"
+    },
+    {
+      "id": "contains-plugin-pemandu-motion-graphic-vertikal",
+      "from": "plugin-portfolio",
+      "to": "pemandu-motion-graphic-vertikal",
+      "kind": "CONTAINS",
+      "evidence_status": "VERIFIED",
+      "evidence_ref": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/c9bc60db106bb0ec0fe84c38cedc9886ebf83cf5/catalog/plugins.json#plugin_key=pemandu-motion-graphic-vertikal"
     },
     {
       "id": "contains-repo-skill-analyzer",

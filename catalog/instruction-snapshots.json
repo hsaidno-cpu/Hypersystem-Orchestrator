@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "capture_date": "2026-12-29",
-  "total_skill_records": 376,
+  "total_skill_records": 385,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1786,6 +1786,64 @@
       "plugin_creator_release_id": "splugrel_6b335f03c22881919327ad99992626ea",
       "package_version": "0.2.0",
       "git_source_version": null
+    },
+    {
+      "plugin_key": "pemandu-motion-graphic-vertikal",
+      "instruction_path": "plugin-instructions/pemandu-motion-graphic-vertikal/SOURCE-POINTER.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 9,
+      "skills": [
+        {
+          "skill_name": "motion-workflow-director",
+          "source_uri": "skills://plugins/pemandu-motion-graphic-vertikal/motion-workflow-director",
+          "description": "Gunakan sebagai skill utama saat pengguna ingin membuat, melanjutkan, mengubah, atau mengekspor motion graphic vertikal 9:16. Mengatur tujuh tahap, asumsi, persetujuan, skip, dan pemanggilan skill spesialis."
+        },
+        {
+          "skill_name": "motion-topic-planner",
+          "source_uri": "skills://plugins/pemandu-motion-graphic-vertikal/motion-topic-planner",
+          "description": "Gunakan untuk Tahap 1, ketika topik motion graphic perlu diubah menjadi rencana kreatif, riset dasar, pilihan sudut cerita, preset, palet, objek utama, dan STYLE LOCK."
+        },
+        {
+          "skill_name": "motion-scriptwriter",
+          "source_uri": "skills://plugins/pemandu-motion-graphic-vertikal/motion-scriptwriter",
+          "description": "Gunakan untuk Tahap 2, menyusun konsep tunggal, metafora visual, klimaks, tabel adegan dan naskah narasi motion graphic 9:16, versi TTS, serta caption sosial."
+        },
+        {
+          "skill_name": "motion-voice-producer",
+          "source_uri": "skills://plugins/pemandu-motion-graphic-vertikal/motion-voice-producer",
+          "description": "Gunakan untuk Tahap 3 atau saat pengguna memberi file audio; membantu memilih rekaman sendiri, TTS CapCut, ElevenLabs, atau tanpa suara dan menyelaraskan timing narasi."
+        },
+        {
+          "skill_name": "motion-art-direction",
+          "source_uri": "skills://plugins/pemandu-motion-graphic-vertikal/motion-art-direction",
+          "description": "Gunakan saat mengunci atau menerapkan art direction motion graphic 9:16: komposisi, ilustrasi SVG, palet, tipografi, objek utama, kinetic typography, transisi, dan gerak kamera."
+        },
+        {
+          "skill_name": "motion-html-preview",
+          "source_uri": "skills://plugins/pemandu-motion-graphic-vertikal/motion-html-preview",
+          "description": "Gunakan untuk Tahap 4, membangun satu file HTML mandiri sebagai preview animasi motion graphic 9:16 yang deterministik dan dikendalikan CUES, lengkap dengan kontrol playback dan Mode Rekam."
+        },
+        {
+          "skill_name": "motion-quality-and-revision",
+          "source_uri": "skills://plugins/pemandu-motion-graphic-vertikal/motion-quality-and-revision",
+          "description": "Gunakan untuk audit kualitas preview, inspeksi screenshot/frame, pencatatan cacat, dan Tahap 5 revisi terarah tanpa membangun ulang bagian yang tidak diminta."
+        },
+        {
+          "skill_name": "motion-video-export",
+          "source_uri": "skills://plugins/pemandu-motion-graphic-vertikal/motion-video-export",
+          "description": "Gunakan untuk Tahap 6 setelah pengguna menyetujui preview HTML; menyiapkan render MP4, rekam layar, atau paket render lokal dan QA file hasil."
+        },
+        {
+          "skill_name": "motion-capcut-finishing",
+          "source_uri": "skills://plugins/pemandu-motion-graphic-vertikal/motion-capcut-finishing",
+          "description": "Gunakan untuk Tahap 7 setelah video/preview siap, menyusun finishing di CapCut, timestamp musik dan SFX, caption, serta pengaturan ekspor untuk platform pilihan."
+        }
+      ],
+      "plugin_creator_id": "plugins_6b33aad63dbc8191bec4fdf5871de760",
+      "plugin_creator_release_id": "splugrel_6b33aad8e63481919760f4cd5b886105",
+      "package_version": "1.0.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Nine concise skill definitions are indexed from the verified Plugin Creator release; full instruction bodies, references, assets and support files remain private and are not mirrored into HSO. Canonical Git source, exact source/package parity, host indexing and invocation are not established."
     }
   ]
 }
