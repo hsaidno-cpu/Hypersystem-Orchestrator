@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "registry_revision": "2026-12-29",
+  "registry_revision": "2026-12-30",
   "authority": "Hypersystem-Orchestrator parent registry",
-  "plugin_count": 30,
+  "plugin_count": 31,
   "installability_rule": "Eligible only when status is installable_public or installable_private, license_status is cleared, package_artifact exists, source_commit is pinned, and target adapter has host_tested or runtime_verified evidence.",
   "selection_modes": {
     "single": "Exactly one eligible plugin.",
@@ -644,6 +644,31 @@
         "SOURCE_PACKAGE_PARITY_NOT_COMPARED"
       ],
       "eligibility_note": "Plugin Creator USER/PRIVATE package 1.0.0 is verified (plugin plugins_6b33aad63dbc8191bec4fdf5871de760, release splugrel_6b33aad8e63481919760f4cd5b886105). HSO stores a metadata-only pointer and nine concise skill records; full private skill bodies are not copied. Exact local archive SHA-256: 6c3f8f0fdf855ec338877c274aaa3e4ee954e6933073a471099003124ab50c70. No canonical child Git source, redistribution clearance, distributable package artifact, host-tested adapter or skill invocation receipt is evidenced. Keep snapshot_only and non-installable."
+    },
+    {
+      "plugin_key": "ai-film-studio",
+      "display_name": "AI FILM STUDIO",
+      "source_state": "pending_repository",
+      "source_repository_id": null,
+      "source_commit": null,
+      "source_version": null,
+      "platform_package_version": "0.1.0",
+      "distribution_status": "snapshot_only",
+      "license_status": "not_assessed",
+      "package_artifact": null,
+      "hard_dependencies": [],
+      "dependency_metadata_status": "not_assessed",
+      "blockers": [
+        "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+        "PRIVATE_PLUGIN_CREATOR_USER_SCOPE_NOT_PUBLICLY_DISTRIBUTABLE",
+        "PACKAGE_LICENSE_AND_REDISTRIBUTION_RIGHTS_NOT_ASSESSED",
+        "PACKAGE_ARTIFACT_NOT_PUBLISHED",
+        "HOST_ADAPTER_NOT_CONFIGURED",
+        "HOST_RUNTIME_NOT_VERIFIED",
+        "SOURCE_PACKAGE_PARITY_NOT_COMPARED",
+        "PLUGIN_SCHEMA_PLACEHOLDER_NAMESPACE_REQUIRES_RECONCILIATION"
+      ],
+      "eligibility_note": "Plugin Creator USER/PRIVATE package 0.1.0 is verified with 11 skills, but HSO has no canonical child Git repository, source commit pin, cleared license/redistribution rights, distributable package artifact, host-tested adapter or runtime receipt. Six schema $id values in the current package use the placeholder example.invalid namespace and require a versioned source/package correction. Keep snapshot_only and non-installable."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "catalog_revision": "2026-12-29",
-  "expected_plugin_count": 30,
+  "catalog_revision": "2026-12-30",
+  "expected_plugin_count": 31,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1498,6 +1498,62 @@
       "source_instruction_parity_status": "NOT_COMPARED",
       "source_instruction_parity_note": "HSO stores the private package pointer and nine concise skill metadata records only. Full private SKILL.md bodies, references, assets and support files are not mirrored. No canonical Git source exists for exact file-level parity; host skill indexing, callability and runtime invocation remain unverified.",
       "source_classification": "NOT_IDENTIFIED"
+    },
+    {
+      "plugin_key": "ai-film-studio",
+      "display_name": "AI FILM STUDIO",
+      "plugin_creator_id": "plugins_6b34f3c825d08191860fe1458ddb8946",
+      "primary_domain": "narrative-film-production-and-project-interchange",
+      "purpose": "Project-scoped narrative film production from creative brief through story model, scene/shot blueprint, motion previews, continuity, editorial, finishing and validated delivery with structured project interchange.",
+      "responsibility_owner": "Owns the project-level narrative film production workspace, seven role contracts, portable project model, production handoff and import/export evidence.",
+      "boundary": "Does not own HSO/HACP global orchestration, authorization or Action Ledger; generic motion-graphics art direction (Motion Graphic); audio/transcript truth and audio post (GODEX); 3D realism (S3DM); the beginner vertical explainer workflow (Pemandu Motion Graphic Vertikal); health-communication truth and campaign approval (PVEE); or source-aware engineering visualization/media intelligence (VIMPE). It may request optional specialist handoffs but retains only project integration and film-level continuity ownership.",
+      "source_repository_id": null,
+      "source_state": "pending_repository",
+      "release_version": null,
+      "version_evidence": "Plugin Creator read-back confirms USER/PRIVATE package plugins_6b34f3c825d08191860fe1458ddb8946, version 0.1.0, current release splugrel_6b34f3cb10988191830df3fc5a0c5ee8. The exact package inventory contains 11 skills. This verifies package identity and inventory only; no canonical child Git source, license/redistribution clearance, host adapter or named-host runtime is established.",
+      "related_plugins": [
+        "motion-graphic-arifanara-v-01",
+        "godex-motion-audio",
+        "s3dm-smart-3d-modeling",
+        "pemandu-motion-graphic-vertikal",
+        "video-explainer-promkes-v4-1-12",
+        "pvee-promkes-super-orchestrator"
+      ],
+      "primary_triggers": [
+        "Turn a narrative-film creative brief into a traceable production project with seven bounded specialist roles.",
+        "Compile story elements, project contracts, scenes and shots; coordinate continuity, editorial, finishing and delivery evidence.",
+        "Import, export or review an AI FILM STUDIO project bundle while preserving IDs, frame timing, assets, rights and provenance."
+      ],
+      "negative_triggers": [
+        "Own ecosystem-wide dispatch, authorization, canonical Action Ledger or global project scheduling; HSO/HACP owns those responsibilities.",
+        "Replace generic visual art direction/motion production (Motion Graphic), audio/transcript truth (GODEX), or 3D realism (S3DM).",
+        "Replace the guided beginner vertical-explainer workflow (Pemandu) or health-content truth and campaign governance (PVEE).",
+        "Claim renderer, editor, NLE adapter, media-export or public-publishing availability without named-host verification."
+      ],
+      "source_classification": "NOT_IDENTIFIED",
+      "instruction_snapshot_path": "plugin-instructions/ai-film-studio/SOURCE-POINTER.md",
+      "instruction_skill_count": 11,
+      "instruction_capture_date": "2026-12-30",
+      "instruction_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_SNAPSHOT",
+      "target_version": null,
+      "version_reconciliation_status": "NOT_VERIFIED",
+      "source_repository_version": null,
+      "deployed_plugin_version": "0.1.0",
+      "plugin_creator_current_release_id": "splugrel_6b34f3cb10988191830df3fc5a0c5ee8",
+      "plugin_creator_scope": "USER",
+      "plugin_creator_discoverability": "PRIVATE",
+      "platform_package_version": "0.1.0",
+      "platform_current_release_id": "splugrel_6b34f3cb10988191830df3fc5a0c5ee8",
+      "platform_scope": "USER",
+      "platform_discoverability": "PRIVATE",
+      "platform_source_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_METADATA",
+      "version_alignment_state": "PLATFORM_ONLY_SOURCE_NOT_IDENTIFIED",
+      "repository_version": null,
+      "version_alignment_note": "Plugin Creator USER/PRIVATE package 0.1.0 is verified. No canonical child Git repository is registered; source lineage, license status and exact source/package parity remain unverified. HSO stores a metadata-only pointer.",
+      "version_authority": "PLUGIN_CREATOR_CURRENT_RELEASE_ONLY",
+      "source_sync_status": "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE",
+      "source_instruction_parity_status": "NOT_COMPARED",
+      "source_instruction_parity_note": "HSO mirrors 11 concise skill metadata records only. Full private SKILL.md bodies, references and assets are not copied into the public parent repository. There is no canonical child Git source for file-level parity comparison; host indexing, callability and runtime invocation remain unverified."
     }
   ]
 }

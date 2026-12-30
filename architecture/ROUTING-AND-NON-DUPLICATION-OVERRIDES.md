@@ -196,3 +196,28 @@ Do not mark these child-source alignment tasks complete until the respective can
 - Every source-level overlap has an explicit alignment task and an owner.
 - Compatibility testing checks both intended routing and rejected/negative routing cases.
 - A static registry pass does not prove runtime host routing; host-specific tests remain separate.
+
+
+## AI FILM STUDIO — narrative film production route
+
+**Primary owner:** `ai-film-studio` when the dominant requested outcome is an end-to-end narrative-film project from creative brief to validated delivery.
+
+| Dominant intent | Primary owner | Optional supporting owner | Non-duplication boundary |
+|---|---|---|---|
+| Narrative brief, story bible, scene/shot plan, film project coordination, continuity across shots, editorial assembly and film delivery | AI FILM STUDIO | Motion Graphic, GODEX, S3DM only for distinct specialist artifacts | AI FILM STUDIO owns project integration; each receiver retains truth/correctness of its specialist artifact |
+| Isolated generic visual-first motion graphics or art direction | Motion Graphic by arifanara | AI FILM STUDIO only if part of a larger film project | AI FILM STUDIO does not replace the visual-language owner |
+| Audio source analysis, transcript/speaker provenance, VO timing, sound design and audio post | GODEX Motion Audio | AI FILM STUDIO for film-level integration | GODEX owns audio truth and audio-post specification |
+| 3D geometry/topology, physical materials, realism and renderer-specific 3D production | S3DM | AI FILM STUDIO for shot integration | S3DM owns 3D artifact correctness |
+| Guided beginner vertical 9:16 motion-graphic explainer | Pemandu Motion Graphic Vertikal | Motion Graphic for broad visual-system work; GODEX for audio-first work | Pemandu owns the beginner workflow, not the general film-studio role graph |
+| Health claims, Fact Lock, campaign truth, safety and audience objectives | PVEE | Video Explainer after PVEE approval; AI FILM STUDIO only for a broader narrative-film wrapper | AI FILM STUDIO cannot approve health truth or publication |
+| Source-aware technical/engineering visualization and media lineage | VIMPE | AI FILM STUDIO only when the result is a component of a film project | VIMPE owns source-linked technical visualization; it is not a mandatory AI FILM STUDIO dependency |
+
+### AI FILM STUDIO routing constraints
+
+1. Select AI FILM STUDIO as the one primary owner only when the requested outcome is a narrative-film production project.
+2. Add Motion Graphic, GODEX or S3DM only for a distinct scoped artifact; none is a hard dependency for every film.
+3. Preserve the receiver as canonical truth owner of its specialist artifact.
+4. Do not add a compatibility-matrix edge until producer/receiver contracts are versioned, schema fixtures pass and ownership-negative tests exist.
+5. The seven internal production roles coordinate one project only. They do not become another HSO/HACP global orchestrator or Action Ledger.
+6. A routing record or private Plugin Creator package is not proof of host activation, callable skill indexing or runtime execution.
+7. Keep source, license, package parity and host evidence open until exact child-source and release receipts exist.
