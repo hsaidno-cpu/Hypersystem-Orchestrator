@@ -1,11 +1,11 @@
 # SYSDEV–HSO/HACP Co-Development Architecture Baseline
 
-**Document ID:** HSO-ARCH-SYSDEV-HACP-001  
-**Version:** 1.0.0  
-**Disposition:** NORMATIVE ARCHITECTURE BASELINE — GOV-01 INSTRUCTION-BOUND  
-**Repository adoption:** Review/merge pending in this feature branch; this document does not claim runtime implementation or acceptance.  
-**Human authority:** GOV-01  
-**Owner:** HSMART–HSO Architecture  
+**Document ID:** HSO-ARCH-SYSDEV-HACP-001
+**Version:** 1.0.0
+**Disposition:** NORMATIVE ARCHITECTURE BASELINE — GOV-01 INSTRUCTION-BOUND
+**Repository adoption:** Review/merge pending in this feature branch; this document does not claim runtime implementation or acceptance.
+**Human authority:** GOV-01
+**Owner:** HSMART–HSO Architecture
 **Companion implementation plan:** `docs/SYSDEV-HSO-HACP-IMPLEMENTATION-WORKPACKAGES.md` in this repository and `docs/sysdev/SYSDEV-HSO-EXECUTION-WORKPACKAGES.md` in BIM-SALABIM.
 
 ## 1. Purpose and governing principle
