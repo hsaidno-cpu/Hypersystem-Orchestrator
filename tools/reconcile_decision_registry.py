@@ -73,7 +73,7 @@ def normalize_status(value: str) -> str:
     # An explicit lifecycle status takes precedence over explanatory wording.
     # For example, "PROPOSED — pending GOV-01 acceptance" is PROPOSED,
     # not PENDING_APPROVAL.
-    if re.search(r"\\bproposed\\b", low):
+    if "proposed" in low:
         return "PROPOSED"
     if "accepted" in low:
         return "ACCEPTED"
