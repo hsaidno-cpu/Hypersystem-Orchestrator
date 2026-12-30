@@ -1,7 +1,7 @@
 # SYSDEV–HSO/HACP Implementation Workpackages
 
 **Document ID:** HSO-ROADMAP-SYSDEV-HACP-001
-**Version:** 1.0.0
+**Version:** 1.1.0
 **Status:** IMPLEMENTATION PLAN / NOT EXECUTED
 **Architecture baseline:** `architecture/SYSDEV-HSO-HACP-CO-DEVELOPMENT-BASELINE.md`
 **Canonical sequence:** HACP F0 P0.1–P0.5, then P1 as defined in `docs/HACP-IMPLEMENTATION-ROADMAP.md`
@@ -325,12 +325,41 @@ CI must prove the tested workflow head equals the recorded candidate head. A gre
 - Cross-repo dependency updates are explicit WP dependencies and must be revalidated when any pinned commit changes.
 - No HSO main merge, deployment, credential/permission/ruleset/autonomy change or capability registration is authorized by this plan.
 
-## 6. Current planning evidence and status
+## 6. Current planning evidence and status — 30 December 2026
 
-Planning source pins at creation:
+Planning source pins read for this work:
+- HSO `main`: `4917b69e676b29a1d5b4d81a847183243232d328`
+- HSMART `main`: `44a87562ae071fdbd419669ba05bcaa45df34c82`
+- BIM-SALABIM `main`: `6073f8b8e19fe60c149a581403e5f3ade38e4d11b3a920ab571697a755e696ca`
 
-- HSO main: `4917b69e676b29a1d5b4d81a847183243232d328`
-- HSMART main: `44a87562ae071fdbd419669ba05bcaa45df34c82`
-- BIM-SALABIM main: `6073f8b8e19fe60c149a581403e5f3ade38e4d11b3a920ab571697a755e696ca`
+### P0.1 reconciliation progress
 
-This change creates architecture and workpackage documentation only. No HACP kernel, database migration, worker, adapter runtime, cross-system event transport, external side effect, host invocation, benchmark or registry registration was executed here. The implementation WPs remain PLANNED/NOT_RUN until their own exact-head evidence packages are produced and accepted.
+- HSMART ADR-012 (HSCORP) is present in the HSMART decision index as **PROPOSED**. HSO cross-registry now includes only a summary-level PROPOSED index row; the HSMART source decision is unchanged and no HSCORP ratification/implementation is implied.
+- The HSO reconciler was corrected so an explicit `PROPOSED` lifecycle label takes precedence over explanatory wording such as “pending GOV-01 acceptance.” The HSO exact-head decision reconciliation workflow passed at code candidate `7710ed1afba90bb6fdbc393cde82dd979c7b6968` (run `52740031346`). The new positive test preserves PROPOSED; the negative test proves an unregistered source ADR remains MISSING_SOURCE.
+- This closes the ADR-012 cross-index sub-finding only.
+- ASC-G1 still fails on historical catalog binding: the 7 December baseline expects `catalog/plugins.json` blob `6383f69cba464c15e33276877f03ceddff4243c0`, while current HSO main has blob `474b10c8c807ff758a05c934b3e3712411fd23df` and 30 plugin identities. The historical ASC-HSAR crosswalk remains at 28 records and pins the older catalog blob. This is a complete source/identity reconciliation problem, not a one-field correction. Historical snapshots must remain immutable until full current inventory, mapping and provenance are reconciled.
+- The same exact-head HSO Catalog and Distribution Validation workflow therefore remains FAIL (run `52740031341`); the log reports only the ASC-G1 source-baseline drift.
+- HSO-HACP-DACD-001 v1.0.3 was ratified by GOV-01 on 22 December 2026 for the logical data-authority model. Physical HSO PostgreSQL 16 provider/account/region/host/private endpoint remains NOT_SELECTED / NOT_PROVISIONED; no database provisioning or migration occurred.
+- Historical Notion execution records and HSAR row counts are prior snapshots, not current pagination proof. A fresh owner-authorized, cursor-complete read-back is still required before source/data migration acceptance.
+
+### Workpackage gate disposition
+
+| HSO workpackage | HACP gate | Disposition | Next prerequisite |
+|---|---|---|---|
+| HSO-SYS-WP01A | P0.1 | **BLOCKED / PARTIALLY RECONCILED** | Complete ASC-G1 current catalog/identity mapping, owner-authorized private/Notion source refresh, PG16 target/security/backup/restore readiness and current-main reconciliation |
+| HSO-SYS-WP01B | P0.2 | NOT_STARTED | WP01A acceptance |
+| HSO-SYS-WP02 | P0.3 | NOT_STARTED | WP01B acceptance and selected/accepted HSO PostgreSQL 16 target |
+| HSO-SYS-WP03 | P0.4 | NOT_STARTED | WP02 acceptance |
+| HSO-SYS-WP04 | P0.5 dispatch/worker slice | NOT_STARTED | WP01A–WP03 acceptance |
+| HSO-SYS-WP05 | P0.5 adapter/verification slice | NOT_STARTED | WP01A–WP04 acceptance |
+| HSO-SYS-WP06 | P1 | NOT_STARTED | Complete P0.1–P0.5 acceptance |
+
+No later P0 gate starts by assumption. P0.5 requires both WP04 and WP05 to pass before the combined vertical slice may be accepted.
+
+### Exact evidence and non-claims
+
+- ADR-012 registry, reconciler and test changes are source-index/reconciliation corrections, not HACP Action Ledger or policy implementation.
+- The current HSO CI evidence shows the HSMART–HSO decision reconciliation PASS and the catalog ASC-G1 check FAIL for the historical source mismatch. Other successful workflow checks do not override that blocker.
+- The documentation, cross-registry correction and tests do not implement HACP PostgreSQL state, transactional inbox/outbox, distributed idempotency, nonce persistence, worker fencing, provider runtime, Notion/Slack synchronization, host invocation, production secrets, performance benchmark or Capability Registry promotion.
+- No HSO merge, database provisioning/migration, deployment, permission/ruleset change, autonomy expansion, external side effect or capability registration was performed by this work.
+- Every implementation WP remains separately gated by its exact base/head SHA, CI, artifacts, receipts, independent verification and required GOV-01 review/approval records.
