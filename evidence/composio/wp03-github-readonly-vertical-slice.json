@@ -1,0 +1,142 @@
+{
+  "evidence_id": "HSO-COMP-WP03-20261230-001",
+  "work_package": "WP-03",
+  "evidence_class": "HOSTED_COMPOSIO_READ_ONLY_PROBE",
+  "status": "OBSERVED",
+  "captured_at": "2026-12-30T08:31:44Z",
+  "connection": {
+    "provider": "github",
+    "account_alias": "github_yeuk-ardu",
+    "status": "ACTIVE"
+  },
+  "repositories": [
+    {
+      "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+      "default_branch": "main",
+      "main_sha": "faa31a5551e28225a89820e99d3dfcfda55b53fe",
+      "tree_entries": 704,
+      "tree_truncated": false,
+      "check_runs": {
+        "count": 30,
+        "observed_conclusions": {
+          "success": 2,
+          "failure": 7,
+          "skipped": 18,
+          "in_progress": 2,
+          "other_or_unreported": 1
+        },
+        "note": "Historical/latest mixed check-run snapshot returned by filter=all; do not treat as a single CI run."
+      },
+      "open_pull_requests": 31
+    },
+    {
+      "repository": "hsaidno-cpu/HSMART",
+      "default_branch": "main",
+      "main_sha": "44a87562ae071fdbd419669ba05bcaa45df34c82",
+      "tree_entries": 323,
+      "tree_truncated": false,
+      "check_runs": {
+        "count": 6,
+        "observed_conclusions": {
+          "success": 3,
+          "failure": 3
+        },
+        "note": "Three contract-test matrix failures observed on this exact SHA."
+      },
+      "open_pull_requests": 0
+    },
+    {
+      "repository": "hsaidno-cpu/BIM-SALABIM",
+      "default_branch": "main",
+      "main_sha": "56d60724bc06247ebca7bf4fbab536feeada8008100c9c26ec17db80e6520a69",
+      "tree_entries": 401,
+      "tree_truncated": false,
+      "check_runs": {
+        "count": 4,
+        "observed_conclusions": {
+          "success": 2,
+          "failure": 1,
+          "skipped": 1
+        },
+        "note": "Build failure observed; deploy check was skipped."
+      },
+      "open_pull_requests": 0
+    }
+  ],
+  "pull_request_probe": {
+    "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+    "pull_number": 128,
+    "url": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/pull/128",
+    "base_ref": "main",
+    "base_sha": "faa31a5551e28225a89820e99d3dfcfda55b53fe",
+    "head_ref": "feat/executive-workday-orchestrator-20261126",
+    "head_sha": "98b333e35c30e02ca6a0a7d660dc18d5a31d7a1a",
+    "head_check_runs": 14,
+    "head_check_run_conclusions": {
+      "success": 10,
+      "skipped": 4
+    },
+    "head_sha_binding_verified": true
+  },
+  "read_operations_exercised": [
+    "GITHUB_GET_A_REPOSITORY",
+    "GITHUB_GET_A_COMMIT",
+    "GITHUB_GET_A_TREE",
+    "GITHUB_GET_REPOSITORY_CONTENT",
+    "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
+    "GITHUB_LIST_PULL_REQUESTS",
+    "GITHUB_GET_A_PULL_REQUEST"
+  ],
+  "source_documents_read": [
+    {
+      "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+      "path": "contracts/HACP-ENGINEERING-AUTOMATION-ADAPTER-CONTRACTS.md",
+      "ref": "faa31a5551e28225a89820e99d3dfcfda55b53fe",
+      "blob_sha": "8173145085f591004f4badf84fedfe7ca890a46f"
+    },
+    {
+      "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+      "path": "docs/PLATFORM-ADAPTER-MATRIX.md",
+      "ref": "faa31a5551e28225a89820e99d3dfcfda55b53fe",
+      "blob_sha": "66cb17e60c500c60f8ea9887764ab1ccce3bba45"
+    },
+    {
+      "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+      "path": "architecture/HACP-ARCHITECTURE.md",
+      "ref": "faa31a5551e28225a89820e99d3dfcfda55b53fe",
+      "blob_sha": "64a745abbb66ebc754ccb4e211a098c1eed2ccb0"
+    },
+    {
+      "repository": "hsaidno-cpu/HSMART",
+      "path": "docs/architecture/adr/ADR-004-mcp-and-rest-interoperability.md",
+      "ref": "44a87562ae071fdbd419669ba05bcaa45df34c82",
+      "blob_sha": "f29dab46385a1708958c0d4b59b804f0868dab93"
+    },
+    {
+      "repository": "hsaidno-cpu/HSMART",
+      "path": "docs/architecture/adr/ADR-007-zero-trust-security.md",
+      "ref": "44a87562ae071fdbd419669ba05bcaa45df34c82",
+      "blob_sha": "668041a2da1a4580432c8d5eb6fb9f62a4af8294"
+    },
+    {
+      "repository": "hsaidno-cpu/BIM-SALABIM",
+      "path": "docs/orchestrator/capability-crosswalk.md",
+      "ref": "56d60724bc06247ebca7bf4fbab536feeada8008100c9c26ec17db80e6520a69",
+      "blob_sha": "1522788ab569620c37de980c8db09280768723f583826cbd9faada41d5f0d6ef"
+    },
+    {
+      "repository": "hsaidno-cpu/BIM-SALABIM",
+      "path": "docs/architecture/status-baseline.md",
+      "ref": "56d60724bc06247ebca7bf4fbab536feeada8008100c9c26ec17db80e6520a69",
+      "blob_sha": "07d50c1789c61aa55e87ed3a4980a6f6e28496e89851786cf5a6775432c24614"
+    }
+  ],
+  "limitations": [
+    "This evidence proves hosted Composio GitHub read-only tool access only.",
+    "It does not prove an HSO-deployed adapter, HACP Action dispatch, Action Ledger integration, credential isolation, or production host invocation.",
+    "No write, merge, deploy, release, permission, or ruleset operation was executed.",
+    "Composio plan pricing, quotas, retention and overage terms remain unverified.",
+    "Notion and Slack connection authorization is pending; no tools were executed against those providers.",
+    "Google Drive, Linear and Jira were not connected or executed."
+  ]
+}
