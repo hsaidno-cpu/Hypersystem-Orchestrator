@@ -46,7 +46,7 @@ class DecisionReconciliationTests(unittest.TestCase):
             with index_path.open("a", encoding="utf-8") as handle:
                 handle.write(
                     "| ADR-012 | HSMART–HSO Smart Context Orchestrator Recovery Protocol (HSCORP) "
-                    "| PROPOSED — pending GOV-01 acceptance; draft implementation only |\\n"
+                    "| PROPOSED — pending GOV-01 acceptance; draft implementation only |\n"
                 )
 
         registry = {
@@ -160,8 +160,11 @@ class DecisionReconciliationTests(unittest.TestCase):
                 hsmart, hso / "docs/governance/decision-registry.json", hso
             )
             self.assertEqual(report["reconciliation_status"], "MATCH")
+            registry = json.loads(
+                (hso / "docs/governance/decision-registry.json").read_text(encoding="utf-8")
+            )
             adr012 = next(
-                item for item in report["hsmart_records"]
+                item for item in registry["hsmart_architectural_decisions"]
                 if item["adr_id"] == "ADR-012"
             )
             self.assertEqual(adr012["expected_status"], "PROPOSED")
