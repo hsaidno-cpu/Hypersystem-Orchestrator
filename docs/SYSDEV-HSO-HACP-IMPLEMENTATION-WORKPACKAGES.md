@@ -1,10 +1,10 @@
 # SYSDEV–HSO/HACP Implementation Workpackages
 
-**Document ID:** HSO-ROADMAP-SYSDEV-HACP-001  
-**Version:** 1.0.0  
-**Status:** IMPLEMENTATION PLAN / NOT EXECUTED  
-**Architecture baseline:** `architecture/SYSDEV-HSO-HACP-CO-DEVELOPMENT-BASELINE.md`  
-**Canonical sequence:** HACP F0 P0.1–P0.5, then P1 as defined in `docs/HACP-IMPLEMENTATION-ROADMAP.md`  
+**Document ID:** HSO-ROADMAP-SYSDEV-HACP-001
+**Version:** 1.0.0
+**Status:** IMPLEMENTATION PLAN / NOT EXECUTED
+**Architecture baseline:** `architecture/SYSDEV-HSO-HACP-CO-DEVELOPMENT-BASELINE.md`
+**Canonical sequence:** HACP F0 P0.1–P0.5, then P1 as defined in `docs/HACP-IMPLEMENTATION-ROADMAP.md`
 **Approval authority:** GOV-01
 
 ## 1. Purpose and scope
@@ -49,9 +49,9 @@ The HACP P0.1–P0.5 gates remain sequential and non-compensable. P0.5 is decomp
 
 ### HSO-SYS-WP01A — P0.1 Baseline and compatibility reconciliation
 
-**Maps to:** HACP P0.1; architecture layers H0/H1.  
-**Priority:** Critical path / first gate.  
-**Current status:** BLOCKED — PARTIALLY RECONCILED; NOT ACCEPTED.  
+**Maps to:** HACP P0.1; architecture layers H0/H1.
+**Priority:** Critical path / first gate.
+**Current status:** BLOCKED — PARTIALLY RECONCILED; NOT ACCEPTED.
 **Dependencies:** Fresh exact source pins and owner-authorized access for every required source.
 
 **Scope and outputs**
@@ -99,9 +99,9 @@ The HACP P0.1–P0.5 gates remain sequential and non-compensable. P0.5 is decomp
 
 ### HSO-SYS-WP01B — P0.2 Canonical contract freeze
 
-**Maps to:** HACP P0.2; architecture layers H0/H1/H5.  
-**Priority:** Critical path / second gate.  
-**Current status:** NOT_STARTED — BLOCKED ON HSO-SYS-WP01A ACCEPTANCE.  
+**Maps to:** HACP P0.2; architecture layers H0/H1/H5.
+**Priority:** Critical path / second gate.
+**Current status:** NOT_STARTED — BLOCKED ON HSO-SYS-WP01A ACCEPTANCE.
 **Dependencies:** HSO-SYS-WP01A accepted.
 
 **Scope and outputs**
@@ -133,8 +133,8 @@ The HACP P0.1–P0.5 gates remain sequential and non-compensable. P0.5 is decomp
 
 ### HSO-SYS-WP02 — Canonical PostgreSQL 16 Action Ledger and transactional dispatch state
 
-**Maps to:** HACP P0.3; architecture layers H2/H3.  
-**Priority:** Critical path.  
+**Maps to:** HACP P0.3; architecture layers H2/H3.
+**Priority:** Critical path.
 **Dependencies:** HSO-SYS-WP01B.
 
 **Scope and outputs**
@@ -165,8 +165,8 @@ The HACP P0.1–P0.5 gates remain sequential and non-compensable. P0.5 is decomp
 
 ### HSO-SYS-WP03 — Policy, GOV-01 approval binding and durable nonce replay protection
 
-**Maps to:** HACP P0.4; architecture layers H0/H1/H2.  
-**Priority:** Critical path.  
+**Maps to:** HACP P0.4; architecture layers H0/H1/H2.
+**Priority:** Critical path.
 **Dependencies:** HSO-SYS-WP01B and HSO-SYS-WP02 for durable approval/nonce state.
 
 **Scope and outputs**
@@ -195,8 +195,8 @@ The HACP P0.1–P0.5 gates remain sequential and non-compensable. P0.5 is decomp
 
 ### HSO-SYS-WP04 — Reliable dispatcher, worker fencing and isolated execution lifecycle
 
-**Maps to:** HACP P0.5 dispatch/worker portion; architecture layers H3/H4.  
-**Priority:** Critical path.  
+**Maps to:** HACP P0.5 dispatch/worker portion; architecture layers H3/H4.
+**Priority:** Critical path.
 **Dependencies:** HSO-SYS-WP02 and HSO-SYS-WP03.
 
 **Scope and outputs**
@@ -227,8 +227,8 @@ The HACP P0.1–P0.5 gates remain sequential and non-compensable. P0.5 is decomp
 
 ### HSO-SYS-WP05 — Provider-neutral adapter, HACP receipt and independent verification vertical slice
 
-**Maps to:** HACP P0.5 adapter/receipt/verification portion; architecture layers H0–H5.  
-**Priority:** Critical path proof.  
+**Maps to:** HACP P0.5 adapter/receipt/verification portion; architecture layers H0–H5.
+**Priority:** Critical path proof.
 **Dependencies:** HSO-SYS-WP01A, HSO-SYS-WP01B and HSO-SYS-WP02..WP04.
 
 **Scope and outputs**
@@ -262,8 +262,8 @@ The HACP P0.1–P0.5 gates remain sequential and non-compensable. P0.5 is decomp
 
 ### HSO-SYS-WP06 — HACP P1 hardening and event-driven federation readiness
 
-**Maps to:** HACP P1 and later approved increments; architecture layers H2–H5.  
-**Priority:** After F0 acceptance.  
+**Maps to:** HACP P1 and later approved increments; architecture layers H2–H5.
+**Priority:** After F0 acceptance.
 **Dependencies:** HSO-SYS-WP01A, HSO-SYS-WP01B and HSO-SYS-WP02..WP05 accepted for their declared scope.
 
 **Scope and outputs**
