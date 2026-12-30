@@ -1,0 +1,477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/Hypersystem-Orchestrator/blob/main/contracts/ecig-interchange-manifest.schema.json",
+  "title": "HSO ECIG Interchange Manifest",
+  "description": "Non-authoritative transfer envelope. It never grants permission, authorizes execution, or changes HSO eligibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "interchange_id",
+    "capability",
+    "source",
+    "artifacts",
+    "interface",
+    "dependencies",
+    "permissions",
+    "rights",
+    "security",
+    "compatibility",
+    "lifecycle",
+    "authority_transfer"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "interchange_id": {
+      "type": "string",
+      "pattern": "^ecig:[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability_id",
+        "name",
+        "kind",
+        "version"
+      ],
+      "properties": {
+        "capability_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:[._:-][a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "kind": {
+          "enum": [
+            "skill-package",
+            "mcp-server",
+            "http-api",
+            "workflow",
+            "agent",
+            "sdk",
+            "cli",
+            "library",
+            "knowledge-package",
+            "model-tool",
+            "multimodal",
+            "composite"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "publisher": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "locator",
+        "revision",
+        "content_sha256",
+        "publisher_identity"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "git",
+            "package_registry",
+            "https_url",
+            "local_file",
+            "manual",
+            "unknown"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "publisher_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "VERIFIED",
+                "UNVERIFIED",
+                "UNKNOWN"
+              ]
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "path",
+          "kind",
+          "sha256",
+          "size_bytes"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "kind": {
+            "enum": [
+              "skill-package",
+              "mcp-server",
+              "http-api",
+              "workflow",
+              "agent",
+              "sdk",
+              "cli",
+              "library",
+              "knowledge-package",
+              "model-tool",
+              "multimodal",
+              "composite"
+            ]
+          },
+          "media_type": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocols",
+        "contract_refs"
+      ],
+      "properties": {
+        "protocols": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "contract_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "feature_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dependency_id",
+          "version_constraint",
+          "required"
+        ],
+        "properties": {
+          "dependency_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "version_constraint": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "source_locator": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declaration_only",
+        "requested_scopes",
+        "declared_side_effects"
+      ],
+      "properties": {
+        "declaration_only": {
+          "const": true
+        },
+        "requested_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "declared_side_effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license_expression",
+        "redistribution_status",
+        "evidence_refs"
+      ],
+      "properties": {
+        "license_expression": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "redistribution_status": {
+          "enum": [
+            "CLEARED",
+            "RESTRICTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "attribution_required": {
+          "type": "boolean"
+        },
+        "notices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_class",
+        "secret_scan_status",
+        "execution_during_interchange"
+      ],
+      "properties": {
+        "risk_class": {
+          "enum": [
+            "LOW",
+            "MODERATE",
+            "HIGH",
+            "CRITICAL",
+            "UNKNOWN"
+          ]
+        },
+        "secret_scan_status": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL",
+            "PARTIAL"
+          ]
+        },
+        "sandbox_assessment_status": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL",
+            "PARTIAL",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "execution_during_interchange": {
+          "const": false
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "target_formats",
+        "unsupported_features",
+        "mapping_losses"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "FULLY_COMPATIBLE",
+            "COMPATIBLE_WITH_ADAPTATION",
+            "PARTIALLY_COMPATIBLE",
+            "DEPENDENCY_CONSTRAINED",
+            "POLICY_RESTRICTED",
+            "UNVERIFIABLE",
+            "INCOMPATIBLE"
+          ]
+        },
+        "target_formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "unsupported_features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mapping_losses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "adapter_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage"
+      ],
+      "properties": {
+        "stage": {
+          "enum": [
+            "DISCOVERED",
+            "INSPECTED",
+            "ACQUIRED",
+            "QUARANTINED",
+            "PARSED",
+            "NORMALIZED",
+            "MAPPED",
+            "ASSESSED",
+            "CONFORMANCE_PLANNED",
+            "CONFORMANCE_TESTED",
+            "REVIEW_READY"
+          ]
+        },
+        "prior_stage": {
+          "type": "string"
+        },
+        "transition_reason": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "authority_transfer": {
+      "const": false
+    }
+  }
+}
