@@ -7,7 +7,14 @@ from tools.reconcile_decision_registry import ReconciliationError, reconcile
 
 
 class DecisionReconciliationTests(unittest.TestCase):
-    def build_fixture(self, root: Path, index_status: str):
+    def build_fixture(
+        self,
+        root: Path,
+        index_status: str,
+        *,
+        include_adr_012: bool = False,
+        register_adr_012: bool = True,
+    ):
         hsmart = root / "hsmart"
         hso = root / "hso"
         (hsmart / "docs/architecture/adr").mkdir(parents=True)
@@ -34,6 +41,14 @@ class DecisionReconciliationTests(unittest.TestCase):
             "Approval: HSMART-GOV-DEC-2026-11-22-002\n",
             encoding="utf-8",
         )
+        if include_adr_012:
+            index_path = hsmart / "docs/architecture/DECISION-LOG.md"
+            with index_path.open("a", encoding="utf-8") as handle:
+                handle.write(
+                    "| ADR-012 | HSMART–HSO Smart Context Orchestrator Recovery Protocol (HSCORP) "
+                    "| PROPOSED — pending GOV-01 acceptance; draft implementation only |\n"
+                )
+
         registry = {
             "schema_version": "1.0.0",
             "registry_id": "HSO-GOVERNANCE-DECISION-REGISTRY",
@@ -73,6 +88,17 @@ class DecisionReconciliationTests(unittest.TestCase):
                 }
             ],
         }
+        if include_adr_012 and register_adr_012:
+            registry["hsmart_architectural_decisions"].append(
+                {
+                    "adr_id": "ADR-012",
+                    "title": "HSMART–HSO Smart Context Orchestrator Recovery Protocol (HSCORP)",
+                    "expected_status": "PROPOSED",
+                    "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+                    "source_path": "docs/architecture/DECISION-LOG.md",
+                    "source_version": "SUMMARY_ONLY",
+                }
+            )
         (hso / "docs/governance/decision-registry.json").write_text(
             json.dumps(registry), encoding="utf-8"
         )
@@ -121,6 +147,48 @@ class DecisionReconciliationTests(unittest.TestCase):
                 reconcile(
                     hsmart, hso / "docs/governance/decision-registry.json", hso
                 )
+
+    def test_proposed_hsmart_adr_is_reconciled_without_acceptance_promotion(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            hsmart, hso = self.build_fixture(
+                root,
+                "Accepted by GOV-01 — internal KM1 technical baseline",
+                include_adr_012=True,
+            )
+            report = reconcile(
+                hsmart, hso / "docs/governance/decision-registry.json", hso
+            )
+            self.assertEqual(report["reconciliation_status"], "MATCH")
+            registry = json.loads(
+                (hso / "docs/governance/decision-registry.json").read_text(encoding="utf-8")
+            )
+            adr012 = next(
+                item for item in registry["hsmart_architectural_decisions"]
+                if item["adr_id"] == "ADR-012"
+            )
+            self.assertEqual(adr012["expected_status"], "PROPOSED")
+
+    def test_proposed_hsmart_adr_missing_from_registry_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            hsmart, hso = self.build_fixture(
+                root,
+                "Accepted by GOV-01 — internal KM1 technical baseline",
+                include_adr_012=True,
+                register_adr_012=False,
+            )
+            report = reconcile(
+                hsmart, hso / "docs/governance/decision-registry.json", hso
+            )
+            self.assertEqual(report["reconciliation_status"], "MISSING_SOURCE")
+            self.assertTrue(
+                any(
+                    item["record_id"] == "ADR-012"
+                    and item["kind"] == "UNREGISTERED_SOURCE"
+                    for item in report["findings"]
+                )
+            )
 
     def test_invalid_registry_schema_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp:

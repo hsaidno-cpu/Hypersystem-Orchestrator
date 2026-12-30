@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "HSO-GOVERNANCE-DECISION-REGISTRY",
-  "registry_version": "0.1.0",
+  "registry_version": "0.2.0",
   "purpose": "Cross-ecosystem index and source-reconciliation contract for HSMART architectural ADRs and HSO governance decisions.",
   "authority": {
     "hsmart": "HSMART repository is canonical for HSMART ADR content and approval evidence.",
@@ -116,6 +116,14 @@
       "approval_date": "2026-11-22",
       "approval_authority": "GOV-01",
       "acceptance_scope": "Internal KM1 application-stack baseline only; provider/procurement choices, KM1 exit acceptance, production readiness and spending remain separate gates."
+    },
+    {
+      "adr_id": "ADR-012",
+      "title": "HSMART–HSO Smart Context Orchestrator Recovery Protocol (HSCORP)",
+      "expected_status": "PROPOSED",
+      "status_authority": "HSMART_DECISION_LOG_SUMMARY",
+      "source_path": "docs/architecture/DECISION-LOG.md",
+      "source_version": "SUMMARY_ONLY"
     }
   ],
   "hso_governance_decisions": [
