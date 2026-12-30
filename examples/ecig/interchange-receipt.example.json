@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "ecig-receipt:sample-import-001",
+  "operation": "IMPORT_TO_QUARANTINE",
+  "disposition": "COMPLETED",
+  "generated_at": "2026-12-30T18:00:00+08:00",
+  "source": {
+    "locator": "file:///intake/sample.zip",
+    "revision": "UNKNOWN",
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "checks": [
+    {
+      "check_id": "archive-integrity",
+      "status": "PASS",
+      "summary": "Archive members and digest were inspected."
+    },
+    {
+      "check_id": "license-review",
+      "status": "NOT_RUN",
+      "summary": "Rights review remains outstanding."
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "skill-main",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "size_bytes": 1200
+    }
+  ],
+  "side_effects": [
+    "LOCAL_QUARANTINE_WRITE"
+  ],
+  "blockers": [
+    "Redistribution rights are UNKNOWN."
+  ],
+  "warnings": [
+    "This receipt does not authorize execution or HSO registration."
+  ],
+  "evidence_refs": [],
+  "authority_boundary": {
+    "approval_granted": false,
+    "external_execution_performed": false,
+    "hso_registry_write_performed": false,
+    "verification_claim": "NOT_ASSERTED"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "adapter_id": "ecig-adapter:skills-to-hso-package",
+  "version": "0.1.0",
+  "owner": "HSO ECIG integration",
+  "description": "Illustrative static mapping from a skills package to an HSO package candidate.",
+  "source_formats": [
+    "agent-skills"
+  ],
+  "target_formats": [
+    "hso-plugin-package"
+  ],
+  "artifact_kinds": [
+    "skill-package"
+  ],
+  "execution_mode": "STATIC_ONLY",
+  "permission_declarations": {
+    "required_scopes": [],
+    "declaration_only": true
+  },
+  "mapping_profile": {
+    "semantic_preservation": "NOT_ESTABLISHED",
+    "unknown_field_policy": "REPORT_AND_HOLD",
+    "known_losses": []
+  },
+  "lifecycle_operations": [],
+  "conformance": {
+    "A0": "NOT_RUN",
+    "A1": "NOT_RUN",
+    "A2": "NOT_RUN",
+    "A3": "NOT_RUN",
+    "A4": "NOT_RUN",
+    "A5": "NOT_RUN",
+    "A6": "NOT_RUN"
+  },
+  "evidence_refs": [],
+  "authority_transfer": false,
+  "status": "DECLARED"
+}

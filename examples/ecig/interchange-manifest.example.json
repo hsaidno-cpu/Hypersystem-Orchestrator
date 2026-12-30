@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "interchange_id": "ecig:sample-summarizer-v1",
+  "capability": {
+    "capability_id": "sample.summarizer",
+    "name": "Sample Summarizer",
+    "kind": "skill-package",
+    "version": "1.0.0",
+    "description": "Illustrative static package manifest.",
+    "publisher": "Example Publisher"
+  },
+  "source": {
+    "source_type": "git",
+    "locator": "https://example.invalid/sample-summarizer",
+    "revision": "0123456789abcdef0123456789abcdef01234567",
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "publisher_identity": {
+      "status": "UNKNOWN",
+      "evidence_refs": []
+    }
+  },
+  "artifacts": [
+    {
+      "artifact_id": "skill-main",
+      "path": "skills/summarizer/SKILL.md",
+      "kind": "skill-package",
+      "media_type": "text/markdown",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "size_bytes": 1200
+    }
+  ],
+  "interface": {
+    "protocols": [
+      "agent-skills"
+    ],
+    "contract_refs": [],
+    "operations": [
+      "summarize"
+    ],
+    "feature_ids": [
+      "text-summary"
+    ]
+  },
+  "dependencies": [],
+  "permissions": {
+    "declaration_only": true,
+    "requested_scopes": [
+      "input.read"
+    ],
+    "declared_side_effects": []
+  },
+  "rights": {
+    "license_expression": "UNKNOWN",
+    "redistribution_status": "UNKNOWN",
+    "evidence_refs": [],
+    "attribution_required": false,
+    "notices": []
+  },
+  "security": {
+    "risk_class": "UNKNOWN",
+    "secret_scan_status": "NOT_RUN",
+    "sandbox_assessment_status": "NOT_RUN",
+    "execution_during_interchange": false,
+    "findings": []
+  },
+  "compatibility": {
+    "classification": "UNVERIFIABLE",
+    "target_formats": [
+      "agent-skills"
+    ],
+    "unsupported_features": [],
+    "mapping_losses": [],
+    "adapter_refs": []
+  },
+  "lifecycle": {
+    "stage": "QUARANTINED",
+    "transition_reason": "Illustrative fixture; not eligible or registered."
+  },
+  "authority_transfer": false
+}
