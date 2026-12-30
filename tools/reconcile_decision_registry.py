@@ -70,8 +70,11 @@ def parse_decision_log(path: Path) -> dict[str, dict[str, str]]:
 
 def normalize_status(value: str) -> str:
     low = value.casefold()
-    if "pending" in low or "recommended" in low:
-        return "PENDING_APPROVAL"
+    # An explicit lifecycle status takes precedence over explanatory wording.
+    # For example, "PROPOSED — pending GOV-01 acceptance" is PROPOSED,
+    # not PENDING_APPROVAL.
+    if re.search(r"\\bproposed\\b", low):
+        return "PROPOSED"
     if "accepted" in low:
         return "ACCEPTED"
     if "rejected" in low:
@@ -80,8 +83,8 @@ def normalize_status(value: str) -> str:
         return "SUPERSEDED"
     if "withdraw" in low:
         return "WITHDRAWN"
-    if "propos" in low:
-        return "PROPOSED"
+    if "pending" in low or "recommended" in low:
+        return "PENDING_APPROVAL"
     return "UNKNOWN"
 
 
