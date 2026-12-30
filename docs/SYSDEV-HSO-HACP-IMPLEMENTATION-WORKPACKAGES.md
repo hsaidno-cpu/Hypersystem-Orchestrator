@@ -18,68 +18,124 @@ The companion SYSDEV consumer workpackages are in BIM-SALABIM at `docs/sysdev/SY
 ## 2. Dependency graph
 
 ```text
-HSO-SYS-WP01 Contract / authority / baseline reconciliation (P0.1-P0.2)
+HSO-SYS-WP01A — P0.1 baseline and compatibility reconciliation
         |
-        +------------------------------+
-        |                              |
-        v                              v
-HSO-SYS-WP02 Canonical Action Ledger   HSO-SYS-WP03 Policy / approval / nonce
-        |                              |
-        +---------------+--------------+
-                        |
-                        v
-HSO-SYS-WP04 Reliable dispatch / fenced worker (P0.3-P0.5)
-                        |
-                        v
-HSO-SYS-WP05 Provider-neutral adapter + receipt + independent verification (P0.5)
-                        |
-                        v
-HSO-SYS-WP06 P1 hardening, event reliability and federation expansion
+        v
+HSO-SYS-WP01B — P0.2 canonical contract freeze
+        |
+        v
+HSO-SYS-WP02 — P0.3 PostgreSQL 16 Action Ledger / transactional inbox-outbox
+        |
+        v
+HSO-SYS-WP03 — P0.4 policy / GOV-01 approval / durable nonce replay protection
+        |
+        v
+HSO-SYS-WP04 — P0.5a reliable dispatcher / worker fencing / isolation
+        |
+        v
+HSO-SYS-WP05 — P0.5b provider-neutral adapter / HACP receipt / independent verification
+        |
+        v
+HSO-SYS-WP06 — P1 hardening / event reliability / federation
 
 BIM-SALABIM SYSDEV-WP01/WP02 may develop in parallel using immutable local inputs.
-SYSDEV-WP03 external execution depends on HSO-WP01..WP04.
-SYSDEV-WP04/WP05 external verification/evidence depends on HSO-WP05.
-SYSDEV-WP06 synchronization depends on HSO-WP02 and HSO-WP06.
+SYSDEV external execution depends on HSO-SYS-WP01A..WP05.
+SYSDEV synchronization expansion depends on HSO-SYS-WP02 and HSO-SYS-WP06.
 ```
 
-The dependency graph distinguishes development readiness from execution readiness. HSO contract/schema work, local fixtures and test harnesses can be developed while other components are being implemented. External dispatch cannot bypass the dependency chain.
+The HACP P0.1–P0.5 gates remain sequential and non-compensable. P0.5 is decomposed into two implementation workpackages (WP04 and WP05) but is accepted as one complete vertical-slice gate only after both pass. Local SYSDEV engineering may proceed in parallel without implying external execution readiness.
 
 ## 3. HSO workpackages
 
-### HSO-SYS-WP01 — Canonical Action, Plan and authority contract reconciliation
+### HSO-SYS-WP01A — P0.1 Baseline and compatibility reconciliation
 
-**Maps to:** HACP P0.1 and P0.2; architecture layers H0/H1/H5.  
-**Priority:** Critical path.  
-**Dependencies:** Current-main/source/dependency reconciliation; no later HSO workpackage may assume this is accepted.
+**Maps to:** HACP P0.1; architecture layers H0/H1.  
+**Priority:** Critical path / first gate.  
+**Current status:** BLOCKED — PARTIALLY RECONCILED; NOT ACCEPTED.  
+**Dependencies:** Fresh exact source pins and owner-authorized access for every required source.
 
 **Scope and outputs**
-- Reconcile current HSO/HSMART/BIM source pins, ownership, existing contracts and open PR dependencies.
-- Freeze the canonical Action, Plan, PolicyDecision, Approval, State and ExecutionReceipt semantics using existing HACP contracts and schemas.
-- Define the SYSDEV proposal-to-HSO Action mapping, immutable target/scope/argument digest, idempotency/correlation identity and evidence requirements.
-- Record repository-specific object format and revision validation; do not assume all repository SHAs are 40 hex.
-- Define compatibility/versioning and invalidation when target, SHA, scope, policy, argument or required evidence changes.
+- Reconcile exact current refs, PR ancestry, file overlaps, dependencies and canonical ownership across HSO, HSMART, BIM-SALABIM and named HACP dependencies.
+- Reconcile CP-01..CP-09, source identity, crosswalk, adapter ownership, source-of-truth boundaries and migration obligations.
+- Reconcile every HSMART ADR identity/status to the HSO cross-registry without changing the HSMART source decision.
+- Reconcile historical ASC-G1 manifests to the current catalog and identity mapping without overwriting historical snapshots.
+- Refresh private/Notion-source evidence only through owner-authorized access, complete pagination and exact read-back.
+- Record database authority decisions, physical PG16 target readiness and infrastructure/security/backup evidence as separate requirements.
+- Preserve every unresolved discrepancy as BLOCKED, MISSING_SOURCE, DRIFT, CONFLICT or NOT_AVAILABLE.
 
 **Acceptance criteria**
-1. One canonical contract/index path exists; no second SYSDEV/Composio envelope, Action ledger or approval record is introduced.
-2. Schemas reject unknown authority-bearing properties and invalid identifiers/digests; positive and negative fixtures cover required/optional fields and version compatibility.
-3. A change to repository, operation, base/head revision, scope digest, arguments, policy version, approval expiry or relevant CI/evidence digest invalidates the affected approval binding.
-4. SYSDEV can submit a typed proposal without creating an executable Action or implying approval.
-5. All HSO/HSMART/BIM cross-references resolve to exact repository paths and pinned source revisions.
+1. Every repository and dependency has a freshly read owner/name, default branch, exact commit, object format, tree completeness and access state.
+2. Every required PR dependency has current state, base/head SHA, merge commit (if merged), exact-head CI and review read-back.
+3. Every shared contract has one canonical owner, writer, reader, version, dependency and migration disposition.
+4. HSMART ADR IDs, titles and statuses reconcile exactly with HSO cross-registry; PROPOSED remains PROPOSED.
+5. Historical ASC-G1 manifests remain immutable. A new current snapshot is permitted only after full path/blob, owner/identity, pagination and source-authority reconciliation.
+6. Private/Notion evidence is owner-authorized, pagination-complete and read back; an old result count is not current inventory proof.
+7. GOV-01 logical data-authority ratification is distinguished from physical host selection, procurement, provisioning and migration approval.
+8. Current-main reconciliation has zero unresolved ERROR findings and independent source read-back confirms the pinned revisions and digests.
+9. GOV-01 review and approval remain separately recorded where required.
 
 **Required evidence**
-- Contract schema and fixture validation on exact PR head.
-- Source-to-contract traceability matrix with file path/blob SHA.
-- Compatibility and negative-test results.
-- Review findings and unresolved contract deltas.
-- Exact-SHA record for every repository touched.
+- Repository/PR inventory with exact commit/tree/blob pins and object formats.
+- Cross-repository changed-path, dependency and contract-ownership matrices.
+- Current ADR reconciliation JSON/Markdown report and exact HSMART/HSO source blobs.
+- Historical-to-current ASC-G1 path/blob comparison and identity mapping report.
+- Owner-authorized Notion/private-source read-back with cursor/count/completeness proof.
+- Data-authority ratification reference and physical PG16 host/security/backup/restore evidence.
+- Exact-head CI artifacts, independent review and GOV-01 disposition.
 
-**Exit condition:** P0.1 and P0.2 are explicitly accepted for the scoped Action family. Documentation-only or schema-only success is not P0.3 readiness.
+**Observed checkpoint — 30 December 2026**
+- HSO main: 4917b69e676b29a1d5b4d81a847183243232d328.
+- HSMART main: 44a87562ae071fdbd419669ba05bcaa45df34c82.
+- BIM-SALABIM main: 6073f8b8e19fe60c149a581403e5f3ade38e4d11b3a920ab571697a755e696ca.
+- HSO PR #69 and #70 are now CLOSED / MERGED; older HACP checkpoint prose that lists them as open is historical and stale.
+- HSMART DECISION-LOG blob d47512803e8943aa372c3bb2d908d5382ae0c5d5 records ADR-012 (HSCORP) as PROPOSED. The HSO candidate cross-registry now mirrors the summary as PROPOSED / SUMMARY_ONLY; this does not ratify or implement HSCORP.
+- ASC-G1 historical manifest blob 4a639bbd7ad04a810ca4da587bddaebbc149ca8a pins the 7 December snapshot and expects catalog/plugins.json blob 6383f69cba464c15e33276877f03ceddff4243c0.
+- Current HSO main catalog/plugins.json blob is 474b10c8c807ff758a05c934b3e3712411fd23df and declares 30 identities. The historical ASC-HSAR crosswalk blob 87050cf9cd4a738ce345acb0b20ce7b8f0d8a73b still pins the old blob and 28 records. This is current-source/identity drift, not a one-SHA typo. The historic manifest/crosswalk must not be patched independently of a complete current reconciliation.
+- HSO-HACP-DACD-001 v1.0.3 is ratified by GOV-01 on 22 December 2026 for the logical data-authority model. Implementation remains NOT_STARTED; physical HSO PostgreSQL 16 host/provider/account/region/private endpoint remains NOT_SELECTED / NOT_PROVISIONED.
+- A prior Notion inspection recorded nine historical execution rows and 83 HSAR registry rows in different source snapshots. Neither count proves current complete pagination. Preserve historical data and obtain a fresh owner-authorized export/read-back before migration acceptance.
+- The ADR-012 cross-registry fix closes only one source-index sub-finding. P0.1 remains BLOCKED by ASC-G1 current-source reconciliation, complete private/Notion evidence refresh, physical PG16 target/security/backup/restore readiness, and exact-main technical acceptance.
+
+**Exit condition:** all P0.1 criteria are evidenced and GOV-01 review/acceptance is recorded. The ADR-012 index correction alone does not close P0.1.
+
+### HSO-SYS-WP01B — P0.2 Canonical contract freeze
+
+**Maps to:** HACP P0.2; architecture layers H0/H1/H5.  
+**Priority:** Critical path / second gate.  
+**Current status:** NOT_STARTED — BLOCKED ON HSO-SYS-WP01A ACCEPTANCE.  
+**Dependencies:** HSO-SYS-WP01A accepted.
+
+**Scope and outputs**
+- Freeze Action, Plan, PolicyDecision, Approval, State and ExecutionReceipt semantics using the existing HACP contract family.
+- Reconcile the existing Engineering Automation Envelope, Receipt and Capability Probe contracts with those canonical objects.
+- Define canonical digest rules, version compatibility, state transitions, immutable target/source revision, operation/scope, idempotency/correlation, expiry, approval/nonce and evidence requirements.
+- Define SYSDEV proposal-to-HSO Action translation. A proposed WP is not an Action and does not imply authorization.
+- Support repository-specific Git object formats.
+- Reuse existing schemas; do not fork or introduce parallel HACP/SYSDEV envelope families.
+
+**Acceptance criteria**
+1. One canonical HACP schema/index set defines the accepted Action and receipt contracts.
+2. Schemas validate against Draft 2020-12 and reject unknown authority-bearing properties.
+3. Legal/illegal transitions cover pending, authorized, executing, succeeded, failed, cancelled, outcome-unknown, quarantined, verified and closed states as applicable.
+4. Action/Plan/Approval bind canonical digests, target, operation, scope, argument, policy and required evidence.
+5. Changes to target, base/head SHA, scope, arguments, policy, expiry or required evidence invalidate the affected approval.
+6. Compatibility tests cover supported additive and reject breaking/unknown changes.
+7. The nine canonical SYSDEV envelopes and contract index remain unchanged.
+8. Positive and negative tests pass on the exact candidate head.
+
+**Required evidence**
+- Frozen schema and contract-index blob SHAs.
+- Contract compatibility and state-transition matrix.
+- Positive/negative fixtures and exact test logs.
+- Canonical digest vectors and source-to-schema traceability.
+- Separate GOV-01 review/acceptance record for this contract freeze.
+
+**Exit condition:** P0.2 explicitly accepted for the scoped Action family. No P0.3 ledger implementation begins before this gate.
 
 ### HSO-SYS-WP02 — Canonical PostgreSQL 16 Action Ledger and transactional dispatch state
 
 **Maps to:** HACP P0.3; architecture layers H2/H3.  
 **Priority:** Critical path.  
-**Dependencies:** HSO-SYS-WP01.
+**Dependencies:** HSO-SYS-WP01B.
 
 **Scope and outputs**
 - Implement the HSO-owned PostgreSQL 16 canonical Action Ledger.
@@ -111,7 +167,7 @@ The dependency graph distinguishes development readiness from execution readines
 
 **Maps to:** HACP P0.4; architecture layers H0/H1/H2.  
 **Priority:** Critical path.  
-**Dependencies:** HSO-SYS-WP01 and HSO-SYS-WP02 for durable approval/nonce state.
+**Dependencies:** HSO-SYS-WP01B and HSO-SYS-WP02 for durable approval/nonce state.
 
 **Scope and outputs**
 - Enforce A0–A3 risk, S0–S5 authority and G0–G5 evidence maturity as orthogonal dimensions.
@@ -139,7 +195,7 @@ The dependency graph distinguishes development readiness from execution readines
 
 ### HSO-SYS-WP04 — Reliable dispatcher, worker fencing and isolated execution lifecycle
 
-**Maps to:** HACP P0.3 minimum primitives and P0.5 end-to-end slice; architecture layers H3/H4.  
+**Maps to:** HACP P0.5 dispatch/worker portion; architecture layers H3/H4.  
 **Priority:** Critical path.  
 **Dependencies:** HSO-SYS-WP02 and HSO-SYS-WP03.
 
@@ -171,9 +227,9 @@ The dependency graph distinguishes development readiness from execution readines
 
 ### HSO-SYS-WP05 — Provider-neutral adapter, HACP receipt and independent verification vertical slice
 
-**Maps to:** HACP P0.5; architecture layers H0–H5.  
+**Maps to:** HACP P0.5 adapter/receipt/verification portion; architecture layers H0–H5.  
 **Priority:** Critical path proof.  
-**Dependencies:** HSO-SYS-WP01 through HSO-SYS-WP04.
+**Dependencies:** HSO-SYS-WP01A, HSO-SYS-WP01B and HSO-SYS-WP02..WP04.
 
 **Scope and outputs**
 - Implement the HSO semantic capability contract and provider-neutral adapter boundary.
@@ -208,7 +264,7 @@ The dependency graph distinguishes development readiness from execution readines
 
 **Maps to:** HACP P1 and later approved increments; architecture layers H2–H5.  
 **Priority:** After F0 acceptance.  
-**Dependencies:** HSO-SYS-WP01..WP05 accepted for their declared scope.
+**Dependencies:** HSO-SYS-WP01A, HSO-SYS-WP01B and HSO-SYS-WP02..WP05 accepted for their declared scope.
 
 **Scope and outputs**
 - Harden event sequencing, schema evolution, idempotent consumers, replay, ordering and dead-letter/quarantine.
