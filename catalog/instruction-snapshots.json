@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "capture_date": "2026-12-29",
-  "total_skill_records": 385,
+  "capture_date": "2026-12-30",
+  "total_skill_records": 396,
   "plugins": [
     {
       "plugin_key": "video-explainer-promkes-v4-1-12",
@@ -1844,6 +1844,74 @@
       "package_version": "1.0.0",
       "public_mirror_status": "POINTER_AND_METADATA_ONLY",
       "snapshot_note": "Private USER/PRIVATE package. Nine concise skill definitions are indexed from the verified Plugin Creator release; full instruction bodies, references, assets and support files remain private and are not mirrored into HSO. Canonical Git source, exact source/package parity, host indexing and invocation are not established."
+    },
+    {
+      "plugin_key": "ai-film-studio",
+      "instruction_path": "plugin-instructions/ai-film-studio/SOURCE-POINTER.md",
+      "origin": "private_plugin_creator_release_pointer",
+      "skill_count": 11,
+      "skills": [
+        {
+          "skill_name": "continuity-agent",
+          "source_uri": "skills://plugins/ai-film-studio/continuity-agent",
+          "description": "Use when reviewing exact rendered shot previews for cross-shot story, visual, lighting, camera, asset, timing and motion continuity defects."
+        },
+        {
+          "skill_name": "edit-and-sound",
+          "source_uri": "skills://plugins/ai-film-studio/edit-and-sound",
+          "description": "Use when assembling approved shots into a frame-accurate edit, arranging picture/audio/caption tracks, creating cue sheets and reviewing editorial exports."
+        },
+        {
+          "skill_name": "film-studio-project-director",
+          "source_uri": "skills://plugins/ai-film-studio/film-studio-project-director",
+          "description": "Use when a user wants to start, coordinate, inspect or recover an end-to-end narrative film project through the seven AI Film Studio production roles."
+        },
+        {
+          "skill_name": "lead-producer",
+          "source_uri": "skills://plugins/ai-film-studio/lead-producer",
+          "description": "Use when coordinating a film project's specialists, work packages, dependency graph, budget, schedule, decisions, revisions and production gates."
+        },
+        {
+          "skill_name": "motion-engine",
+          "source_uri": "skills://plugins/ai-film-studio/motion-engine",
+          "description": "Use when converting approved shot records into editable scenes, frame-addressable animation, deterministic previews and renderer-specific execution instructions."
+        },
+        {
+          "skill_name": "production-evidence-and-benchmarking",
+          "source_uri": "skills://plugins/ai-film-studio/production-evidence-and-benchmarking",
+          "description": "Use when setting production acceptance criteria, auditing artifacts and claims, defining benchmarks, reviewing provenance, or assessing AI Film Studio project readiness under HSAR 9E."
+        },
+        {
+          "skill_name": "project-interchange-import-export",
+          "source_uri": "skills://plugins/ai-film-studio/project-interchange-import-export",
+          "description": "Use when importing, exporting, migrating or packaging AI Film Studio story, scene, shot, asset, timeline, audio, caption and delivery data."
+        },
+        {
+          "skill_name": "render-and-qc",
+          "source_uri": "skills://plugins/ai-film-studio/render-and-qc",
+          "description": "Use when rendering locked edits, validating the actual exported video/audio/captions, producing master and review variants, and assembling the final evidence package."
+        },
+        {
+          "skill_name": "scene-blueprint",
+          "source_uri": "skills://plugins/ai-film-studio/scene-blueprint",
+          "description": "Use when translating an approved film brief or script into production-ready scenes, beats, storyboards, shot records, camera/light intent and timed animatics."
+        },
+        {
+          "skill_name": "story-anatomy-and-brief-compiler",
+          "source_uri": "skills://plugins/ai-film-studio/story-anatomy-and-brief-compiler",
+          "description": "Use when decomposing a film idea or brief into intrinsic story elements, extrinsic context, supporting creative elements and enabling production requirements."
+        },
+        {
+          "skill_name": "studio-architect",
+          "source_uri": "skills://plugins/ai-film-studio/studio-architect",
+          "description": "Use when creating or reviewing the architecture, project scaffold, file contracts, directory layout, shot/asset/task manifests and approval gates for a film project."
+        }
+      ],
+      "plugin_creator_id": "plugins_6b34f3c825d08191860fe1458ddb8946",
+      "plugin_creator_release_id": "splugrel_6b34f3cb10988191830df3fc5a0c5ee8",
+      "package_version": "0.1.0",
+      "public_mirror_status": "POINTER_AND_METADATA_ONLY",
+      "snapshot_note": "Private USER/PRIVATE package. Eleven concise skill definitions are indexed from the verified Plugin Creator release; full instruction bodies, references and assets remain private and are not mirrored into HSO. Canonical child Git source, exact source/package parity, host indexing and runtime invocation are not established."
     }
   ]
 }

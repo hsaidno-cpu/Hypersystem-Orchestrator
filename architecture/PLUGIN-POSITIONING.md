@@ -245,3 +245,25 @@ It does not own generic analytical methodology (SKILL ANALYZER), independent qua
 **Hard boundary:** no internal Active Directory, lateral movement, persistence, stealth/evasion, malware, C2, phishing, social engineering, credential stuffing, password spraying, MFA fatigue, DoS, destructive changes, bulk extraction or testing third parties without written inclusion. A public endpoint, discovered credential, CNAME, CDN or provider-owned address is not automatically in scope. The scope gate must return `SCOPE_VALIDATED` before any active test.
 
 **Runtime status:** the private Plugin Creator package has 13 skills at version 0.1.1 (Plugin Creator release metadata). HSO routing is declarative; no HSO host adapter, scanner execution capability, live invocation or production runtime is claimed. A skill package is not a network scanner and does not itself confer authorization.
+
+
+## AI FILM STUDIO — project-level narrative film production
+
+**Philosophy:** turn one narrative-film brief into a coherent, traceable production project and a validated delivery package.
+
+AI FILM STUDIO owns project-level narrative production: brief/story modeling; the seven bounded production roles (Studio Architect, Lead Producer, Scene Blueprint, Motion Engine, Continuity Agent, Edit & Sound, Render & QC); project-local task/asset/shot contracts; native project interchange; and integration of approved specialist outputs into one film.
+
+It does not own:
+- HSO/HACP global orchestration, authorization, policy, capability registry or canonical Action Ledger.
+- General visual-first motion-graphics art direction and renderer production owned by Motion Graphic.
+- Audio/voice-over/transcript truth and audio post owned by GODEX.
+- 3D geometry/material realism and 3D rendering specifications owned by S3DM.
+- The guided beginner vertical 9:16 explainer workflow owned by Pemandu Motion Graphic Vertikal.
+- Health communication truth, Fact Lock and campaign governance owned by PVEE; Video Explainer owns its technical production compiler after PVEE approval.
+- Source-aware engineering visualization/media intelligence owned by VIMPE.
+
+**Call it when:** the dominant outcome is a narrative film project from brief through story, scene/shot production, continuity, editorial and delivery/interchange.
+
+**Do not call it when:** the user needs only isolated generic motion graphics, audio engineering, 3D asset realism, a guided beginner vertical explainer, health-content truth decisions or source-aware technical visualization. Those cases route to their respective owners. Related specialist handoffs are optional and do not transfer project-level ownership.
+
+**Current source posture:** Plugin Creator USER/PRIVATE package 0.1.0; canonical child Git source not yet registered. HSO keeps a metadata-only pointer and `snapshot_only` distribution posture. No host/runtime activation is implied.

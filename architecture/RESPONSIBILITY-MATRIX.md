@@ -182,3 +182,21 @@ The positions above are the central ecosystem's accepted responsibility baseline
 PRE/RPEDS remains an HSO core owner and conditional HSAR specialist, not a seventh HSAR spearhead. Anatomi Prompt v3.0 remains an HSAR primary spearhead and is not thereby promoted to HSO core owner. The new Data Analytics orchestrator is a distinct HSAR domain route, not a seventh spearhead or seventh HSO core owner.
 
 The full delivery plan and capability gates live in `architecture/HSAR-DATA-ANALYTICS-INTEGRATION.md`.
+
+## 6. AI FILM STUDIO — narrative film project ownership
+
+| Primary intent | Primary owner | Optional support | Must not own |
+|---|---|---|---|
+| End-to-end narrative film project from creative brief through story, scene/shot plan, continuity, editorial, render/QC and project interchange | AI FILM STUDIO | Motion Graphic, GODEX, S3DM for distinct optional artifacts; HSAR/SYSDEV for assurance and engineering | HSO/HACP global orchestration, Action Ledger, approval authority, specialist domain truth or unsupported runtime claims |
+
+AI FILM STUDIO's seven project roles are internal bounded production responsibilities. They are not seven HSO plugins and do not create a second global orchestrator. HSO/HACP remains the only ecosystem control plane.
+
+- Motion Graphic retains generic visual-language/art-direction and motion-graphics ownership.
+- GODEX retains audio source, transcript, VO timing and audio-post truth.
+- S3DM retains 3D geometry/material/realism ownership.
+- Pemandu retains the guided beginner vertical-explainer workflow.
+- PVEE retains health-information truth, Fact Lock and campaign authority; Video Explainer retains technical production after approval.
+- VIMPE retains source-aware engineering visualization/media intelligence.
+- AI FILM STUDIO owns only the narrative-film project integration, production handoffs and film-level continuity.
+
+All proposed specialist handoffs are optional. No runtime edge is registered in the compatibility matrix in this change.

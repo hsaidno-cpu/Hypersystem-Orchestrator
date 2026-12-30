@@ -56,6 +56,24 @@ class DistributionValidationTests(unittest.TestCase):
         self.assertIn("PACKAGE_LICENSE_NOT_INDEPENDENTLY_ASSESSED", item["blockers"])
         self.assertIn("PLATFORM_ADAPTER_NOT_HOST_TESTED", item["blockers"])
 
+    def test_ai_film_studio_remains_snapshot_only_until_source_license_and_host_gates_pass(self):
+        registry = self.load(REGISTRY)
+        item = next(p for p in registry["plugins"] if p["plugin_key"] == "ai-film-studio")
+        self.assertEqual(item["distribution_status"], "snapshot_only")
+        self.assertEqual(item["source_state"], "pending_repository")
+        self.assertIsNone(item["source_repository_id"])
+        self.assertIsNone(item["source_commit"])
+        self.assertEqual(item["license_status"], "not_assessed")
+        self.assertIsNone(item["package_artifact"])
+        for blocker in [
+            "CANONICAL_SOURCE_REPOSITORY_NOT_IDENTIFIED",
+            "PACKAGE_LICENSE_AND_REDISTRIBUTION_RIGHTS_NOT_ASSESSED",
+            "HOST_ADAPTER_NOT_CONFIGURED",
+            "HOST_RUNTIME_NOT_VERIFIED",
+            "SOURCE_PACKAGE_PARITY_NOT_COMPARED",
+        ]:
+            self.assertIn(blocker, item["blockers"])
+
     def test_no_package_is_falsely_marked_installable(self):
         registry=self.load(REGISTRY)
         eligible=[p for p in registry["plugins"] if p["distribution_status"] in {"installable_public","installable_private"}]

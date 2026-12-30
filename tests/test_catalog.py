@@ -103,6 +103,23 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertIn("general", by_key["photo-fixer"]["purpose"].lower())
         self.assertIn("restoration", by_key["master-photo-restoration"]["purpose"].lower())
 
+    def test_ai_film_studio_is_registered_as_pending_source_without_runtime_overclaim(self):
+        catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
+        item = next(p for p in catalog["plugins"] if p["plugin_key"] == "ai-film-studio")
+        self.assertEqual(item["source_state"], "pending_repository")
+        self.assertIsNone(item["source_repository_id"])
+        self.assertEqual(item["source_classification"], "NOT_IDENTIFIED")
+        self.assertEqual(item["platform_package_version"], "0.1.0")
+        self.assertEqual(item["platform_current_release_id"], "splugrel_6b34f3cb10988191830df3fc5a0c5ee8")
+        self.assertEqual(item["instruction_skill_count"], 11)
+        self.assertIn("HSO/HACP", item["boundary"])
+        self.assertEqual(item["source_sync_status"], "PRIVATE_PLUGIN_CREATOR_PACKAGE_ONLY_NO_CANONICAL_GITHUB_SOURCE")
+        self.assertEqual(item["source_instruction_parity_status"], "NOT_COMPARED")
+        snapshots = json.loads((ROOT / "catalog" / "instruction-snapshots.json").read_text(encoding="utf-8"))
+        pointer = next(p for p in snapshots["plugins"] if p["plugin_key"] == "ai-film-studio")
+        self.assertEqual(pointer["skill_count"], 11)
+        self.assertEqual(pointer["public_mirror_status"], "POINTER_AND_METADATA_ONLY")
+
     def test_media_plugin_owners_are_separated(self):
         catalog = json.loads((ROOT / "catalog" / "plugins.json").read_text(encoding="utf-8"))
         by_key = {p["plugin_key"]: p for p in catalog["plugins"]}
