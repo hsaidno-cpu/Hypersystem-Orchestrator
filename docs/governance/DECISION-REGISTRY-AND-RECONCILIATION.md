@@ -1,7 +1,7 @@
 # HSO Governance Knowledge & Decision Intelligence — Decision Registry Contract
 
-**Version:** 0.1.0  
-**Status:** Initial implementation proposal; registry and read-only reconciler are under review.  
+**Version:** 0.1.0
+**Status:** Initial implementation proposal; registry and read-only reconciler are under review.
 **Owner boundary:** HSO ecosystem governance and cross-repository source reconciliation.
 
 ## 1. Purpose
