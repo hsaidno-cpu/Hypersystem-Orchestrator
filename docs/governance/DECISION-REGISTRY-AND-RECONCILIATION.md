@@ -74,3 +74,19 @@ Only MATCH closes the reconciliation gate. A manual observation is not an automa
 This implementation reconciles the two GitHub repositories and the versioned HSO registry. It does not yet read or write the Notion databases through an API, because no Notion integration token or permission proof has been configured in the repository environment. The Notion ADR, Outcome, Dispute and Reconciliation ledgers remain operational review surfaces. A later Notion sync needs a separately scoped integration, read-back validation, stable-ID upserts, idempotency, rate-limit handling and a fail-closed write gate.
 
 The reconciler is read-only. It never changes approval status, creates an approval receipt, resolves a dispute, updates an ADR, merges a PR, deploys infrastructure, changes credentials or expands HACP autonomy.
+
+
+## 5.1 ADR-012 source-index reconciliation — 30 December 2026
+
+The current HSMART `main` decision index at commit `44a87562ae071fdbd419669ba05bcaa45df34c82` includes:
+
+- ADR ID: `ADR-012`
+- Title: `HSMART–HSO Smart Context Orchestrator Recovery Protocol (HSCORP)`
+- Source status: `PROPOSED — pending GOV-01 acceptance; draft implementation only`
+- Source path: `docs/architecture/DECISION-LOG.md`
+- Source Git blob: `d47512803e8943aa372c3bb2d908d5382ae0c5d5`
+
+The HSO cross-registry now indexes ADR-012 with `expected_status=PROPOSED`, `status_authority=HSMART_DECISION_LOG_SUMMARY` and `source_version=SUMMARY_ONLY`. This is an index-coverage correction only. It does not create a detailed ADR, ratify HSCORP, approve implementation or change HSMART's source status.
+
+The reconciler must continue to fail closed if a future HSMART source ADR appears without a corresponding cross-registry row. Tests cover both the matching PROPOSED record and the unregistered-source negative case.
+
