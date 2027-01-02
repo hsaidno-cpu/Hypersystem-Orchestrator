@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0-proposal",
+  "project": "Advanced Learning Architecture HSO",
+  "package_version": "0.1.0",
+  "inspected_on": "2027-01-02",
+  "repository": "hsaidno-cpu/Hypersystem-Orchestrator",
+  "source_commit": "0a2945a5383249ce115efc9ce0ccc1eca61178b8",
+  "sources": [
+    {
+      "key": "cortex-workbench",
+      "display_name": "Cortex Workbench",
+      "observed_skill_records": 8,
+      "canonical_source_parity": "NOT_ESTABLISHED",
+      "distribution_status": "snapshot_only",
+      "host_activation": "NOT_EVIDENCED"
+    },
+    {
+      "key": "pbca",
+      "display_name": "People & Business Competency Academy",
+      "observed_skill_records": 9,
+      "canonical_source_parity": "NOT_ESTABLISHED",
+      "distribution_status": "snapshot_only",
+      "host_activation": "NOT_EVIDENCED"
+    },
+    {
+      "key": "growthforge",
+      "display_name": "GrowthForge",
+      "observed_skill_records": 18,
+      "canonical_source_parity": "NOT_ESTABLISHED",
+      "distribution_status": "snapshot_only",
+      "host_activation": "NOT_EVIDENCED"
+    }
+  ],
+  "governance_owners": {
+    "orchestration_and_policy": "HSO/HACP",
+    "anatomy_and_lineage": "HSAR",
+    "roadmap": "PRE/RPEDS",
+    "documentation_projection": "CEKES / Notion",
+    "human_approval": "GOV-01"
+  },
+  "open_evidence_gaps": [
+    "canonical source repository and exact commit pins",
+    "full package file inventory and content hashes",
+    "release identity and version reconciliation",
+    "license, rights, and distribution eligibility",
+    "exact runtime adapter binding and named-host invocation receipt",
+    "independent verification and approved 9E rubric"
+  ],
+  "package": {
+    "inventory_count": 29,
+    "claimed_archive_sha256": "c0dbe809e69f6050d6f25ee44fd9bfb1033ca63cc5eeecf3022a20ef20fa6439",
+    "local_tests": "15/15 PASS",
+    "normative_status": "PROPOSAL_ONLY_NOT_RATIFIED",
+    "merged": false,
+    "host_verified": false
+  }
+}
